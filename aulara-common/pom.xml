@@ -93,6 +93,15 @@
             <artifactId>micrometer-core</artifactId>
             <scope>provided</scope>
         </dependency>
+        <!-- AWS deploy (K8s/Prometheus): the Prometheus scrape registry so kube-prometheus-stack can
+             scrape /actuator/prometheus. Compile-scope on purpose (like the OTel starter above): we want
+             it forced onto every service that depends on the kernel, so the endpoint exists fleet-wide
+             with no per-service wiring. OTLP export (prod profile) is unaffected — both registries coexist.
+             The endpoint is only published when exposure includes `prometheus` (set by env in K8s). -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
         <!-- Shared Resilience4j circuit-breaker defaults (H4): the kernel supplies a Customizer that tunes
              every service's inter-service breaker (TimeLimiter above the HTTP read-timeout; intentional
              thresholds). Provided so it is NOT forced onto org-/user-service (which declare no breakers);

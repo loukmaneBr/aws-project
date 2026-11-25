@@ -17,30 +17,30 @@ spring:
         webmvc:
           routes:
             - id: organization-service
-              uri: lb://organization-service
+              uri: ${GW_URI_ORGANIZATION:lb://organization-service}
               predicates:
                 - Path=/api/platform/**
             # Tenant-facing organization surface (Phase 17): a centre managing its own branches,
             # settings and subscription view. Distinct from /api/platform/** above, which is the
             # cross-tenant console — same service, deliberately different route groups and guards.
             - id: organization-tenant
-              uri: lb://organization-service
+              uri: ${GW_URI_ORGANIZATION:lb://organization-service}
               predicates:
                 - Path=/api/organization/**
             # Public signup funnel (Phase 25): open, throttled write surface. Same service as the
             # platform console and tenant surface, deliberately its own route group.
             - id: organization-signup
-              uri: lb://organization-service
+              uri: ${GW_URI_ORGANIZATION:lb://organization-service}
               predicates:
                 - Path=/api/signup/**
             # Public school directory (V11): the only unauthenticated READ surface. Open GETs (the
             # auth filter admits GET /api/public/** without a token and strips identity headers).
             - id: organization-public
-              uri: lb://organization-service
+              uri: ${GW_URI_ORGANIZATION:lb://organization-service}
               predicates:
                 - Path=/api/public/**
             - id: user-service
-              uri: lb://user-service
+              uri: ${GW_URI_USER:lb://user-service}
               predicates:
                 - Path=/api/users/**
             # course-service also serves /api/students/{id}/courses (a student's own courses — the
@@ -50,7 +50,7 @@ spring:
             # org-scoped): served by course-service but previously unrouted, so GET /api/academic/audit 404'd
             # at the edge.
             - id: course-service
-              uri: lb://course-service
+              uri: ${GW_URI_COURSE:lb://course-service}
               predicates:
                 - Path=/api/courses/**,/api/groups/**,/api/students/**,/api/academic/**
             # session-service owns the scheduling surface: sessions, plus rooms and the org holiday
@@ -58,23 +58,23 @@ spring:
             # (/api/attendance/**) and the teacher change-request review queue (/api/change-requests/**)
             # are session-service endpoints too — they were served by the service but not routed here.
             - id: session-service
-              uri: lb://session-service
+              uri: ${GW_URI_SESSION:lb://session-service}
               predicates:
                 - Path=/api/sessions/**,/api/attendance/**,/api/change-requests/**,/api/rooms/**,/api/holidays/**,/api/schedule-templates/**,/api/generation/**
             # The renewal / first-plan review queue (/api/renewal-requests/**) is subscription-service's:
             # without this route an admin could never approve a family's plan request through the gateway.
             - id: subscription-service
-              uri: lb://subscription-service
+              uri: ${GW_URI_SUBSCRIPTION:lb://subscription-service}
               predicates:
                 - Path=/api/subscriptions/**,/api/renewal-requests/**
             # payment-service owns the money surface: the payment ledger, receivables (charges +
             # allocation) and the derived balances/debtors (Phase 19). All three path groups route here.
             - id: payment-service
-              uri: lb://payment-service
+              uri: ${GW_URI_PAYMENT:lb://payment-service}
               predicates:
                 - Path=/api/payments/**,/api/charges/**,/api/receivables/**,/api/receipts/**,/api/finance/**
             - id: notification-service
-              uri: lb://notification-service
+              uri: ${GW_URI_NOTIFICATION:lb://notification-service}
               predicates:
                 - Path=/api/notifications/**
 
