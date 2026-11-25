@@ -1,0 +1,22 @@
+import { useEffect } from 'react';
+
+/** Calls `handler` when a pointer press lands outside `ref` or Escape is pressed. */
+export function useClickOutside(ref, handler, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const onPointer = (event) => {
+      if (ref.current && !ref.current.contains(event.target)) handler();
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') handler();
+    };
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('touchstart', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('touchstart', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [ref, handler, enabled]);
+}

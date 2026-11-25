@@ -1,0 +1,20 @@
+1. FUNCTION AND OBJECT NAMES against the Java controllers
+   routes in the catalog: 190; with a frontend function: 185; internal (never called): 4
+   function name differs from the Java method name: 0
+   object name differs from <controller>Api: 0
+   frontend functions that call a route which is not in the 190: 0
+   routes reached by two functions: 0
+   routes without a function: 1  141 GET /api/public/media/schools/{slug}/{file:.+} (PublicMediaController.school)  (answered by an absolute URL in <img src>, no script call by design)
+
+2. DTO FIELD NAMES: every JSDoc typedef against the Java record of the same name
+   Java records read: 232; typedefs in src/api: 146; compared field by field: 146
+   (4 typedefs name a record nested in another: AttendanceViewEntry = AttendanceView.Entry, ReceiptPaymentLine = ReceiptSnapshot.PaymentLine, ReceiptAllocationLine = ReceiptSnapshot.AllocationLine, FamilyBalanceItem = FamilyBalanceResponse.Item)
+   mismatches: 0
+
+3. REQUEST FIELD NAMES
+   literal bodies written inside src/api, against the request record of the Java method: 15; problems: 0
+   object literals that screens hand to an API function, against the request record: 43 checked (30 calls pass a variable or a spread and are covered by the typedef check above); problems: 0
+
+SELF-TEST: SaasSubscriptionResponse has 14 components. A doctored typedef (one field dropped, one invented) is reported as: not in the Java record [invented]; not documented [organizationId]
+
+TOTAL MISMATCHES: 0

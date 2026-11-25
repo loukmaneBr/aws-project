@@ -1,0 +1,256 @@
+/**
+ * Aulara design tokens — the one place colour values live.
+ *
+ * Every colour is stored as space-separated "R G B" channels so Tailwind can still apply opacity
+ * (bg-primary-500/85). tailwind.config.js maps these variables to utilities; components only ever use
+ * the utilities, never a hex value.
+ *
+ * Brand palette (500 is the exact brand colour)
+ *   Ocean  #3366E6 → primary      Violet #7545C6 → secondary   Orchid #CF74B8 → accent-1
+ *   Lime   #93E95C → accent-2     Tangerine #E5521B → accent-3
+ * Ocean is a confident, learning-platform blue: white text on its 500 step is 5.0:1 (AA). Tangerine replaces the red-leaning coral, so the one call to
+ * action reads as warm and encouraging rather than as an alarm; its 600 step carries white text at 5.2:1. Violet, Orchid and Lime are unchanged: the
+ * school theme presets (teal, emerald, amber) were chosen to avoid exactly those hues, so a re-themed school keeps a readable chart palette.
+ *
+ * Per-school theming replaces --primary-* at runtime (see src/theme/schoolTheme.js) and nothing else:
+ * secondary and the accents stay the shared palette. --ocean-* is the fixed Aulara Ocean.
+ */
+:root {
+  /* ── Brand palettes (fixed) ─────────────────────────────────────────── */
+
+  /* ocean */
+  --ocean-50: 230 236 252;
+  --ocean-100: 215 225 250;
+  --ocean-200: 184 201 246;
+  --ocean-300: 148 175 242;
+  --ocean-400: 106 143 237;
+  --ocean-500: 51 102 230;
+  --ocean-600: 25 76 205;
+  --ocean-700: 20 62 165;
+  --ocean-800: 16 48 130;
+  --ocean-900: 12 35 95;
+
+  /* violet */
+  --violet-50: 243 239 251;
+  --violet-100: 232 223 246;
+  --violet-200: 211 195 239;
+  --violet-300: 182 154 228;
+  --violet-400: 150 110 216;
+  --violet-500: 117 69 198;
+  --violet-600: 91 44 170;
+  --violet-700: 74 35 138;
+  --violet-800: 56 27 105;
+  --violet-900: 39 19 73;
+
+  /* orchid */
+  --orchid-50: 252 243 250;
+  --orchid-100: 249 230 244;
+  --orchid-200: 243 205 234;
+  --orchid-300: 235 168 218;
+  --orchid-400: 227 135 204;
+  --orchid-500: 207 116 184;
+  --orchid-600: 200 66 166;
+  --orchid-700: 162 47 133;
+  --orchid-800: 122 36 100;
+  --orchid-900: 87 25 71;
+
+  /* lime */
+  --lime-50: 243 252 238;
+  --lime-100: 231 249 220;
+  --lime-200: 211 244 190;
+  --lime-300: 187 237 155;
+  --lime-400: 167 232 125;
+  --lime-500: 147 233 92;
+  --lime-600: 84 157 37;
+  --lime-700: 66 124 29;
+  --lime-800: 51 95 22;
+  --lime-900: 35 66 16;
+
+  /* tangerine */
+  --tangerine-50: 255 242 235;
+  --tangerine-100: 255 225 210;
+  --tangerine-200: 255 195 165;
+  --tangerine-300: 255 158 110;
+  --tangerine-400: 245 118 64;
+  --tangerine-500: 229 82 27;
+  --tangerine-600: 194 63 15;
+  --tangerine-700: 157 50 14;
+  --tangerine-800: 124 42 15;
+  --tangerine-900: 90 31 12;
+
+  /* ── Semantic roles ─────────────────────────────────────────────────── */
+  --primary-50: var(--ocean-50);
+  --primary-100: var(--ocean-100);
+  --primary-200: var(--ocean-200);
+  --primary-300: var(--ocean-300);
+  --primary-400: var(--ocean-400);
+  --primary-500: var(--ocean-500);
+  --primary-600: var(--ocean-600);
+  --primary-700: var(--ocean-700);
+  --primary-800: var(--ocean-800);
+  --primary-900: var(--ocean-900);
+  --secondary-50: var(--violet-50);
+  --secondary-100: var(--violet-100);
+  --secondary-200: var(--violet-200);
+  --secondary-300: var(--violet-300);
+  --secondary-400: var(--violet-400);
+  --secondary-500: var(--violet-500);
+  --secondary-600: var(--violet-600);
+  --secondary-700: var(--violet-700);
+  --secondary-800: var(--violet-800);
+  --secondary-900: var(--violet-900);
+  --accent-1-50: var(--orchid-50);
+  --accent-1-100: var(--orchid-100);
+  --accent-1-200: var(--orchid-200);
+  --accent-1-300: var(--orchid-300);
+  --accent-1-400: var(--orchid-400);
+  --accent-1-500: var(--orchid-500);
+  --accent-1-600: var(--orchid-600);
+  --accent-1-700: var(--orchid-700);
+  --accent-1-800: var(--orchid-800);
+  --accent-1-900: var(--orchid-900);
+  --accent-2-50: var(--lime-50);
+  --accent-2-100: var(--lime-100);
+  --accent-2-200: var(--lime-200);
+  --accent-2-300: var(--lime-300);
+  --accent-2-400: var(--lime-400);
+  --accent-2-500: var(--lime-500);
+  --accent-2-600: var(--lime-600);
+  --accent-2-700: var(--lime-700);
+  --accent-2-800: var(--lime-800);
+  --accent-2-900: var(--lime-900);
+  --accent-3-50: var(--tangerine-50);
+  --accent-3-100: var(--tangerine-100);
+  --accent-3-200: var(--tangerine-200);
+  --accent-3-300: var(--tangerine-300);
+  --accent-3-400: var(--tangerine-400);
+  --accent-3-500: var(--tangerine-500);
+  --accent-3-600: var(--tangerine-600);
+  --accent-3-700: var(--tangerine-700);
+  --accent-3-800: var(--tangerine-800);
+  --accent-3-900: var(--tangerine-900);
+
+  /* ── Text that sits on a brand fill: white on Ocean / Violet / Tangerine, dark slate on Orchid / Lime ── */
+  --on-dark: 255 255 255;
+  --on-light: 15 23 42;
+  --primary-on: var(--on-dark);
+  --secondary-on: var(--on-dark);
+  --accent-1-on: var(--on-light);
+  --accent-2-on: var(--on-light);
+  --accent-3-on: var(--on-dark);
+
+  /* ── Status colours — deliberately separate from the brand palette ─── */
+
+  /* success */
+  --success-50: 236 253 245;
+  --success-100: 209 250 229;
+  --success-200: 167 243 208;
+  --success-300: 110 231 183;
+  --success-400: 52 211 153;
+  --success-500: 16 185 129;
+  --success-600: 5 150 105;
+  --success-700: 4 120 87;
+  --success-800: 6 95 70;
+  --success-900: 6 78 59;
+
+  /* warning */
+  --warning-50: 255 251 235;
+  --warning-100: 254 243 199;
+  --warning-200: 253 230 138;
+  --warning-300: 252 211 77;
+  --warning-400: 251 191 36;
+  --warning-500: 245 158 11;
+  --warning-600: 217 119 6;
+  --warning-700: 180 83 9;
+  --warning-800: 146 64 14;
+  --warning-900: 120 53 15;
+
+  /* danger */
+  --danger-50: 255 241 242;
+  --danger-100: 255 228 230;
+  --danger-200: 254 205 211;
+  --danger-300: 253 164 175;
+  --danger-400: 251 113 133;
+  --danger-500: 244 63 94;
+  --danger-600: 225 29 72;
+  --danger-700: 190 18 60;
+  --danger-800: 159 18 57;
+  --danger-900: 136 19 55;
+
+  /* info */
+  --info-50: 239 246 255;
+  --info-100: 219 234 254;
+  --info-200: 191 219 254;
+  --info-300: 147 197 253;
+  --info-400: 96 165 250;
+  --info-500: 59 130 246;
+  --info-600: 37 99 235;
+  --info-700: 29 78 216;
+  --info-800: 30 64 175;
+  --info-900: 30 58 138;
+
+  /* ── Neutrals: the slate ramp. Dark mode swaps these values (below), so every bg-slate-* / text-slate-* /
+        border-slate-* utility flips with it and components need no dark: variant for neutrals. ── */
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+  --slate-950: 2 6 23;
+
+  /* ── Surfaces: white dominant, slate-50 for the page ────────────────── */
+  --surface: 255 255 255; /* cards, inputs, menus, modals, the page itself on public sections */
+  --surface-muted: 244 247 252; /* the dashboard canvas, alternate public sections, table headers */
+
+  /* Drop shadows are slate in light mode and black in dark mode; the modal backdrop is the same in both. */
+  --shadow: 15 23 42;
+  --scrim: 15 23 42;
+
+  /* The soft column behind a hovered chart bar (follows a school's primary). */
+  --chart-wash: var(--primary-100);
+
+  color-scheme: light;
+}
+
+/**
+ * ── Dark mode ────────────────────────────────────────────────────────────
+ * Switched by `data-scheme="dark"` on <html> (src/context/ColorSchemeContext.jsx, and index.html before first
+ * paint). Only screens: printed pages (report cards) stay light.
+ *
+ * What flips: the slate ramp (inverted), the surfaces, the shadow colour. What does NOT: the brand palettes, the
+ * `on-*` text colours and everything that sits on a brand fill (buttons, hero, footer, avatars…) — those are
+ * already fine on dark. Light *tints* of the brand colours (bg-primary-50/100, text-primary-700…) are handled with
+ * `dark:` variants in the components, using translucent 500 fills and the 200–400 steps so they follow a school's
+ * re-themed primary automatically.
+ *
+ * Contrast (WCAG): slate-600 body text 12:1 on --surface, slate-500 muted text 7:1, slate-400 icons 3.8:1.
+ */
+@media screen {
+  :root[data-scheme='dark'] {
+    --slate-50: 24 34 56;
+    --slate-100: 30 41 59;
+    --slate-200: 51 65 85;
+    --slate-300: 84 98 120;
+    --slate-400: 100 116 139;
+    --slate-500: 148 163 184;
+    --slate-600: 203 213 225;
+    --slate-700: 226 232 240;
+    --slate-800: 241 245 249;
+    --slate-900: 248 250 252;
+    --slate-950: 255 255 255;
+
+    --surface: 15 23 42;
+    --surface-muted: 9 14 28;
+
+    --shadow: 0 0 0;
+    --scrim: 2 6 23;
+    --chart-wash: var(--primary-800);
+
+    color-scheme: dark;
+  }
+}

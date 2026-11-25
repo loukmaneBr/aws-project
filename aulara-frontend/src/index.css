@@ -1,0 +1,78 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply min-h-screen bg-surface font-sans text-slate-600 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-slate-900;
+    letter-spacing: -0.01em;
+  }
+
+  /* One consistent, visible keyboard focus indicator across the whole app. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-surface;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-primary-900 dark:bg-primary-500/40 dark:text-slate-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* The small line above a section title: plain sentence case, no tracked capitals. */
+  .eyebrow {
+    @apply text-base font-semibold text-secondary-700 dark:text-secondary-300;
+  }
+}
+
+/* Report cards and other printable views: hide app chrome, drop shadows. */
+@media print {
+  body {
+    @apply bg-white;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-flat {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+}
+
+/* A receipt prints on its own: while `printing-receipt` is on the body, everything but the receipt's portal is hidden. */
+@media print {
+  body.printing-receipt > *:not([data-receipt-print]) {
+    display: none !important;
+  }
+}
