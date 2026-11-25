@@ -54,3 +54,6 @@ desktop.ini
 
 # ---- Local scratch copies (v1 plan history lives in git) ----
 /BUILD_PLAN1.md
+
+# ---- Local datastore backups (scripts/aws/backup.sh) — contain real data, never commit ----
+backups/
