@@ -15,6 +15,10 @@
     <name>organization-service</name>
     <description>Aulara - Organization Service (tenant registry, branches, provisioning)</description>
 
+    <properties>
+        <awssdk.version>2.59.10</awssdk.version>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -88,6 +92,30 @@
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-jackson</artifactId>
             <scope>runtime</scope>
+        </dependency>
+
+        <!-- AWS deploy (Deliverable #5): optional DynamoDB mirror of the audit trail. Only activated when
+             aulara.audit.dynamodb.enabled=true; the lightweight URL-connection HTTP client replaces the
+             Apache/Netty clients to keep the image small. -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>dynamodb</artifactId>
+            <version>${awssdk.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>software.amazon.awssdk</groupId>
+                    <artifactId>apache-client</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>software.amazon.awssdk</groupId>
+                    <artifactId>netty-nio-client</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>url-connection-client</artifactId>
+            <version>${awssdk.version}</version>
         </dependency>
 
         <!-- OpenAPI docs + Swagger UI (/swagger-ui.html, /v3/api-docs) -->

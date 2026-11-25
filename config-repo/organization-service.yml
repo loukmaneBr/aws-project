@@ -49,6 +49,16 @@ aulara:
   # Usage reconciliation (Phase 18): nightly heal of the active-student counter against course-service.
   usage:
     reconcile-cron: ${AULARA_USAGE_RECONCILE_CRON:0 45 2 * * *}
+  # AWS deploy (Deliverable #5): optional DynamoDB mirror of the audit trail. OFF by default — compose and
+  # every existing environment are unchanged. On EKS: enabled=true + table from IaC (node role supplies
+  # credentials). Locally: point endpoint at DynamoDB Local and set create-table=true.
+  audit:
+    dynamodb:
+      enabled: ${AULARA_AUDIT_DYNAMODB_ENABLED:false}
+      table-name: ${AULARA_AUDIT_DYNAMODB_TABLE:aulara-audit}
+      region: ${AWS_REGION:us-east-1}
+      endpoint: ${AULARA_AUDIT_DYNAMODB_ENDPOINT:}
+      create-table: ${AULARA_AUDIT_DYNAMODB_CREATE_TABLE:false}
 
 # Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
 management:

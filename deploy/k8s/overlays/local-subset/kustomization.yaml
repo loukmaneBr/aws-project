@@ -8,6 +8,7 @@ kind: Kustomization
 namespace: aulara
 resources:
   - ../../base
+  - dynamodb-local.yaml
 # Local only: activate the dev profile so the default-org fallback + bootstrap-admin seeding are
 # allowed (needed to log in for the smoke test). The base stays prod-neutral; the EKS overlay will
 # instead be platform-admin-only with no dev profile.
@@ -17,6 +18,18 @@ configMapGenerator:
     literals:
       - SPRING_PROFILES_ACTIVE=dev
 patches:
+  # P6: enable the DynamoDB audit mirror on organization-service against DynamoDB Local.
+  - target: { kind: Deployment, name: organization-service }
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: AULARA_AUDIT_DYNAMODB_ENABLED, value: "true" }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: AULARA_AUDIT_DYNAMODB_ENDPOINT, value: "http://dynamodb-local:8000" }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: AULARA_AUDIT_DYNAMODB_CREATE_TABLE, value: "true" }
   - target: { kind: Deployment, name: course-service }
     patch: |
       $patch: delete
