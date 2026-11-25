@@ -1,0 +1,119 @@
+# ============================================================================
+# Shared defaults for EVERY Aulara service.
+# Merged beneath each service's own <service>.yml (which wins on conflicts).
+# Secrets are never committed here — only ${ENV_VAR:dev-default} placeholders.
+# ============================================================================
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  # REL-002: don't hold the DB connection open through view rendering. Reads map to DTOs/projections
+  # inside the service transaction, so nothing lazy is touched during serialization — and the Hikari
+  # pool isn't drained by connections pinned for the whole request under virtual-thread concurrency.
+  jpa:
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      # SEC-007: never leak dependency status to an unauthenticated caller (the gateway actuator sits
+      # outside the auth filter). Details show only to an authorized principal.
+      show-details: when_authorized
+      # Split the single /actuator/health into Kubernetes-style probes (Phase 27): liveness = "the
+      # process is up" (never gate it on a dependency, or a blip restarts a healthy pod); readiness =
+      # "safe to route traffic" and DOES gate on dependencies. Compose/deploy health-gates consume
+      # readiness. Each service adds its own deps to the readiness group in its <service>.yml.
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState
+
+# Eureka client defaults (consumed by services once they register, Step 4+).
+# The discovery server itself overrides these in discovery-server.yml.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+# Observability (Phase 27). Dev/default: human-readable console line carrying both the correlation id
+# (kernel CorrelationIdFilter) and the trace/span ids (Micrometer Tracing, PR-B) — so a single request
+# is greppable across a tail, and its correlation id sits next to its trace id for a pivot into traces.
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSS} %5p [${spring.application.name:-}] [%X{correlationId:-}] [%X{traceId:-}/%X{spanId:-}] %-40.40logger{39} : %m%n"
+
+# SEC-003: PostgreSQL Row-Level Security — the second, independent tenant-isolation lock (Phase 29). Now
+# enabled by default because the app connects as a NON-SUPERUSER role (docker/postgres-init.sql and the
+# deploy overlay's managed role); a superuser would silently bypass it. Harmless on non-relational
+# services (no DataSource to wrap). Rollback is the flag — set RLS_ENABLED=false — never a down-migration.
+aulara:
+  rls:
+    enabled: ${RLS_ENABLED:true}
+  # Phase K: delegable write powers. ON by default: BRANCH_MANAGER and STAFF hold real, campus-limited capabilities
+  # (house presets BRANCH_LEAD / RECEPTION at creation, backfilled by user-service V16) instead of being read-only, and
+  # finance visibility follows VIEW_FINANCE. The code default stays false so a bare service (or a unit test) keeps the
+  # legacy admin-only gate; rollback for a deployment is AULARA_RBAC_CAPABILITIES=false, never a down-migration.
+  rbac:
+    capabilities: ${AULARA_RBAC_CAPABILITIES:true}
+  # Phase H: trial auto-lock. When ON, a lapsed trial (organization PAST_DUE) is refused login/refresh until a
+  # paid invoice or an operator restore returns it to ACTIVE. The OWNER is exempt (UserService.assertNotLocked)
+  # so they can always sign in to settle billing — never lock the person out of the button that unlocks them.
+  # Shared here because BOTH organization-service (dunning / lifecycle jobs) and user-service (the login/refresh
+  # gate) read it. `lock-grace-days` delays the lock past the lapse date. Default OFF (the code default is false
+  # too, so a bare service or unit test never locks); a deployment turns it on via AULARA_LOCK_ON_PAST_DUE=true.
+  commercial:
+    lock-on-past-due: ${AULARA_LOCK_ON_PAST_DUE:false}
+    lock-grace-days: ${AULARA_LOCK_GRACE_DAYS:0}
+
+---
+# Production: structured JSON to the console (Boot 4 built-in ECS format — collector-agnostic, no
+# extra encoder dependency). MDC fields (correlationId, userId, orgId) ride along as structured
+# fields, and service.name comes from the application name, so logs are queryable by tenant/flow.
+# Activated by SPRING_PROFILES_ACTIVE=prod; dev keeps the readable pattern above.
+spring:
+  config:
+    activate:
+      on-profile: prod
+# API docs are a development aid: disable Swagger UI and the OpenAPI JSON in production so the full API
+# surface is never published (defense in depth — services that don't include springdoc simply ignore these).
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+logging:
+  structured:
+    format:
+      console: ecs
+    ecs:
+      service:
+        name: ${spring.application.name:-}
+# Tracing export (PR-B): spans are always created + propagated; only in prod do we ship them. Head
+# sampling keeps a fraction of successful traces (tune per environment); "100% of errors" is a
+# tail-sampling policy applied at the collector in Phase 28, not head sampling here. OTLP is
+# collector-agnostic — point it at whatever the deploy stack runs.
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_PROBABILITY:0.1}
+  otlp:
+    tracing:
+      export:
+        enabled: true
+      endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+    # Metrics push (PR-C): the named-question meters — job runs/lateness, outbox depth/age,
+    # duplicate-suppressed, HTTP p95/error, DB pool — over the same OTLP transport. Off everywhere by
+    # default (kernel EnvironmentPostProcessor); prod turns it on.
+    metrics:
+      export:
+        enabled: true
+        url: ${OTLP_METRICS_ENDPOINT:http://localhost:4318/v1/metrics}
+        step: 60s

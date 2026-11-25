@@ -1,0 +1,63 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aulara
+
+resources:
+  - namespace.yaml
+  - datastores.yaml
+  - backend.yaml
+  - gateway.yaml
+  - frontend.yaml
+  - hpa.yaml
+
+# The Config-Server replacement: the config-repo snapshot is served to pods as a mounted ConfigMap.
+configMapGenerator:
+  - name: aulara-config
+    files:
+      - config/application.yml
+      - config/api-gateway.yml
+      - config/organization-service.yml
+      - config/user-service.yml
+      - config/course-service.yml
+      - config/session-service.yml
+      - config/subscription-service.yml
+      - config/payment-service.yml
+      - config/notification-service.yml
+  - name: postgres-initdb
+    files:
+      - config/postgres-init.sql
+  # Values that fill the ${...} placeholders in the mounted config + the K8s-mode toggles.
+  - name: aulara-values
+    literals:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=aulara_app
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=aulara
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MONGODB_URI=mongodb://mongodb:27017/notification_db
+      - RLS_ENABLED=true
+      - AULARA_RBAC_CAPABILITIES=true
+      # K8s mode: load the mounted shared config, drop Config-Server + Eureka, graceful shutdown,
+      # expose the Prometheus endpoint, and give the JVM room under the pod memory limit.
+      - SPRING_CONFIG_ADDITIONAL_LOCATION=optional:file:/config/
+      - SPRING_CLOUD_CONFIG_ENABLED=false
+      - EUREKA_CLIENT_ENABLED=false
+      - SERVER_SHUTDOWN=graceful
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,info,metrics,prometheus
+      - JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=65.0
+
+# Dev-only secret values for local/kind validation. Real values come from a secret store in the AWS phase.
+secretGenerator:
+  - name: aulara-secrets
+    literals:
+      - POSTGRES_PASSWORD=aulara-local-app
+      - RABBITMQ_PASSWORD=aulara
+      - JWT_SECRET=aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef
+      - AULARA_PLATFORM_ADMIN_EMAIL=admin@aulara.local
+      - AULARA_PLATFORM_ADMIN_PASSWORD=admin-change-me
+      - AULARA_BOOTSTRAP_ADMIN_EMAIL=admin@aulara.local
+      - AULARA_BOOTSTRAP_ADMIN_PASSWORD=admin-change-me
+      - AULARA_BOOTSTRAP_ADMIN_NAME=Administrator

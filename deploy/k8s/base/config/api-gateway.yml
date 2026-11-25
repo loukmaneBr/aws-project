@@ -1,0 +1,73 @@
+# API Gateway — single public entry point (routes + JWT filter land in Step 5).
+server:
+  port: 8080
+
+# Redis: JWT blacklist lookups on authenticated requests (Step 5).
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# HS256 signing key shared with user-service (issuer). Dev default only —
+# production MUST supply JWT_SECRET via the environment.
+aulara:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef}
+      # Signing-key rotation (Phase 29, PR-C): a token's `kid` header selects which key verifies it.
+      # `active-kid` is the current key (must match the issuers). During a rotation window, set
+      # `previous-*` to the retiring key so the gateway keeps accepting its still-valid tokens, then
+      # clear them once every token it signed has expired (dual-accept — no flag day, no forced re-login).
+      active-kid: ${JWT_ACTIVE_KID:v1}
+      previous-secret: ${JWT_PREVIOUS_SECRET:}
+      previous-kid: ${JWT_PREVIOUS_KID:}
+  auth:
+    # Two independent per-IP buckets. Login is guessable, so it stays tight; refresh presents a
+    # 256-bit secret that cannot be brute-forced, and a whole centre behind one NAT address refreshes
+    # legitimately every hour — it must not be throttled as if it were an attack.
+    login-rate-limit:
+      max-attempts: ${LOGIN_RATE_LIMIT_MAX:10}
+      window-seconds: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:60}
+    refresh-rate-limit:
+      max-attempts: ${REFRESH_RATE_LIMIT_MAX:60}
+      window-seconds: ${REFRESH_RATE_LIMIT_WINDOW_SECONDS:60}
+    # Coarse per-user-per-org abuse ceiling on authenticated mutations (Phase 29). Generous — a busy
+    # desk never reaches it; a scripted flood does. Fail-open (Redis outage never blocks writes).
+    write-rate-limit:
+      max-attempts: ${WRITE_RATE_LIMIT_MAX:300}
+      window-seconds: ${WRITE_RATE_LIMIT_WINDOW_SECONDS:60}
+    # SEC-001: how many trusted reverse proxies sit in front of the gateway. 0 (default) ignores the
+    # client-controlled X-Forwarded-For and rate-limits by the direct socket; set it to your proxy count
+    # (e.g. 1 behind a single TLS proxy) so buckets key on the real client, not a spoofable header.
+    trusted-proxy-count: ${TRUSTED_PROXY_COUNT:0}
+  # CORS (Phase 14). The base default below covers the usual local front-end ports for dev convenience.
+  # Production runs the `prod` profile, which overrides this default to EMPTY (see the prod document at the
+  # end of this file): with no CORS_ALLOWED_ORIGINS set, every browser origin is denied (fail closed) rather
+  # than silently falling back to localhost. Set CORS_ALLOWED_ORIGINS to the real UI origin(s) in prod.
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:5174,http://localhost:5175}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,PATCH,DELETE,OPTIONS}
+    allowed-headers: ${CORS_ALLOWED_HEADERS:Authorization,Content-Type,Idempotency-Key,X-Correlation-Id}
+    allow-credentials: ${CORS_ALLOW_CREDENTIALS:false}
+    max-age-seconds: ${CORS_MAX_AGE_SECONDS:3600}
+
+# Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,redis
+
+---
+# Production (SPRING_PROFILES_ACTIVE=prod): CORS fails closed. With no CORS_ALLOWED_ORIGINS set, no browser
+# origin is allowed — a deployed gateway must never fall back to the dev localhost ports. Set the real UI
+# origin(s) via CORS_ALLOWED_ORIGINS in the environment file.
+spring:
+  config:
+    activate:
+      on-profile: prod
+aulara:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}

@@ -1,0 +1,21 @@
+# HorizontalPodAutoscaler on the gateway (Deliverable #3). Requires metrics-server in the cluster
+# (installed during local/kind validation and on EKS). Scales on CPU utilisation.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-gateway
+  namespace: aulara
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api-gateway
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

@@ -1,0 +1,58 @@
+# API gateway. In Kubernetes the route URIs are overridden from Eureka lb:// to K8s DNS http://svc:port
+# via the GW_URI_* env (defaults in the gateway's application.yml stay lb:// for compose mode).
+# Internal (ClusterIP): the public entry point is the frontend, whose nginx proxies /api here.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: aulara
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: api-gateway } }
+  template:
+    metadata:
+      labels: { app: api-gateway }
+    spec:
+      containers:
+        - name: app
+          image: aulara-api-gateway:local
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: aulara-values }
+            - secretRef: { name: aulara-secrets }
+          env:
+            - { name: SPRING_CONFIG_IMPORT, value: "optional:file:/config/api-gateway.yml" }
+            - { name: GW_URI_ORGANIZATION, value: "http://organization-service:8087" }
+            - { name: GW_URI_USER, value: "http://user-service:8081" }
+            - { name: GW_URI_COURSE, value: "http://course-service:8082" }
+            - { name: GW_URI_SESSION, value: "http://session-service:8083" }
+            - { name: GW_URI_SUBSCRIPTION, value: "http://subscription-service:8084" }
+            - { name: GW_URI_PAYMENT, value: "http://payment-service:8085" }
+            - { name: GW_URI_NOTIFICATION, value: "http://notification-service:8086" }
+          ports: [{ containerPort: 8080 }]
+          volumeMounts:
+            - { name: config, mountPath: /config, readOnly: true }
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 6
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 10
+          resources:
+            requests: { memory: 384Mi, cpu: 100m }
+            limits: { memory: 768Mi, cpu: "1" }
+      volumes:
+        - name: config
+          configMap: { name: aulara-config }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api-gateway, namespace: aulara }
+spec:
+  selector: { app: api-gateway }
+  ports: [{ port: 8080, targetPort: 8080 }]
