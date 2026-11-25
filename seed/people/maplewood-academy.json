@@ -1,0 +1,2582 @@
+{
+  "slug": "maplewood-academy",
+  "teachers": [
+    {
+      "key": "t-MAP1",
+      "name": "Ethan Roy",
+      "email": "teacher@maplewood.edu",
+      "phone": "+213 516 36 33",
+      "subjectArea": "Mathematics",
+      "hireDate": "2023-04-05",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP2",
+      "name": "Camille Moreau",
+      "email": "camille.moreau@maplewood.edu",
+      "phone": "+213 776 51 59",
+      "subjectArea": "Mathematics",
+      "hireDate": "2022-04-01",
+      "classKeys": [
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP3",
+      "name": "Anis Rahmani",
+      "email": "anis.rahmani@maplewood.edu",
+      "phone": "+213 618 82 29",
+      "subjectArea": "Science",
+      "hireDate": "2021-02-16",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP4",
+      "name": "Anis Haddad",
+      "email": "anis.haddad@maplewood.edu",
+      "phone": "+213 514 50 31",
+      "subjectArea": "Science",
+      "hireDate": "2023-01-23",
+      "classKeys": [
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP5",
+      "name": "Karim Alaoui",
+      "email": "karim.alaoui@maplewood.edu",
+      "phone": "+213 666 92 27",
+      "subjectArea": "English",
+      "hireDate": "2024-04-15",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP6",
+      "name": "Lina Jebali",
+      "email": "lina.jebali@maplewood.edu",
+      "phone": "+213 520 57 74",
+      "subjectArea": "English",
+      "hireDate": "2019-01-22",
+      "classKeys": [
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP7",
+      "name": "Adam Farouk",
+      "email": "adam.farouk@maplewood.edu",
+      "phone": "+213 585 48 43",
+      "subjectArea": "French",
+      "hireDate": "2021-02-17",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP8",
+      "name": "Chloé Kaci",
+      "email": "chloe.kaci@maplewood.edu",
+      "phone": "+213 627 26 18",
+      "subjectArea": "French",
+      "hireDate": "2024-06-07",
+      "classKeys": [
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP9",
+      "name": "Rym Mekki",
+      "email": "rym.mekki@maplewood.edu",
+      "phone": "+213 670 23 94",
+      "subjectArea": "Arabic",
+      "hireDate": "2021-12-19",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls5",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP10",
+      "name": "Sofia Haddadi",
+      "email": "sofia.haddadi@maplewood.edu",
+      "phone": "+213 635 58 21",
+      "subjectArea": "History & Geography",
+      "hireDate": "2023-01-22",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls5",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP11",
+      "name": "Hugo Kaci",
+      "email": "hugo.kaci@maplewood.edu",
+      "phone": "+213 655 97 82",
+      "subjectArea": "Physical Education",
+      "hireDate": "2025-06-14",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls5",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-MAP12",
+      "name": "Sofia Amrani",
+      "email": "sofia.amrani@maplewood.edu",
+      "phone": "+213 559 77 94",
+      "subjectArea": "Computer Science",
+      "hireDate": "2020-11-30",
+      "classKeys": [
+        "sch-maplewood-cls1",
+        "sch-maplewood-cls2",
+        "sch-maplewood-cls3",
+        "sch-maplewood-cls4",
+        "sch-maplewood-cls5",
+        "sch-maplewood-cls6"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-MAP1",
+      "name": "Ayoub Boudiaf",
+      "email": "parent@maplewood.edu",
+      "phone": "+213 772 43 45",
+      "childKeys": [
+        "s-MAP22"
+      ]
+    },
+    {
+      "key": "p-MAP2",
+      "name": "Lamia Gagnon",
+      "email": "lamia.gagnon@family.maplewood.edu",
+      "phone": "+213 675 24 69",
+      "childKeys": [
+        "s-MAP2",
+        "s-MAP94"
+      ]
+    },
+    {
+      "key": "p-MAP3",
+      "name": "Hana Fassi",
+      "email": "hana.fassi@family.maplewood.edu",
+      "phone": "+213 617 36 13",
+      "childKeys": [
+        "s-MAP3"
+      ]
+    },
+    {
+      "key": "p-MAP4",
+      "name": "Ilyes Ouali",
+      "email": "ilyes.ouali@family.maplewood.edu",
+      "phone": "+213 774 57 70",
+      "childKeys": [
+        "s-MAP4"
+      ]
+    },
+    {
+      "key": "p-MAP5",
+      "name": "Ethan Gagnon",
+      "email": "ethan.gagnon@family.maplewood.edu",
+      "phone": "+213 750 78 18",
+      "childKeys": [
+        "s-MAP5"
+      ]
+    },
+    {
+      "key": "p-MAP6",
+      "name": "Nour Bouchard",
+      "email": "nour.bouchard@family.maplewood.edu",
+      "phone": "+213 525 56 48",
+      "childKeys": [
+        "s-MAP6"
+      ]
+    },
+    {
+      "key": "p-MAP7",
+      "name": "Omar Nasser",
+      "email": "omar.nasser@family.maplewood.edu",
+      "phone": "+213 799 85 90",
+      "childKeys": [
+        "s-MAP7"
+      ]
+    },
+    {
+      "key": "p-MAP8",
+      "name": "Ismail Amrani",
+      "email": "ismail.amrani@family.maplewood.edu",
+      "phone": "+213 685 82 18",
+      "childKeys": [
+        "s-MAP8"
+      ]
+    },
+    {
+      "key": "p-MAP9",
+      "name": "Omar Tremblay",
+      "email": "omar.tremblay@family.maplewood.edu",
+      "phone": "+213 527 11 91",
+      "childKeys": [
+        "s-MAP9",
+        "s-MAP13"
+      ]
+    },
+    {
+      "key": "p-MAP10",
+      "name": "Inès Saidi",
+      "email": "ines.saidi@family.maplewood.edu",
+      "phone": "+213 779 92 59",
+      "childKeys": [
+        "s-MAP10"
+      ]
+    },
+    {
+      "key": "p-MAP11",
+      "name": "Dounia Fassi",
+      "email": "dounia.fassi@family.maplewood.edu",
+      "phone": "+213 728 61 69",
+      "childKeys": [
+        "s-MAP11"
+      ]
+    },
+    {
+      "key": "p-MAP12",
+      "name": "Rania Trabelsi",
+      "email": "rania.trabelsi@family.maplewood.edu",
+      "phone": "+213 555 30 12",
+      "childKeys": [
+        "s-MAP12"
+      ]
+    },
+    {
+      "key": "p-MAP13",
+      "name": "Salma Haddadi",
+      "email": "salma.haddadi@family.maplewood.edu",
+      "phone": "+213 694 80 48",
+      "childKeys": [
+        "s-MAP14"
+      ]
+    },
+    {
+      "key": "p-MAP14",
+      "name": "Ziad Bouzid",
+      "email": "ziad.bouzid@family.maplewood.edu",
+      "phone": "+213 689 58 17",
+      "childKeys": [
+        "s-MAP15"
+      ]
+    },
+    {
+      "key": "p-MAP15",
+      "name": "Karim Saidi",
+      "email": "karim.saidi@family.maplewood.edu",
+      "phone": "+213 673 77 68",
+      "childKeys": [
+        "s-MAP16"
+      ]
+    },
+    {
+      "key": "p-MAP16",
+      "name": "Camille Alaoui",
+      "email": "camille.alaoui@family.maplewood.edu",
+      "phone": "+213 793 42 94",
+      "childKeys": [
+        "s-MAP17"
+      ]
+    },
+    {
+      "key": "p-MAP17",
+      "name": "Léa Ouali",
+      "email": "lea.ouali@family.maplewood.edu",
+      "phone": "+213 597 57 11",
+      "childKeys": [
+        "s-MAP18"
+      ]
+    },
+    {
+      "key": "p-MAP18",
+      "name": "Bilal Rahmani",
+      "email": "bilal.rahmani@family.maplewood.edu",
+      "phone": "+213 717 46 88",
+      "childKeys": [
+        "s-MAP19",
+        "s-MAP40"
+      ]
+    },
+    {
+      "key": "p-MAP19",
+      "name": "Farah Jebali",
+      "email": "farah.jebali@family.maplewood.edu",
+      "phone": "+213 682 96 60",
+      "childKeys": [
+        "s-MAP20"
+      ]
+    },
+    {
+      "key": "p-MAP20",
+      "name": "Mariam Moreau",
+      "email": "mariam.moreau@family.maplewood.edu",
+      "phone": "+213 749 83 58",
+      "childKeys": [
+        "s-MAP21"
+      ]
+    },
+    {
+      "key": "p-MAP21",
+      "name": "Aya Zerrouki",
+      "email": "aya.zerrouki@family.maplewood.edu",
+      "phone": "+213 777 71 85",
+      "childKeys": [
+        "s-MAP23"
+      ]
+    },
+    {
+      "key": "p-MAP22",
+      "name": "Tarek Bennani",
+      "email": "tarek.bennani@family.maplewood.edu",
+      "phone": "+213 659 41 43",
+      "childKeys": [
+        "s-MAP24",
+        "s-MAP36"
+      ]
+    },
+    {
+      "key": "p-MAP23",
+      "name": "Aya Gagnon",
+      "email": "aya.gagnon@family.maplewood.edu",
+      "phone": "+213 665 36 74",
+      "childKeys": [
+        "s-MAP25"
+      ]
+    },
+    {
+      "key": "p-MAP24",
+      "name": "Lamia Gagnon",
+      "email": "lamia.gagnon2@family.maplewood.edu",
+      "phone": "+213 528 34 83",
+      "childKeys": [
+        "s-MAP26"
+      ]
+    },
+    {
+      "key": "p-MAP25",
+      "name": "Walid Berrada",
+      "email": "walid.berrada@family.maplewood.edu",
+      "phone": "+213 581 52 86",
+      "childKeys": [
+        "s-MAP27",
+        "s-MAP28",
+        "s-MAP38",
+        "s-MAP50"
+      ]
+    },
+    {
+      "key": "p-MAP26",
+      "name": "Nassim Cherif",
+      "email": "nassim.cherif@family.maplewood.edu",
+      "phone": "+213 680 31 82",
+      "childKeys": [
+        "s-MAP29"
+      ]
+    },
+    {
+      "key": "p-MAP27",
+      "name": "Walid Benali",
+      "email": "walid.benali@family.maplewood.edu",
+      "phone": "+213 745 19 61",
+      "childKeys": [
+        "s-MAP30",
+        "s-MAP57"
+      ]
+    },
+    {
+      "key": "p-MAP28",
+      "name": "Nassim Kaci",
+      "email": "nassim.kaci@family.maplewood.edu",
+      "phone": "+213 735 78 91",
+      "childKeys": [
+        "s-MAP31"
+      ]
+    },
+    {
+      "key": "p-MAP29",
+      "name": "Farah Amrani",
+      "email": "farah.amrani@family.maplewood.edu",
+      "phone": "+213 672 15 44",
+      "childKeys": [
+        "s-MAP32"
+      ]
+    },
+    {
+      "key": "p-MAP30",
+      "name": "Imane Amrani",
+      "email": "imane.amrani@family.maplewood.edu",
+      "phone": "+213 794 45 85",
+      "childKeys": [
+        "s-MAP33"
+      ]
+    },
+    {
+      "key": "p-MAP31",
+      "name": "Zakaria Fassi",
+      "email": "zakaria.fassi@family.maplewood.edu",
+      "phone": "+213 527 72 37",
+      "childKeys": [
+        "s-MAP34"
+      ]
+    },
+    {
+      "key": "p-MAP32",
+      "name": "Chloé Saidi",
+      "email": "chloe.saidi@family.maplewood.edu",
+      "phone": "+213 615 64 51",
+      "childKeys": [
+        "s-MAP35"
+      ]
+    },
+    {
+      "key": "p-MAP33",
+      "name": "Zakaria Haddad",
+      "email": "zakaria.haddad@family.maplewood.edu",
+      "phone": "+213 692 48 91",
+      "childKeys": [
+        "s-MAP37"
+      ]
+    },
+    {
+      "key": "p-MAP34",
+      "name": "Sofia Slimani",
+      "email": "sofia.slimani@family.maplewood.edu",
+      "phone": "+213 554 36 71",
+      "childKeys": [
+        "s-MAP39"
+      ]
+    },
+    {
+      "key": "p-MAP35",
+      "name": "Nassim Laurent",
+      "email": "nassim.laurent@family.maplewood.edu",
+      "phone": "+213 711 41 66",
+      "childKeys": [
+        "s-MAP41"
+      ]
+    },
+    {
+      "key": "p-MAP36",
+      "name": "Noah Moreau",
+      "email": "noah.moreau@family.maplewood.edu",
+      "phone": "+213 665 58 77",
+      "childKeys": [
+        "s-MAP42"
+      ]
+    },
+    {
+      "key": "p-MAP37",
+      "name": "Khaled Jebali",
+      "email": "khaled.jebali@family.maplewood.edu",
+      "phone": "+213 797 61 94",
+      "childKeys": [
+        "s-MAP43"
+      ]
+    },
+    {
+      "key": "p-MAP38",
+      "name": "Nassim El Idrissi",
+      "email": "nassim.elidrissi@family.maplewood.edu",
+      "phone": "+213 679 35 54",
+      "childKeys": [
+        "s-MAP44"
+      ]
+    },
+    {
+      "key": "p-MAP39",
+      "name": "Anis Moreau",
+      "email": "anis.moreau@family.maplewood.edu",
+      "phone": "+213 710 87 56",
+      "childKeys": [
+        "s-MAP45"
+      ]
+    },
+    {
+      "key": "p-MAP40",
+      "name": "Ziad Rahmani",
+      "email": "ziad.rahmani@family.maplewood.edu",
+      "phone": "+213 737 88 15",
+      "childKeys": [
+        "s-MAP46"
+      ]
+    },
+    {
+      "key": "p-MAP41",
+      "name": "Zineb Mekki",
+      "email": "zineb.mekki@family.maplewood.edu",
+      "phone": "+213 732 99 35",
+      "childKeys": [
+        "s-MAP47"
+      ]
+    },
+    {
+      "key": "p-MAP42",
+      "name": "Liam Jebali",
+      "email": "liam.jebali@family.maplewood.edu",
+      "phone": "+213 676 59 63",
+      "childKeys": [
+        "s-MAP48"
+      ]
+    },
+    {
+      "key": "p-MAP43",
+      "name": "Noah Saidi",
+      "email": "noah.saidi@family.maplewood.edu",
+      "phone": "+213 758 55 91",
+      "childKeys": [
+        "s-MAP49"
+      ]
+    },
+    {
+      "key": "p-MAP44",
+      "name": "Layla Farouk",
+      "email": "layla.farouk@family.maplewood.edu",
+      "phone": "+213 688 63 56",
+      "childKeys": [
+        "s-MAP51"
+      ]
+    },
+    {
+      "key": "p-MAP45",
+      "name": "Imane Berrada",
+      "email": "imane.berrada@family.maplewood.edu",
+      "phone": "+213 532 79 66",
+      "childKeys": [
+        "s-MAP52"
+      ]
+    },
+    {
+      "key": "p-MAP46",
+      "name": "Léa Benali",
+      "email": "lea.benali@family.maplewood.edu",
+      "phone": "+213 627 64 36",
+      "childKeys": [
+        "s-MAP53"
+      ]
+    },
+    {
+      "key": "p-MAP47",
+      "name": "Kenza Roy",
+      "email": "kenza.roy@family.maplewood.edu",
+      "phone": "+213 531 75 91",
+      "childKeys": [
+        "s-MAP54"
+      ]
+    },
+    {
+      "key": "p-MAP48",
+      "name": "Amira Mekki",
+      "email": "amira.mekki@family.maplewood.edu",
+      "phone": "+213 614 62 42",
+      "childKeys": [
+        "s-MAP55"
+      ]
+    },
+    {
+      "key": "p-MAP49",
+      "name": "Omar El Idrissi",
+      "email": "omar.elidrissi@family.maplewood.edu",
+      "phone": "+213 614 29 64",
+      "childKeys": [
+        "s-MAP56",
+        "s-MAP89"
+      ]
+    },
+    {
+      "key": "p-MAP50",
+      "name": "Léa Hassan",
+      "email": "lea.hassan@family.maplewood.edu",
+      "phone": "+213 570 88 33",
+      "childKeys": [
+        "s-MAP58"
+      ]
+    },
+    {
+      "key": "p-MAP51",
+      "name": "Adam Benali",
+      "email": "adam.benali@family.maplewood.edu",
+      "phone": "+213 777 32 31",
+      "childKeys": [
+        "s-MAP59"
+      ]
+    },
+    {
+      "key": "p-MAP52",
+      "name": "Ismail Amrani",
+      "email": "ismail.amrani2@family.maplewood.edu",
+      "phone": "+213 524 16 48",
+      "childKeys": [
+        "s-MAP60"
+      ]
+    },
+    {
+      "key": "p-MAP53",
+      "name": "Dounia Lounis",
+      "email": "dounia.lounis@family.maplewood.edu",
+      "phone": "+213 636 84 65",
+      "childKeys": [
+        "s-MAP61"
+      ]
+    },
+    {
+      "key": "p-MAP54",
+      "name": "Idris Jebali",
+      "email": "idris.jebali@family.maplewood.edu",
+      "phone": "+213 651 30 55",
+      "childKeys": [
+        "s-MAP62",
+        "s-MAP95"
+      ]
+    },
+    {
+      "key": "p-MAP55",
+      "name": "Rania El Idrissi",
+      "email": "rania.elidrissi@family.maplewood.edu",
+      "phone": "+213 748 78 80",
+      "childKeys": [
+        "s-MAP63"
+      ]
+    },
+    {
+      "key": "p-MAP56",
+      "name": "Rym Dubois",
+      "email": "rym.dubois@family.maplewood.edu",
+      "phone": "+213 528 92 72",
+      "childKeys": [
+        "s-MAP64"
+      ]
+    },
+    {
+      "key": "p-MAP57",
+      "name": "Elias Benali",
+      "email": "elias.benali@family.maplewood.edu",
+      "phone": "+213 743 70 55",
+      "childKeys": [
+        "s-MAP65"
+      ]
+    },
+    {
+      "key": "p-MAP58",
+      "name": "Zakaria Slimani",
+      "email": "zakaria.slimani@family.maplewood.edu",
+      "phone": "+213 765 95 74",
+      "childKeys": [
+        "s-MAP66"
+      ]
+    },
+    {
+      "key": "p-MAP59",
+      "name": "Camille Bouzid",
+      "email": "camille.bouzid@family.maplewood.edu",
+      "phone": "+213 651 41 14",
+      "childKeys": [
+        "s-MAP67",
+        "s-MAP84"
+      ]
+    },
+    {
+      "key": "p-MAP60",
+      "name": "Salma Dubois",
+      "email": "salma.dubois@family.maplewood.edu",
+      "phone": "+213 723 55 56",
+      "childKeys": [
+        "s-MAP68"
+      ]
+    },
+    {
+      "key": "p-MAP61",
+      "name": "Meriem Toumi",
+      "email": "meriem.toumi@family.maplewood.edu",
+      "phone": "+213 678 73 75",
+      "childKeys": [
+        "s-MAP69"
+      ]
+    },
+    {
+      "key": "p-MAP62",
+      "name": "Dounia Roy",
+      "email": "dounia.roy@family.maplewood.edu",
+      "phone": "+213 599 13 83",
+      "childKeys": [
+        "s-MAP70"
+      ]
+    },
+    {
+      "key": "p-MAP63",
+      "name": "Adam Nasser",
+      "email": "adam.nasser@family.maplewood.edu",
+      "phone": "+213 693 41 31",
+      "childKeys": [
+        "s-MAP71"
+      ]
+    },
+    {
+      "key": "p-MAP64",
+      "name": "Lamia Ben Salah",
+      "email": "lamia.bensalah@family.maplewood.edu",
+      "phone": "+213 531 15 93",
+      "childKeys": [
+        "s-MAP72"
+      ]
+    },
+    {
+      "key": "p-MAP65",
+      "name": "Omar Dubois",
+      "email": "omar.dubois@family.maplewood.edu",
+      "phone": "+213 790 66 55",
+      "childKeys": [
+        "s-MAP73"
+      ]
+    },
+    {
+      "key": "p-MAP66",
+      "name": "Ethan Hassan",
+      "email": "ethan.hassan@family.maplewood.edu",
+      "phone": "+213 517 81 72",
+      "childKeys": [
+        "s-MAP74"
+      ]
+    },
+    {
+      "key": "p-MAP67",
+      "name": "Hana Laurent",
+      "email": "hana.laurent@family.maplewood.edu",
+      "phone": "+213 630 29 67",
+      "childKeys": [
+        "s-MAP75"
+      ]
+    },
+    {
+      "key": "p-MAP68",
+      "name": "Maya Boudiaf",
+      "email": "maya.boudiaf@family.maplewood.edu",
+      "phone": "+213 780 61 85",
+      "childKeys": [
+        "s-MAP76"
+      ]
+    },
+    {
+      "key": "p-MAP69",
+      "name": "Malik Haddadi",
+      "email": "malik.haddadi@family.maplewood.edu",
+      "phone": "+213 549 95 85",
+      "childKeys": [
+        "s-MAP77"
+      ]
+    },
+    {
+      "key": "p-MAP70",
+      "name": "Jade Moreau",
+      "email": "jade.moreau@family.maplewood.edu",
+      "phone": "+213 655 16 46",
+      "childKeys": [
+        "s-MAP78",
+        "s-MAP83"
+      ]
+    },
+    {
+      "key": "p-MAP71",
+      "name": "Khaled Ouali",
+      "email": "khaled.ouali@family.maplewood.edu",
+      "phone": "+213 658 59 39",
+      "childKeys": [
+        "s-MAP79"
+      ]
+    },
+    {
+      "key": "p-MAP72",
+      "name": "Amine Amrani",
+      "email": "amine.amrani@family.maplewood.edu",
+      "phone": "+213 660 23 92",
+      "childKeys": [
+        "s-MAP80"
+      ]
+    },
+    {
+      "key": "p-MAP73",
+      "name": "Tarek Alaoui",
+      "email": "tarek.alaoui@family.maplewood.edu",
+      "phone": "+213 778 15 51",
+      "childKeys": [
+        "s-MAP81"
+      ]
+    },
+    {
+      "key": "p-MAP74",
+      "name": "Hana Slimani",
+      "email": "hana.slimani@family.maplewood.edu",
+      "phone": "+213 778 10 77",
+      "childKeys": [
+        "s-MAP82"
+      ]
+    },
+    {
+      "key": "p-MAP75",
+      "name": "Emma Tremblay",
+      "email": "emma.tremblay@family.maplewood.edu",
+      "phone": "+213 579 99 24",
+      "childKeys": [
+        "s-MAP85"
+      ]
+    },
+    {
+      "key": "p-MAP76",
+      "name": "Inès Toumi",
+      "email": "ines.toumi@family.maplewood.edu",
+      "phone": "+213 737 21 26",
+      "childKeys": [
+        "s-MAP86"
+      ]
+    },
+    {
+      "key": "p-MAP77",
+      "name": "Yasmine Lambert",
+      "email": "yasmine.lambert@family.maplewood.edu",
+      "phone": "+213 582 13 90",
+      "childKeys": [
+        "s-MAP87"
+      ]
+    },
+    {
+      "key": "p-MAP78",
+      "name": "Rayan Farouk",
+      "email": "rayan.farouk@family.maplewood.edu",
+      "phone": "+213 539 27 21",
+      "childKeys": [
+        "s-MAP88"
+      ]
+    },
+    {
+      "key": "p-MAP79",
+      "name": "Walid Fassi",
+      "email": "walid.fassi@family.maplewood.edu",
+      "phone": "+213 624 58 39",
+      "childKeys": [
+        "s-MAP90"
+      ]
+    },
+    {
+      "key": "p-MAP80",
+      "name": "Liam Lambert",
+      "email": "liam.lambert@family.maplewood.edu",
+      "phone": "+213 537 66 44",
+      "childKeys": [
+        "s-MAP91"
+      ]
+    },
+    {
+      "key": "p-MAP81",
+      "name": "Nadia Boudiaf",
+      "email": "nadia.boudiaf@family.maplewood.edu",
+      "phone": "+213 690 35 32",
+      "childKeys": [
+        "s-MAP92"
+      ]
+    },
+    {
+      "key": "p-MAP82",
+      "name": "Selma Cherif",
+      "email": "selma.cherif@family.maplewood.edu",
+      "phone": "+213 564 41 66",
+      "childKeys": [
+        "s-MAP93"
+      ]
+    },
+    {
+      "key": "p-MAP83",
+      "name": "Lamia Hassan",
+      "email": "lamia.hassan@family.maplewood.edu",
+      "phone": "+213 575 11 83",
+      "childKeys": [
+        "s-MAP96"
+      ]
+    },
+    {
+      "key": "p-MAP84",
+      "name": "Yasmine Saidi",
+      "email": "yasmine.saidi@family.maplewood.edu",
+      "phone": "+213 590 61 55",
+      "childKeys": [
+        "s-MAP97"
+      ]
+    },
+    {
+      "key": "p-MAP85",
+      "name": "Ziad Bouchard",
+      "email": "ziad.bouchard@family.maplewood.edu",
+      "phone": "+213 525 18 17",
+      "childKeys": [
+        "s-MAP98"
+      ]
+    },
+    {
+      "key": "p-MAP86",
+      "name": "Rania Khelifi",
+      "email": "rania.khelifi@family.maplewood.edu",
+      "phone": "+213 712 17 68",
+      "childKeys": [
+        "s-MAP99"
+      ]
+    },
+    {
+      "key": "p-MAP87",
+      "name": "Nour Bouzid",
+      "email": "nour.bouzid@family.maplewood.edu",
+      "phone": "+213 640 79 60",
+      "childKeys": [
+        "s-MAP100"
+      ]
+    },
+    {
+      "key": "p-MAP88",
+      "name": "Aya Rahmani",
+      "email": "aya.rahmani@family.maplewood.edu",
+      "phone": "+213 646 28 40",
+      "childKeys": [
+        "s-MAP101"
+      ]
+    },
+    {
+      "key": "p-MAP89",
+      "name": "Youssef Haddad",
+      "email": "youssef.haddad@family.maplewood.edu",
+      "phone": "+213 560 43 53",
+      "childKeys": [
+        "s-MAP102"
+      ]
+    },
+    {
+      "key": "p-MAP90",
+      "name": "Elias Haddad",
+      "email": "elias.haddad@family.maplewood.edu",
+      "phone": "+213 647 84 22",
+      "childKeys": [
+        "s-MAP103"
+      ]
+    },
+    {
+      "key": "p-MAP91",
+      "name": "Nassim Boudiaf",
+      "email": "nassim.boudiaf@family.maplewood.edu",
+      "phone": "+213 669 21 73",
+      "childKeys": [
+        "s-MAP104"
+      ]
+    },
+    {
+      "key": "p-MAP92",
+      "name": "Sami Mansouri",
+      "email": "sami.mansouri@family.maplewood.edu",
+      "phone": "+213 763 59 46",
+      "childKeys": [
+        "s-MAP105"
+      ]
+    },
+    {
+      "key": "p-MAP93",
+      "name": "Rania Lambert",
+      "email": "rania.lambert@family.maplewood.edu",
+      "phone": "+213 766 16 50",
+      "childKeys": [
+        "s-MAP106"
+      ]
+    },
+    {
+      "key": "p-MAP94",
+      "name": "Ethan Trabelsi",
+      "email": "ethan.trabelsi@family.maplewood.edu",
+      "phone": "+213 770 30 48",
+      "childKeys": [
+        "s-MAP107"
+      ]
+    },
+    {
+      "key": "p-MAP95",
+      "name": "Amine Tremblay",
+      "email": "amine.tremblay@family.maplewood.edu",
+      "phone": "+213 716 19 94",
+      "childKeys": [
+        "s-MAP108"
+      ]
+    },
+    {
+      "key": "p-MAP96",
+      "name": "Walid Gagnon",
+      "email": "walid.gagnon@family.maplewood.edu",
+      "phone": "+213 563 20 55",
+      "childKeys": [
+        "s-MAP109"
+      ]
+    },
+    {
+      "key": "p-MAP97",
+      "name": "Khaled Berrada",
+      "email": "khaled.berrada@family.maplewood.edu",
+      "phone": "+213 676 25 69",
+      "childKeys": [
+        "s-MAP110",
+        "s-MAP113"
+      ]
+    },
+    {
+      "key": "p-MAP98",
+      "name": "Idris Jebali",
+      "email": "idris.jebali2@family.maplewood.edu",
+      "phone": "+213 772 14 94",
+      "childKeys": [
+        "s-MAP111"
+      ]
+    },
+    {
+      "key": "p-MAP99",
+      "name": "Selma Farouk",
+      "email": "selma.farouk@family.maplewood.edu",
+      "phone": "+213 518 84 57",
+      "childKeys": [
+        "s-MAP112"
+      ]
+    },
+    {
+      "key": "p-MAP100",
+      "name": "Idris Tremblay",
+      "email": "idris.tremblay@family.maplewood.edu",
+      "phone": "+213 548 80 57",
+      "childKeys": [
+        "s-MAP114"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-MAP1",
+      "name": "Yasmine Boudiaf",
+      "type": "ADULT",
+      "email": "student@maplewood.edu",
+      "dateOfBirth": "2007-02-24",
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-10-19",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP2",
+      "name": "Léo Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-16",
+      "guardianKeys": [
+        "p-MAP2"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-05-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP3",
+      "name": "Maya Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-04",
+      "guardianKeys": [
+        "p-MAP3"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-08-08",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP4",
+      "name": "Maya Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-24",
+      "guardianKeys": [
+        "p-MAP4"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-02",
+      "status": "inactive"
+    },
+    {
+      "key": "s-MAP5",
+      "name": "Chloé Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2017-05-29",
+      "guardianKeys": [
+        "p-MAP5"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-10-03",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP6",
+      "name": "Anis Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2017-10-02",
+      "guardianKeys": [
+        "p-MAP6"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-23",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP7",
+      "name": "Adam Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-04",
+      "guardianKeys": [
+        "p-MAP7"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-08-02",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP8",
+      "name": "Khaled Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-28",
+      "guardianKeys": [
+        "p-MAP8"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP9",
+      "name": "Sami Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-18",
+      "guardianKeys": [
+        "p-MAP9"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-09-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP10",
+      "name": "Ethan Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-09",
+      "guardianKeys": [
+        "p-MAP10"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-07-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP11",
+      "name": "Ziad Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-04-13",
+      "guardianKeys": [
+        "p-MAP11"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-01-05",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP12",
+      "name": "Aya Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-11",
+      "guardianKeys": [
+        "p-MAP12"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-02-02",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP13",
+      "name": "Kenza Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-13",
+      "guardianKeys": [
+        "p-MAP9"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-01-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP14",
+      "name": "Hugo Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-30",
+      "guardianKeys": [
+        "p-MAP13"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-04-03",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP15",
+      "name": "Lina Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-19",
+      "guardianKeys": [
+        "p-MAP14"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP16",
+      "name": "Ilyes Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-21",
+      "guardianKeys": [
+        "p-MAP15"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-09-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP17",
+      "name": "Maya Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2017-09-16",
+      "guardianKeys": [
+        "p-MAP16"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-09-11",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP18",
+      "name": "Yasmine Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2017-05-25",
+      "guardianKeys": [
+        "p-MAP17"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-08-21",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP19",
+      "name": "Lina Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-01-17",
+      "guardianKeys": [
+        "p-MAP18"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-07-30",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP20",
+      "name": "Zineb Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-19",
+      "guardianKeys": [
+        "p-MAP19"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-11-21",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP21",
+      "name": "Nassim Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-17",
+      "guardianKeys": [
+        "p-MAP20"
+      ],
+      "classKey": "sch-maplewood-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP22",
+      "name": "Lamia Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-30",
+      "guardianKeys": [
+        "p-MAP1"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP23",
+      "name": "Nadia Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-19",
+      "guardianKeys": [
+        "p-MAP21"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-04-09",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP24",
+      "name": "Malik Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-09",
+      "guardianKeys": [
+        "p-MAP22"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-07-23",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP25",
+      "name": "Bilal Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-04",
+      "guardianKeys": [
+        "p-MAP23"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP26",
+      "name": "Sofia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2017-10-30",
+      "guardianKeys": [
+        "p-MAP24"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-11-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP27",
+      "name": "Hana Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-04",
+      "guardianKeys": [
+        "p-MAP25"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-06-01",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP28",
+      "name": "Hamza Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-01",
+      "guardianKeys": [
+        "p-MAP25"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-20",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP29",
+      "name": "Malik Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-09",
+      "guardianKeys": [
+        "p-MAP26"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP30",
+      "name": "Rania Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-16",
+      "guardianKeys": [
+        "p-MAP27"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-05-22",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP31",
+      "name": "Dounia Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2018-11-28",
+      "guardianKeys": [
+        "p-MAP28"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-09-15",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP32",
+      "name": "Rym Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-06",
+      "guardianKeys": [
+        "p-MAP29"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP33",
+      "name": "Adam Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-27",
+      "guardianKeys": [
+        "p-MAP30"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-08-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP34",
+      "name": "Kenza Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-05-07",
+      "guardianKeys": [
+        "p-MAP31"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-09-29",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP35",
+      "name": "Dounia Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-02-24",
+      "guardianKeys": [
+        "p-MAP32"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-26",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP36",
+      "name": "Ayoub Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-04-29",
+      "guardianKeys": [
+        "p-MAP22"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP37",
+      "name": "Nassim Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2017-10-05",
+      "guardianKeys": [
+        "p-MAP33"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP38",
+      "name": "Hugo Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-26",
+      "guardianKeys": [
+        "p-MAP25"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-01-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP39",
+      "name": "Zakaria Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-10-18",
+      "guardianKeys": [
+        "p-MAP34"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-09-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP40",
+      "name": "Meriem Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-11-13",
+      "guardianKeys": [
+        "p-MAP18"
+      ],
+      "classKey": "sch-maplewood-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP41",
+      "name": "Lina Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-18",
+      "guardianKeys": [
+        "p-MAP35"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP42",
+      "name": "Meriem Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2018-04-05",
+      "guardianKeys": [
+        "p-MAP36"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-05-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP43",
+      "name": "Yanis Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-09",
+      "guardianKeys": [
+        "p-MAP37"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-06-10",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP44",
+      "name": "Zineb El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-02",
+      "guardianKeys": [
+        "p-MAP38"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-05-02",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP45",
+      "name": "Zineb Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-16",
+      "guardianKeys": [
+        "p-MAP39"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-06-04",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP46",
+      "name": "Hana Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-04-24",
+      "guardianKeys": [
+        "p-MAP40"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-03-30",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP47",
+      "name": "Salma Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2017-07-25",
+      "guardianKeys": [
+        "p-MAP41"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-05-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP48",
+      "name": "Rayan Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-19",
+      "guardianKeys": [
+        "p-MAP42"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-05-15",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP49",
+      "name": "Yasmine Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-26",
+      "guardianKeys": [
+        "p-MAP43"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-06-05",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP50",
+      "name": "Khaled Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-16",
+      "guardianKeys": [
+        "p-MAP25"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP51",
+      "name": "Dounia Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-26",
+      "guardianKeys": [
+        "p-MAP44"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-08-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP52",
+      "name": "Ismail Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-15",
+      "guardianKeys": [
+        "p-MAP45"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-09-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP53",
+      "name": "Omar Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-23",
+      "guardianKeys": [
+        "p-MAP46"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-03-12",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP54",
+      "name": "Selma Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-17",
+      "guardianKeys": [
+        "p-MAP47"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP55",
+      "name": "Ziad Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2018-01-13",
+      "guardianKeys": [
+        "p-MAP48"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-02-15",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP56",
+      "name": "Inès El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-23",
+      "guardianKeys": [
+        "p-MAP49"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-07-12",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP57",
+      "name": "Selma Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-01-22",
+      "guardianKeys": [
+        "p-MAP27"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-07-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP58",
+      "name": "Malik Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2018-05-23",
+      "guardianKeys": [
+        "p-MAP50"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-12-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP59",
+      "name": "Rayan Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-03",
+      "guardianKeys": [
+        "p-MAP51"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-07-04",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP60",
+      "name": "Yanis Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-01",
+      "guardianKeys": [
+        "p-MAP52"
+      ],
+      "classKey": "sch-maplewood-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-03-16",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP61",
+      "name": "Liam Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-15",
+      "guardianKeys": [
+        "p-MAP53"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-01-16",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP62",
+      "name": "Amine Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-21",
+      "guardianKeys": [
+        "p-MAP54"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-14",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP63",
+      "name": "Sara El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-27",
+      "guardianKeys": [
+        "p-MAP55"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-07-02",
+      "status": "inactive"
+    },
+    {
+      "key": "s-MAP64",
+      "name": "Mariam Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-16",
+      "guardianKeys": [
+        "p-MAP56"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-07-15",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP65",
+      "name": "Ismail Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-23",
+      "guardianKeys": [
+        "p-MAP57"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-09-07",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP66",
+      "name": "Noah Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-10",
+      "guardianKeys": [
+        "p-MAP58"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-05-01",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP67",
+      "name": "Farah Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-02",
+      "guardianKeys": [
+        "p-MAP59"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-07-10",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP68",
+      "name": "Lamia Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-12",
+      "guardianKeys": [
+        "p-MAP60"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-07-14",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP69",
+      "name": "Zakaria Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-08",
+      "guardianKeys": [
+        "p-MAP61"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-10-19",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP70",
+      "name": "Camille Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-25",
+      "guardianKeys": [
+        "p-MAP62"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-04-12",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP71",
+      "name": "Layla Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-13",
+      "guardianKeys": [
+        "p-MAP63"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-03-14",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP72",
+      "name": "Farah Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-10",
+      "guardianKeys": [
+        "p-MAP64"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-07-01",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP73",
+      "name": "Rania Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-22",
+      "guardianKeys": [
+        "p-MAP65"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-06-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP74",
+      "name": "Sofia Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-30",
+      "guardianKeys": [
+        "p-MAP66"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-05-18",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP75",
+      "name": "Ayoub Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-09",
+      "guardianKeys": [
+        "p-MAP67"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-08-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP76",
+      "name": "Lamia Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-17",
+      "guardianKeys": [
+        "p-MAP68"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-02-23",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP77",
+      "name": "Liam Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-18",
+      "guardianKeys": [
+        "p-MAP69"
+      ],
+      "classKey": "sch-maplewood-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-16",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP78",
+      "name": "Maya Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-09",
+      "guardianKeys": [
+        "p-MAP70"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-08-11",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP79",
+      "name": "Yasmine Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-12",
+      "guardianKeys": [
+        "p-MAP71"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-09-10",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP80",
+      "name": "Bilal Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-01",
+      "guardianKeys": [
+        "p-MAP72"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-10-22",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP81",
+      "name": "Sara Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-11",
+      "guardianKeys": [
+        "p-MAP73"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-07-04",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP82",
+      "name": "Selma Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-23",
+      "guardianKeys": [
+        "p-MAP74"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP83",
+      "name": "Idris Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-22",
+      "guardianKeys": [
+        "p-MAP70"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP84",
+      "name": "Nassim Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-16",
+      "guardianKeys": [
+        "p-MAP59"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-05-09",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP85",
+      "name": "Zineb Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-23",
+      "guardianKeys": [
+        "p-MAP75"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-04-16",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP86",
+      "name": "Léa Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-19",
+      "guardianKeys": [
+        "p-MAP76"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-04-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP87",
+      "name": "Hugo Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-24",
+      "guardianKeys": [
+        "p-MAP77"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-09-22",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP88",
+      "name": "Chloé Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-30",
+      "guardianKeys": [
+        "p-MAP78"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-01-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP89",
+      "name": "Hana El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-18",
+      "guardianKeys": [
+        "p-MAP49"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-09-09",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP90",
+      "name": "Noor Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-21",
+      "guardianKeys": [
+        "p-MAP79"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-07-30",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP91",
+      "name": "Meriem Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-17",
+      "guardianKeys": [
+        "p-MAP80"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-10-14",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP92",
+      "name": "Jade Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-02",
+      "guardianKeys": [
+        "p-MAP81"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-01-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP93",
+      "name": "Léa Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-01",
+      "guardianKeys": [
+        "p-MAP82"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-10-03",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP94",
+      "name": "Rania Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-05",
+      "guardianKeys": [
+        "p-MAP2"
+      ],
+      "classKey": "sch-maplewood-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-16",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP95",
+      "name": "Farah Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-21",
+      "guardianKeys": [
+        "p-MAP54"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-09-26",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP96",
+      "name": "Sami Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-30",
+      "guardianKeys": [
+        "p-MAP83"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-11-17",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP97",
+      "name": "Chloé Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-23",
+      "guardianKeys": [
+        "p-MAP84"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-01-14",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP98",
+      "name": "Elias Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-06",
+      "guardianKeys": [
+        "p-MAP85"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-03-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP99",
+      "name": "Chloé Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-05",
+      "guardianKeys": [
+        "p-MAP86"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-07-24",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP100",
+      "name": "Zakaria Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-09",
+      "guardianKeys": [
+        "p-MAP87"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-02-15",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP101",
+      "name": "Zakaria Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-07",
+      "guardianKeys": [
+        "p-MAP88"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP102",
+      "name": "Nadia Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-05",
+      "guardianKeys": [
+        "p-MAP89"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-04-05",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP103",
+      "name": "Zakaria Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-03",
+      "guardianKeys": [
+        "p-MAP90"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-05-26",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP104",
+      "name": "Maya Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-06",
+      "guardianKeys": [
+        "p-MAP91"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-03-21",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP105",
+      "name": "Youssef Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-23",
+      "guardianKeys": [
+        "p-MAP92"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP106",
+      "name": "Sofia Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-13",
+      "guardianKeys": [
+        "p-MAP93"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-09-27",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP107",
+      "name": "Kenza Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-15",
+      "guardianKeys": [
+        "p-MAP94"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-08-19",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP108",
+      "name": "Sami Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-28",
+      "guardianKeys": [
+        "p-MAP95"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-08-28",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP109",
+      "name": "Sofia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-11",
+      "guardianKeys": [
+        "p-MAP96"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP110",
+      "name": "Adam Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-19",
+      "guardianKeys": [
+        "p-MAP97"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP111",
+      "name": "Selma Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-01",
+      "guardianKeys": [
+        "p-MAP98"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-08-01",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP112",
+      "name": "Nassim Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-30",
+      "guardianKeys": [
+        "p-MAP99"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-08-31",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP113",
+      "name": "Noah Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-10",
+      "guardianKeys": [
+        "p-MAP97"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-02-04",
+      "status": "active"
+    },
+    {
+      "key": "s-MAP114",
+      "name": "Yanis Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-21",
+      "guardianKeys": [
+        "p-MAP100"
+      ],
+      "classKey": "sch-maplewood-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-04-20",
+      "status": "active"
+    }
+  ]
+}

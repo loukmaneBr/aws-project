@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: payment-service
+  # datasource / jpa / flyway / rabbitmq come from config-server (config-repo/payment-service.yml)
+  # in real runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+  rabbitmq:
+    # Publisher confirms: the outbox republisher marks a row SENT only once the broker acks receipt
+    # (Phase 12), so a committed payment event is provably delivered, never merely handed off.
+    publisher-confirm-type: correlated
+
+server:
+  port: 8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: discovery-server
+  # Optional so the registry still boots if config-server is not yet up (startup order:
+  # config-server -> discovery-server -> gateway). When config-server is reachable it also
+  # serves config-repo/discovery-server.yml.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8761   # also centralized in config-repo/discovery-server.yml
+
+# Intrinsic to a standalone registry — it neither registers with nor fetches from itself.
+# Kept local (not only in config-repo) so a standalone/offline boot is always correct.
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

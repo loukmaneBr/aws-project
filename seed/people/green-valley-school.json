@@ -1,0 +1,2442 @@
+{
+  "slug": "green-valley-school",
+  "teachers": [
+    {
+      "key": "t-GRE1",
+      "name": "Lamia Cherif",
+      "email": "teacher@greenvalley.edu",
+      "phone": "+1 514 554 65 75",
+      "subjectArea": "Mathematics",
+      "hireDate": "2023-04-24",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE2",
+      "name": "Salma Kaci",
+      "email": "salma.kaci@greenvalley.edu",
+      "phone": "+1 514 583 35 49",
+      "subjectArea": "Mathematics",
+      "hireDate": "2019-11-03",
+      "classKeys": [
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE3",
+      "name": "Nassim Al Mansoori",
+      "email": "nassim.almansoori@greenvalley.edu",
+      "phone": "+1 514 743 51 62",
+      "subjectArea": "Science",
+      "hireDate": "2023-08-21",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE4",
+      "name": "Hana Mekki",
+      "email": "hana.mekki@greenvalley.edu",
+      "phone": "+1 514 719 82 32",
+      "subjectArea": "Science",
+      "hireDate": "2022-11-22",
+      "classKeys": [
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE5",
+      "name": "Mehdi Nasser",
+      "email": "mehdi.nasser@greenvalley.edu",
+      "phone": "+1 514 739 98 73",
+      "subjectArea": "English",
+      "hireDate": "2022-09-18",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE6",
+      "name": "Nadia Kaci",
+      "email": "nadia.kaci@greenvalley.edu",
+      "phone": "+1 514 767 25 51",
+      "subjectArea": "English",
+      "hireDate": "2018-11-14",
+      "classKeys": [
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE7",
+      "name": "Ismail Trabelsi",
+      "email": "ismail.trabelsi@greenvalley.edu",
+      "phone": "+1 514 548 53 91",
+      "subjectArea": "French",
+      "hireDate": "2022-09-12",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE8",
+      "name": "Chloé Ouali",
+      "email": "chloe.ouali@greenvalley.edu",
+      "phone": "+1 514 781 81 70",
+      "subjectArea": "French",
+      "hireDate": "2021-09-28",
+      "classKeys": [
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE9",
+      "name": "Sara Martin",
+      "email": "sara.martin@greenvalley.edu",
+      "phone": "+1 514 751 16 70",
+      "subjectArea": "Arabic",
+      "hireDate": "2024-11-07",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls5",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE10",
+      "name": "Kenza Dubois",
+      "email": "kenza.dubois@greenvalley.edu",
+      "phone": "+1 514 717 12 97",
+      "subjectArea": "History & Geography",
+      "hireDate": "2021-11-22",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls5",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE11",
+      "name": "Emma Fassi",
+      "email": "emma.fassi@greenvalley.edu",
+      "phone": "+1 514 716 88 64",
+      "subjectArea": "Physical Education",
+      "hireDate": "2018-01-23",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls5",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-GRE12",
+      "name": "Tarek Boudiaf",
+      "email": "tarek.boudiaf@greenvalley.edu",
+      "phone": "+1 514 538 20 14",
+      "subjectArea": "Computer Science",
+      "hireDate": "2018-05-24",
+      "classKeys": [
+        "sch-greenvalley-cls1",
+        "sch-greenvalley-cls2",
+        "sch-greenvalley-cls3",
+        "sch-greenvalley-cls4",
+        "sch-greenvalley-cls5",
+        "sch-greenvalley-cls6"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-GRE1",
+      "name": "Selma Rahmani",
+      "email": "parent@greenvalley.edu",
+      "phone": "+1 514 589 25 89",
+      "childKeys": [
+        "s-GRE86"
+      ]
+    },
+    {
+      "key": "p-GRE2",
+      "name": "Léa Khelifi",
+      "email": "lea.khelifi@family.greenvalley.edu",
+      "phone": "+1 514 754 77 43",
+      "childKeys": [
+        "s-GRE2",
+        "s-GRE4",
+        "s-GRE70"
+      ]
+    },
+    {
+      "key": "p-GRE3",
+      "name": "Zineb Mansouri",
+      "email": "zineb.mansouri@family.greenvalley.edu",
+      "phone": "+1 514 572 77 47",
+      "childKeys": [
+        "s-GRE3"
+      ]
+    },
+    {
+      "key": "p-GRE4",
+      "name": "Chloé Al Mansoori",
+      "email": "chloe.almansoori@family.greenvalley.edu",
+      "phone": "+1 514 666 75 18",
+      "childKeys": [
+        "s-GRE5"
+      ]
+    },
+    {
+      "key": "p-GRE5",
+      "name": "Mariam Fassi",
+      "email": "mariam.fassi@family.greenvalley.edu",
+      "phone": "+1 514 546 65 48",
+      "childKeys": [
+        "s-GRE6"
+      ]
+    },
+    {
+      "key": "p-GRE6",
+      "name": "Layla Gagnon",
+      "email": "layla.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 757 26 95",
+      "childKeys": [
+        "s-GRE7"
+      ]
+    },
+    {
+      "key": "p-GRE7",
+      "name": "Imane Farouk",
+      "email": "imane.farouk@family.greenvalley.edu",
+      "phone": "+1 514 538 54 30",
+      "childKeys": [
+        "s-GRE8",
+        "s-GRE21"
+      ]
+    },
+    {
+      "key": "p-GRE8",
+      "name": "Lucas Haddadi",
+      "email": "lucas.haddadi@family.greenvalley.edu",
+      "phone": "+1 514 629 22 71",
+      "childKeys": [
+        "s-GRE9"
+      ]
+    },
+    {
+      "key": "p-GRE9",
+      "name": "Ethan Fassi",
+      "email": "ethan.fassi@family.greenvalley.edu",
+      "phone": "+1 514 565 26 97",
+      "childKeys": [
+        "s-GRE10",
+        "s-GRE36",
+        "s-GRE65"
+      ]
+    },
+    {
+      "key": "p-GRE10",
+      "name": "Omar Laurent",
+      "email": "omar.laurent@family.greenvalley.edu",
+      "phone": "+1 514 770 68 20",
+      "childKeys": [
+        "s-GRE11"
+      ]
+    },
+    {
+      "key": "p-GRE11",
+      "name": "Léa Haddadi",
+      "email": "lea.haddadi@family.greenvalley.edu",
+      "phone": "+1 514 670 83 87",
+      "childKeys": [
+        "s-GRE12"
+      ]
+    },
+    {
+      "key": "p-GRE12",
+      "name": "Emma El Idrissi",
+      "email": "emma.elidrissi@family.greenvalley.edu",
+      "phone": "+1 514 677 39 31",
+      "childKeys": [
+        "s-GRE13"
+      ]
+    },
+    {
+      "key": "p-GRE13",
+      "name": "Aya Tremblay",
+      "email": "aya.tremblay@family.greenvalley.edu",
+      "phone": "+1 514 716 94 19",
+      "childKeys": [
+        "s-GRE14"
+      ]
+    },
+    {
+      "key": "p-GRE14",
+      "name": "Mariam Farouk",
+      "email": "mariam.farouk@family.greenvalley.edu",
+      "phone": "+1 514 767 35 87",
+      "childKeys": [
+        "s-GRE15"
+      ]
+    },
+    {
+      "key": "p-GRE15",
+      "name": "Mariam Ben Salah",
+      "email": "mariam.bensalah@family.greenvalley.edu",
+      "phone": "+1 514 688 67 45",
+      "childKeys": [
+        "s-GRE16"
+      ]
+    },
+    {
+      "key": "p-GRE16",
+      "name": "Ayoub Bouzid",
+      "email": "ayoub.bouzid@family.greenvalley.edu",
+      "phone": "+1 514 618 61 57",
+      "childKeys": [
+        "s-GRE17"
+      ]
+    },
+    {
+      "key": "p-GRE17",
+      "name": "Hugo Boudiaf",
+      "email": "hugo.boudiaf@family.greenvalley.edu",
+      "phone": "+1 514 561 27 73",
+      "childKeys": [
+        "s-GRE18"
+      ]
+    },
+    {
+      "key": "p-GRE18",
+      "name": "Lamia Trabelsi",
+      "email": "lamia.trabelsi@family.greenvalley.edu",
+      "phone": "+1 514 576 27 62",
+      "childKeys": [
+        "s-GRE19"
+      ]
+    },
+    {
+      "key": "p-GRE19",
+      "name": "Tarek Rahmani",
+      "email": "tarek.rahmani@family.greenvalley.edu",
+      "phone": "+1 514 687 26 65",
+      "childKeys": [
+        "s-GRE20",
+        "s-GRE66"
+      ]
+    },
+    {
+      "key": "p-GRE20",
+      "name": "Maya Gagnon",
+      "email": "maya.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 728 23 85",
+      "childKeys": [
+        "s-GRE22"
+      ]
+    },
+    {
+      "key": "p-GRE21",
+      "name": "Nadia Slimani",
+      "email": "nadia.slimani@family.greenvalley.edu",
+      "phone": "+1 514 527 96 33",
+      "childKeys": [
+        "s-GRE23"
+      ]
+    },
+    {
+      "key": "p-GRE22",
+      "name": "Farah Lounis",
+      "email": "farah.lounis@family.greenvalley.edu",
+      "phone": "+1 514 567 14 95",
+      "childKeys": [
+        "s-GRE24"
+      ]
+    },
+    {
+      "key": "p-GRE23",
+      "name": "Ziad Al Mansoori",
+      "email": "ziad.almansoori@family.greenvalley.edu",
+      "phone": "+1 514 670 65 49",
+      "childKeys": [
+        "s-GRE25",
+        "s-GRE35"
+      ]
+    },
+    {
+      "key": "p-GRE24",
+      "name": "Salma Ben Salah",
+      "email": "salma.bensalah@family.greenvalley.edu",
+      "phone": "+1 514 543 67 37",
+      "childKeys": [
+        "s-GRE26"
+      ]
+    },
+    {
+      "key": "p-GRE25",
+      "name": "Zineb Fassi",
+      "email": "zineb.fassi@family.greenvalley.edu",
+      "phone": "+1 514 770 63 82",
+      "childKeys": [
+        "s-GRE27"
+      ]
+    },
+    {
+      "key": "p-GRE26",
+      "name": "Noor Gagnon",
+      "email": "noor.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 754 79 86",
+      "childKeys": [
+        "s-GRE28"
+      ]
+    },
+    {
+      "key": "p-GRE27",
+      "name": "Zakaria Berrada",
+      "email": "zakaria.berrada@family.greenvalley.edu",
+      "phone": "+1 514 527 58 55",
+      "childKeys": [
+        "s-GRE29",
+        "s-GRE37"
+      ]
+    },
+    {
+      "key": "p-GRE28",
+      "name": "Yanis Boudiaf",
+      "email": "yanis.boudiaf@family.greenvalley.edu",
+      "phone": "+1 514 774 39 87",
+      "childKeys": [
+        "s-GRE30",
+        "s-GRE52"
+      ]
+    },
+    {
+      "key": "p-GRE29",
+      "name": "Mehdi Moreau",
+      "email": "mehdi.moreau@family.greenvalley.edu",
+      "phone": "+1 514 625 34 24",
+      "childKeys": [
+        "s-GRE31"
+      ]
+    },
+    {
+      "key": "p-GRE30",
+      "name": "Zineb Cherif",
+      "email": "zineb.cherif@family.greenvalley.edu",
+      "phone": "+1 514 618 22 19",
+      "childKeys": [
+        "s-GRE32"
+      ]
+    },
+    {
+      "key": "p-GRE31",
+      "name": "Noor Gagnon",
+      "email": "noor.gagnon2@family.greenvalley.edu",
+      "phone": "+1 514 750 88 95",
+      "childKeys": [
+        "s-GRE33"
+      ]
+    },
+    {
+      "key": "p-GRE32",
+      "name": "Sami Mansouri",
+      "email": "sami.mansouri@family.greenvalley.edu",
+      "phone": "+1 514 735 65 49",
+      "childKeys": [
+        "s-GRE34"
+      ]
+    },
+    {
+      "key": "p-GRE33",
+      "name": "Zineb Cherif",
+      "email": "zineb.cherif2@family.greenvalley.edu",
+      "phone": "+1 514 533 48 15",
+      "childKeys": [
+        "s-GRE38"
+      ]
+    },
+    {
+      "key": "p-GRE34",
+      "name": "Omar Gagnon",
+      "email": "omar.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 690 41 15",
+      "childKeys": [
+        "s-GRE39"
+      ]
+    },
+    {
+      "key": "p-GRE35",
+      "name": "Rym Haddadi",
+      "email": "rym.haddadi@family.greenvalley.edu",
+      "phone": "+1 514 611 68 67",
+      "childKeys": [
+        "s-GRE40",
+        "s-GRE82"
+      ]
+    },
+    {
+      "key": "p-GRE36",
+      "name": "Rania Al Mansoori",
+      "email": "rania.almansoori@family.greenvalley.edu",
+      "phone": "+1 514 668 68 11",
+      "childKeys": [
+        "s-GRE41"
+      ]
+    },
+    {
+      "key": "p-GRE37",
+      "name": "Jade Trabelsi",
+      "email": "jade.trabelsi@family.greenvalley.edu",
+      "phone": "+1 514 545 91 58",
+      "childKeys": [
+        "s-GRE42",
+        "s-GRE50"
+      ]
+    },
+    {
+      "key": "p-GRE38",
+      "name": "Jade Jebali",
+      "email": "jade.jebali@family.greenvalley.edu",
+      "phone": "+1 514 625 39 33",
+      "childKeys": [
+        "s-GRE43"
+      ]
+    },
+    {
+      "key": "p-GRE39",
+      "name": "Layla Cherif",
+      "email": "layla.cherif@family.greenvalley.edu",
+      "phone": "+1 514 740 61 85",
+      "childKeys": [
+        "s-GRE44",
+        "s-GRE106"
+      ]
+    },
+    {
+      "key": "p-GRE40",
+      "name": "Ilyes Farouk",
+      "email": "ilyes.farouk@family.greenvalley.edu",
+      "phone": "+1 514 637 92 10",
+      "childKeys": [
+        "s-GRE45"
+      ]
+    },
+    {
+      "key": "p-GRE41",
+      "name": "Zineb Tremblay",
+      "email": "zineb.tremblay@family.greenvalley.edu",
+      "phone": "+1 514 515 44 77",
+      "childKeys": [
+        "s-GRE46",
+        "s-GRE102"
+      ]
+    },
+    {
+      "key": "p-GRE42",
+      "name": "Khaled Bouchard",
+      "email": "khaled.bouchard@family.greenvalley.edu",
+      "phone": "+1 514 687 39 19",
+      "childKeys": [
+        "s-GRE47"
+      ]
+    },
+    {
+      "key": "p-GRE43",
+      "name": "Youssef Berrada",
+      "email": "youssef.berrada@family.greenvalley.edu",
+      "phone": "+1 514 676 51 65",
+      "childKeys": [
+        "s-GRE48"
+      ]
+    },
+    {
+      "key": "p-GRE44",
+      "name": "Zineb Ouali",
+      "email": "zineb.ouali@family.greenvalley.edu",
+      "phone": "+1 514 740 95 79",
+      "childKeys": [
+        "s-GRE49"
+      ]
+    },
+    {
+      "key": "p-GRE45",
+      "name": "Kenza Boudiaf",
+      "email": "kenza.boudiaf@family.greenvalley.edu",
+      "phone": "+1 514 550 68 52",
+      "childKeys": [
+        "s-GRE51"
+      ]
+    },
+    {
+      "key": "p-GRE46",
+      "name": "Farah Lounis",
+      "email": "farah.lounis2@family.greenvalley.edu",
+      "phone": "+1 514 629 47 17",
+      "childKeys": [
+        "s-GRE53"
+      ]
+    },
+    {
+      "key": "p-GRE47",
+      "name": "Yanis Zerrouki",
+      "email": "yanis.zerrouki@family.greenvalley.edu",
+      "phone": "+1 514 648 78 91",
+      "childKeys": [
+        "s-GRE54"
+      ]
+    },
+    {
+      "key": "p-GRE48",
+      "name": "Léa Bennani",
+      "email": "lea.bennani@family.greenvalley.edu",
+      "phone": "+1 514 676 49 87",
+      "childKeys": [
+        "s-GRE55"
+      ]
+    },
+    {
+      "key": "p-GRE49",
+      "name": "Zineb Bouzid",
+      "email": "zineb.bouzid@family.greenvalley.edu",
+      "phone": "+1 514 799 85 10",
+      "childKeys": [
+        "s-GRE56"
+      ]
+    },
+    {
+      "key": "p-GRE50",
+      "name": "Zakaria Khelifi",
+      "email": "zakaria.khelifi@family.greenvalley.edu",
+      "phone": "+1 514 746 18 70",
+      "childKeys": [
+        "s-GRE57"
+      ]
+    },
+    {
+      "key": "p-GRE51",
+      "name": "Lucas Gagnon",
+      "email": "lucas.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 621 87 11",
+      "childKeys": [
+        "s-GRE58"
+      ]
+    },
+    {
+      "key": "p-GRE52",
+      "name": "Mariam Bennani",
+      "email": "mariam.bennani@family.greenvalley.edu",
+      "phone": "+1 514 512 76 24",
+      "childKeys": [
+        "s-GRE59"
+      ]
+    },
+    {
+      "key": "p-GRE53",
+      "name": "Walid Gagnon",
+      "email": "walid.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 622 46 78",
+      "childKeys": [
+        "s-GRE60"
+      ]
+    },
+    {
+      "key": "p-GRE54",
+      "name": "Dounia Mansouri",
+      "email": "dounia.mansouri@family.greenvalley.edu",
+      "phone": "+1 514 791 33 99",
+      "childKeys": [
+        "s-GRE61"
+      ]
+    },
+    {
+      "key": "p-GRE55",
+      "name": "Omar Jebali",
+      "email": "omar.jebali@family.greenvalley.edu",
+      "phone": "+1 514 654 13 63",
+      "childKeys": [
+        "s-GRE62"
+      ]
+    },
+    {
+      "key": "p-GRE56",
+      "name": "Selma Farouk",
+      "email": "selma.farouk@family.greenvalley.edu",
+      "phone": "+1 514 742 34 74",
+      "childKeys": [
+        "s-GRE63"
+      ]
+    },
+    {
+      "key": "p-GRE57",
+      "name": "Aya Boudiaf",
+      "email": "aya.boudiaf@family.greenvalley.edu",
+      "phone": "+1 514 572 95 45",
+      "childKeys": [
+        "s-GRE64"
+      ]
+    },
+    {
+      "key": "p-GRE58",
+      "name": "Zakaria Bouzid",
+      "email": "zakaria.bouzid@family.greenvalley.edu",
+      "phone": "+1 514 717 95 84",
+      "childKeys": [
+        "s-GRE67"
+      ]
+    },
+    {
+      "key": "p-GRE59",
+      "name": "Yanis Al Mansoori",
+      "email": "yanis.almansoori@family.greenvalley.edu",
+      "phone": "+1 514 671 74 51",
+      "childKeys": [
+        "s-GRE68"
+      ]
+    },
+    {
+      "key": "p-GRE60",
+      "name": "Rym Ben Salah",
+      "email": "rym.bensalah@family.greenvalley.edu",
+      "phone": "+1 514 512 96 64",
+      "childKeys": [
+        "s-GRE69"
+      ]
+    },
+    {
+      "key": "p-GRE61",
+      "name": "Hugo Tremblay",
+      "email": "hugo.tremblay@family.greenvalley.edu",
+      "phone": "+1 514 574 36 86",
+      "childKeys": [
+        "s-GRE71"
+      ]
+    },
+    {
+      "key": "p-GRE62",
+      "name": "Rym Lambert",
+      "email": "rym.lambert@family.greenvalley.edu",
+      "phone": "+1 514 783 89 80",
+      "childKeys": [
+        "s-GRE72"
+      ]
+    },
+    {
+      "key": "p-GRE63",
+      "name": "Imane Farouk",
+      "email": "imane.farouk2@family.greenvalley.edu",
+      "phone": "+1 514 738 77 94",
+      "childKeys": [
+        "s-GRE73"
+      ]
+    },
+    {
+      "key": "p-GRE64",
+      "name": "Omar Alaoui",
+      "email": "omar.alaoui@family.greenvalley.edu",
+      "phone": "+1 514 554 35 80",
+      "childKeys": [
+        "s-GRE74"
+      ]
+    },
+    {
+      "key": "p-GRE65",
+      "name": "Liam Belkacem",
+      "email": "liam.belkacem@family.greenvalley.edu",
+      "phone": "+1 514 767 22 75",
+      "childKeys": [
+        "s-GRE75"
+      ]
+    },
+    {
+      "key": "p-GRE66",
+      "name": "Hugo Martin",
+      "email": "hugo.martin@family.greenvalley.edu",
+      "phone": "+1 514 545 11 97",
+      "childKeys": [
+        "s-GRE76"
+      ]
+    },
+    {
+      "key": "p-GRE67",
+      "name": "Mehdi Fassi",
+      "email": "mehdi.fassi@family.greenvalley.edu",
+      "phone": "+1 514 724 32 82",
+      "childKeys": [
+        "s-GRE77"
+      ]
+    },
+    {
+      "key": "p-GRE68",
+      "name": "Yasmine Slimani",
+      "email": "yasmine.slimani@family.greenvalley.edu",
+      "phone": "+1 514 797 81 66",
+      "childKeys": [
+        "s-GRE78",
+        "s-GRE103"
+      ]
+    },
+    {
+      "key": "p-GRE69",
+      "name": "Nassim Hassan",
+      "email": "nassim.hassan@family.greenvalley.edu",
+      "phone": "+1 514 646 37 97",
+      "childKeys": [
+        "s-GRE79"
+      ]
+    },
+    {
+      "key": "p-GRE70",
+      "name": "Sara Saidi",
+      "email": "sara.saidi@family.greenvalley.edu",
+      "phone": "+1 514 616 49 50",
+      "childKeys": [
+        "s-GRE80"
+      ]
+    },
+    {
+      "key": "p-GRE71",
+      "name": "Nadia Haddad",
+      "email": "nadia.haddad@family.greenvalley.edu",
+      "phone": "+1 514 768 56 79",
+      "childKeys": [
+        "s-GRE81"
+      ]
+    },
+    {
+      "key": "p-GRE72",
+      "name": "Youssef Kaci",
+      "email": "youssef.kaci@family.greenvalley.edu",
+      "phone": "+1 514 713 59 86",
+      "childKeys": [
+        "s-GRE83"
+      ]
+    },
+    {
+      "key": "p-GRE73",
+      "name": "Layla Jebali",
+      "email": "layla.jebali@family.greenvalley.edu",
+      "phone": "+1 514 691 26 95",
+      "childKeys": [
+        "s-GRE84"
+      ]
+    },
+    {
+      "key": "p-GRE74",
+      "name": "Meriem Mansouri",
+      "email": "meriem.mansouri@family.greenvalley.edu",
+      "phone": "+1 514 554 85 74",
+      "childKeys": [
+        "s-GRE85"
+      ]
+    },
+    {
+      "key": "p-GRE75",
+      "name": "Sofia Bouzid",
+      "email": "sofia.bouzid@family.greenvalley.edu",
+      "phone": "+1 514 524 81 35",
+      "childKeys": [
+        "s-GRE87"
+      ]
+    },
+    {
+      "key": "p-GRE76",
+      "name": "Noah Kaci",
+      "email": "noah.kaci@family.greenvalley.edu",
+      "phone": "+1 514 645 29 36",
+      "childKeys": [
+        "s-GRE88"
+      ]
+    },
+    {
+      "key": "p-GRE77",
+      "name": "Noor Mansouri",
+      "email": "noor.mansouri@family.greenvalley.edu",
+      "phone": "+1 514 629 72 67",
+      "childKeys": [
+        "s-GRE89"
+      ]
+    },
+    {
+      "key": "p-GRE78",
+      "name": "Nassim Dubois",
+      "email": "nassim.dubois@family.greenvalley.edu",
+      "phone": "+1 514 799 30 20",
+      "childKeys": [
+        "s-GRE90"
+      ]
+    },
+    {
+      "key": "p-GRE79",
+      "name": "Inès Moreau",
+      "email": "ines.moreau@family.greenvalley.edu",
+      "phone": "+1 514 726 85 87",
+      "childKeys": [
+        "s-GRE91"
+      ]
+    },
+    {
+      "key": "p-GRE80",
+      "name": "Lina Trabelsi",
+      "email": "lina.trabelsi@family.greenvalley.edu",
+      "phone": "+1 514 562 64 25",
+      "childKeys": [
+        "s-GRE92"
+      ]
+    },
+    {
+      "key": "p-GRE81",
+      "name": "Rania Gagnon",
+      "email": "rania.gagnon@family.greenvalley.edu",
+      "phone": "+1 514 658 44 86",
+      "childKeys": [
+        "s-GRE93"
+      ]
+    },
+    {
+      "key": "p-GRE82",
+      "name": "Emma Nasser",
+      "email": "emma.nasser@family.greenvalley.edu",
+      "phone": "+1 514 613 61 60",
+      "childKeys": [
+        "s-GRE94"
+      ]
+    },
+    {
+      "key": "p-GRE83",
+      "name": "Chloé Alaoui",
+      "email": "chloe.alaoui@family.greenvalley.edu",
+      "phone": "+1 514 668 25 36",
+      "childKeys": [
+        "s-GRE95"
+      ]
+    },
+    {
+      "key": "p-GRE84",
+      "name": "Salma Amrani",
+      "email": "salma.amrani@family.greenvalley.edu",
+      "phone": "+1 514 618 41 16",
+      "childKeys": [
+        "s-GRE96"
+      ]
+    },
+    {
+      "key": "p-GRE85",
+      "name": "Zineb Boudiaf",
+      "email": "zineb.boudiaf@family.greenvalley.edu",
+      "phone": "+1 514 611 23 37",
+      "childKeys": [
+        "s-GRE97"
+      ]
+    },
+    {
+      "key": "p-GRE86",
+      "name": "Rayan Rahmani",
+      "email": "rayan.rahmani@family.greenvalley.edu",
+      "phone": "+1 514 615 98 67",
+      "childKeys": [
+        "s-GRE98"
+      ]
+    },
+    {
+      "key": "p-GRE87",
+      "name": "Chloé Lambert",
+      "email": "chloe.lambert@family.greenvalley.edu",
+      "phone": "+1 514 791 92 55",
+      "childKeys": [
+        "s-GRE99"
+      ]
+    },
+    {
+      "key": "p-GRE88",
+      "name": "Chloé Cherif",
+      "email": "chloe.cherif@family.greenvalley.edu",
+      "phone": "+1 514 689 97 11",
+      "childKeys": [
+        "s-GRE100"
+      ]
+    },
+    {
+      "key": "p-GRE89",
+      "name": "Sofia Saidi",
+      "email": "sofia.saidi@family.greenvalley.edu",
+      "phone": "+1 514 794 72 16",
+      "childKeys": [
+        "s-GRE101"
+      ]
+    },
+    {
+      "key": "p-GRE90",
+      "name": "Lucas Haddadi",
+      "email": "lucas.haddadi2@family.greenvalley.edu",
+      "phone": "+1 514 529 64 20",
+      "childKeys": [
+        "s-GRE104"
+      ]
+    },
+    {
+      "key": "p-GRE91",
+      "name": "Lina Alaoui",
+      "email": "lina.alaoui@family.greenvalley.edu",
+      "phone": "+1 514 516 52 47",
+      "childKeys": [
+        "s-GRE105"
+      ]
+    },
+    {
+      "key": "p-GRE92",
+      "name": "Khaled Lambert",
+      "email": "khaled.lambert@family.greenvalley.edu",
+      "phone": "+1 514 562 99 88",
+      "childKeys": [
+        "s-GRE107"
+      ]
+    },
+    {
+      "key": "p-GRE93",
+      "name": "Rayan Berrada",
+      "email": "rayan.berrada@family.greenvalley.edu",
+      "phone": "+1 514 682 30 91",
+      "childKeys": [
+        "s-GRE108"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-GRE1",
+      "name": "Hugo Rahmani",
+      "type": "ADULT",
+      "email": "student@greenvalley.edu",
+      "dateOfBirth": "2007-07-24",
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE2",
+      "name": "Kenza Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-22",
+      "guardianKeys": [
+        "p-GRE2"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-08-05",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE3",
+      "name": "Yasmine Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-09",
+      "guardianKeys": [
+        "p-GRE3"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE4",
+      "name": "Karim Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-22",
+      "guardianKeys": [
+        "p-GRE2"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-06-29",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE5",
+      "name": "Zineb Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-11",
+      "guardianKeys": [
+        "p-GRE4"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-06-05",
+      "status": "inactive"
+    },
+    {
+      "key": "s-GRE6",
+      "name": "Meriem Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-13",
+      "guardianKeys": [
+        "p-GRE5"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-09-30",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE7",
+      "name": "Léa Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-17",
+      "guardianKeys": [
+        "p-GRE6"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-06-11",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE8",
+      "name": "Mehdi Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-05",
+      "guardianKeys": [
+        "p-GRE7"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-07-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE9",
+      "name": "Karim Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-12",
+      "guardianKeys": [
+        "p-GRE8"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE10",
+      "name": "Camille Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-01-23",
+      "guardianKeys": [
+        "p-GRE9"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE11",
+      "name": "Layla Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2018-04-07",
+      "guardianKeys": [
+        "p-GRE10"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-02-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE12",
+      "name": "Idris Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-09",
+      "guardianKeys": [
+        "p-GRE11"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-04-18",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE13",
+      "name": "Idris El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-06-11",
+      "guardianKeys": [
+        "p-GRE12"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE14",
+      "name": "Idris Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-27",
+      "guardianKeys": [
+        "p-GRE13"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-05-09",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE15",
+      "name": "Lina Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2017-02-06",
+      "guardianKeys": [
+        "p-GRE14"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-12-04",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE16",
+      "name": "Camille Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-11",
+      "guardianKeys": [
+        "p-GRE15"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-11-14",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE17",
+      "name": "Anis Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-05-20",
+      "guardianKeys": [
+        "p-GRE16"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE18",
+      "name": "Mehdi Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-13",
+      "guardianKeys": [
+        "p-GRE17"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE19",
+      "name": "Nadia Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-03",
+      "guardianKeys": [
+        "p-GRE18"
+      ],
+      "classKey": "sch-greenvalley-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-07-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE20",
+      "name": "Hamza Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-10",
+      "guardianKeys": [
+        "p-GRE19"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-12-23",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE21",
+      "name": "Omar Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2017-02-25",
+      "guardianKeys": [
+        "p-GRE7"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-07-15",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE22",
+      "name": "Rym Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-04",
+      "guardianKeys": [
+        "p-GRE20"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE23",
+      "name": "Omar Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-01-30",
+      "guardianKeys": [
+        "p-GRE21"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-08",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE24",
+      "name": "Ethan Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2018-05-13",
+      "guardianKeys": [
+        "p-GRE22"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE25",
+      "name": "Sara Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2018-10-25",
+      "guardianKeys": [
+        "p-GRE23"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-02-27",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE26",
+      "name": "Nour Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-13",
+      "guardianKeys": [
+        "p-GRE24"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-05-11",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE27",
+      "name": "Ethan Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-15",
+      "guardianKeys": [
+        "p-GRE25"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-02-25",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE28",
+      "name": "Sara Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-22",
+      "guardianKeys": [
+        "p-GRE26"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-04-21",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE29",
+      "name": "Lina Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2018-04-23",
+      "guardianKeys": [
+        "p-GRE27"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-26",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE30",
+      "name": "Malik Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-10-30",
+      "guardianKeys": [
+        "p-GRE28"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-07-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE31",
+      "name": "Noah Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-06",
+      "guardianKeys": [
+        "p-GRE29"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-02-04",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE32",
+      "name": "Léa Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-03",
+      "guardianKeys": [
+        "p-GRE30"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-04-22",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE33",
+      "name": "Noah Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2016-06-28",
+      "guardianKeys": [
+        "p-GRE31"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE34",
+      "name": "Mariam Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-08",
+      "guardianKeys": [
+        "p-GRE32"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE35",
+      "name": "Noor Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2018-05-31",
+      "guardianKeys": [
+        "p-GRE23"
+      ],
+      "classKey": "sch-greenvalley-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-11",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE36",
+      "name": "Lucas Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-19",
+      "guardianKeys": [
+        "p-GRE9"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-06-16",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE37",
+      "name": "Nadia Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-18",
+      "guardianKeys": [
+        "p-GRE27"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-08-16",
+      "status": "inactive"
+    },
+    {
+      "key": "s-GRE38",
+      "name": "Rayan Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-09",
+      "guardianKeys": [
+        "p-GRE33"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-01-17",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE39",
+      "name": "Nadia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-19",
+      "guardianKeys": [
+        "p-GRE34"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-22",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE40",
+      "name": "Adam Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-07",
+      "guardianKeys": [
+        "p-GRE35"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-08-22",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE41",
+      "name": "Liam Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-01",
+      "guardianKeys": [
+        "p-GRE36"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-10-25",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE42",
+      "name": "Elias Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-02",
+      "guardianKeys": [
+        "p-GRE37"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-07-18",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE43",
+      "name": "Amine Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-28",
+      "guardianKeys": [
+        "p-GRE38"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-11-14",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE44",
+      "name": "Amira Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2016-02-08",
+      "guardianKeys": [
+        "p-GRE39"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-10-09",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE45",
+      "name": "Emma Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-24",
+      "guardianKeys": [
+        "p-GRE40"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-06-01",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE46",
+      "name": "Adam Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2016-05-06",
+      "guardianKeys": [
+        "p-GRE41"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE47",
+      "name": "Lamia Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-07",
+      "guardianKeys": [
+        "p-GRE42"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-02-17",
+      "status": "inactive"
+    },
+    {
+      "key": "s-GRE48",
+      "name": "Mariam Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-05",
+      "guardianKeys": [
+        "p-GRE43"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-28",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE49",
+      "name": "Tarek Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-17",
+      "guardianKeys": [
+        "p-GRE44"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE50",
+      "name": "Elias Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-23",
+      "guardianKeys": [
+        "p-GRE37"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-05-10",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE51",
+      "name": "Aya Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-19",
+      "guardianKeys": [
+        "p-GRE45"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-06-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE52",
+      "name": "Léa Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-15",
+      "guardianKeys": [
+        "p-GRE28"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-16",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE53",
+      "name": "Walid Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-12",
+      "guardianKeys": [
+        "p-GRE46"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-08-23",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE54",
+      "name": "Zineb Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-12",
+      "guardianKeys": [
+        "p-GRE47"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-07-16",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE55",
+      "name": "Camille Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-04",
+      "guardianKeys": [
+        "p-GRE48"
+      ],
+      "classKey": "sch-greenvalley-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-11-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE56",
+      "name": "Youssef Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-20",
+      "guardianKeys": [
+        "p-GRE49"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE57",
+      "name": "Yasmine Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-16",
+      "guardianKeys": [
+        "p-GRE50"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE58",
+      "name": "Rym Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-11",
+      "guardianKeys": [
+        "p-GRE51"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE59",
+      "name": "Rym Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-10",
+      "guardianKeys": [
+        "p-GRE52"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE60",
+      "name": "Layla Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-08",
+      "guardianKeys": [
+        "p-GRE53"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-01-23",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE61",
+      "name": "Ethan Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-05",
+      "guardianKeys": [
+        "p-GRE54"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-06-09",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE62",
+      "name": "Ismail Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-19",
+      "guardianKeys": [
+        "p-GRE55"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-02",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE63",
+      "name": "Malik Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-20",
+      "guardianKeys": [
+        "p-GRE56"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-04-26",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE64",
+      "name": "Youssef Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-14",
+      "guardianKeys": [
+        "p-GRE57"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE65",
+      "name": "Camille Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-20",
+      "guardianKeys": [
+        "p-GRE9"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-12-12",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE66",
+      "name": "Anis Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-01",
+      "guardianKeys": [
+        "p-GRE19"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-08-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE67",
+      "name": "Léo Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-12",
+      "guardianKeys": [
+        "p-GRE58"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-10-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE68",
+      "name": "Kenza Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-02",
+      "guardianKeys": [
+        "p-GRE59"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE69",
+      "name": "Meriem Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-31",
+      "guardianKeys": [
+        "p-GRE60"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE70",
+      "name": "Aya Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-12",
+      "guardianKeys": [
+        "p-GRE2"
+      ],
+      "classKey": "sch-greenvalley-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE71",
+      "name": "Selma Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-24",
+      "guardianKeys": [
+        "p-GRE61"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-05-21",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE72",
+      "name": "Rayan Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-12",
+      "guardianKeys": [
+        "p-GRE62"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-05-25",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE73",
+      "name": "Ethan Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-22",
+      "guardianKeys": [
+        "p-GRE63"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-05-23",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE74",
+      "name": "Rayan Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-27",
+      "guardianKeys": [
+        "p-GRE64"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE75",
+      "name": "Malik Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-15",
+      "guardianKeys": [
+        "p-GRE65"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-03-20",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE76",
+      "name": "Zineb Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-09",
+      "guardianKeys": [
+        "p-GRE66"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-31",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE77",
+      "name": "Selma Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-22",
+      "guardianKeys": [
+        "p-GRE67"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-10-15",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE78",
+      "name": "Walid Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-14",
+      "guardianKeys": [
+        "p-GRE68"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-02-17",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE79",
+      "name": "Imane Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-25",
+      "guardianKeys": [
+        "p-GRE69"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-05-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE80",
+      "name": "Hugo Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-22",
+      "guardianKeys": [
+        "p-GRE70"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-11-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE81",
+      "name": "Khaled Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-31",
+      "guardianKeys": [
+        "p-GRE71"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-11-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE82",
+      "name": "Youssef Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-01",
+      "guardianKeys": [
+        "p-GRE35"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-01-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE83",
+      "name": "Mehdi Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-31",
+      "guardianKeys": [
+        "p-GRE72"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-11-06",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE84",
+      "name": "Ethan Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-15",
+      "guardianKeys": [
+        "p-GRE73"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-04-28",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE85",
+      "name": "Anis Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-08",
+      "guardianKeys": [
+        "p-GRE74"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-05-05",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE86",
+      "name": "Karim Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-26",
+      "guardianKeys": [
+        "p-GRE1"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-10-07",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE87",
+      "name": "Omar Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-21",
+      "guardianKeys": [
+        "p-GRE75"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE88",
+      "name": "Meriem Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-14",
+      "guardianKeys": [
+        "p-GRE76"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-02-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE89",
+      "name": "Léo Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-03",
+      "guardianKeys": [
+        "p-GRE77"
+      ],
+      "classKey": "sch-greenvalley-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE90",
+      "name": "Anis Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-11",
+      "guardianKeys": [
+        "p-GRE78"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-03-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE91",
+      "name": "Léo Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-26",
+      "guardianKeys": [
+        "p-GRE79"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-07-25",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE92",
+      "name": "Chloé Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-20",
+      "guardianKeys": [
+        "p-GRE80"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-05-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE93",
+      "name": "Noah Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-13",
+      "guardianKeys": [
+        "p-GRE81"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE94",
+      "name": "Amira Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-15",
+      "guardianKeys": [
+        "p-GRE82"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-06-29",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE95",
+      "name": "Salma Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-16",
+      "guardianKeys": [
+        "p-GRE83"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-03-24",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE96",
+      "name": "Camille Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-04",
+      "guardianKeys": [
+        "p-GRE84"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-06-28",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE97",
+      "name": "Ilyes Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-12",
+      "guardianKeys": [
+        "p-GRE85"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE98",
+      "name": "Selma Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-08",
+      "guardianKeys": [
+        "p-GRE86"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-03-04",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE99",
+      "name": "Ilyes Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-01",
+      "guardianKeys": [
+        "p-GRE87"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-01-15",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE100",
+      "name": "Maya Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-23",
+      "guardianKeys": [
+        "p-GRE88"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-08-18",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE101",
+      "name": "Liam Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-19",
+      "guardianKeys": [
+        "p-GRE89"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-08-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE102",
+      "name": "Maya Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-01",
+      "guardianKeys": [
+        "p-GRE41"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-08-16",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE103",
+      "name": "Ayoub Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-31",
+      "guardianKeys": [
+        "p-GRE68"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-12-25",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE104",
+      "name": "Layla Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-30",
+      "guardianKeys": [
+        "p-GRE90"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-08-19",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE105",
+      "name": "Noor Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-17",
+      "guardianKeys": [
+        "p-GRE91"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE106",
+      "name": "Mehdi Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-16",
+      "guardianKeys": [
+        "p-GRE39"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-11-01",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE107",
+      "name": "Lucas Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-06",
+      "guardianKeys": [
+        "p-GRE92"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-07-16",
+      "status": "active"
+    },
+    {
+      "key": "s-GRE108",
+      "name": "Ilyes Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-29",
+      "guardianKeys": [
+        "p-GRE93"
+      ],
+      "classKey": "sch-greenvalley-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-07-11",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,3508 @@
+{
+  "slug": "horizon-academy",
+  "teachers": [
+    {
+      "key": "t-HOR1",
+      "name": "Nadia Fassi",
+      "email": "teacher@horizon.edu",
+      "phone": "+213 644 72 62",
+      "subjectArea": "Mathematics",
+      "hireDate": "2018-04-04",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls3",
+        "sch-horizon-cls5",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR2",
+      "name": "Yasmine Dubois",
+      "email": "yasmine.dubois@horizon.edu",
+      "phone": "+213 745 88 52",
+      "subjectArea": "Mathematics",
+      "hireDate": "2025-04-07",
+      "classKeys": [
+        "sch-horizon-cls2",
+        "sch-horizon-cls4",
+        "sch-horizon-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR3",
+      "name": "Emma Haddad",
+      "email": "emma.haddad@horizon.edu",
+      "phone": "+213 578 34 15",
+      "subjectArea": "Science",
+      "hireDate": "2020-11-07",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls3",
+        "sch-horizon-cls5",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR4",
+      "name": "Maya Mansouri",
+      "email": "maya.mansouri@horizon.edu",
+      "phone": "+213 687 49 77",
+      "subjectArea": "Science",
+      "hireDate": "2018-08-10",
+      "classKeys": [
+        "sch-horizon-cls2",
+        "sch-horizon-cls4",
+        "sch-horizon-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR5",
+      "name": "Karim Saidi",
+      "email": "karim.saidi@horizon.edu",
+      "phone": "+213 556 10 67",
+      "subjectArea": "English",
+      "hireDate": "2025-02-28",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls3",
+        "sch-horizon-cls5",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR6",
+      "name": "Lina Kaci",
+      "email": "lina.kaci@horizon.edu",
+      "phone": "+213 623 79 40",
+      "subjectArea": "English",
+      "hireDate": "2019-12-27",
+      "classKeys": [
+        "sch-horizon-cls2",
+        "sch-horizon-cls4",
+        "sch-horizon-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR7",
+      "name": "Hana Berrada",
+      "email": "hana.berrada@horizon.edu",
+      "phone": "+213 535 64 95",
+      "subjectArea": "French",
+      "hireDate": "2022-08-02",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls3",
+        "sch-horizon-cls5",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR8",
+      "name": "Nadia Boudiaf",
+      "email": "nadia.boudiaf@horizon.edu",
+      "phone": "+213 766 61 50",
+      "subjectArea": "French",
+      "hireDate": "2018-12-20",
+      "classKeys": [
+        "sch-horizon-cls2",
+        "sch-horizon-cls4",
+        "sch-horizon-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR9",
+      "name": "Mariam Saidi",
+      "email": "mariam.saidi@horizon.edu",
+      "phone": "+213 668 67 18",
+      "subjectArea": "Arabic",
+      "hireDate": "2025-04-09",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls2",
+        "sch-horizon-cls3",
+        "sch-horizon-cls4",
+        "sch-horizon-cls5",
+        "sch-horizon-cls6",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR10",
+      "name": "Omar Haddadi",
+      "email": "omar.haddadi@horizon.edu",
+      "phone": "+213 663 32 64",
+      "subjectArea": "History & Geography",
+      "hireDate": "2020-06-27",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls2",
+        "sch-horizon-cls3",
+        "sch-horizon-cls4",
+        "sch-horizon-cls5",
+        "sch-horizon-cls6",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR11",
+      "name": "Hamza Belkacem",
+      "email": "hamza.belkacem@horizon.edu",
+      "phone": "+213 785 66 65",
+      "subjectArea": "Physical Education",
+      "hireDate": "2021-08-06",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls2",
+        "sch-horizon-cls3",
+        "sch-horizon-cls4",
+        "sch-horizon-cls5",
+        "sch-horizon-cls6",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-HOR12",
+      "name": "Meriem Alaoui",
+      "email": "meriem.alaoui@horizon.edu",
+      "phone": "+213 559 96 83",
+      "subjectArea": "Computer Science",
+      "hireDate": "2021-08-29",
+      "classKeys": [
+        "sch-horizon-cls1",
+        "sch-horizon-cls2",
+        "sch-horizon-cls3",
+        "sch-horizon-cls4",
+        "sch-horizon-cls5",
+        "sch-horizon-cls6",
+        "sch-horizon-cls7"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-HOR1",
+      "name": "Camille Khelifi",
+      "email": "parent@horizon.edu",
+      "phone": "+213 699 36 27",
+      "childKeys": [
+        "s-HOR24"
+      ]
+    },
+    {
+      "key": "p-HOR2",
+      "name": "Noor Hassan",
+      "email": "noor.hassan@family.horizon.edu",
+      "phone": "+213 748 70 86",
+      "childKeys": [
+        "s-HOR2",
+        "s-HOR4"
+      ]
+    },
+    {
+      "key": "p-HOR3",
+      "name": "Malik Ouali",
+      "email": "malik.ouali@family.horizon.edu",
+      "phone": "+213 757 42 17",
+      "childKeys": [
+        "s-HOR3",
+        "s-HOR8"
+      ]
+    },
+    {
+      "key": "p-HOR4",
+      "name": "Lamia Saidi",
+      "email": "lamia.saidi@family.horizon.edu",
+      "phone": "+213 722 17 94",
+      "childKeys": [
+        "s-HOR5"
+      ]
+    },
+    {
+      "key": "p-HOR5",
+      "name": "Tarek Boudiaf",
+      "email": "tarek.boudiaf@family.horizon.edu",
+      "phone": "+213 657 84 77",
+      "childKeys": [
+        "s-HOR6"
+      ]
+    },
+    {
+      "key": "p-HOR6",
+      "name": "Walid Boudiaf",
+      "email": "walid.boudiaf@family.horizon.edu",
+      "phone": "+213 565 71 30",
+      "childKeys": [
+        "s-HOR7",
+        "s-HOR68"
+      ]
+    },
+    {
+      "key": "p-HOR7",
+      "name": "Ziad Zerrouki",
+      "email": "ziad.zerrouki@family.horizon.edu",
+      "phone": "+213 630 22 21",
+      "childKeys": [
+        "s-HOR9",
+        "s-HOR54"
+      ]
+    },
+    {
+      "key": "p-HOR8",
+      "name": "Tarek Fassi",
+      "email": "tarek.fassi@family.horizon.edu",
+      "phone": "+213 612 19 38",
+      "childKeys": [
+        "s-HOR10",
+        "s-HOR14"
+      ]
+    },
+    {
+      "key": "p-HOR9",
+      "name": "Ismail Benali",
+      "email": "ismail.benali@family.horizon.edu",
+      "phone": "+213 520 17 47",
+      "childKeys": [
+        "s-HOR11"
+      ]
+    },
+    {
+      "key": "p-HOR10",
+      "name": "Anis Farouk",
+      "email": "anis.farouk@family.horizon.edu",
+      "phone": "+213 558 93 12",
+      "childKeys": [
+        "s-HOR12"
+      ]
+    },
+    {
+      "key": "p-HOR11",
+      "name": "Yanis Nasser",
+      "email": "yanis.nasser@family.horizon.edu",
+      "phone": "+213 725 96 97",
+      "childKeys": [
+        "s-HOR13"
+      ]
+    },
+    {
+      "key": "p-HOR12",
+      "name": "Zakaria Gagnon",
+      "email": "zakaria.gagnon@family.horizon.edu",
+      "phone": "+213 586 49 54",
+      "childKeys": [
+        "s-HOR15"
+      ]
+    },
+    {
+      "key": "p-HOR13",
+      "name": "Idris Lambert",
+      "email": "idris.lambert@family.horizon.edu",
+      "phone": "+213 715 60 80",
+      "childKeys": [
+        "s-HOR16",
+        "s-HOR152"
+      ]
+    },
+    {
+      "key": "p-HOR14",
+      "name": "Lina Fassi",
+      "email": "lina.fassi@family.horizon.edu",
+      "phone": "+213 664 20 63",
+      "childKeys": [
+        "s-HOR17",
+        "s-HOR20",
+        "s-HOR94"
+      ]
+    },
+    {
+      "key": "p-HOR15",
+      "name": "Dounia Benali",
+      "email": "dounia.benali@family.horizon.edu",
+      "phone": "+213 557 53 91",
+      "childKeys": [
+        "s-HOR18"
+      ]
+    },
+    {
+      "key": "p-HOR16",
+      "name": "Nassim Laurent",
+      "email": "nassim.laurent@family.horizon.edu",
+      "phone": "+213 763 28 98",
+      "childKeys": [
+        "s-HOR19"
+      ]
+    },
+    {
+      "key": "p-HOR17",
+      "name": "Khaled Haddad",
+      "email": "khaled.haddad@family.horizon.edu",
+      "phone": "+213 516 62 82",
+      "childKeys": [
+        "s-HOR21"
+      ]
+    },
+    {
+      "key": "p-HOR18",
+      "name": "Bilal Benali",
+      "email": "bilal.benali@family.horizon.edu",
+      "phone": "+213 551 68 26",
+      "childKeys": [
+        "s-HOR22"
+      ]
+    },
+    {
+      "key": "p-HOR19",
+      "name": "Nour Trabelsi",
+      "email": "nour.trabelsi@family.horizon.edu",
+      "phone": "+213 511 71 76",
+      "childKeys": [
+        "s-HOR23"
+      ]
+    },
+    {
+      "key": "p-HOR21",
+      "name": "Zineb Cherif",
+      "email": "zineb.cherif@family.horizon.edu",
+      "phone": "+213 797 29 92",
+      "childKeys": [
+        "s-HOR25"
+      ]
+    },
+    {
+      "key": "p-HOR22",
+      "name": "Nour Lambert",
+      "email": "nour.lambert@family.horizon.edu",
+      "phone": "+213 574 26 71",
+      "childKeys": [
+        "s-HOR26",
+        "s-HOR39",
+        "s-HOR146"
+      ]
+    },
+    {
+      "key": "p-HOR23",
+      "name": "Selma Martin",
+      "email": "selma.martin@family.horizon.edu",
+      "phone": "+213 716 18 25",
+      "childKeys": [
+        "s-HOR27"
+      ]
+    },
+    {
+      "key": "p-HOR24",
+      "name": "Chloé Hassan",
+      "email": "chloe.hassan@family.horizon.edu",
+      "phone": "+213 786 92 73",
+      "childKeys": [
+        "s-HOR28"
+      ]
+    },
+    {
+      "key": "p-HOR25",
+      "name": "Noor Dubois",
+      "email": "noor.dubois@family.horizon.edu",
+      "phone": "+213 514 44 58",
+      "childKeys": [
+        "s-HOR29"
+      ]
+    },
+    {
+      "key": "p-HOR26",
+      "name": "Amira Zerrouki",
+      "email": "amira.zerrouki@family.horizon.edu",
+      "phone": "+213 564 77 91",
+      "childKeys": [
+        "s-HOR30"
+      ]
+    },
+    {
+      "key": "p-HOR27",
+      "name": "Adam Jebali",
+      "email": "adam.jebali@family.horizon.edu",
+      "phone": "+213 658 14 46",
+      "childKeys": [
+        "s-HOR31"
+      ]
+    },
+    {
+      "key": "p-HOR28",
+      "name": "Sara Berrada",
+      "email": "sara.berrada@family.horizon.edu",
+      "phone": "+213 712 13 48",
+      "childKeys": [
+        "s-HOR32"
+      ]
+    },
+    {
+      "key": "p-HOR29",
+      "name": "Mehdi Trabelsi",
+      "email": "mehdi.trabelsi@family.horizon.edu",
+      "phone": "+213 681 77 76",
+      "childKeys": [
+        "s-HOR33"
+      ]
+    },
+    {
+      "key": "p-HOR30",
+      "name": "Idris Martin",
+      "email": "idris.martin@family.horizon.edu",
+      "phone": "+213 591 55 89",
+      "childKeys": [
+        "s-HOR34"
+      ]
+    },
+    {
+      "key": "p-HOR31",
+      "name": "Nassim Mansouri",
+      "email": "nassim.mansouri@family.horizon.edu",
+      "phone": "+213 666 85 67",
+      "childKeys": [
+        "s-HOR35"
+      ]
+    },
+    {
+      "key": "p-HOR32",
+      "name": "Amira Mansouri",
+      "email": "amira.mansouri@family.horizon.edu",
+      "phone": "+213 785 18 30",
+      "childKeys": [
+        "s-HOR36"
+      ]
+    },
+    {
+      "key": "p-HOR33",
+      "name": "Ethan Al Mansoori",
+      "email": "ethan.almansoori@family.horizon.edu",
+      "phone": "+213 542 18 12",
+      "childKeys": [
+        "s-HOR37"
+      ]
+    },
+    {
+      "key": "p-HOR34",
+      "name": "Lucas Lounis",
+      "email": "lucas.lounis@family.horizon.edu",
+      "phone": "+213 781 90 63",
+      "childKeys": [
+        "s-HOR38"
+      ]
+    },
+    {
+      "key": "p-HOR35",
+      "name": "Zakaria Lambert",
+      "email": "zakaria.lambert@family.horizon.edu",
+      "phone": "+213 726 61 44",
+      "childKeys": [
+        "s-HOR40"
+      ]
+    },
+    {
+      "key": "p-HOR36",
+      "name": "Adam Lambert",
+      "email": "adam.lambert@family.horizon.edu",
+      "phone": "+213 654 51 25",
+      "childKeys": [
+        "s-HOR41",
+        "s-HOR87"
+      ]
+    },
+    {
+      "key": "p-HOR37",
+      "name": "Khaled Ouali",
+      "email": "khaled.ouali@family.horizon.edu",
+      "phone": "+213 658 76 34",
+      "childKeys": [
+        "s-HOR42"
+      ]
+    },
+    {
+      "key": "p-HOR38",
+      "name": "Maya Berrada",
+      "email": "maya.berrada@family.horizon.edu",
+      "phone": "+213 510 59 23",
+      "childKeys": [
+        "s-HOR43",
+        "s-HOR77"
+      ]
+    },
+    {
+      "key": "p-HOR39",
+      "name": "Selma Tremblay",
+      "email": "selma.tremblay@family.horizon.edu",
+      "phone": "+213 648 54 19",
+      "childKeys": [
+        "s-HOR44",
+        "s-HOR53"
+      ]
+    },
+    {
+      "key": "p-HOR40",
+      "name": "Ilyes Fassi",
+      "email": "ilyes.fassi@family.horizon.edu",
+      "phone": "+213 724 30 12",
+      "childKeys": [
+        "s-HOR45"
+      ]
+    },
+    {
+      "key": "p-HOR41",
+      "name": "Ethan Haddadi",
+      "email": "ethan.haddadi@family.horizon.edu",
+      "phone": "+213 582 91 68",
+      "childKeys": [
+        "s-HOR46"
+      ]
+    },
+    {
+      "key": "p-HOR42",
+      "name": "Hugo Kaci",
+      "email": "hugo.kaci@family.horizon.edu",
+      "phone": "+213 780 15 72",
+      "childKeys": [
+        "s-HOR47",
+        "s-HOR104"
+      ]
+    },
+    {
+      "key": "p-HOR43",
+      "name": "Hana Kaci",
+      "email": "hana.kaci@family.horizon.edu",
+      "phone": "+213 547 36 60",
+      "childKeys": [
+        "s-HOR48"
+      ]
+    },
+    {
+      "key": "p-HOR44",
+      "name": "Kenza Bouzid",
+      "email": "kenza.bouzid@family.horizon.edu",
+      "phone": "+213 739 47 55",
+      "childKeys": [
+        "s-HOR49"
+      ]
+    },
+    {
+      "key": "p-HOR45",
+      "name": "Noah Trabelsi",
+      "email": "noah.trabelsi@family.horizon.edu",
+      "phone": "+213 711 51 27",
+      "childKeys": [
+        "s-HOR50"
+      ]
+    },
+    {
+      "key": "p-HOR46",
+      "name": "Nadia Laurent",
+      "email": "nadia.laurent@family.horizon.edu",
+      "phone": "+213 683 23 72",
+      "childKeys": [
+        "s-HOR51"
+      ]
+    },
+    {
+      "key": "p-HOR47",
+      "name": "Ethan Slimani",
+      "email": "ethan.slimani@family.horizon.edu",
+      "phone": "+213 630 28 43",
+      "childKeys": [
+        "s-HOR52"
+      ]
+    },
+    {
+      "key": "p-HOR48",
+      "name": "Ethan Mansouri",
+      "email": "ethan.mansouri@family.horizon.edu",
+      "phone": "+213 528 69 65",
+      "childKeys": [
+        "s-HOR55",
+        "s-HOR99"
+      ]
+    },
+    {
+      "key": "p-HOR49",
+      "name": "Nassim Ouali",
+      "email": "nassim.ouali@family.horizon.edu",
+      "phone": "+213 590 16 68",
+      "childKeys": [
+        "s-HOR56"
+      ]
+    },
+    {
+      "key": "p-HOR50",
+      "name": "Chloé Al Mansoori",
+      "email": "chloe.almansoori@family.horizon.edu",
+      "phone": "+213 675 36 61",
+      "childKeys": [
+        "s-HOR57"
+      ]
+    },
+    {
+      "key": "p-HOR51",
+      "name": "Jade Berrada",
+      "email": "jade.berrada@family.horizon.edu",
+      "phone": "+213 668 84 18",
+      "childKeys": [
+        "s-HOR58"
+      ]
+    },
+    {
+      "key": "p-HOR52",
+      "name": "Jade Hassan",
+      "email": "jade.hassan@family.horizon.edu",
+      "phone": "+213 669 32 95",
+      "childKeys": [
+        "s-HOR59"
+      ]
+    },
+    {
+      "key": "p-HOR53",
+      "name": "Amine Tremblay",
+      "email": "amine.tremblay@family.horizon.edu",
+      "phone": "+213 754 48 15",
+      "childKeys": [
+        "s-HOR60"
+      ]
+    },
+    {
+      "key": "p-HOR54",
+      "name": "Omar Roy",
+      "email": "omar.roy@family.horizon.edu",
+      "phone": "+213 553 78 87",
+      "childKeys": [
+        "s-HOR61"
+      ]
+    },
+    {
+      "key": "p-HOR55",
+      "name": "Ethan Amrani",
+      "email": "ethan.amrani@family.horizon.edu",
+      "phone": "+213 641 88 33",
+      "childKeys": [
+        "s-HOR62",
+        "s-HOR123",
+        "s-HOR127"
+      ]
+    },
+    {
+      "key": "p-HOR56",
+      "name": "Ethan Hassan",
+      "email": "ethan.hassan@family.horizon.edu",
+      "phone": "+213 548 56 21",
+      "childKeys": [
+        "s-HOR63"
+      ]
+    },
+    {
+      "key": "p-HOR57",
+      "name": "Yanis El Idrissi",
+      "email": "yanis.elidrissi@family.horizon.edu",
+      "phone": "+213 795 92 41",
+      "childKeys": [
+        "s-HOR64"
+      ]
+    },
+    {
+      "key": "p-HOR58",
+      "name": "Youssef Khelifi",
+      "email": "youssef.khelifi@family.horizon.edu",
+      "phone": "+213 790 72 36",
+      "childKeys": [
+        "s-HOR65"
+      ]
+    },
+    {
+      "key": "p-HOR59",
+      "name": "Dounia Al Mansoori",
+      "email": "dounia.almansoori@family.horizon.edu",
+      "phone": "+213 616 99 65",
+      "childKeys": [
+        "s-HOR66",
+        "s-HOR67"
+      ]
+    },
+    {
+      "key": "p-HOR60",
+      "name": "Hamza Toumi",
+      "email": "hamza.toumi@family.horizon.edu",
+      "phone": "+213 562 92 65",
+      "childKeys": [
+        "s-HOR69",
+        "s-HOR84"
+      ]
+    },
+    {
+      "key": "p-HOR61",
+      "name": "Chloé Boudiaf",
+      "email": "chloe.boudiaf@family.horizon.edu",
+      "phone": "+213 711 49 44",
+      "childKeys": [
+        "s-HOR70"
+      ]
+    },
+    {
+      "key": "p-HOR62",
+      "name": "Omar Berrada",
+      "email": "omar.berrada@family.horizon.edu",
+      "phone": "+213 770 29 12",
+      "childKeys": [
+        "s-HOR71"
+      ]
+    },
+    {
+      "key": "p-HOR63",
+      "name": "Maya Toumi",
+      "email": "maya.toumi@family.horizon.edu",
+      "phone": "+213 730 82 69",
+      "childKeys": [
+        "s-HOR72"
+      ]
+    },
+    {
+      "key": "p-HOR64",
+      "name": "Elias Belkacem",
+      "email": "elias.belkacem@family.horizon.edu",
+      "phone": "+213 594 96 75",
+      "childKeys": [
+        "s-HOR73"
+      ]
+    },
+    {
+      "key": "p-HOR65",
+      "name": "Camille Slimani",
+      "email": "camille.slimani@family.horizon.edu",
+      "phone": "+213 767 55 51",
+      "childKeys": [
+        "s-HOR74"
+      ]
+    },
+    {
+      "key": "p-HOR66",
+      "name": "Nassim Toumi",
+      "email": "nassim.toumi@family.horizon.edu",
+      "phone": "+213 564 35 47",
+      "childKeys": [
+        "s-HOR75"
+      ]
+    },
+    {
+      "key": "p-HOR67",
+      "name": "Sami Hassan",
+      "email": "sami.hassan@family.horizon.edu",
+      "phone": "+213 741 68 96",
+      "childKeys": [
+        "s-HOR76"
+      ]
+    },
+    {
+      "key": "p-HOR68",
+      "name": "Léo Lambert",
+      "email": "leo.lambert@family.horizon.edu",
+      "phone": "+213 616 75 34",
+      "childKeys": [
+        "s-HOR78"
+      ]
+    },
+    {
+      "key": "p-HOR69",
+      "name": "Ilyes Lounis",
+      "email": "ilyes.lounis@family.horizon.edu",
+      "phone": "+213 787 21 81",
+      "childKeys": [
+        "s-HOR79"
+      ]
+    },
+    {
+      "key": "p-HOR70",
+      "name": "Rayan Bennani",
+      "email": "rayan.bennani@family.horizon.edu",
+      "phone": "+213 627 63 25",
+      "childKeys": [
+        "s-HOR80"
+      ]
+    },
+    {
+      "key": "p-HOR71",
+      "name": "Walid Nasser",
+      "email": "walid.nasser@family.horizon.edu",
+      "phone": "+213 536 46 92",
+      "childKeys": [
+        "s-HOR81"
+      ]
+    },
+    {
+      "key": "p-HOR72",
+      "name": "Dounia Bouchard",
+      "email": "dounia.bouchard@family.horizon.edu",
+      "phone": "+213 571 32 69",
+      "childKeys": [
+        "s-HOR82"
+      ]
+    },
+    {
+      "key": "p-HOR73",
+      "name": "Selma El Idrissi",
+      "email": "selma.elidrissi@family.horizon.edu",
+      "phone": "+213 532 51 45",
+      "childKeys": [
+        "s-HOR83",
+        "s-HOR122"
+      ]
+    },
+    {
+      "key": "p-HOR74",
+      "name": "Adam Dubois",
+      "email": "adam.dubois@family.horizon.edu",
+      "phone": "+213 697 73 28",
+      "childKeys": [
+        "s-HOR85"
+      ]
+    },
+    {
+      "key": "p-HOR75",
+      "name": "Nadia Toumi",
+      "email": "nadia.toumi@family.horizon.edu",
+      "phone": "+213 720 80 50",
+      "childKeys": [
+        "s-HOR86"
+      ]
+    },
+    {
+      "key": "p-HOR76",
+      "name": "Nadia Moreau",
+      "email": "nadia.moreau@family.horizon.edu",
+      "phone": "+213 585 38 37",
+      "childKeys": [
+        "s-HOR88"
+      ]
+    },
+    {
+      "key": "p-HOR77",
+      "name": "Camille Saidi",
+      "email": "camille.saidi@family.horizon.edu",
+      "phone": "+213 574 24 53",
+      "childKeys": [
+        "s-HOR89"
+      ]
+    },
+    {
+      "key": "p-HOR78",
+      "name": "Amine Lounis",
+      "email": "amine.lounis@family.horizon.edu",
+      "phone": "+213 798 91 84",
+      "childKeys": [
+        "s-HOR90"
+      ]
+    },
+    {
+      "key": "p-HOR79",
+      "name": "Léo El Idrissi",
+      "email": "leo.elidrissi@family.horizon.edu",
+      "phone": "+213 730 77 86",
+      "childKeys": [
+        "s-HOR91",
+        "s-HOR92"
+      ]
+    },
+    {
+      "key": "p-HOR80",
+      "name": "Meriem El Idrissi",
+      "email": "meriem.elidrissi@family.horizon.edu",
+      "phone": "+213 618 38 97",
+      "childKeys": [
+        "s-HOR93"
+      ]
+    },
+    {
+      "key": "p-HOR81",
+      "name": "Rania Trabelsi",
+      "email": "rania.trabelsi@family.horizon.edu",
+      "phone": "+213 776 67 68",
+      "childKeys": [
+        "s-HOR95"
+      ]
+    },
+    {
+      "key": "p-HOR82",
+      "name": "Léa Haddad",
+      "email": "lea.haddad@family.horizon.edu",
+      "phone": "+213 798 29 92",
+      "childKeys": [
+        "s-HOR96"
+      ]
+    },
+    {
+      "key": "p-HOR83",
+      "name": "Kenza Berrada",
+      "email": "kenza.berrada@family.horizon.edu",
+      "phone": "+213 728 95 88",
+      "childKeys": [
+        "s-HOR97"
+      ]
+    },
+    {
+      "key": "p-HOR84",
+      "name": "Yanis Al Mansoori",
+      "email": "yanis.almansoori@family.horizon.edu",
+      "phone": "+213 658 10 32",
+      "childKeys": [
+        "s-HOR98"
+      ]
+    },
+    {
+      "key": "p-HOR85",
+      "name": "Inès Nasser",
+      "email": "ines.nasser@family.horizon.edu",
+      "phone": "+213 655 50 99",
+      "childKeys": [
+        "s-HOR100"
+      ]
+    },
+    {
+      "key": "p-HOR86",
+      "name": "Emma Jebali",
+      "email": "emma.jebali@family.horizon.edu",
+      "phone": "+213 654 53 40",
+      "childKeys": [
+        "s-HOR101"
+      ]
+    },
+    {
+      "key": "p-HOR87",
+      "name": "Meriem El Idrissi",
+      "email": "meriem.elidrissi2@family.horizon.edu",
+      "phone": "+213 560 75 78",
+      "childKeys": [
+        "s-HOR102"
+      ]
+    },
+    {
+      "key": "p-HOR88",
+      "name": "Karim Kaci",
+      "email": "karim.kaci@family.horizon.edu",
+      "phone": "+213 687 43 97",
+      "childKeys": [
+        "s-HOR103"
+      ]
+    },
+    {
+      "key": "p-HOR89",
+      "name": "Salma Khelifi",
+      "email": "salma.khelifi@family.horizon.edu",
+      "phone": "+213 587 15 35",
+      "childKeys": [
+        "s-HOR105"
+      ]
+    },
+    {
+      "key": "p-HOR90",
+      "name": "Nadia Ouali",
+      "email": "nadia.ouali@family.horizon.edu",
+      "phone": "+213 560 14 91",
+      "childKeys": [
+        "s-HOR106"
+      ]
+    },
+    {
+      "key": "p-HOR91",
+      "name": "Lamia Mekki",
+      "email": "lamia.mekki@family.horizon.edu",
+      "phone": "+213 766 47 26",
+      "childKeys": [
+        "s-HOR107"
+      ]
+    },
+    {
+      "key": "p-HOR92",
+      "name": "Zineb Toumi",
+      "email": "zineb.toumi@family.horizon.edu",
+      "phone": "+213 714 46 94",
+      "childKeys": [
+        "s-HOR108"
+      ]
+    },
+    {
+      "key": "p-HOR93",
+      "name": "Yanis Lambert",
+      "email": "yanis.lambert@family.horizon.edu",
+      "phone": "+213 736 81 71",
+      "childKeys": [
+        "s-HOR109",
+        "s-HOR145"
+      ]
+    },
+    {
+      "key": "p-HOR94",
+      "name": "Ayoub Farouk",
+      "email": "ayoub.farouk@family.horizon.edu",
+      "phone": "+213 791 55 89",
+      "childKeys": [
+        "s-HOR110"
+      ]
+    },
+    {
+      "key": "p-HOR95",
+      "name": "Amine Martin",
+      "email": "amine.martin@family.horizon.edu",
+      "phone": "+213 613 32 95",
+      "childKeys": [
+        "s-HOR111"
+      ]
+    },
+    {
+      "key": "p-HOR96",
+      "name": "Amine Al Mansoori",
+      "email": "amine.almansoori@family.horizon.edu",
+      "phone": "+213 761 88 42",
+      "childKeys": [
+        "s-HOR112"
+      ]
+    },
+    {
+      "key": "p-HOR97",
+      "name": "Liam Belkacem",
+      "email": "liam.belkacem@family.horizon.edu",
+      "phone": "+213 694 94 75",
+      "childKeys": [
+        "s-HOR113"
+      ]
+    },
+    {
+      "key": "p-HOR98",
+      "name": "Liam Bouchard",
+      "email": "liam.bouchard@family.horizon.edu",
+      "phone": "+213 579 21 42",
+      "childKeys": [
+        "s-HOR114"
+      ]
+    },
+    {
+      "key": "p-HOR99",
+      "name": "Walid Kaci",
+      "email": "walid.kaci@family.horizon.edu",
+      "phone": "+213 561 84 92",
+      "childKeys": [
+        "s-HOR115"
+      ]
+    },
+    {
+      "key": "p-HOR100",
+      "name": "Lina Zerrouki",
+      "email": "lina.zerrouki@family.horizon.edu",
+      "phone": "+213 717 90 15",
+      "childKeys": [
+        "s-HOR116"
+      ]
+    },
+    {
+      "key": "p-HOR101",
+      "name": "Chloé Belkacem",
+      "email": "chloe.belkacem@family.horizon.edu",
+      "phone": "+213 649 21 85",
+      "childKeys": [
+        "s-HOR117"
+      ]
+    },
+    {
+      "key": "p-HOR102",
+      "name": "Jade Mansouri",
+      "email": "jade.mansouri@family.horizon.edu",
+      "phone": "+213 572 13 58",
+      "childKeys": [
+        "s-HOR118"
+      ]
+    },
+    {
+      "key": "p-HOR103",
+      "name": "Chloé Roy",
+      "email": "chloe.roy@family.horizon.edu",
+      "phone": "+213 560 75 42",
+      "childKeys": [
+        "s-HOR119"
+      ]
+    },
+    {
+      "key": "p-HOR104",
+      "name": "Layla Haddadi",
+      "email": "layla.haddadi@family.horizon.edu",
+      "phone": "+213 755 51 81",
+      "childKeys": [
+        "s-HOR120"
+      ]
+    },
+    {
+      "key": "p-HOR105",
+      "name": "Meriem Cherif",
+      "email": "meriem.cherif@family.horizon.edu",
+      "phone": "+213 535 63 22",
+      "childKeys": [
+        "s-HOR121"
+      ]
+    },
+    {
+      "key": "p-HOR106",
+      "name": "Hamza Laurent",
+      "email": "hamza.laurent@family.horizon.edu",
+      "phone": "+213 727 84 70",
+      "childKeys": [
+        "s-HOR124"
+      ]
+    },
+    {
+      "key": "p-HOR107",
+      "name": "Aya Laurent",
+      "email": "aya.laurent@family.horizon.edu",
+      "phone": "+213 539 24 56",
+      "childKeys": [
+        "s-HOR125"
+      ]
+    },
+    {
+      "key": "p-HOR108",
+      "name": "Jade Martin",
+      "email": "jade.martin@family.horizon.edu",
+      "phone": "+213 582 84 19",
+      "childKeys": [
+        "s-HOR126"
+      ]
+    },
+    {
+      "key": "p-HOR109",
+      "name": "Ismail El Idrissi",
+      "email": "ismail.elidrissi@family.horizon.edu",
+      "phone": "+213 678 64 92",
+      "childKeys": [
+        "s-HOR128"
+      ]
+    },
+    {
+      "key": "p-HOR110",
+      "name": "Sofia Hassan",
+      "email": "sofia.hassan@family.horizon.edu",
+      "phone": "+213 524 72 87",
+      "childKeys": [
+        "s-HOR129"
+      ]
+    },
+    {
+      "key": "p-HOR111",
+      "name": "Hamza Berrada",
+      "email": "hamza.berrada@family.horizon.edu",
+      "phone": "+213 767 72 99",
+      "childKeys": [
+        "s-HOR130"
+      ]
+    },
+    {
+      "key": "p-HOR112",
+      "name": "Lucas Gagnon",
+      "email": "lucas.gagnon@family.horizon.edu",
+      "phone": "+213 526 11 19",
+      "childKeys": [
+        "s-HOR131"
+      ]
+    },
+    {
+      "key": "p-HOR113",
+      "name": "Sara Laurent",
+      "email": "sara.laurent@family.horizon.edu",
+      "phone": "+213 682 12 43",
+      "childKeys": [
+        "s-HOR132"
+      ]
+    },
+    {
+      "key": "p-HOR114",
+      "name": "Noah Martin",
+      "email": "noah.martin@family.horizon.edu",
+      "phone": "+213 677 85 97",
+      "childKeys": [
+        "s-HOR133"
+      ]
+    },
+    {
+      "key": "p-HOR115",
+      "name": "Jade Haddad",
+      "email": "jade.haddad@family.horizon.edu",
+      "phone": "+213 797 32 30",
+      "childKeys": [
+        "s-HOR134"
+      ]
+    },
+    {
+      "key": "p-HOR116",
+      "name": "Sami Belkacem",
+      "email": "sami.belkacem@family.horizon.edu",
+      "phone": "+213 613 72 82",
+      "childKeys": [
+        "s-HOR135"
+      ]
+    },
+    {
+      "key": "p-HOR117",
+      "name": "Malik Khelifi",
+      "email": "malik.khelifi@family.horizon.edu",
+      "phone": "+213 762 42 17",
+      "childKeys": [
+        "s-HOR136"
+      ]
+    },
+    {
+      "key": "p-HOR118",
+      "name": "Adam Benali",
+      "email": "adam.benali@family.horizon.edu",
+      "phone": "+213 543 11 31",
+      "childKeys": [
+        "s-HOR137"
+      ]
+    },
+    {
+      "key": "p-HOR119",
+      "name": "Yanis Bouchard",
+      "email": "yanis.bouchard@family.horizon.edu",
+      "phone": "+213 711 15 60",
+      "childKeys": [
+        "s-HOR138"
+      ]
+    },
+    {
+      "key": "p-HOR120",
+      "name": "Amira Hassan",
+      "email": "amira.hassan@family.horizon.edu",
+      "phone": "+213 643 75 58",
+      "childKeys": [
+        "s-HOR139"
+      ]
+    },
+    {
+      "key": "p-HOR121",
+      "name": "Ethan Kaci",
+      "email": "ethan.kaci@family.horizon.edu",
+      "phone": "+213 761 57 28",
+      "childKeys": [
+        "s-HOR140"
+      ]
+    },
+    {
+      "key": "p-HOR122",
+      "name": "Hugo Martin",
+      "email": "hugo.martin@family.horizon.edu",
+      "phone": "+213 694 66 77",
+      "childKeys": [
+        "s-HOR141"
+      ]
+    },
+    {
+      "key": "p-HOR123",
+      "name": "Yanis Tremblay",
+      "email": "yanis.tremblay@family.horizon.edu",
+      "phone": "+213 697 83 43",
+      "childKeys": [
+        "s-HOR142"
+      ]
+    },
+    {
+      "key": "p-HOR124",
+      "name": "Ziad Saidi",
+      "email": "ziad.saidi@family.horizon.edu",
+      "phone": "+213 757 28 62",
+      "childKeys": [
+        "s-HOR143"
+      ]
+    },
+    {
+      "key": "p-HOR125",
+      "name": "Kenza Benali",
+      "email": "kenza.benali@family.horizon.edu",
+      "phone": "+213 671 63 59",
+      "childKeys": [
+        "s-HOR144"
+      ]
+    },
+    {
+      "key": "p-HOR126",
+      "name": "Ismail Mekki",
+      "email": "ismail.mekki@family.horizon.edu",
+      "phone": "+213 581 50 57",
+      "childKeys": [
+        "s-HOR147"
+      ]
+    },
+    {
+      "key": "p-HOR127",
+      "name": "Rania Trabelsi",
+      "email": "rania.trabelsi2@family.horizon.edu",
+      "phone": "+213 668 38 67",
+      "childKeys": [
+        "s-HOR148"
+      ]
+    },
+    {
+      "key": "p-HOR128",
+      "name": "Nour Rahmani",
+      "email": "nour.rahmani@family.horizon.edu",
+      "phone": "+213 731 16 64",
+      "childKeys": [
+        "s-HOR149"
+      ]
+    },
+    {
+      "key": "p-HOR129",
+      "name": "Nadia Dubois",
+      "email": "nadia.dubois@family.horizon.edu",
+      "phone": "+213 766 54 20",
+      "childKeys": [
+        "s-HOR150"
+      ]
+    },
+    {
+      "key": "p-HOR130",
+      "name": "Walid Jebali",
+      "email": "walid.jebali@family.horizon.edu",
+      "phone": "+213 714 16 32",
+      "childKeys": [
+        "s-HOR151"
+      ]
+    },
+    {
+      "key": "p-HOR131",
+      "name": "Ziad Martin",
+      "email": "ziad.martin@family.horizon.edu",
+      "phone": "+213 576 36 95",
+      "childKeys": [
+        "s-HOR153"
+      ]
+    },
+    {
+      "key": "p-HOR132",
+      "name": "Liam Mansouri",
+      "email": "liam.mansouri@family.horizon.edu",
+      "phone": "+213 689 38 41",
+      "childKeys": [
+        "s-HOR154"
+      ]
+    },
+    {
+      "key": "p-HOR133",
+      "name": "Farah Mansouri",
+      "email": "farah.mansouri@family.horizon.edu",
+      "phone": "+213 678 70 96",
+      "childKeys": [
+        "s-HOR155"
+      ]
+    },
+    {
+      "key": "p-HOR134",
+      "name": "Aya Tremblay",
+      "email": "aya.tremblay@family.horizon.edu",
+      "phone": "+213 796 28 67",
+      "childKeys": [
+        "s-HOR156"
+      ]
+    },
+    {
+      "key": "p-HOR135",
+      "name": "Amira Belkacem",
+      "email": "amira.belkacem@family.horizon.edu",
+      "phone": "+213 531 41 34",
+      "childKeys": [
+        "s-HOR157"
+      ]
+    },
+    {
+      "key": "p-HOR136",
+      "name": "Bilal Jebali",
+      "email": "bilal.jebali@family.horizon.edu",
+      "phone": "+213 642 18 83",
+      "childKeys": [
+        "s-HOR158"
+      ]
+    },
+    {
+      "key": "p-HOR137",
+      "name": "Omar Moreau",
+      "email": "omar.moreau@family.horizon.edu",
+      "phone": "+213 793 44 45",
+      "childKeys": [
+        "s-HOR159"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-HOR1",
+      "name": "Chloé Khelifi",
+      "type": "ADULT",
+      "email": "student@horizon.edu",
+      "dateOfBirth": "2007-08-28",
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR2",
+      "name": "Lucas Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-18",
+      "guardianKeys": [
+        "p-HOR2"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-07-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR3",
+      "name": "Yanis Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-30",
+      "guardianKeys": [
+        "p-HOR3"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-03-01",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR4",
+      "name": "Elias Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-02",
+      "guardianKeys": [
+        "p-HOR2"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-11",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR5",
+      "name": "Elias Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-03",
+      "guardianKeys": [
+        "p-HOR4"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-01-26",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR6",
+      "name": "Chloé Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-19",
+      "guardianKeys": [
+        "p-HOR5"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-23",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR7",
+      "name": "Salma Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-24",
+      "guardianKeys": [
+        "p-HOR6"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-05-15",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR8",
+      "name": "Zakaria Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-20",
+      "guardianKeys": [
+        "p-HOR3"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-14",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR9",
+      "name": "Mehdi Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-20",
+      "guardianKeys": [
+        "p-HOR7"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-08-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR10",
+      "name": "Kenza Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-17",
+      "guardianKeys": [
+        "p-HOR8"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-09-21",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR11",
+      "name": "Lamia Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-02",
+      "guardianKeys": [
+        "p-HOR9"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-12-28",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR12",
+      "name": "Malik Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-14",
+      "guardianKeys": [
+        "p-HOR10"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-01-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR13",
+      "name": "Chloé Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-25",
+      "guardianKeys": [
+        "p-HOR11"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR14",
+      "name": "Sara Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-26",
+      "guardianKeys": [
+        "p-HOR8"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-03-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR15",
+      "name": "Hana Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-04",
+      "guardianKeys": [
+        "p-HOR12"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-06-25",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR16",
+      "name": "Kenza Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-01",
+      "guardianKeys": [
+        "p-HOR13"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-05-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR17",
+      "name": "Dounia Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-20",
+      "guardianKeys": [
+        "p-HOR14"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-02-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR18",
+      "name": "Nadia Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-29",
+      "guardianKeys": [
+        "p-HOR15"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-05-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR19",
+      "name": "Sofia Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-25",
+      "guardianKeys": [
+        "p-HOR16"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-01-19",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR20",
+      "name": "Zineb Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-21",
+      "guardianKeys": [
+        "p-HOR14"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-10-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR21",
+      "name": "Tarek Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-18",
+      "guardianKeys": [
+        "p-HOR17"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-07-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR22",
+      "name": "Layla Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-11",
+      "guardianKeys": [
+        "p-HOR18"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-11-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR23",
+      "name": "Maya Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-02",
+      "guardianKeys": [
+        "p-HOR19"
+      ],
+      "classKey": "sch-horizon-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-07-01",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR24",
+      "name": "Lucas Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-04",
+      "guardianKeys": [
+        "p-HOR1"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR25",
+      "name": "Ziad Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-17",
+      "guardianKeys": [
+        "p-HOR21"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-09-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR26",
+      "name": "Salma Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-21",
+      "guardianKeys": [
+        "p-HOR22"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-12-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR27",
+      "name": "Nadia Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-13",
+      "guardianKeys": [
+        "p-HOR23"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR28",
+      "name": "Rym Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-25",
+      "guardianKeys": [
+        "p-HOR24"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-06-04",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR29",
+      "name": "Bilal Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-04",
+      "guardianKeys": [
+        "p-HOR25"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-06-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR30",
+      "name": "Khaled Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-06",
+      "guardianKeys": [
+        "p-HOR26"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-10-21",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR31",
+      "name": "Camille Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-10",
+      "guardianKeys": [
+        "p-HOR27"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-05-21",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR32",
+      "name": "Sami Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-03",
+      "guardianKeys": [
+        "p-HOR28"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-08-04",
+      "status": "inactive"
+    },
+    {
+      "key": "s-HOR33",
+      "name": "Hamza Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-11",
+      "guardianKeys": [
+        "p-HOR29"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-09-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR34",
+      "name": "Malik Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-19",
+      "guardianKeys": [
+        "p-HOR30"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-02-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR35",
+      "name": "Malik Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-23",
+      "guardianKeys": [
+        "p-HOR31"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR36",
+      "name": "Malik Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-06",
+      "guardianKeys": [
+        "p-HOR32"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR37",
+      "name": "Dounia Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-17",
+      "guardianKeys": [
+        "p-HOR33"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-28",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR38",
+      "name": "Jade Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-07",
+      "guardianKeys": [
+        "p-HOR34"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-09-17",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR39",
+      "name": "Lina Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-29",
+      "guardianKeys": [
+        "p-HOR22"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-12-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR40",
+      "name": "Yanis Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-08",
+      "guardianKeys": [
+        "p-HOR35"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR41",
+      "name": "Rania Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-20",
+      "guardianKeys": [
+        "p-HOR36"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR42",
+      "name": "Lina Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-12",
+      "guardianKeys": [
+        "p-HOR37"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-02-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR43",
+      "name": "Zineb Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-09",
+      "guardianKeys": [
+        "p-HOR38"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-07-15",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR44",
+      "name": "Mariam Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-07",
+      "guardianKeys": [
+        "p-HOR39"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-08-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR45",
+      "name": "Yasmine Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-24",
+      "guardianKeys": [
+        "p-HOR40"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-09-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR46",
+      "name": "Amine Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-29",
+      "guardianKeys": [
+        "p-HOR41"
+      ],
+      "classKey": "sch-horizon-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-02-03",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR47",
+      "name": "Nassim Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-25",
+      "guardianKeys": [
+        "p-HOR42"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR48",
+      "name": "Zakaria Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-16",
+      "guardianKeys": [
+        "p-HOR43"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR49",
+      "name": "Selma Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-07",
+      "guardianKeys": [
+        "p-HOR44"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-01-25",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR50",
+      "name": "Inès Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-23",
+      "guardianKeys": [
+        "p-HOR45"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-08-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR51",
+      "name": "Camille Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-18",
+      "guardianKeys": [
+        "p-HOR46"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR52",
+      "name": "Ethan Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-26",
+      "guardianKeys": [
+        "p-HOR47"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-01-11",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR53",
+      "name": "Noah Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-22",
+      "guardianKeys": [
+        "p-HOR39"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-10-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR54",
+      "name": "Salma Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-10",
+      "guardianKeys": [
+        "p-HOR7"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-02-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR55",
+      "name": "Bilal Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-19",
+      "guardianKeys": [
+        "p-HOR48"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-08-23",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR56",
+      "name": "Khaled Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-29",
+      "guardianKeys": [
+        "p-HOR49"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-10-24",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR57",
+      "name": "Omar Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-03",
+      "guardianKeys": [
+        "p-HOR50"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-19",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR58",
+      "name": "Khaled Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-11",
+      "guardianKeys": [
+        "p-HOR51"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-11",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR59",
+      "name": "Ilyes Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-07",
+      "guardianKeys": [
+        "p-HOR52"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR60",
+      "name": "Jade Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-24",
+      "guardianKeys": [
+        "p-HOR53"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-04-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR61",
+      "name": "Emma Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-13",
+      "guardianKeys": [
+        "p-HOR54"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-05-22",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR62",
+      "name": "Walid Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-21",
+      "guardianKeys": [
+        "p-HOR55"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-06-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR63",
+      "name": "Zineb Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-12",
+      "guardianKeys": [
+        "p-HOR56"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-06-12",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR64",
+      "name": "Ziad El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-03",
+      "guardianKeys": [
+        "p-HOR57"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-07-24",
+      "status": "inactive"
+    },
+    {
+      "key": "s-HOR65",
+      "name": "Meriem Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-05",
+      "guardianKeys": [
+        "p-HOR58"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-06-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR66",
+      "name": "Nour Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-15",
+      "guardianKeys": [
+        "p-HOR59"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-04-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR67",
+      "name": "Sara Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-27",
+      "guardianKeys": [
+        "p-HOR59"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-11-25",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR68",
+      "name": "Aya Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-05",
+      "guardianKeys": [
+        "p-HOR6"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-10-25",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR69",
+      "name": "Nassim Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-04",
+      "guardianKeys": [
+        "p-HOR60"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-04-01",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR70",
+      "name": "Nassim Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-08",
+      "guardianKeys": [
+        "p-HOR61"
+      ],
+      "classKey": "sch-horizon-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-08-06",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR71",
+      "name": "Walid Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-26",
+      "guardianKeys": [
+        "p-HOR62"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR72",
+      "name": "Ethan Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-25",
+      "guardianKeys": [
+        "p-HOR63"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-04-04",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR73",
+      "name": "Ethan Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-25",
+      "guardianKeys": [
+        "p-HOR64"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR74",
+      "name": "Camille Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-03",
+      "guardianKeys": [
+        "p-HOR65"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR75",
+      "name": "Ilyes Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-28",
+      "guardianKeys": [
+        "p-HOR66"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-07-14",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR76",
+      "name": "Ayoub Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-12",
+      "guardianKeys": [
+        "p-HOR67"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-28",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR77",
+      "name": "Layla Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-16",
+      "guardianKeys": [
+        "p-HOR38"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR78",
+      "name": "Chloé Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-31",
+      "guardianKeys": [
+        "p-HOR68"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR79",
+      "name": "Karim Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-14",
+      "guardianKeys": [
+        "p-HOR69"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-12-17",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR80",
+      "name": "Malik Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-02",
+      "guardianKeys": [
+        "p-HOR70"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-12-23",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR81",
+      "name": "Layla Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-08",
+      "guardianKeys": [
+        "p-HOR71"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-12-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR82",
+      "name": "Ismail Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-22",
+      "guardianKeys": [
+        "p-HOR72"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR83",
+      "name": "Adam El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-06",
+      "guardianKeys": [
+        "p-HOR73"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-09-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR84",
+      "name": "Sara Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-09",
+      "guardianKeys": [
+        "p-HOR60"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-05-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR85",
+      "name": "Adam Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-13",
+      "guardianKeys": [
+        "p-HOR74"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-19",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR86",
+      "name": "Ethan Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-16",
+      "guardianKeys": [
+        "p-HOR75"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR87",
+      "name": "Léo Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-23",
+      "guardianKeys": [
+        "p-HOR36"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-05",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR88",
+      "name": "Amine Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-05",
+      "guardianKeys": [
+        "p-HOR76"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-06-26",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR89",
+      "name": "Emma Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-25",
+      "guardianKeys": [
+        "p-HOR77"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-05-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR90",
+      "name": "Emma Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-23",
+      "guardianKeys": [
+        "p-HOR78"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-12-26",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR91",
+      "name": "Rym El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-24",
+      "guardianKeys": [
+        "p-HOR79"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-22",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR92",
+      "name": "Aya El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-18",
+      "guardianKeys": [
+        "p-HOR79"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR93",
+      "name": "Nassim El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-08",
+      "guardianKeys": [
+        "p-HOR80"
+      ],
+      "classKey": "sch-horizon-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-05-04",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR94",
+      "name": "Selma Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-03",
+      "guardianKeys": [
+        "p-HOR14"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR95",
+      "name": "Bilal Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-15",
+      "guardianKeys": [
+        "p-HOR81"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-11-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR96",
+      "name": "Hamza Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-14",
+      "guardianKeys": [
+        "p-HOR82"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR97",
+      "name": "Mehdi Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-01",
+      "guardianKeys": [
+        "p-HOR83"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-05-26",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR98",
+      "name": "Yanis Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-10",
+      "guardianKeys": [
+        "p-HOR84"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-01-30",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR99",
+      "name": "Elias Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2011-02-22",
+      "guardianKeys": [
+        "p-HOR48"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-02-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR100",
+      "name": "Idris Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-05",
+      "guardianKeys": [
+        "p-HOR85"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR101",
+      "name": "Camille Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-30",
+      "guardianKeys": [
+        "p-HOR86"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-29",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR102",
+      "name": "Liam El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-08",
+      "guardianKeys": [
+        "p-HOR87"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR103",
+      "name": "Ayoub Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-06",
+      "guardianKeys": [
+        "p-HOR88"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-08-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR104",
+      "name": "Walid Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-03",
+      "guardianKeys": [
+        "p-HOR42"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-05-19",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR105",
+      "name": "Nour Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-17",
+      "guardianKeys": [
+        "p-HOR89"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-06",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR106",
+      "name": "Tarek Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-07",
+      "guardianKeys": [
+        "p-HOR90"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR107",
+      "name": "Hamza Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-17",
+      "guardianKeys": [
+        "p-HOR91"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-07-26",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR108",
+      "name": "Sara Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-02",
+      "guardianKeys": [
+        "p-HOR92"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-04",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR109",
+      "name": "Mariam Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-21",
+      "guardianKeys": [
+        "p-HOR93"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR110",
+      "name": "Rania Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-17",
+      "guardianKeys": [
+        "p-HOR94"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-12-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR111",
+      "name": "Elias Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-19",
+      "guardianKeys": [
+        "p-HOR95"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-03-12",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR112",
+      "name": "Amine Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-30",
+      "guardianKeys": [
+        "p-HOR96"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-07-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR113",
+      "name": "Chloé Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-12",
+      "guardianKeys": [
+        "p-HOR97"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-06-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR114",
+      "name": "Noor Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-13",
+      "guardianKeys": [
+        "p-HOR98"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-05-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR115",
+      "name": "Ilyes Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-22",
+      "guardianKeys": [
+        "p-HOR99"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-04-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR116",
+      "name": "Sara Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-31",
+      "guardianKeys": [
+        "p-HOR100"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-07-06",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR117",
+      "name": "Inès Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-26",
+      "guardianKeys": [
+        "p-HOR101"
+      ],
+      "classKey": "sch-horizon-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-06-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR118",
+      "name": "Anis Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-29",
+      "guardianKeys": [
+        "p-HOR102"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-03-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR119",
+      "name": "Selma Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-21",
+      "guardianKeys": [
+        "p-HOR103"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-02-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR120",
+      "name": "Bilal Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-10",
+      "guardianKeys": [
+        "p-HOR104"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-01-11",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR121",
+      "name": "Ismail Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-10",
+      "guardianKeys": [
+        "p-HOR105"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-04-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR122",
+      "name": "Farah El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-09-26",
+      "guardianKeys": [
+        "p-HOR73"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR123",
+      "name": "Aya Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-14",
+      "guardianKeys": [
+        "p-HOR55"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-10-25",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR124",
+      "name": "Nour Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-17",
+      "guardianKeys": [
+        "p-HOR106"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-08-06",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR125",
+      "name": "Chloé Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-07",
+      "guardianKeys": [
+        "p-HOR107"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-03-03",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR126",
+      "name": "Dounia Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-20",
+      "guardianKeys": [
+        "p-HOR108"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-11-28",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR127",
+      "name": "Hugo Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-15",
+      "guardianKeys": [
+        "p-HOR55"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-10-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR128",
+      "name": "Jade El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-14",
+      "guardianKeys": [
+        "p-HOR109"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-07-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR129",
+      "name": "Aya Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-11",
+      "guardianKeys": [
+        "p-HOR110"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-14",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR130",
+      "name": "Amira Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-03",
+      "guardianKeys": [
+        "p-HOR111"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR131",
+      "name": "Mariam Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2009-06-22",
+      "guardianKeys": [
+        "p-HOR112"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-01-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR132",
+      "name": "Karim Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-31",
+      "guardianKeys": [
+        "p-HOR113"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-12-17",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR133",
+      "name": "Mehdi Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-03",
+      "guardianKeys": [
+        "p-HOR114"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-07-01",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR134",
+      "name": "Imane Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-24",
+      "guardianKeys": [
+        "p-HOR115"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-10-22",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR135",
+      "name": "Bilal Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-08",
+      "guardianKeys": [
+        "p-HOR116"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-10-24",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR136",
+      "name": "Bilal Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-02",
+      "guardianKeys": [
+        "p-HOR117"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-02-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR137",
+      "name": "Zineb Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-04",
+      "guardianKeys": [
+        "p-HOR118"
+      ],
+      "classKey": "sch-horizon-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-10-05",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR138",
+      "name": "Nassim Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-22",
+      "guardianKeys": [
+        "p-HOR119"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-12-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR139",
+      "name": "Yasmine Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-08",
+      "guardianKeys": [
+        "p-HOR120"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR140",
+      "name": "Walid Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-30",
+      "guardianKeys": [
+        "p-HOR121"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR141",
+      "name": "Walid Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-12",
+      "guardianKeys": [
+        "p-HOR122"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR142",
+      "name": "Tarek Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-11",
+      "guardianKeys": [
+        "p-HOR123"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-03-22",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR143",
+      "name": "Chloé Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-15",
+      "guardianKeys": [
+        "p-HOR124"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-02-03",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR144",
+      "name": "Léo Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-06",
+      "guardianKeys": [
+        "p-HOR125"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-10-02",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR145",
+      "name": "Liam Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-04",
+      "guardianKeys": [
+        "p-HOR93"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-09-28",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR146",
+      "name": "Noah Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-05",
+      "guardianKeys": [
+        "p-HOR22"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-11-09",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR147",
+      "name": "Noor Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-24",
+      "guardianKeys": [
+        "p-HOR126"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2024-10-16",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR148",
+      "name": "Ethan Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-22",
+      "guardianKeys": [
+        "p-HOR127"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-12-10",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR149",
+      "name": "Anis Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-28",
+      "guardianKeys": [
+        "p-HOR128"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-10-07",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR150",
+      "name": "Maya Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-10",
+      "guardianKeys": [
+        "p-HOR129"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2026-04-14",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR151",
+      "name": "Léo Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-22",
+      "guardianKeys": [
+        "p-HOR130"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-11-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR152",
+      "name": "Noor Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-07",
+      "guardianKeys": [
+        "p-HOR13"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2026-03-13",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR153",
+      "name": "Dounia Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-11",
+      "guardianKeys": [
+        "p-HOR131"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-02-08",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR154",
+      "name": "Nadia Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-23",
+      "guardianKeys": [
+        "p-HOR132"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR155",
+      "name": "Liam Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-13",
+      "guardianKeys": [
+        "p-HOR133"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-03-23",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR156",
+      "name": "Nadia Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-27",
+      "guardianKeys": [
+        "p-HOR134"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-10-14",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR157",
+      "name": "Jade Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-16",
+      "guardianKeys": [
+        "p-HOR135"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-08-15",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR158",
+      "name": "Ayoub Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-14",
+      "guardianKeys": [
+        "p-HOR136"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-09-18",
+      "status": "active"
+    },
+    {
+      "key": "s-HOR159",
+      "name": "Youssef Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-23",
+      "guardianKeys": [
+        "p-HOR137"
+      ],
+      "classKey": "sch-horizon-cls7",
+      "gender": "male",
+      "enrolledAt": "2026-06-08",
+      "status": "active"
+    }
+  ]
+}

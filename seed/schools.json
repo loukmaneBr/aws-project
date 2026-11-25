@@ -1,0 +1,499 @@
+[
+  {
+    "slug": "horizon-academy",
+    "name": "Horizon Academy",
+    "city": "Algiers",
+    "country": "Algeria",
+    "domain": "horizon.edu",
+    "phone": "+213 23 45 67 89",
+    "address": "12 Rue Didouche Mourad, Algiers Centre",
+    "website": "www.horizon.edu",
+    "email": "contact@horizon.edu",
+    "theme": null,
+    "status": "active",
+    "founded": 2004,
+    "tagline": "Where curiosity meets ambition.",
+    "description": "Horizon Academy is a bilingual middle and high school in the heart of Algiers, known for its strong science programme, robotics lab and a close-knit community of teachers and families.",
+    "highlights": [
+      "STEM & robotics lab",
+      "Bilingual French–English programme",
+      "University guidance from Year 10"
+    ],
+    "levels": [
+      "Middle",
+      "High"
+    ],
+    "currency": "DZD",
+    "tuition": 42000,
+    "plan": "plan-growth",
+    "timezone": "Africa/Algiers",
+    "createdDaysAgo": 430,
+    "seed": 101,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1562774053-701939374585",
+        "key": "campus"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1503676260728-1c00da094a0b",
+          "key": "alphabet"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1503676382389-4809596d5290",
+          "key": "backpack"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1560785496-3c9d27877182",
+          "key": "homework"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lycee-les-cedres",
+    "name": "Lycée Les Cèdres",
+    "city": "Casablanca",
+    "country": "Morocco",
+    "domain": "cedres.edu",
+    "phone": "+212 522 11 22 33",
+    "address": "48 Boulevard d'Anfa, Casablanca",
+    "website": "www.cedres.edu",
+    "email": "contact@cedres.edu",
+    "theme": "teal",
+    "status": "active",
+    "founded": 1996,
+    "tagline": "Excellence, rigueur et ouverture.",
+    "description": "Lycée Les Cèdres follows the French national curriculum and prepares students for the baccalauréat and leading universities across Europe and North Africa.",
+    "highlights": [
+      "Baccalauréat preparation",
+      "Philosophy & debate club",
+      "Partner universities in France"
+    ],
+    "levels": [
+      "Middle",
+      "High"
+    ],
+    "currency": "MAD",
+    "tuition": 6500,
+    "plan": "plan-enterprise",
+    "timezone": "Africa/Casablanca",
+    "createdDaysAgo": 380,
+    "seed": 202,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1523240795612-9a054b0db644",
+        "key": "studyGroup"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1503676382389-4809596d5290",
+          "key": "backpack"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1560785496-3c9d27877182",
+          "key": "homework"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1516979187457-637abb4f9353",
+          "key": "books"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "al-amal-international",
+    "name": "Al Amal International School",
+    "city": "Dubai",
+    "country": "UAE",
+    "domain": "alamal.edu",
+    "phone": "+971 4 555 0123",
+    "address": "Al Wasl Road, Jumeirah 1, Dubai",
+    "website": "www.alamal.edu",
+    "email": "contact@alamal.edu",
+    "theme": "amber",
+    "status": "active",
+    "founded": 2011,
+    "tagline": "Hope in every classroom.",
+    "description": "Al Amal International School welcomes learners from Primary to High School with an international curriculum, small classes and a strong focus on wellbeing and leadership.",
+    "highlights": [
+      "International curriculum",
+      "Wellbeing & counselling team",
+      "Student leadership council"
+    ],
+    "levels": [
+      "Primary",
+      "Middle",
+      "High"
+    ],
+    "currency": "AED",
+    "tuition": 9500,
+    "plan": "plan-enterprise",
+    "timezone": "Asia/Dubai",
+    "createdDaysAgo": 300,
+    "seed": 303,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1509062522246-3755977927d7",
+        "key": "classroom"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1560785496-3c9d27877182",
+          "key": "homework"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1516979187457-637abb4f9353",
+          "key": "books"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1523240795612-9a054b0db644",
+          "key": "studyGroup"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "green-valley-school",
+    "name": "Green Valley School",
+    "city": "Montreal",
+    "country": "Canada",
+    "domain": "greenvalley.edu",
+    "phone": "+1 514 555 0187",
+    "address": "1420 Rue Sherbrooke Ouest, Montréal, QC",
+    "website": "www.greenvalley.edu",
+    "email": "contact@greenvalley.edu",
+    "theme": "emerald",
+    "status": "active",
+    "founded": 2009,
+    "tagline": "Growing minds, side by side.",
+    "description": "Green Valley School is a friendly bilingual elementary and middle school in Montreal, with outdoor learning, a community garden and a genuine passion for languages.",
+    "highlights": [
+      "French–English immersion",
+      "Outdoor learning & garden",
+      "After-school clubs"
+    ],
+    "levels": [
+      "Primary",
+      "Middle"
+    ],
+    "currency": "CAD",
+    "tuition": 2800,
+    "plan": "plan-growth",
+    "timezone": "America/Toronto",
+    "createdDaysAgo": 250,
+    "seed": 404,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1588072432836-e10032774350",
+        "key": "worksheets"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1516979187457-637abb4f9353",
+          "key": "books"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1523240795612-9a054b0db644",
+          "key": "studyGroup"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1511629091441-ee46146481b6",
+          "key": "chalkboard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "etoile-du-savoir",
+    "name": "Étoile du Savoir",
+    "city": "Paris",
+    "country": "France",
+    "domain": "etoile.edu",
+    "phone": "+33 1 45 67 89 10",
+    "address": "27 Rue de la Convention, 75015 Paris",
+    "website": "www.etoile.edu",
+    "email": "contact@etoile.edu",
+    "theme": null,
+    "status": "active",
+    "founded": 2015,
+    "tagline": "L'école qui donne envie d'apprendre.",
+    "description": "Étoile du Savoir is a nurturing kindergarten and primary school in Paris where play-based learning builds confidence, creativity and a lasting love of reading.",
+    "highlights": [
+      "Play-based early learning",
+      "Small classes of 20",
+      "Art, music and storytelling"
+    ],
+    "levels": [
+      "Kindergarten",
+      "Primary"
+    ],
+    "currency": "EUR",
+    "tuition": 1800,
+    "plan": "plan-starter",
+    "timezone": "Europe/Paris",
+    "createdDaysAgo": 210,
+    "seed": 505,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1546410531-bb4caa6b424d",
+        "key": "loveToLearn"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1523240795612-9a054b0db644",
+          "key": "studyGroup"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1511629091441-ee46146481b6",
+          "key": "chalkboard"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1529390079861-591de354faf5",
+          "key": "writing"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "nour-al-ilm-school",
+    "name": "Nour Al Ilm School",
+    "city": "Cairo",
+    "country": "Egypt",
+    "domain": "nouralilm.edu",
+    "phone": "+20 2 2555 0142",
+    "address": "15 Road 9, Maadi, Cairo",
+    "website": "www.nouralilm.edu",
+    "email": "contact@nouralilm.edu",
+    "theme": "teal",
+    "status": "active",
+    "founded": 2001,
+    "tagline": "The light of knowledge.",
+    "description": "Nour Al Ilm School offers a complete path from Primary to High School in Cairo, with modern science labs and an active arts and sports programme.",
+    "highlights": [
+      "Modern science laboratories",
+      "Arts, drama & sports teams",
+      "Bilingual Arabic–English teaching"
+    ],
+    "levels": [
+      "Primary",
+      "Middle",
+      "High",
+      "Vocational"
+    ],
+    "currency": "EGP",
+    "tuition": 24000,
+    "plan": "plan-growth",
+    "timezone": "UTC",
+    "createdDaysAgo": 170,
+    "seed": 606,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1509869175650-a1d97972541a",
+        "key": "science"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1511629091441-ee46146481b6",
+          "key": "chalkboard"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1529390079861-591de354faf5",
+          "key": "writing"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1588072432836-e10032774350",
+          "key": "worksheets"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "oasis-language-school",
+    "name": "Oasis Language School",
+    "city": "Tunis",
+    "country": "Tunisia",
+    "domain": "oasis.edu",
+    "phone": "+216 71 234 567",
+    "address": "5 Avenue Habib Bourguiba, Tunis",
+    "website": "www.oasis.edu",
+    "email": "contact@oasis.edu",
+    "theme": "amber",
+    "status": "trial",
+    "founded": 2018,
+    "tagline": "Three languages, one community.",
+    "description": "Oasis Language School specialises in languages: Arabic, French and English are taught side by side to prepare students for international certificates.",
+    "highlights": [
+      "DELF, IELTS & DELE preparation",
+      "Native-speaker teachers",
+      "Cultural exchange programme"
+    ],
+    "levels": [
+      "Middle",
+      "High"
+    ],
+    "currency": "TND",
+    "tuition": 2200,
+    "plan": "plan-starter",
+    "timezone": "UTC",
+    "createdDaysAgo": 90,
+    "seed": 707,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1511629091441-ee46146481b6",
+        "key": "chalkboard"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1529390079861-591de354faf5",
+          "key": "writing"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1588072432836-e10032774350",
+          "key": "worksheets"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1503676260728-1c00da094a0b",
+          "key": "alphabet"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "maplewood-academy",
+    "name": "Maplewood Academy",
+    "city": "Oran",
+    "country": "Algeria",
+    "domain": "maplewood.edu",
+    "phone": "+213 41 33 44 55",
+    "address": "30 Rue Larbi Ben M'hidi, Oran",
+    "website": "www.maplewood.edu",
+    "email": "contact@maplewood.edu",
+    "theme": null,
+    "status": "active",
+    "founded": 2016,
+    "tagline": "Strong foundations for bright futures.",
+    "description": "Maplewood Academy is a growing primary and middle school in Oran, focused on strong foundations in maths, reading and character.",
+    "highlights": [
+      "Reading & maths intervention",
+      "Character education",
+      "Family workshops"
+    ],
+    "levels": [
+      "Primary",
+      "Middle"
+    ],
+    "currency": "DZD",
+    "tuition": 30000,
+    "plan": "plan-starter",
+    "timezone": "Africa/Algiers",
+    "createdDaysAgo": 60,
+    "seed": 808,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1529390079861-591de354faf5",
+        "key": "writing"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1588072432836-e10032774350",
+          "key": "worksheets"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1503676260728-1c00da094a0b",
+          "key": "alphabet"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1503676382389-4809596d5290",
+          "key": "backpack"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahara-tech-school",
+    "name": "Sahara Tech School",
+    "city": "Constantine",
+    "country": "Algeria",
+    "domain": "saharatech.edu",
+    "phone": "+213 31 90 12 34",
+    "address": "Cité Ziadia, Constantine",
+    "website": "www.saharatech.edu",
+    "email": "contact@saharatech.edu",
+    "theme": "emerald",
+    "status": "suspended",
+    "founded": 2012,
+    "tagline": "Engineering the next generation.",
+    "description": "Sahara Tech School is a technology-focused high school in Constantine offering coding, electronics and engineering pathways.",
+    "highlights": [
+      "Coding & electronics",
+      "Engineering pathway",
+      "Industry partnerships"
+    ],
+    "levels": [
+      "High"
+    ],
+    "currency": "DZD",
+    "tuition": 38000,
+    "plan": "plan-starter",
+    "timezone": "Africa/Algiers",
+    "createdDaysAgo": 500,
+    "seed": 909,
+    "photos": {
+      "cover": {
+        "file": "cover.jpg",
+        "unsplashId": "1580582932707-520aed937b7b",
+        "key": "emptyClass"
+      },
+      "gallery": [
+        {
+          "file": "gallery-1.jpg",
+          "unsplashId": "1503676260728-1c00da094a0b",
+          "key": "alphabet"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "unsplashId": "1503676382389-4809596d5290",
+          "key": "backpack"
+        },
+        {
+          "file": "gallery-3.jpg",
+          "unsplashId": "1560785496-3c9d27877182",
+          "key": "homework"
+        }
+      ]
+    }
+  }
+]

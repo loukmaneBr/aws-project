@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & test (JDK 25)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build and run tests
+        run: ./mvnw -B --no-transfer-progress verify
+
+  tenant-isolation-pack:
+    # Quality Gate #1 (BUILD_PLAN_V3 Phase 10): the cross-tenant isolation guarantee, run as its
+    # own required status check so branch protection can block a merge that breaks tenant isolation
+    # independently of the rest of the suite. Every @Tag("tenant-isolation") test across the domain
+    # and platform services asserts a wrong-org actor is met with a 404 (never a 403) — existence is
+    # never revealed across tenants. See docs/TENANCY.md for the contract this job enforces.
+    name: Tenant isolation pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Run the tenant-isolation pack
+        run: ./mvnw -B --no-transfer-progress test -Dgroups=tenant-isolation
+
+  failure-mode-pack:
+    # Quality Gate #2 (BUILD_PLAN_V3 Phase 29): the resilience directive's standing proof, run as its
+    # own required status check so branch protection can block a merge that breaks a resilience
+    # guarantee independently of the rest of the suite. Every @Tag("failure-mode") test — broker-
+    # unreachable retain-and-retry, duplicate-request idempotency, org-service-down fail-fast, and
+    # poison→retry→DLQ — must stay green. See docs/SECURITY.md.
+    name: Failure-mode pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Run the failure-mode pack
+        run: ./mvnw -B --no-transfer-progress test -Dgroups=failure-mode

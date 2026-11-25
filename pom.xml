@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit Spring Boot's dependency & plugin management -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.aulara</groupId>
+    <artifactId>aulara-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>aulara-parent</name>
+    <description>Aulara — Tutoring &amp; Language Center Management Platform (parent / aggregator)</description>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Managed platform versions (verified against Maven Central) -->
+        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <jjwt.version>0.12.6</jjwt.version>
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <springdoc.version>3.0.3</springdoc.version>
+
+        <!-- Security patch overrides of Spring Boot 4.1.0 managed transitives (fixable CRITICAL,
+             flagged by the Trivy gate). Patch-level bumps within the same lines, so ABI-compatible.
+             Remove once the Spring Boot BOM ships these or newer. -->
+        <tomcat.version>11.0.25</tomcat.version>       <!-- CVE-2026-65182 / 65905 / 68525 -->
+        <netty.version>4.2.17.Final</netty.version>    <!-- CVE-2026-75595 -->
+        <freemarker.version>2.3.35</freemarker.version> <!-- CVE-2026-84939 (2.3.34 -> 2.3.35): Apache FreeMarker path traversal -->
+        <spring-framework.version>7.0.9</spring-framework.version> <!-- CVE-2026-47884 (7.0.8 -> 7.0.9): Spring WebMVC XsltView RCE -->
+    </properties>
+
+    <modules>
+        <module>aulara-common</module>
+        <module>config-server</module>
+        <module>discovery-server</module>
+        <module>api-gateway</module>
+        <module>organization-service</module>
+        <module>user-service</module>
+        <module>course-service</module>
+        <module>session-service</module>
+        <module>subscription-service</module>
+        <module>payment-service</module>
+        <module>notification-service</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Cloud BOM (aligned with Spring Boot 4.1) -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Testcontainers BOM (Boot 4.1 defines the version but does not import the BOM) -->
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${testcontainers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Security override of a transitive: the Spring Boot 4.1.0 BOM does not manage BouncyCastle,
+                 so pin bcprov-jdk18on to a patched release. Clears the Trivy fixable-CRITICAL gate
+                 (CVE-2026-8763; 1.81.1 -> 1.85). Remove once a managed version ships >= 1.85. -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>1.85</version>
+            </dependency>
+
+            <!-- Shared internal library, usable by any module without repeating the version -->
+            <dependency>
+                <groupId>com.aulara</groupId>
+                <artifactId>aulara-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- JWT (used from Step 5/6 onward) -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+
+            <!-- OpenAPI / Swagger UI (springdoc 3.x = the Spring Boot 4 line) -->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <!-- MapStruct (Entity <-> DTO, used from Step 6 onward) -->
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>

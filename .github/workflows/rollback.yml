@@ -1,0 +1,47 @@
+name: Rollback
+
+# BUILD_PLAN_V3 Phase 28: rollback = redeploy the previous good tag. Manual (workflow_dispatch) — pick
+# the environment and the last-known-good tag; it pulls that tag's images and brings the stack up, then
+# smoke-tests. Same per-environment secrets/vars as Deploy (GitHub Environments staging / production).
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to roll back'
+        type: choice
+        options: [staging, production]
+        default: staging
+        required: true
+      tag:
+        description: 'Previous good image tag to redeploy (e.g. v1.3.0)'
+        required: true
+
+jobs:
+  rollback:
+    name: Redeploy previous tag
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy compose + scripts to the VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: "docker-compose.yml,docker-compose.deploy.yml,scripts/smoke.sh,scripts/deploy-remote.sh"
+          target: ${{ vars.DEPLOY_DIR }}
+      - name: Redeploy ${{ github.event.inputs.tag }} + smoke
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            cd ${{ vars.DEPLOY_DIR }}
+            IMAGE_TAG="${{ github.event.inputs.tag }}" \
+            ENV_FILE="${{ vars.DEPLOY_ENV_FILE }}" \
+            GATEWAY_PORT="${{ vars.GATEWAY_PORT }}" \
+            GHCR_USER="${{ github.actor }}" \
+            GHCR_TOKEN="${{ secrets.GHCR_PULL_TOKEN }}" \
+            bash scripts/deploy-remote.sh

@@ -1,0 +1,87 @@
+{
+  "__comment": "Aulara overview dashboard (BUILD_PLAN_V3 Phase 27 PR-C). Starting-point golden signals + the money/job board; import into Grafana against the Prometheus-compatible store fed by the OTLP collector. Refined against live data in Phase 28. Metric names are the Prometheus-normalized Micrometer/OTLP meters.",
+  "title": "Aulara — Overview",
+  "uid": "aulara-overview",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "type": "query",
+        "datasource": "Prometheus",
+        "query": "label_values(up, job)",
+        "includeAll": true,
+        "multi": true
+      }
+    ]
+  },
+  "panels": [
+    {
+      "title": "HTTP p95 latency (s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, job) (rate(http_server_requests_seconds_bucket{job=~\"$service\"}[5m])))",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "title": "HTTP 5xx rate",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (job) (rate(http_server_requests_seconds_count{job=~\"$service\",outcome=\"SERVER_ERROR\"}[5m]))",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "title": "Outbox oldest undelivered age (s) — money events stuck?",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "aulara_outbox_oldest_age_seconds", "legendFormat": "{{job}}" }
+      ],
+      "thresholds": { "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 600 } ] }
+    },
+    {
+      "title": "Nightly job — time since last success (s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "time() - aulara_job_last_success_seconds", "legendFormat": "{{job}}" }
+      ]
+    },
+    {
+      "title": "DB connection pool utilization",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "hikaricp_connections_active{job=~\"$service\"} / hikaricp_connections_max{job=~\"$service\"}",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "title": "Duplicate deliveries suppressed (rate) — network flapping?",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": "Prometheus",
+      "targets": [
+        { "expr": "sum by (job) (rate(aulara_events_duplicate_suppressed_total[5m]))", "legendFormat": "{{job}}" }
+      ]
+    }
+  ]
+}

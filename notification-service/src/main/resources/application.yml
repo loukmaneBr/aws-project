@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: notification-service
+  # mongodb / rabbitmq come from config-server (config-repo/notification-service.yml) in real
+  # runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+  data:
+    mongodb:
+      auto-index-creation: true
+  # A handler failure is retried with backoff; exhausting retries rejects the message into the
+  # dead-letter exchange (see EventTopology) instead of looping forever (Step 15).
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 4
+          initial-interval: 2000
+          multiplier: 2.0
+          max-interval: 10000
+
+# Phase 24 — email dispatch. Off by default: the logging stub stays the dev/test channel.
+# In staging/prod, config-server supplies enabled=true, the provider base URL, and the API key
+# (env → secret store at Phase 28). The concrete provider is a config choice — the adapter speaks
+# the common {from,to,subject,html} JSON shape.
+aulara:
+  email:
+    enabled: ${EMAIL_ENABLED:false}
+    provider-base-url: ${EMAIL_PROVIDER_BASE_URL:}
+    send-path: ${EMAIL_SEND_PATH:/emails}
+    api-key: ${EMAIL_API_KEY:}
+    from-address: ${EMAIL_FROM_ADDRESS:no-reply@aulara.app}
+    from-name: ${EMAIL_FROM_NAME:Aulara}
+    # Outbound email language: fr (default) | en | ar — selects the email-templates_<locale>.properties
+    # bundle. Read by EmailTemplateRenderer; FR remains the fallback for any missing key.
+    locale: ${EMAIL_LOCALE:fr}
+
+server:
+  port: 8086
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

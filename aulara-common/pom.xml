@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.aulara</groupId>
+        <artifactId>aulara-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>aulara-common</artifactId>
+    <name>aulara-common</name>
+    <description>Aulara — shared contracts: event records, error envelope, exceptions, security helpers, messaging constants</description>
+
+    <!--
+      Web/servlet/validation deps are 'provided': every consumer (all 9 services are servlet
+      Spring MVC apps, including the webmvc gateway) already supplies them, so common compiles
+      against the API without forcing a stack onto anything or leaking transitive deps.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- For the shared RabbitMQ topology helper; every messaging service supplies spring-amqp. -->
+        <dependency>
+            <groupId>org.springframework.amqp</groupId>
+            <artifactId>spring-amqp</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- RabbitTemplate + listener container factory for correlation propagation; every
+             messaging service supplies spring-rabbit via spring-boot-starter-amqp. -->
+        <dependency>
+            <groupId>org.springframework.amqp</groupId>
+            <artifactId>spring-rabbit</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- MDC-based correlation/log fields; every service supplies slf4j via spring-boot-starter-logging. -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- For the JDBC inbox helper (ProcessedEventStore); relational services supply spring-jdbc via JPA. -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- For the transactional-outbox publisher's event serialization (Phase 12); every service
+             supplies Jackson 3 via Spring Boot's JSON starter. Provided: available to compile against
+             (main and test) without being packaged or leaked transitively. -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Distributed tracing (Phase 27 PR-B): the Boot 4 OpenTelemetry starter — it bundles the OTel
+             SDK, the OTLP exporter, the Micrometer-Tracing→OTel bridge AND the Boot autoconfiguration
+             modules (spring-boot-opentelemetry + spring-boot-micrometer-tracing-opentelemetry) that
+             actually build the Tracer and wire observations to spans. Compile-scope on purpose (unlike
+             the 'provided' stack deps above): tracing is a cross-cutting default we DO want forced onto
+             every service that depends on the kernel, so HTTP + AMQP spans come for free, no per-service
+             wiring. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-opentelemetry</artifactId>
+        </dependency>
+        <!-- Micrometer meters for the kernel metric helpers (job runs, outbox depth, duplicate
+             suppression). Provided: every service already supplies micrometer-core via actuator. -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Shared Resilience4j circuit-breaker defaults (H4): the kernel supplies a Customizer that tunes
+             every service's inter-service breaker (TimeLimiter above the HTTP read-timeout; intentional
+             thresholds). Provided so it is NOT forced onto org-/user-service (which declare no breakers);
+             the autoconfiguration is @ConditionalOnClass, so it activates only where the dep is present. -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Real MDC adapter for correlation tests (slf4j alone would NOP the MDC). -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- In-memory DB for the JDBC inbox-store test (unique-violation semantics). -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>

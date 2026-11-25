@@ -1,0 +1,33 @@
+# Subscription Service — plans, session counting, expiry scheduler (Step 8).
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/subscription_db
+    username: ${POSTGRES_USER:aulara}
+    password: ${POSTGRES_PASSWORD:aulara}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 4
+          initial-interval: 2000
+          multiplier: 2.0
+          max-interval: 10000
+
+# Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,rabbit

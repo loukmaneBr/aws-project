@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: course-service
+  # datasource / jpa / flyway come from config-server (config-repo/course-service.yml) in real
+  # runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

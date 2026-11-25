@@ -1,0 +1,18 @@
+# Normalize line endings across platforms.
+# Text files are stored with LF in the repo; Windows-only scripts keep CRLF.
+* text=auto eol=lf
+
+# Shell scripts and the Maven wrapper MUST be LF (executed on Linux CI).
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Windows batch/cmd files must be CRLF.
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Treat these as binary (never normalize).
+*.jar  binary
+*.zip  binary
+*.png  binary
+*.jpg  binary
+*.ico  binary

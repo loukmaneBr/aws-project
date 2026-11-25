@@ -1,0 +1,2572 @@
+{
+  "slug": "etoile-du-savoir",
+  "teachers": [
+    {
+      "key": "t-ETO1",
+      "name": "Lamia Alaoui",
+      "email": "teacher@etoile.edu",
+      "phone": "+33 6 588 42 57",
+      "subjectArea": "Mathematics",
+      "hireDate": "2022-12-04",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls3",
+        "sch-etoile-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO2",
+      "name": "Rym Belkacem",
+      "email": "rym.belkacem@etoile.edu",
+      "phone": "+33 6 680 95 27",
+      "subjectArea": "Mathematics",
+      "hireDate": "2024-08-29",
+      "classKeys": [
+        "sch-etoile-cls2",
+        "sch-etoile-cls4",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO3",
+      "name": "Youssef Mekki",
+      "email": "youssef.mekki@etoile.edu",
+      "phone": "+33 6 526 77 39",
+      "subjectArea": "Science",
+      "hireDate": "2023-02-01",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls3",
+        "sch-etoile-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO4",
+      "name": "Bilal Toumi",
+      "email": "bilal.toumi@etoile.edu",
+      "phone": "+33 6 658 76 15",
+      "subjectArea": "Science",
+      "hireDate": "2019-12-25",
+      "classKeys": [
+        "sch-etoile-cls2",
+        "sch-etoile-cls4",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO5",
+      "name": "Lamia Lounis",
+      "email": "lamia.lounis@etoile.edu",
+      "phone": "+33 6 561 46 91",
+      "subjectArea": "English",
+      "hireDate": "2025-05-22",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls3",
+        "sch-etoile-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO6",
+      "name": "Lucas Slimani",
+      "email": "lucas.slimani@etoile.edu",
+      "phone": "+33 6 682 42 52",
+      "subjectArea": "English",
+      "hireDate": "2019-12-07",
+      "classKeys": [
+        "sch-etoile-cls2",
+        "sch-etoile-cls4",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO7",
+      "name": "Adam Haddad",
+      "email": "adam.haddad@etoile.edu",
+      "phone": "+33 6 748 97 73",
+      "subjectArea": "French",
+      "hireDate": "2023-06-06",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls3",
+        "sch-etoile-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO8",
+      "name": "Emma Alaoui",
+      "email": "emma.alaoui@etoile.edu",
+      "phone": "+33 6 696 50 42",
+      "subjectArea": "French",
+      "hireDate": "2018-11-15",
+      "classKeys": [
+        "sch-etoile-cls2",
+        "sch-etoile-cls4",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO9",
+      "name": "Rym Bouzid",
+      "email": "rym.bouzid@etoile.edu",
+      "phone": "+33 6 614 67 95",
+      "subjectArea": "Arabic",
+      "hireDate": "2024-06-08",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls2",
+        "sch-etoile-cls3",
+        "sch-etoile-cls4",
+        "sch-etoile-cls5",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO10",
+      "name": "Noor Saidi",
+      "email": "noor.saidi@etoile.edu",
+      "phone": "+33 6 519 91 92",
+      "subjectArea": "History & Geography",
+      "hireDate": "2019-11-14",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls2",
+        "sch-etoile-cls3",
+        "sch-etoile-cls4",
+        "sch-etoile-cls5",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO11",
+      "name": "Mehdi Belkacem",
+      "email": "mehdi.belkacem@etoile.edu",
+      "phone": "+33 6 680 95 57",
+      "subjectArea": "Physical Education",
+      "hireDate": "2018-03-02",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls2",
+        "sch-etoile-cls3",
+        "sch-etoile-cls4",
+        "sch-etoile-cls5",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-ETO12",
+      "name": "Liam Cherif",
+      "email": "liam.cherif@etoile.edu",
+      "phone": "+33 6 572 75 19",
+      "subjectArea": "Computer Science",
+      "hireDate": "2021-03-17",
+      "classKeys": [
+        "sch-etoile-cls1",
+        "sch-etoile-cls2",
+        "sch-etoile-cls3",
+        "sch-etoile-cls4",
+        "sch-etoile-cls5",
+        "sch-etoile-cls6"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-ETO1",
+      "name": "Sami Lounis",
+      "email": "parent@etoile.edu",
+      "phone": "+33 6 731 67 98",
+      "childKeys": [
+        "s-ETO2"
+      ]
+    },
+    {
+      "key": "p-ETO2",
+      "name": "Khaled Dubois",
+      "email": "khaled.dubois@family.etoile.edu",
+      "phone": "+33 6 678 89 95",
+      "childKeys": [
+        "s-ETO3"
+      ]
+    },
+    {
+      "key": "p-ETO3",
+      "name": "Mariam Ouali",
+      "email": "mariam.ouali@family.etoile.edu",
+      "phone": "+33 6 785 78 25",
+      "childKeys": [
+        "s-ETO4"
+      ]
+    },
+    {
+      "key": "p-ETO4",
+      "name": "Noah Khelifi",
+      "email": "noah.khelifi@family.etoile.edu",
+      "phone": "+33 6 732 17 74",
+      "childKeys": [
+        "s-ETO5"
+      ]
+    },
+    {
+      "key": "p-ETO5",
+      "name": "Farah Lambert",
+      "email": "farah.lambert@family.etoile.edu",
+      "phone": "+33 6 517 16 95",
+      "childKeys": [
+        "s-ETO6"
+      ]
+    },
+    {
+      "key": "p-ETO6",
+      "name": "Ismail Cherif",
+      "email": "ismail.cherif@family.etoile.edu",
+      "phone": "+33 6 513 50 66",
+      "childKeys": [
+        "s-ETO7"
+      ]
+    },
+    {
+      "key": "p-ETO7",
+      "name": "Rayan Zerrouki",
+      "email": "rayan.zerrouki@family.etoile.edu",
+      "phone": "+33 6 781 11 82",
+      "childKeys": [
+        "s-ETO8",
+        "s-ETO20"
+      ]
+    },
+    {
+      "key": "p-ETO8",
+      "name": "Tarek Lounis",
+      "email": "tarek.lounis@family.etoile.edu",
+      "phone": "+33 6 616 61 41",
+      "childKeys": [
+        "s-ETO9"
+      ]
+    },
+    {
+      "key": "p-ETO9",
+      "name": "Rayan Alaoui",
+      "email": "rayan.alaoui@family.etoile.edu",
+      "phone": "+33 6 516 71 77",
+      "childKeys": [
+        "s-ETO10"
+      ]
+    },
+    {
+      "key": "p-ETO10",
+      "name": "Hugo Nasser",
+      "email": "hugo.nasser@family.etoile.edu",
+      "phone": "+33 6 622 40 29",
+      "childKeys": [
+        "s-ETO11"
+      ]
+    },
+    {
+      "key": "p-ETO11",
+      "name": "Nour Amrani",
+      "email": "nour.amrani@family.etoile.edu",
+      "phone": "+33 6 532 23 17",
+      "childKeys": [
+        "s-ETO12"
+      ]
+    },
+    {
+      "key": "p-ETO12",
+      "name": "Hana Roy",
+      "email": "hana.roy@family.etoile.edu",
+      "phone": "+33 6 671 79 24",
+      "childKeys": [
+        "s-ETO13"
+      ]
+    },
+    {
+      "key": "p-ETO13",
+      "name": "Aya Mekki",
+      "email": "aya.mekki@family.etoile.edu",
+      "phone": "+33 6 681 22 46",
+      "childKeys": [
+        "s-ETO14"
+      ]
+    },
+    {
+      "key": "p-ETO14",
+      "name": "Lina Saidi",
+      "email": "lina.saidi@family.etoile.edu",
+      "phone": "+33 6 569 71 29",
+      "childKeys": [
+        "s-ETO15"
+      ]
+    },
+    {
+      "key": "p-ETO15",
+      "name": "Amine Ouali",
+      "email": "amine.ouali@family.etoile.edu",
+      "phone": "+33 6 799 13 28",
+      "childKeys": [
+        "s-ETO16"
+      ]
+    },
+    {
+      "key": "p-ETO16",
+      "name": "Rania Kaci",
+      "email": "rania.kaci@family.etoile.edu",
+      "phone": "+33 6 549 93 85",
+      "childKeys": [
+        "s-ETO17",
+        "s-ETO91"
+      ]
+    },
+    {
+      "key": "p-ETO17",
+      "name": "Khaled Toumi",
+      "email": "khaled.toumi@family.etoile.edu",
+      "phone": "+33 6 656 11 49",
+      "childKeys": [
+        "s-ETO18"
+      ]
+    },
+    {
+      "key": "p-ETO18",
+      "name": "Ethan Farouk",
+      "email": "ethan.farouk@family.etoile.edu",
+      "phone": "+33 6 759 80 95",
+      "childKeys": [
+        "s-ETO19"
+      ]
+    },
+    {
+      "key": "p-ETO19",
+      "name": "Adam Slimani",
+      "email": "adam.slimani@family.etoile.edu",
+      "phone": "+33 6 717 88 11",
+      "childKeys": [
+        "s-ETO21"
+      ]
+    },
+    {
+      "key": "p-ETO20",
+      "name": "Salma Alaoui",
+      "email": "salma.alaoui@family.etoile.edu",
+      "phone": "+33 6 691 35 50",
+      "childKeys": [
+        "s-ETO22",
+        "s-ETO76"
+      ]
+    },
+    {
+      "key": "p-ETO21",
+      "name": "Mariam Laurent",
+      "email": "mariam.laurent@family.etoile.edu",
+      "phone": "+33 6 740 53 19",
+      "childKeys": [
+        "s-ETO23"
+      ]
+    },
+    {
+      "key": "p-ETO22",
+      "name": "Sami Haddad",
+      "email": "sami.haddad@family.etoile.edu",
+      "phone": "+33 6 728 13 13",
+      "childKeys": [
+        "s-ETO24"
+      ]
+    },
+    {
+      "key": "p-ETO23",
+      "name": "Ethan Ouali",
+      "email": "ethan.ouali@family.etoile.edu",
+      "phone": "+33 6 699 78 74",
+      "childKeys": [
+        "s-ETO25"
+      ]
+    },
+    {
+      "key": "p-ETO24",
+      "name": "Jade Haddad",
+      "email": "jade.haddad@family.etoile.edu",
+      "phone": "+33 6 670 60 63",
+      "childKeys": [
+        "s-ETO26"
+      ]
+    },
+    {
+      "key": "p-ETO25",
+      "name": "Adam Khelifi",
+      "email": "adam.khelifi@family.etoile.edu",
+      "phone": "+33 6 530 78 74",
+      "childKeys": [
+        "s-ETO27"
+      ]
+    },
+    {
+      "key": "p-ETO26",
+      "name": "Mehdi Toumi",
+      "email": "mehdi.toumi@family.etoile.edu",
+      "phone": "+33 6 563 93 62",
+      "childKeys": [
+        "s-ETO28"
+      ]
+    },
+    {
+      "key": "p-ETO27",
+      "name": "Nassim Haddad",
+      "email": "nassim.haddad@family.etoile.edu",
+      "phone": "+33 6 594 88 75",
+      "childKeys": [
+        "s-ETO29"
+      ]
+    },
+    {
+      "key": "p-ETO28",
+      "name": "Nour Rahmani",
+      "email": "nour.rahmani@family.etoile.edu",
+      "phone": "+33 6 718 90 22",
+      "childKeys": [
+        "s-ETO30"
+      ]
+    },
+    {
+      "key": "p-ETO29",
+      "name": "Léa Amrani",
+      "email": "lea.amrani@family.etoile.edu",
+      "phone": "+33 6 770 32 63",
+      "childKeys": [
+        "s-ETO31"
+      ]
+    },
+    {
+      "key": "p-ETO30",
+      "name": "Inès Kaci",
+      "email": "ines.kaci@family.etoile.edu",
+      "phone": "+33 6 543 73 66",
+      "childKeys": [
+        "s-ETO32"
+      ]
+    },
+    {
+      "key": "p-ETO31",
+      "name": "Léo Ben Salah",
+      "email": "leo.bensalah@family.etoile.edu",
+      "phone": "+33 6 663 29 30",
+      "childKeys": [
+        "s-ETO33"
+      ]
+    },
+    {
+      "key": "p-ETO32",
+      "name": "Youssef Mansouri",
+      "email": "youssef.mansouri@family.etoile.edu",
+      "phone": "+33 6 546 81 61",
+      "childKeys": [
+        "s-ETO34"
+      ]
+    },
+    {
+      "key": "p-ETO33",
+      "name": "Dounia Khelifi",
+      "email": "dounia.khelifi@family.etoile.edu",
+      "phone": "+33 6 726 31 38",
+      "childKeys": [
+        "s-ETO35"
+      ]
+    },
+    {
+      "key": "p-ETO34",
+      "name": "Aya Gagnon",
+      "email": "aya.gagnon@family.etoile.edu",
+      "phone": "+33 6 667 84 50",
+      "childKeys": [
+        "s-ETO36"
+      ]
+    },
+    {
+      "key": "p-ETO35",
+      "name": "Malik Saidi",
+      "email": "malik.saidi@family.etoile.edu",
+      "phone": "+33 6 532 71 81",
+      "childKeys": [
+        "s-ETO37"
+      ]
+    },
+    {
+      "key": "p-ETO36",
+      "name": "Liam Boudiaf",
+      "email": "liam.boudiaf@family.etoile.edu",
+      "phone": "+33 6 730 60 73",
+      "childKeys": [
+        "s-ETO38",
+        "s-ETO44"
+      ]
+    },
+    {
+      "key": "p-ETO37",
+      "name": "Meriem Cherif",
+      "email": "meriem.cherif@family.etoile.edu",
+      "phone": "+33 6 562 94 26",
+      "childKeys": [
+        "s-ETO39"
+      ]
+    },
+    {
+      "key": "p-ETO38",
+      "name": "Inès Moreau",
+      "email": "ines.moreau@family.etoile.edu",
+      "phone": "+33 6 636 74 80",
+      "childKeys": [
+        "s-ETO40"
+      ]
+    },
+    {
+      "key": "p-ETO39",
+      "name": "Idris Farouk",
+      "email": "idris.farouk@family.etoile.edu",
+      "phone": "+33 6 626 69 82",
+      "childKeys": [
+        "s-ETO41",
+        "s-ETO79"
+      ]
+    },
+    {
+      "key": "p-ETO40",
+      "name": "Selma Ben Salah",
+      "email": "selma.bensalah@family.etoile.edu",
+      "phone": "+33 6 623 51 49",
+      "childKeys": [
+        "s-ETO42"
+      ]
+    },
+    {
+      "key": "p-ETO41",
+      "name": "Nadia Boudiaf",
+      "email": "nadia.boudiaf@family.etoile.edu",
+      "phone": "+33 6 668 96 84",
+      "childKeys": [
+        "s-ETO43"
+      ]
+    },
+    {
+      "key": "p-ETO42",
+      "name": "Zineb Cherif",
+      "email": "zineb.cherif@family.etoile.edu",
+      "phone": "+33 6 572 37 14",
+      "childKeys": [
+        "s-ETO45"
+      ]
+    },
+    {
+      "key": "p-ETO43",
+      "name": "Léa Toumi",
+      "email": "lea.toumi@family.etoile.edu",
+      "phone": "+33 6 550 49 19",
+      "childKeys": [
+        "s-ETO46"
+      ]
+    },
+    {
+      "key": "p-ETO44",
+      "name": "Liam Haddad",
+      "email": "liam.haddad@family.etoile.edu",
+      "phone": "+33 6 597 47 70",
+      "childKeys": [
+        "s-ETO47"
+      ]
+    },
+    {
+      "key": "p-ETO45",
+      "name": "Hugo Zerrouki",
+      "email": "hugo.zerrouki@family.etoile.edu",
+      "phone": "+33 6 527 58 96",
+      "childKeys": [
+        "s-ETO48"
+      ]
+    },
+    {
+      "key": "p-ETO46",
+      "name": "Maya Ben Salah",
+      "email": "maya.bensalah@family.etoile.edu",
+      "phone": "+33 6 629 57 43",
+      "childKeys": [
+        "s-ETO49"
+      ]
+    },
+    {
+      "key": "p-ETO47",
+      "name": "Léo Laurent",
+      "email": "leo.laurent@family.etoile.edu",
+      "phone": "+33 6 662 88 35",
+      "childKeys": [
+        "s-ETO50"
+      ]
+    },
+    {
+      "key": "p-ETO48",
+      "name": "Camille Laurent",
+      "email": "camille.laurent@family.etoile.edu",
+      "phone": "+33 6 769 76 63",
+      "childKeys": [
+        "s-ETO51"
+      ]
+    },
+    {
+      "key": "p-ETO49",
+      "name": "Omar Al Mansoori",
+      "email": "omar.almansoori@family.etoile.edu",
+      "phone": "+33 6 766 22 52",
+      "childKeys": [
+        "s-ETO52"
+      ]
+    },
+    {
+      "key": "p-ETO50",
+      "name": "Imane Slimani",
+      "email": "imane.slimani@family.etoile.edu",
+      "phone": "+33 6 522 25 43",
+      "childKeys": [
+        "s-ETO53"
+      ]
+    },
+    {
+      "key": "p-ETO51",
+      "name": "Amira Berrada",
+      "email": "amira.berrada@family.etoile.edu",
+      "phone": "+33 6 745 26 17",
+      "childKeys": [
+        "s-ETO54"
+      ]
+    },
+    {
+      "key": "p-ETO52",
+      "name": "Ziad Lounis",
+      "email": "ziad.lounis@family.etoile.edu",
+      "phone": "+33 6 570 88 71",
+      "childKeys": [
+        "s-ETO55"
+      ]
+    },
+    {
+      "key": "p-ETO53",
+      "name": "Maya Moreau",
+      "email": "maya.moreau@family.etoile.edu",
+      "phone": "+33 6 755 56 69",
+      "childKeys": [
+        "s-ETO56"
+      ]
+    },
+    {
+      "key": "p-ETO54",
+      "name": "Nour Martin",
+      "email": "nour.martin@family.etoile.edu",
+      "phone": "+33 6 671 83 79",
+      "childKeys": [
+        "s-ETO57"
+      ]
+    },
+    {
+      "key": "p-ETO55",
+      "name": "Layla Amrani",
+      "email": "layla.amrani@family.etoile.edu",
+      "phone": "+33 6 619 81 24",
+      "childKeys": [
+        "s-ETO58"
+      ]
+    },
+    {
+      "key": "p-ETO56",
+      "name": "Maya Haddad",
+      "email": "maya.haddad@family.etoile.edu",
+      "phone": "+33 6 640 79 25",
+      "childKeys": [
+        "s-ETO59"
+      ]
+    },
+    {
+      "key": "p-ETO57",
+      "name": "Walid Bouzid",
+      "email": "walid.bouzid@family.etoile.edu",
+      "phone": "+33 6 794 84 65",
+      "childKeys": [
+        "s-ETO60"
+      ]
+    },
+    {
+      "key": "p-ETO58",
+      "name": "Emma Bouchard",
+      "email": "emma.bouchard@family.etoile.edu",
+      "phone": "+33 6 755 38 91",
+      "childKeys": [
+        "s-ETO61"
+      ]
+    },
+    {
+      "key": "p-ETO59",
+      "name": "Rayan Bouzid",
+      "email": "rayan.bouzid@family.etoile.edu",
+      "phone": "+33 6 679 30 93",
+      "childKeys": [
+        "s-ETO62"
+      ]
+    },
+    {
+      "key": "p-ETO60",
+      "name": "Liam Trabelsi",
+      "email": "liam.trabelsi@family.etoile.edu",
+      "phone": "+33 6 564 11 22",
+      "childKeys": [
+        "s-ETO63"
+      ]
+    },
+    {
+      "key": "p-ETO61",
+      "name": "Rania Rahmani",
+      "email": "rania.rahmani@family.etoile.edu",
+      "phone": "+33 6 575 47 12",
+      "childKeys": [
+        "s-ETO64"
+      ]
+    },
+    {
+      "key": "p-ETO62",
+      "name": "Layla Laurent",
+      "email": "layla.laurent@family.etoile.edu",
+      "phone": "+33 6 717 86 59",
+      "childKeys": [
+        "s-ETO65"
+      ]
+    },
+    {
+      "key": "p-ETO63",
+      "name": "Nassim Dubois",
+      "email": "nassim.dubois@family.etoile.edu",
+      "phone": "+33 6 712 88 42",
+      "childKeys": [
+        "s-ETO66"
+      ]
+    },
+    {
+      "key": "p-ETO64",
+      "name": "Mehdi Jebali",
+      "email": "mehdi.jebali@family.etoile.edu",
+      "phone": "+33 6 793 65 69",
+      "childKeys": [
+        "s-ETO67"
+      ]
+    },
+    {
+      "key": "p-ETO65",
+      "name": "Zineb Amrani",
+      "email": "zineb.amrani@family.etoile.edu",
+      "phone": "+33 6 744 82 43",
+      "childKeys": [
+        "s-ETO68"
+      ]
+    },
+    {
+      "key": "p-ETO66",
+      "name": "Amine Zerrouki",
+      "email": "amine.zerrouki@family.etoile.edu",
+      "phone": "+33 6 513 38 38",
+      "childKeys": [
+        "s-ETO69"
+      ]
+    },
+    {
+      "key": "p-ETO67",
+      "name": "Sofia Laurent",
+      "email": "sofia.laurent@family.etoile.edu",
+      "phone": "+33 6 584 28 47",
+      "childKeys": [
+        "s-ETO70"
+      ]
+    },
+    {
+      "key": "p-ETO68",
+      "name": "Adam Zerrouki",
+      "email": "adam.zerrouki@family.etoile.edu",
+      "phone": "+33 6 786 63 48",
+      "childKeys": [
+        "s-ETO71"
+      ]
+    },
+    {
+      "key": "p-ETO69",
+      "name": "Lina Bennani",
+      "email": "lina.bennani@family.etoile.edu",
+      "phone": "+33 6 720 13 45",
+      "childKeys": [
+        "s-ETO72"
+      ]
+    },
+    {
+      "key": "p-ETO70",
+      "name": "Chloé Ben Salah",
+      "email": "chloe.bensalah@family.etoile.edu",
+      "phone": "+33 6 583 60 41",
+      "childKeys": [
+        "s-ETO73"
+      ]
+    },
+    {
+      "key": "p-ETO71",
+      "name": "Yanis Ouali",
+      "email": "yanis.ouali@family.etoile.edu",
+      "phone": "+33 6 514 10 56",
+      "childKeys": [
+        "s-ETO74"
+      ]
+    },
+    {
+      "key": "p-ETO72",
+      "name": "Kenza Cherif",
+      "email": "kenza.cherif@family.etoile.edu",
+      "phone": "+33 6 660 68 32",
+      "childKeys": [
+        "s-ETO75"
+      ]
+    },
+    {
+      "key": "p-ETO73",
+      "name": "Noah Benali",
+      "email": "noah.benali@family.etoile.edu",
+      "phone": "+33 6 741 50 56",
+      "childKeys": [
+        "s-ETO77"
+      ]
+    },
+    {
+      "key": "p-ETO74",
+      "name": "Nassim Bennani",
+      "email": "nassim.bennani@family.etoile.edu",
+      "phone": "+33 6 762 83 65",
+      "childKeys": [
+        "s-ETO78"
+      ]
+    },
+    {
+      "key": "p-ETO75",
+      "name": "Maya Berrada",
+      "email": "maya.berrada@family.etoile.edu",
+      "phone": "+33 6 580 31 44",
+      "childKeys": [
+        "s-ETO80"
+      ]
+    },
+    {
+      "key": "p-ETO76",
+      "name": "Khaled Lambert",
+      "email": "khaled.lambert@family.etoile.edu",
+      "phone": "+33 6 685 66 30",
+      "childKeys": [
+        "s-ETO81"
+      ]
+    },
+    {
+      "key": "p-ETO77",
+      "name": "Bilal Rahmani",
+      "email": "bilal.rahmani@family.etoile.edu",
+      "phone": "+33 6 767 70 68",
+      "childKeys": [
+        "s-ETO82"
+      ]
+    },
+    {
+      "key": "p-ETO78",
+      "name": "Yanis Nasser",
+      "email": "yanis.nasser@family.etoile.edu",
+      "phone": "+33 6 552 78 59",
+      "childKeys": [
+        "s-ETO83",
+        "s-ETO109"
+      ]
+    },
+    {
+      "key": "p-ETO79",
+      "name": "Mehdi Fassi",
+      "email": "mehdi.fassi@family.etoile.edu",
+      "phone": "+33 6 660 47 61",
+      "childKeys": [
+        "s-ETO84"
+      ]
+    },
+    {
+      "key": "p-ETO80",
+      "name": "Yasmine Dubois",
+      "email": "yasmine.dubois@family.etoile.edu",
+      "phone": "+33 6 738 11 92",
+      "childKeys": [
+        "s-ETO85"
+      ]
+    },
+    {
+      "key": "p-ETO81",
+      "name": "Mehdi Boudiaf",
+      "email": "mehdi.boudiaf@family.etoile.edu",
+      "phone": "+33 6 634 19 21",
+      "childKeys": [
+        "s-ETO86"
+      ]
+    },
+    {
+      "key": "p-ETO82",
+      "name": "Mariam Hassan",
+      "email": "mariam.hassan@family.etoile.edu",
+      "phone": "+33 6 730 16 42",
+      "childKeys": [
+        "s-ETO87"
+      ]
+    },
+    {
+      "key": "p-ETO83",
+      "name": "Léa Trabelsi",
+      "email": "lea.trabelsi@family.etoile.edu",
+      "phone": "+33 6 630 87 24",
+      "childKeys": [
+        "s-ETO88"
+      ]
+    },
+    {
+      "key": "p-ETO84",
+      "name": "Ismail Toumi",
+      "email": "ismail.toumi@family.etoile.edu",
+      "phone": "+33 6 774 71 60",
+      "childKeys": [
+        "s-ETO89"
+      ]
+    },
+    {
+      "key": "p-ETO85",
+      "name": "Nadia Hassan",
+      "email": "nadia.hassan@family.etoile.edu",
+      "phone": "+33 6 778 28 55",
+      "childKeys": [
+        "s-ETO90"
+      ]
+    },
+    {
+      "key": "p-ETO86",
+      "name": "Sami Kaci",
+      "email": "sami.kaci@family.etoile.edu",
+      "phone": "+33 6 562 48 18",
+      "childKeys": [
+        "s-ETO92"
+      ]
+    },
+    {
+      "key": "p-ETO87",
+      "name": "Khaled Haddad",
+      "email": "khaled.haddad@family.etoile.edu",
+      "phone": "+33 6 768 13 82",
+      "childKeys": [
+        "s-ETO93"
+      ]
+    },
+    {
+      "key": "p-ETO88",
+      "name": "Walid Amrani",
+      "email": "walid.amrani@family.etoile.edu",
+      "phone": "+33 6 678 21 46",
+      "childKeys": [
+        "s-ETO94"
+      ]
+    },
+    {
+      "key": "p-ETO89",
+      "name": "Maya El Idrissi",
+      "email": "maya.elidrissi@family.etoile.edu",
+      "phone": "+33 6 512 61 39",
+      "childKeys": [
+        "s-ETO95"
+      ]
+    },
+    {
+      "key": "p-ETO90",
+      "name": "Ayoub Slimani",
+      "email": "ayoub.slimani@family.etoile.edu",
+      "phone": "+33 6 525 71 93",
+      "childKeys": [
+        "s-ETO96"
+      ]
+    },
+    {
+      "key": "p-ETO91",
+      "name": "Zakaria Laurent",
+      "email": "zakaria.laurent@family.etoile.edu",
+      "phone": "+33 6 750 83 71",
+      "childKeys": [
+        "s-ETO97"
+      ]
+    },
+    {
+      "key": "p-ETO92",
+      "name": "Hugo Kaci",
+      "email": "hugo.kaci@family.etoile.edu",
+      "phone": "+33 6 799 92 45",
+      "childKeys": [
+        "s-ETO98"
+      ]
+    },
+    {
+      "key": "p-ETO93",
+      "name": "Mariam El Idrissi",
+      "email": "mariam.elidrissi@family.etoile.edu",
+      "phone": "+33 6 675 49 29",
+      "childKeys": [
+        "s-ETO99"
+      ]
+    },
+    {
+      "key": "p-ETO94",
+      "name": "Hugo Gagnon",
+      "email": "hugo.gagnon@family.etoile.edu",
+      "phone": "+33 6 617 12 11",
+      "childKeys": [
+        "s-ETO100"
+      ]
+    },
+    {
+      "key": "p-ETO95",
+      "name": "Anis Mansouri",
+      "email": "anis.mansouri@family.etoile.edu",
+      "phone": "+33 6 562 48 41",
+      "childKeys": [
+        "s-ETO101"
+      ]
+    },
+    {
+      "key": "p-ETO96",
+      "name": "Rania Bouchard",
+      "email": "rania.bouchard@family.etoile.edu",
+      "phone": "+33 6 735 33 23",
+      "childKeys": [
+        "s-ETO102"
+      ]
+    },
+    {
+      "key": "p-ETO97",
+      "name": "Karim Lounis",
+      "email": "karim.lounis@family.etoile.edu",
+      "phone": "+33 6 779 60 90",
+      "childKeys": [
+        "s-ETO103"
+      ]
+    },
+    {
+      "key": "p-ETO98",
+      "name": "Noah Saidi",
+      "email": "noah.saidi@family.etoile.edu",
+      "phone": "+33 6 732 47 83",
+      "childKeys": [
+        "s-ETO104"
+      ]
+    },
+    {
+      "key": "p-ETO99",
+      "name": "Layla Khelifi",
+      "email": "layla.khelifi@family.etoile.edu",
+      "phone": "+33 6 525 32 29",
+      "childKeys": [
+        "s-ETO105"
+      ]
+    },
+    {
+      "key": "p-ETO100",
+      "name": "Anis Mekki",
+      "email": "anis.mekki@family.etoile.edu",
+      "phone": "+33 6 743 38 69",
+      "childKeys": [
+        "s-ETO106"
+      ]
+    },
+    {
+      "key": "p-ETO101",
+      "name": "Salma Rahmani",
+      "email": "salma.rahmani@family.etoile.edu",
+      "phone": "+33 6 615 38 49",
+      "childKeys": [
+        "s-ETO107"
+      ]
+    },
+    {
+      "key": "p-ETO102",
+      "name": "Idris Ben Salah",
+      "email": "idris.bensalah@family.etoile.edu",
+      "phone": "+33 6 551 81 11",
+      "childKeys": [
+        "s-ETO108"
+      ]
+    },
+    {
+      "key": "p-ETO103",
+      "name": "Zakaria Dubois",
+      "email": "zakaria.dubois@family.etoile.edu",
+      "phone": "+33 6 675 75 21",
+      "childKeys": [
+        "s-ETO110"
+      ]
+    },
+    {
+      "key": "p-ETO104",
+      "name": "Ismail Bennani",
+      "email": "ismail.bennani@family.etoile.edu",
+      "phone": "+33 6 694 45 98",
+      "childKeys": [
+        "s-ETO111"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-ETO1",
+      "name": "Imane Lounis",
+      "type": "ADULT",
+      "email": "student@etoile.edu",
+      "dateOfBirth": "2007-08-20",
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-05-24",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO2",
+      "name": "Lina Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2022-02-17",
+      "guardianKeys": [
+        "p-ETO1"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-01-24",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO3",
+      "name": "Ayoub Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2021-05-11",
+      "guardianKeys": [
+        "p-ETO2"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO4",
+      "name": "Noor Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2021-07-25",
+      "guardianKeys": [
+        "p-ETO3"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-04-02",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO5",
+      "name": "Rayan Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2021-04-13",
+      "guardianKeys": [
+        "p-ETO4"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-09-02",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO6",
+      "name": "Emma Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2021-01-15",
+      "guardianKeys": [
+        "p-ETO5"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-05-14",
+      "status": "inactive"
+    },
+    {
+      "key": "s-ETO7",
+      "name": "Ethan Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2021-12-19",
+      "guardianKeys": [
+        "p-ETO6"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO8",
+      "name": "Hugo Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2020-12-15",
+      "guardianKeys": [
+        "p-ETO7"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-04-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO9",
+      "name": "Zakaria Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2021-08-02",
+      "guardianKeys": [
+        "p-ETO8"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-02-16",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO10",
+      "name": "Ismail Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2022-01-20",
+      "guardianKeys": [
+        "p-ETO9"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO11",
+      "name": "Lina Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2022-08-14",
+      "guardianKeys": [
+        "p-ETO10"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-03-23",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO12",
+      "name": "Ziad Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2022-05-14",
+      "guardianKeys": [
+        "p-ETO11"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-07-11",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO13",
+      "name": "Léa Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2021-05-22",
+      "guardianKeys": [
+        "p-ETO12"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-03-22",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO14",
+      "name": "Malik Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2021-11-16",
+      "guardianKeys": [
+        "p-ETO13"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-04-17",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO15",
+      "name": "Liam Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2021-04-08",
+      "guardianKeys": [
+        "p-ETO14"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-07-07",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO16",
+      "name": "Emma Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2021-06-27",
+      "guardianKeys": [
+        "p-ETO15"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO17",
+      "name": "Rayan Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2021-05-19",
+      "guardianKeys": [
+        "p-ETO16"
+      ],
+      "classKey": "sch-etoile-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-09-18",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO18",
+      "name": "Nour Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2022-04-30",
+      "guardianKeys": [
+        "p-ETO17"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-03-12",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO19",
+      "name": "Amine Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2020-10-04",
+      "guardianKeys": [
+        "p-ETO18"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-10-20",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO20",
+      "name": "Imane Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2022-01-31",
+      "guardianKeys": [
+        "p-ETO7"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-12",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO21",
+      "name": "Noor Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2021-11-02",
+      "guardianKeys": [
+        "p-ETO19"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-04-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO22",
+      "name": "Omar Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2021-06-27",
+      "guardianKeys": [
+        "p-ETO20"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-05-02",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO23",
+      "name": "Ethan Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2022-06-06",
+      "guardianKeys": [
+        "p-ETO21"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO24",
+      "name": "Omar Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2021-02-09",
+      "guardianKeys": [
+        "p-ETO22"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-11-30",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO25",
+      "name": "Salma Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2021-09-26",
+      "guardianKeys": [
+        "p-ETO23"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-06-06",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO26",
+      "name": "Layla Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2021-10-18",
+      "guardianKeys": [
+        "p-ETO24"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-01-29",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO27",
+      "name": "Tarek Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2021-10-02",
+      "guardianKeys": [
+        "p-ETO25"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO28",
+      "name": "Zakaria Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2021-03-14",
+      "guardianKeys": [
+        "p-ETO26"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-01-17",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO29",
+      "name": "Amine Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2021-03-05",
+      "guardianKeys": [
+        "p-ETO27"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-05-23",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO30",
+      "name": "Noor Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2022-06-08",
+      "guardianKeys": [
+        "p-ETO28"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-02-10",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO31",
+      "name": "Léo Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2021-04-26",
+      "guardianKeys": [
+        "p-ETO29"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO32",
+      "name": "Sofia Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2021-06-13",
+      "guardianKeys": [
+        "p-ETO30"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-05-11",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO33",
+      "name": "Sara Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2021-11-21",
+      "guardianKeys": [
+        "p-ETO31"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-06-27",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO34",
+      "name": "Ziad Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2022-06-15",
+      "guardianKeys": [
+        "p-ETO32"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-12-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO35",
+      "name": "Inès Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2022-02-26",
+      "guardianKeys": [
+        "p-ETO33"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO36",
+      "name": "Noor Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2022-04-12",
+      "guardianKeys": [
+        "p-ETO34"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-05-14",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO37",
+      "name": "Farah Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2022-09-14",
+      "guardianKeys": [
+        "p-ETO35"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO38",
+      "name": "Rania Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2021-09-16",
+      "guardianKeys": [
+        "p-ETO36"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-06-12",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO39",
+      "name": "Hana Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2021-12-24",
+      "guardianKeys": [
+        "p-ETO37"
+      ],
+      "classKey": "sch-etoile-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-02-18",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO40",
+      "name": "Amira Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2017-07-08",
+      "guardianKeys": [
+        "p-ETO38"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-05-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO41",
+      "name": "Khaled Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2017-06-05",
+      "guardianKeys": [
+        "p-ETO39"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-12-29",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO42",
+      "name": "Yanis Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-01",
+      "guardianKeys": [
+        "p-ETO40"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-07-06",
+      "status": "inactive"
+    },
+    {
+      "key": "s-ETO43",
+      "name": "Tarek Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-21",
+      "guardianKeys": [
+        "p-ETO41"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-07-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO44",
+      "name": "Lucas Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-12",
+      "guardianKeys": [
+        "p-ETO36"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-06-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO45",
+      "name": "Nour Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-07",
+      "guardianKeys": [
+        "p-ETO42"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO46",
+      "name": "Amira Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-13",
+      "guardianKeys": [
+        "p-ETO43"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-05-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO47",
+      "name": "Amine Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-08",
+      "guardianKeys": [
+        "p-ETO44"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-02",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO48",
+      "name": "Noah Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-31",
+      "guardianKeys": [
+        "p-ETO45"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-11",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO49",
+      "name": "Léa Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2017-10-15",
+      "guardianKeys": [
+        "p-ETO46"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-07-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO50",
+      "name": "Amira Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-08",
+      "guardianKeys": [
+        "p-ETO47"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-06-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO51",
+      "name": "Anis Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-06",
+      "guardianKeys": [
+        "p-ETO48"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-17",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO52",
+      "name": "Noah Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-14",
+      "guardianKeys": [
+        "p-ETO49"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-07-01",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO53",
+      "name": "Ethan Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-13",
+      "guardianKeys": [
+        "p-ETO50"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-09-27",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO54",
+      "name": "Amine Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-14",
+      "guardianKeys": [
+        "p-ETO51"
+      ],
+      "classKey": "sch-etoile-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-04-18",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO55",
+      "name": "Sara Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-30",
+      "guardianKeys": [
+        "p-ETO52"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-07-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO56",
+      "name": "Ilyes Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2017-09-02",
+      "guardianKeys": [
+        "p-ETO53"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-07-16",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO57",
+      "name": "Rayan Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2017-11-28",
+      "guardianKeys": [
+        "p-ETO54"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-07-28",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO58",
+      "name": "Layla Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-27",
+      "guardianKeys": [
+        "p-ETO55"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO59",
+      "name": "Amira Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-16",
+      "guardianKeys": [
+        "p-ETO56"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-05-13",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO60",
+      "name": "Hana Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-24",
+      "guardianKeys": [
+        "p-ETO57"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-05-04",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO61",
+      "name": "Chloé Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-15",
+      "guardianKeys": [
+        "p-ETO58"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-05-04",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO62",
+      "name": "Dounia Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-16",
+      "guardianKeys": [
+        "p-ETO59"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-11-16",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO63",
+      "name": "Mehdi Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-24",
+      "guardianKeys": [
+        "p-ETO60"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-07-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO64",
+      "name": "Chloé Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-26",
+      "guardianKeys": [
+        "p-ETO61"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-10-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO65",
+      "name": "Mehdi Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-29",
+      "guardianKeys": [
+        "p-ETO62"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-02-07",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO66",
+      "name": "Yanis Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-01",
+      "guardianKeys": [
+        "p-ETO63"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-23",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO67",
+      "name": "Khaled Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-16",
+      "guardianKeys": [
+        "p-ETO64"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO68",
+      "name": "Noah Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-25",
+      "guardianKeys": [
+        "p-ETO65"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-05-03",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO69",
+      "name": "Léa Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-05",
+      "guardianKeys": [
+        "p-ETO66"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-11-13",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO70",
+      "name": "Adam Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-10",
+      "guardianKeys": [
+        "p-ETO67"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-04-28",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO71",
+      "name": "Sara Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-13",
+      "guardianKeys": [
+        "p-ETO68"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-01-17",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO72",
+      "name": "Yasmine Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-29",
+      "guardianKeys": [
+        "p-ETO69"
+      ],
+      "classKey": "sch-etoile-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-03-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO73",
+      "name": "Camille Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-13",
+      "guardianKeys": [
+        "p-ETO70"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-08-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO74",
+      "name": "Adam Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-24",
+      "guardianKeys": [
+        "p-ETO71"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-07-11",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO75",
+      "name": "Sami Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2019-04-09",
+      "guardianKeys": [
+        "p-ETO72"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-12-05",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO76",
+      "name": "Liam Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-21",
+      "guardianKeys": [
+        "p-ETO20"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO77",
+      "name": "Rania Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-08",
+      "guardianKeys": [
+        "p-ETO73"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-24",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO78",
+      "name": "Yanis Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-02",
+      "guardianKeys": [
+        "p-ETO74"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-09-01",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO79",
+      "name": "Ziad Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2017-06-11",
+      "guardianKeys": [
+        "p-ETO39"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-10-13",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO80",
+      "name": "Layla Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2017-09-18",
+      "guardianKeys": [
+        "p-ETO75"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-13",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO81",
+      "name": "Ayoub Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-17",
+      "guardianKeys": [
+        "p-ETO76"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO82",
+      "name": "Camille Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-29",
+      "guardianKeys": [
+        "p-ETO77"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-10",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO83",
+      "name": "Rayan Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-01",
+      "guardianKeys": [
+        "p-ETO78"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-06-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO84",
+      "name": "Ethan Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-01-14",
+      "guardianKeys": [
+        "p-ETO79"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-01-29",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO85",
+      "name": "Lucas Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-25",
+      "guardianKeys": [
+        "p-ETO80"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-05-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO86",
+      "name": "Hamza Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-09-26",
+      "guardianKeys": [
+        "p-ETO81"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-09-23",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO87",
+      "name": "Karim Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-20",
+      "guardianKeys": [
+        "p-ETO82"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-11-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO88",
+      "name": "Rania Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-26",
+      "guardianKeys": [
+        "p-ETO83"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-08-28",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO89",
+      "name": "Hana Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-20",
+      "guardianKeys": [
+        "p-ETO84"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-01",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO90",
+      "name": "Sara Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-05",
+      "guardianKeys": [
+        "p-ETO85"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO91",
+      "name": "Tarek Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2016-10-12",
+      "guardianKeys": [
+        "p-ETO16"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO92",
+      "name": "Amira Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-26",
+      "guardianKeys": [
+        "p-ETO86"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-10-05",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO93",
+      "name": "Salma Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-07",
+      "guardianKeys": [
+        "p-ETO87"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-04-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO94",
+      "name": "Lucas Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-08",
+      "guardianKeys": [
+        "p-ETO88"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-06-19",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO95",
+      "name": "Farah El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-11-21",
+      "guardianKeys": [
+        "p-ETO89"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-01-30",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO96",
+      "name": "Rym Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-30",
+      "guardianKeys": [
+        "p-ETO90"
+      ],
+      "classKey": "sch-etoile-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-01",
+      "status": "inactive"
+    },
+    {
+      "key": "s-ETO97",
+      "name": "Imane Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-17",
+      "guardianKeys": [
+        "p-ETO91"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-09-09",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO98",
+      "name": "Anis Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2017-11-16",
+      "guardianKeys": [
+        "p-ETO92"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO99",
+      "name": "Inès El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-06-22",
+      "guardianKeys": [
+        "p-ETO93"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO100",
+      "name": "Kenza Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-25",
+      "guardianKeys": [
+        "p-ETO94"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-09-21",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO101",
+      "name": "Mehdi Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2016-09-12",
+      "guardianKeys": [
+        "p-ETO95"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-07-25",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO102",
+      "name": "Léo Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-11",
+      "guardianKeys": [
+        "p-ETO96"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-01-21",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO103",
+      "name": "Hugo Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-20",
+      "guardianKeys": [
+        "p-ETO97"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-08-01",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO104",
+      "name": "Adam Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-24",
+      "guardianKeys": [
+        "p-ETO98"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-02-08",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO105",
+      "name": "Ziad Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-01-02",
+      "guardianKeys": [
+        "p-ETO99"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-04-28",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO106",
+      "name": "Imane Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2015-12-27",
+      "guardianKeys": [
+        "p-ETO100"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-07-17",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO107",
+      "name": "Amine Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-09-05",
+      "guardianKeys": [
+        "p-ETO101"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-12-18",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO108",
+      "name": "Ayoub Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-04",
+      "guardianKeys": [
+        "p-ETO102"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-11-26",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO109",
+      "name": "Selma Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2017-04-01",
+      "guardianKeys": [
+        "p-ETO78"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO110",
+      "name": "Karim Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-08",
+      "guardianKeys": [
+        "p-ETO103"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-11-15",
+      "status": "active"
+    },
+    {
+      "key": "s-ETO111",
+      "name": "Elias Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-21",
+      "guardianKeys": [
+        "p-ETO104"
+      ],
+      "classKey": "sch-etoile-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-04-05",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,3260 @@
+{
+  "slug": "al-amal-international",
+  "teachers": [
+    {
+      "key": "t-AL1",
+      "name": "Hamza Zerrouki",
+      "email": "teacher@alamal.edu",
+      "phone": "+971 642 69 38",
+      "subjectArea": "Mathematics",
+      "hireDate": "2023-03-24",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL2",
+      "name": "Léa Trabelsi",
+      "email": "lea.trabelsi@alamal.edu",
+      "phone": "+971 669 54 30",
+      "subjectArea": "Mathematics",
+      "hireDate": "2018-07-03",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL3",
+      "name": "Kenza Trabelsi",
+      "email": "kenza.trabelsi@alamal.edu",
+      "phone": "+971 645 75 49",
+      "subjectArea": "Science",
+      "hireDate": "2018-05-01",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL4",
+      "name": "Salma Haddadi",
+      "email": "salma.haddadi@alamal.edu",
+      "phone": "+971 614 14 57",
+      "subjectArea": "Science",
+      "hireDate": "2020-04-26",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL5",
+      "name": "Ziad Al Mansoori",
+      "email": "ziad.almansoori@alamal.edu",
+      "phone": "+971 631 53 94",
+      "subjectArea": "English",
+      "hireDate": "2018-11-02",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL6",
+      "name": "Lina Saidi",
+      "email": "lina.saidi@alamal.edu",
+      "phone": "+971 784 51 93",
+      "subjectArea": "English",
+      "hireDate": "2019-07-04",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL7",
+      "name": "Karim Alaoui",
+      "email": "karim.alaoui@alamal.edu",
+      "phone": "+971 667 74 63",
+      "subjectArea": "French",
+      "hireDate": "2020-12-09",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL8",
+      "name": "Bilal Ouali",
+      "email": "bilal.ouali@alamal.edu",
+      "phone": "+971 723 67 88",
+      "subjectArea": "French",
+      "hireDate": "2021-08-21",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL9",
+      "name": "Imane Zerrouki",
+      "email": "imane.zerrouki@alamal.edu",
+      "phone": "+971 770 89 15",
+      "subjectArea": "Arabic",
+      "hireDate": "2018-04-11",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL10",
+      "name": "Karim Zerrouki",
+      "email": "karim.zerrouki@alamal.edu",
+      "phone": "+971 563 10 78",
+      "subjectArea": "Arabic",
+      "hireDate": "2018-05-18",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL11",
+      "name": "Emma Haddadi",
+      "email": "emma.haddadi@alamal.edu",
+      "phone": "+971 578 88 97",
+      "subjectArea": "History & Geography",
+      "hireDate": "2022-06-12",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls3",
+        "sch-alamal-cls5",
+        "sch-alamal-cls7"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL12",
+      "name": "Aya Lounis",
+      "email": "aya.lounis@alamal.edu",
+      "phone": "+971 698 55 11",
+      "subjectArea": "History & Geography",
+      "hireDate": "2020-06-27",
+      "classKeys": [
+        "sch-alamal-cls2",
+        "sch-alamal-cls4",
+        "sch-alamal-cls6",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL13",
+      "name": "Yasmine Toumi",
+      "email": "yasmine.toumi@alamal.edu",
+      "phone": "+971 560 77 64",
+      "subjectArea": "Physical Education",
+      "hireDate": "2023-05-05",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls2",
+        "sch-alamal-cls3",
+        "sch-alamal-cls4",
+        "sch-alamal-cls5",
+        "sch-alamal-cls6",
+        "sch-alamal-cls7",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-AL14",
+      "name": "Aya Martin",
+      "email": "aya.martin@alamal.edu",
+      "phone": "+971 632 40 53",
+      "subjectArea": "Computer Science",
+      "hireDate": "2019-12-06",
+      "classKeys": [
+        "sch-alamal-cls1",
+        "sch-alamal-cls2",
+        "sch-alamal-cls3",
+        "sch-alamal-cls4",
+        "sch-alamal-cls5",
+        "sch-alamal-cls6",
+        "sch-alamal-cls7",
+        "sch-alamal-cls8"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-AL1",
+      "name": "Amira Haddadi",
+      "email": "parent@alamal.edu",
+      "phone": "+971 610 72 72",
+      "childKeys": [
+        "s-AL24"
+      ]
+    },
+    {
+      "key": "p-AL2",
+      "name": "Walid El Idrissi",
+      "email": "walid.elidrissi@family.alamal.edu",
+      "phone": "+971 613 91 50",
+      "childKeys": [
+        "s-AL2",
+        "s-AL14"
+      ]
+    },
+    {
+      "key": "p-AL3",
+      "name": "Maya Cherif",
+      "email": "maya.cherif@family.alamal.edu",
+      "phone": "+971 755 63 92",
+      "childKeys": [
+        "s-AL3"
+      ]
+    },
+    {
+      "key": "p-AL4",
+      "name": "Selma Rahmani",
+      "email": "selma.rahmani@family.alamal.edu",
+      "phone": "+971 612 90 33",
+      "childKeys": [
+        "s-AL4",
+        "s-AL5",
+        "s-AL8"
+      ]
+    },
+    {
+      "key": "p-AL5",
+      "name": "Meriem Mansouri",
+      "email": "meriem.mansouri@family.alamal.edu",
+      "phone": "+971 692 84 20",
+      "childKeys": [
+        "s-AL6"
+      ]
+    },
+    {
+      "key": "p-AL6",
+      "name": "Maya Cherif",
+      "email": "maya.cherif2@family.alamal.edu",
+      "phone": "+971 718 63 93",
+      "childKeys": [
+        "s-AL7"
+      ]
+    },
+    {
+      "key": "p-AL7",
+      "name": "Nour Bouchard",
+      "email": "nour.bouchard@family.alamal.edu",
+      "phone": "+971 528 80 98",
+      "childKeys": [
+        "s-AL9"
+      ]
+    },
+    {
+      "key": "p-AL8",
+      "name": "Chloé Boudiaf",
+      "email": "chloe.boudiaf@family.alamal.edu",
+      "phone": "+971 737 36 51",
+      "childKeys": [
+        "s-AL10",
+        "s-AL31"
+      ]
+    },
+    {
+      "key": "p-AL9",
+      "name": "Mehdi El Idrissi",
+      "email": "mehdi.elidrissi@family.alamal.edu",
+      "phone": "+971 780 83 10",
+      "childKeys": [
+        "s-AL11",
+        "s-AL43",
+        "s-AL53"
+      ]
+    },
+    {
+      "key": "p-AL10",
+      "name": "Sami Haddad",
+      "email": "sami.haddad@family.alamal.edu",
+      "phone": "+971 614 75 73",
+      "childKeys": [
+        "s-AL12",
+        "s-AL21"
+      ]
+    },
+    {
+      "key": "p-AL11",
+      "name": "Ismail Laurent",
+      "email": "ismail.laurent@family.alamal.edu",
+      "phone": "+971 732 25 21",
+      "childKeys": [
+        "s-AL13",
+        "s-AL50"
+      ]
+    },
+    {
+      "key": "p-AL12",
+      "name": "Léo Haddad",
+      "email": "leo.haddad@family.alamal.edu",
+      "phone": "+971 769 53 49",
+      "childKeys": [
+        "s-AL15"
+      ]
+    },
+    {
+      "key": "p-AL13",
+      "name": "Mariam Belkacem",
+      "email": "mariam.belkacem@family.alamal.edu",
+      "phone": "+971 736 51 36",
+      "childKeys": [
+        "s-AL16"
+      ]
+    },
+    {
+      "key": "p-AL14",
+      "name": "Ethan Al Mansoori",
+      "email": "ethan.almansoori@family.alamal.edu",
+      "phone": "+971 576 93 65",
+      "childKeys": [
+        "s-AL17",
+        "s-AL141"
+      ]
+    },
+    {
+      "key": "p-AL15",
+      "name": "Imane Benali",
+      "email": "imane.benali@family.alamal.edu",
+      "phone": "+971 785 96 23",
+      "childKeys": [
+        "s-AL18",
+        "s-AL51"
+      ]
+    },
+    {
+      "key": "p-AL16",
+      "name": "Dounia Ben Salah",
+      "email": "dounia.bensalah@family.alamal.edu",
+      "phone": "+971 564 47 46",
+      "childKeys": [
+        "s-AL19"
+      ]
+    },
+    {
+      "key": "p-AL17",
+      "name": "Rania Ouali",
+      "email": "rania.ouali@family.alamal.edu",
+      "phone": "+971 589 73 32",
+      "childKeys": [
+        "s-AL20"
+      ]
+    },
+    {
+      "key": "p-AL18",
+      "name": "Anis Tremblay",
+      "email": "anis.tremblay@family.alamal.edu",
+      "phone": "+971 736 52 69",
+      "childKeys": [
+        "s-AL22"
+      ]
+    },
+    {
+      "key": "p-AL19",
+      "name": "Jade Zerrouki",
+      "email": "jade.zerrouki@family.alamal.edu",
+      "phone": "+971 532 66 32",
+      "childKeys": [
+        "s-AL23"
+      ]
+    },
+    {
+      "key": "p-AL20",
+      "name": "Elias Farouk",
+      "email": "elias.farouk@family.alamal.edu",
+      "phone": "+971 796 53 59",
+      "childKeys": [
+        "s-AL44"
+      ]
+    },
+    {
+      "key": "p-AL21",
+      "name": "Layla Boudiaf",
+      "email": "layla.boudiaf@family.alamal.edu",
+      "phone": "+971 662 68 50",
+      "childKeys": [
+        "s-AL25",
+        "s-AL58",
+        "s-AL98"
+      ]
+    },
+    {
+      "key": "p-AL22",
+      "name": "Maya Laurent",
+      "email": "maya.laurent@family.alamal.edu",
+      "phone": "+971 632 12 14",
+      "childKeys": [
+        "s-AL26"
+      ]
+    },
+    {
+      "key": "p-AL23",
+      "name": "Farah Saidi",
+      "email": "farah.saidi@family.alamal.edu",
+      "phone": "+971 738 48 53",
+      "childKeys": [
+        "s-AL27"
+      ]
+    },
+    {
+      "key": "p-AL24",
+      "name": "Kenza Tremblay",
+      "email": "kenza.tremblay@family.alamal.edu",
+      "phone": "+971 780 26 16",
+      "childKeys": [
+        "s-AL28",
+        "s-AL136"
+      ]
+    },
+    {
+      "key": "p-AL25",
+      "name": "Lamia Haddadi",
+      "email": "lamia.haddadi@family.alamal.edu",
+      "phone": "+971 518 97 80",
+      "childKeys": [
+        "s-AL29"
+      ]
+    },
+    {
+      "key": "p-AL26",
+      "name": "Farah Zerrouki",
+      "email": "farah.zerrouki@family.alamal.edu",
+      "phone": "+971 651 91 64",
+      "childKeys": [
+        "s-AL30",
+        "s-AL139"
+      ]
+    },
+    {
+      "key": "p-AL27",
+      "name": "Imane Haddad",
+      "email": "imane.haddad@family.alamal.edu",
+      "phone": "+971 710 75 62",
+      "childKeys": [
+        "s-AL32",
+        "s-AL69"
+      ]
+    },
+    {
+      "key": "p-AL28",
+      "name": "Yanis Kaci",
+      "email": "yanis.kaci@family.alamal.edu",
+      "phone": "+971 654 49 72",
+      "childKeys": [
+        "s-AL33",
+        "s-AL55",
+        "s-AL103"
+      ]
+    },
+    {
+      "key": "p-AL29",
+      "name": "Lucas Jebali",
+      "email": "lucas.jebali@family.alamal.edu",
+      "phone": "+971 631 78 86",
+      "childKeys": [
+        "s-AL34",
+        "s-AL99"
+      ]
+    },
+    {
+      "key": "p-AL30",
+      "name": "Ayoub Bouchard",
+      "email": "ayoub.bouchard@family.alamal.edu",
+      "phone": "+971 764 52 98",
+      "childKeys": [
+        "s-AL35"
+      ]
+    },
+    {
+      "key": "p-AL31",
+      "name": "Léo Bouzid",
+      "email": "leo.bouzid@family.alamal.edu",
+      "phone": "+971 595 27 48",
+      "childKeys": [
+        "s-AL36",
+        "s-AL41"
+      ]
+    },
+    {
+      "key": "p-AL32",
+      "name": "Elias Farouk",
+      "email": "elias.farouk2@family.alamal.edu",
+      "phone": "+971 567 92 94",
+      "childKeys": [
+        "s-AL37",
+        "s-AL38",
+        "s-AL135"
+      ]
+    },
+    {
+      "key": "p-AL33",
+      "name": "Aya Roy",
+      "email": "aya.roy@family.alamal.edu",
+      "phone": "+971 663 67 70",
+      "childKeys": [
+        "s-AL39",
+        "s-AL107"
+      ]
+    },
+    {
+      "key": "p-AL34",
+      "name": "Nadia Fassi",
+      "email": "nadia.fassi@family.alamal.edu",
+      "phone": "+971 569 29 10",
+      "childKeys": [
+        "s-AL40"
+      ]
+    },
+    {
+      "key": "p-AL35",
+      "name": "Lamia Zerrouki",
+      "email": "lamia.zerrouki@family.alamal.edu",
+      "phone": "+971 653 94 35",
+      "childKeys": [
+        "s-AL42",
+        "s-AL81"
+      ]
+    },
+    {
+      "key": "p-AL36",
+      "name": "Nour Ben Salah",
+      "email": "nour.bensalah@family.alamal.edu",
+      "phone": "+971 616 68 68",
+      "childKeys": [
+        "s-AL45"
+      ]
+    },
+    {
+      "key": "p-AL37",
+      "name": "Kenza Belkacem",
+      "email": "kenza.belkacem@family.alamal.edu",
+      "phone": "+971 692 69 62",
+      "childKeys": [
+        "s-AL46",
+        "s-AL52"
+      ]
+    },
+    {
+      "key": "p-AL38",
+      "name": "Rayan Farouk",
+      "email": "rayan.farouk@family.alamal.edu",
+      "phone": "+971 797 22 20",
+      "childKeys": [
+        "s-AL47"
+      ]
+    },
+    {
+      "key": "p-AL39",
+      "name": "Amine Lounis",
+      "email": "amine.lounis@family.alamal.edu",
+      "phone": "+971 692 10 62",
+      "childKeys": [
+        "s-AL48"
+      ]
+    },
+    {
+      "key": "p-AL40",
+      "name": "Ilyes Nasser",
+      "email": "ilyes.nasser@family.alamal.edu",
+      "phone": "+971 758 46 98",
+      "childKeys": [
+        "s-AL49"
+      ]
+    },
+    {
+      "key": "p-AL41",
+      "name": "Imane Hassan",
+      "email": "imane.hassan@family.alamal.edu",
+      "phone": "+971 535 31 82",
+      "childKeys": [
+        "s-AL54"
+      ]
+    },
+    {
+      "key": "p-AL42",
+      "name": "Rym Jebali",
+      "email": "rym.jebali@family.alamal.edu",
+      "phone": "+971 533 13 10",
+      "childKeys": [
+        "s-AL56"
+      ]
+    },
+    {
+      "key": "p-AL43",
+      "name": "Noah Haddadi",
+      "email": "noah.haddadi@family.alamal.edu",
+      "phone": "+971 536 11 17",
+      "childKeys": [
+        "s-AL57"
+      ]
+    },
+    {
+      "key": "p-AL44",
+      "name": "Jade Saidi",
+      "email": "jade.saidi@family.alamal.edu",
+      "phone": "+971 616 23 26",
+      "childKeys": [
+        "s-AL59"
+      ]
+    },
+    {
+      "key": "p-AL45",
+      "name": "Lina Nasser",
+      "email": "lina.nasser@family.alamal.edu",
+      "phone": "+971 645 63 34",
+      "childKeys": [
+        "s-AL60"
+      ]
+    },
+    {
+      "key": "p-AL46",
+      "name": "Hamza Bouchard",
+      "email": "hamza.bouchard@family.alamal.edu",
+      "phone": "+971 735 88 36",
+      "childKeys": [
+        "s-AL61"
+      ]
+    },
+    {
+      "key": "p-AL47",
+      "name": "Léa Bouzid",
+      "email": "lea.bouzid@family.alamal.edu",
+      "phone": "+971 515 18 97",
+      "childKeys": [
+        "s-AL62"
+      ]
+    },
+    {
+      "key": "p-AL48",
+      "name": "Léo Moreau",
+      "email": "leo.moreau@family.alamal.edu",
+      "phone": "+971 740 26 69",
+      "childKeys": [
+        "s-AL63"
+      ]
+    },
+    {
+      "key": "p-AL49",
+      "name": "Selma Alaoui",
+      "email": "selma.alaoui@family.alamal.edu",
+      "phone": "+971 664 77 11",
+      "childKeys": [
+        "s-AL64"
+      ]
+    },
+    {
+      "key": "p-AL50",
+      "name": "Sami Ouali",
+      "email": "sami.ouali@family.alamal.edu",
+      "phone": "+971 623 85 87",
+      "childKeys": [
+        "s-AL65"
+      ]
+    },
+    {
+      "key": "p-AL51",
+      "name": "Sami Slimani",
+      "email": "sami.slimani@family.alamal.edu",
+      "phone": "+971 771 35 28",
+      "childKeys": [
+        "s-AL66"
+      ]
+    },
+    {
+      "key": "p-AL52",
+      "name": "Lucas Moreau",
+      "email": "lucas.moreau@family.alamal.edu",
+      "phone": "+971 719 99 39",
+      "childKeys": [
+        "s-AL67",
+        "s-AL72"
+      ]
+    },
+    {
+      "key": "p-AL53",
+      "name": "Rania Rahmani",
+      "email": "rania.rahmani@family.alamal.edu",
+      "phone": "+971 768 58 41",
+      "childKeys": [
+        "s-AL68"
+      ]
+    },
+    {
+      "key": "p-AL54",
+      "name": "Lucas Ben Salah",
+      "email": "lucas.bensalah@family.alamal.edu",
+      "phone": "+971 728 45 17",
+      "childKeys": [
+        "s-AL70"
+      ]
+    },
+    {
+      "key": "p-AL55",
+      "name": "Farah Farouk",
+      "email": "farah.farouk@family.alamal.edu",
+      "phone": "+971 782 50 12",
+      "childKeys": [
+        "s-AL71"
+      ]
+    },
+    {
+      "key": "p-AL56",
+      "name": "Imane Bennani",
+      "email": "imane.bennani@family.alamal.edu",
+      "phone": "+971 596 78 79",
+      "childKeys": [
+        "s-AL73",
+        "s-AL77"
+      ]
+    },
+    {
+      "key": "p-AL57",
+      "name": "Ilyes Al Mansoori",
+      "email": "ilyes.almansoori@family.alamal.edu",
+      "phone": "+971 624 84 17",
+      "childKeys": [
+        "s-AL74"
+      ]
+    },
+    {
+      "key": "p-AL58",
+      "name": "Mehdi Haddadi",
+      "email": "mehdi.haddadi@family.alamal.edu",
+      "phone": "+971 678 40 14",
+      "childKeys": [
+        "s-AL75"
+      ]
+    },
+    {
+      "key": "p-AL59",
+      "name": "Yanis Mekki",
+      "email": "yanis.mekki@family.alamal.edu",
+      "phone": "+971 541 51 63",
+      "childKeys": [
+        "s-AL76"
+      ]
+    },
+    {
+      "key": "p-AL60",
+      "name": "Rym Fassi",
+      "email": "rym.fassi@family.alamal.edu",
+      "phone": "+971 521 69 80",
+      "childKeys": [
+        "s-AL78",
+        "s-AL105"
+      ]
+    },
+    {
+      "key": "p-AL61",
+      "name": "Jade Toumi",
+      "email": "jade.toumi@family.alamal.edu",
+      "phone": "+971 715 60 12",
+      "childKeys": [
+        "s-AL79"
+      ]
+    },
+    {
+      "key": "p-AL62",
+      "name": "Anis Jebali",
+      "email": "anis.jebali@family.alamal.edu",
+      "phone": "+971 753 53 20",
+      "childKeys": [
+        "s-AL80"
+      ]
+    },
+    {
+      "key": "p-AL63",
+      "name": "Hamza Ben Salah",
+      "email": "hamza.bensalah@family.alamal.edu",
+      "phone": "+971 749 58 62",
+      "childKeys": [
+        "s-AL82"
+      ]
+    },
+    {
+      "key": "p-AL64",
+      "name": "Maya Zerrouki",
+      "email": "maya.zerrouki@family.alamal.edu",
+      "phone": "+971 749 99 13",
+      "childKeys": [
+        "s-AL83",
+        "s-AL92"
+      ]
+    },
+    {
+      "key": "p-AL65",
+      "name": "Imane Bennani",
+      "email": "imane.bennani2@family.alamal.edu",
+      "phone": "+971 560 46 83",
+      "childKeys": [
+        "s-AL84"
+      ]
+    },
+    {
+      "key": "p-AL66",
+      "name": "Lucas Ouali",
+      "email": "lucas.ouali@family.alamal.edu",
+      "phone": "+971 662 40 81",
+      "childKeys": [
+        "s-AL85",
+        "s-AL88"
+      ]
+    },
+    {
+      "key": "p-AL67",
+      "name": "Nour Nasser",
+      "email": "nour.nasser@family.alamal.edu",
+      "phone": "+971 747 27 21",
+      "childKeys": [
+        "s-AL86",
+        "s-AL104"
+      ]
+    },
+    {
+      "key": "p-AL68",
+      "name": "Liam Lambert",
+      "email": "liam.lambert@family.alamal.edu",
+      "phone": "+971 524 59 48",
+      "childKeys": [
+        "s-AL87"
+      ]
+    },
+    {
+      "key": "p-AL69",
+      "name": "Rania Mansouri",
+      "email": "rania.mansouri@family.alamal.edu",
+      "phone": "+971 671 97 43",
+      "childKeys": [
+        "s-AL89"
+      ]
+    },
+    {
+      "key": "p-AL70",
+      "name": "Chloé Lambert",
+      "email": "chloe.lambert@family.alamal.edu",
+      "phone": "+971 766 99 66",
+      "childKeys": [
+        "s-AL90"
+      ]
+    },
+    {
+      "key": "p-AL71",
+      "name": "Imane Hassan",
+      "email": "imane.hassan2@family.alamal.edu",
+      "phone": "+971 761 88 84",
+      "childKeys": [
+        "s-AL91"
+      ]
+    },
+    {
+      "key": "p-AL72",
+      "name": "Lamia Lounis",
+      "email": "lamia.lounis@family.alamal.edu",
+      "phone": "+971 611 89 76",
+      "childKeys": [
+        "s-AL93"
+      ]
+    },
+    {
+      "key": "p-AL73",
+      "name": "Amine Dubois",
+      "email": "amine.dubois@family.alamal.edu",
+      "phone": "+971 718 11 81",
+      "childKeys": [
+        "s-AL94"
+      ]
+    },
+    {
+      "key": "p-AL74",
+      "name": "Salma Cherif",
+      "email": "salma.cherif@family.alamal.edu",
+      "phone": "+971 696 26 67",
+      "childKeys": [
+        "s-AL95"
+      ]
+    },
+    {
+      "key": "p-AL75",
+      "name": "Hana Mansouri",
+      "email": "hana.mansouri@family.alamal.edu",
+      "phone": "+971 644 31 57",
+      "childKeys": [
+        "s-AL96"
+      ]
+    },
+    {
+      "key": "p-AL76",
+      "name": "Aya Moreau",
+      "email": "aya.moreau@family.alamal.edu",
+      "phone": "+971 599 17 89",
+      "childKeys": [
+        "s-AL97"
+      ]
+    },
+    {
+      "key": "p-AL77",
+      "name": "Rym Alaoui",
+      "email": "rym.alaoui@family.alamal.edu",
+      "phone": "+971 761 89 20",
+      "childKeys": [
+        "s-AL100"
+      ]
+    },
+    {
+      "key": "p-AL78",
+      "name": "Sami Hassan",
+      "email": "sami.hassan@family.alamal.edu",
+      "phone": "+971 731 57 95",
+      "childKeys": [
+        "s-AL101"
+      ]
+    },
+    {
+      "key": "p-AL79",
+      "name": "Camille Ouali",
+      "email": "camille.ouali@family.alamal.edu",
+      "phone": "+971 717 59 33",
+      "childKeys": [
+        "s-AL102"
+      ]
+    },
+    {
+      "key": "p-AL80",
+      "name": "Rania Mekki",
+      "email": "rania.mekki@family.alamal.edu",
+      "phone": "+971 742 79 30",
+      "childKeys": [
+        "s-AL106"
+      ]
+    },
+    {
+      "key": "p-AL81",
+      "name": "Hugo Mansouri",
+      "email": "hugo.mansouri@family.alamal.edu",
+      "phone": "+971 695 92 78",
+      "childKeys": [
+        "s-AL108",
+        "s-AL112"
+      ]
+    },
+    {
+      "key": "p-AL82",
+      "name": "Noah Roy",
+      "email": "noah.roy@family.alamal.edu",
+      "phone": "+971 582 90 84",
+      "childKeys": [
+        "s-AL109"
+      ]
+    },
+    {
+      "key": "p-AL83",
+      "name": "Jade Mansouri",
+      "email": "jade.mansouri@family.alamal.edu",
+      "phone": "+971 729 94 87",
+      "childKeys": [
+        "s-AL110"
+      ]
+    },
+    {
+      "key": "p-AL84",
+      "name": "Rayan Slimani",
+      "email": "rayan.slimani@family.alamal.edu",
+      "phone": "+971 590 28 44",
+      "childKeys": [
+        "s-AL111"
+      ]
+    },
+    {
+      "key": "p-AL85",
+      "name": "Layla Khelifi",
+      "email": "layla.khelifi@family.alamal.edu",
+      "phone": "+971 513 39 89",
+      "childKeys": [
+        "s-AL113"
+      ]
+    },
+    {
+      "key": "p-AL86",
+      "name": "Emma Slimani",
+      "email": "emma.slimani@family.alamal.edu",
+      "phone": "+971 762 79 75",
+      "childKeys": [
+        "s-AL114",
+        "s-AL132"
+      ]
+    },
+    {
+      "key": "p-AL87",
+      "name": "Léa Moreau",
+      "email": "lea.moreau@family.alamal.edu",
+      "phone": "+971 529 19 25",
+      "childKeys": [
+        "s-AL115"
+      ]
+    },
+    {
+      "key": "p-AL88",
+      "name": "Dounia Haddadi",
+      "email": "dounia.haddadi@family.alamal.edu",
+      "phone": "+971 555 18 69",
+      "childKeys": [
+        "s-AL116"
+      ]
+    },
+    {
+      "key": "p-AL89",
+      "name": "Adam Moreau",
+      "email": "adam.moreau@family.alamal.edu",
+      "phone": "+971 559 21 84",
+      "childKeys": [
+        "s-AL117"
+      ]
+    },
+    {
+      "key": "p-AL90",
+      "name": "Anis Lambert",
+      "email": "anis.lambert@family.alamal.edu",
+      "phone": "+971 793 75 54",
+      "childKeys": [
+        "s-AL118"
+      ]
+    },
+    {
+      "key": "p-AL91",
+      "name": "Lamia Khelifi",
+      "email": "lamia.khelifi@family.alamal.edu",
+      "phone": "+971 697 96 49",
+      "childKeys": [
+        "s-AL119"
+      ]
+    },
+    {
+      "key": "p-AL92",
+      "name": "Nadia Fassi",
+      "email": "nadia.fassi2@family.alamal.edu",
+      "phone": "+971 581 17 86",
+      "childKeys": [
+        "s-AL120"
+      ]
+    },
+    {
+      "key": "p-AL93",
+      "name": "Ismail Bouzid",
+      "email": "ismail.bouzid@family.alamal.edu",
+      "phone": "+971 759 89 99",
+      "childKeys": [
+        "s-AL121"
+      ]
+    },
+    {
+      "key": "p-AL94",
+      "name": "Zakaria Fassi",
+      "email": "zakaria.fassi@family.alamal.edu",
+      "phone": "+971 762 91 74",
+      "childKeys": [
+        "s-AL122"
+      ]
+    },
+    {
+      "key": "p-AL95",
+      "name": "Amine Kaci",
+      "email": "amine.kaci@family.alamal.edu",
+      "phone": "+971 548 27 80",
+      "childKeys": [
+        "s-AL123"
+      ]
+    },
+    {
+      "key": "p-AL96",
+      "name": "Sami Laurent",
+      "email": "sami.laurent@family.alamal.edu",
+      "phone": "+971 577 64 66",
+      "childKeys": [
+        "s-AL124"
+      ]
+    },
+    {
+      "key": "p-AL97",
+      "name": "Karim Rahmani",
+      "email": "karim.rahmani@family.alamal.edu",
+      "phone": "+971 542 37 49",
+      "childKeys": [
+        "s-AL125"
+      ]
+    },
+    {
+      "key": "p-AL98",
+      "name": "Zakaria Ben Salah",
+      "email": "zakaria.bensalah@family.alamal.edu",
+      "phone": "+971 626 57 91",
+      "childKeys": [
+        "s-AL126"
+      ]
+    },
+    {
+      "key": "p-AL99",
+      "name": "Yasmine Bouzid",
+      "email": "yasmine.bouzid@family.alamal.edu",
+      "phone": "+971 563 25 61",
+      "childKeys": [
+        "s-AL127"
+      ]
+    },
+    {
+      "key": "p-AL100",
+      "name": "Yasmine Laurent",
+      "email": "yasmine.laurent@family.alamal.edu",
+      "phone": "+971 733 41 40",
+      "childKeys": [
+        "s-AL128"
+      ]
+    },
+    {
+      "key": "p-AL101",
+      "name": "Hugo Mansouri",
+      "email": "hugo.mansouri2@family.alamal.edu",
+      "phone": "+971 598 45 43",
+      "childKeys": [
+        "s-AL129"
+      ]
+    },
+    {
+      "key": "p-AL102",
+      "name": "Lamia Benali",
+      "email": "lamia.benali@family.alamal.edu",
+      "phone": "+971 585 82 83",
+      "childKeys": [
+        "s-AL130"
+      ]
+    },
+    {
+      "key": "p-AL103",
+      "name": "Rayan Al Mansoori",
+      "email": "rayan.almansoori@family.alamal.edu",
+      "phone": "+971 568 53 43",
+      "childKeys": [
+        "s-AL131"
+      ]
+    },
+    {
+      "key": "p-AL104",
+      "name": "Lina Bouchard",
+      "email": "lina.bouchard@family.alamal.edu",
+      "phone": "+971 762 95 33",
+      "childKeys": [
+        "s-AL133"
+      ]
+    },
+    {
+      "key": "p-AL105",
+      "name": "Layla Tremblay",
+      "email": "layla.tremblay@family.alamal.edu",
+      "phone": "+971 550 53 75",
+      "childKeys": [
+        "s-AL134"
+      ]
+    },
+    {
+      "key": "p-AL106",
+      "name": "Zineb El Idrissi",
+      "email": "zineb.elidrissi@family.alamal.edu",
+      "phone": "+971 638 67 28",
+      "childKeys": [
+        "s-AL137"
+      ]
+    },
+    {
+      "key": "p-AL107",
+      "name": "Malik Saidi",
+      "email": "malik.saidi@family.alamal.edu",
+      "phone": "+971 699 43 78",
+      "childKeys": [
+        "s-AL138"
+      ]
+    },
+    {
+      "key": "p-AL108",
+      "name": "Camille Slimani",
+      "email": "camille.slimani@family.alamal.edu",
+      "phone": "+971 753 18 80",
+      "childKeys": [
+        "s-AL140"
+      ]
+    },
+    {
+      "key": "p-AL109",
+      "name": "Nadia Belkacem",
+      "email": "nadia.belkacem@family.alamal.edu",
+      "phone": "+971 552 91 65",
+      "childKeys": [
+        "s-AL142"
+      ]
+    },
+    {
+      "key": "p-AL110",
+      "name": "Zineb Zerrouki",
+      "email": "zineb.zerrouki@family.alamal.edu",
+      "phone": "+971 668 57 89",
+      "childKeys": [
+        "s-AL143"
+      ]
+    },
+    {
+      "key": "p-AL111",
+      "name": "Chloé Dubois",
+      "email": "chloe.dubois@family.alamal.edu",
+      "phone": "+971 756 79 53",
+      "childKeys": [
+        "s-AL144"
+      ]
+    },
+    {
+      "key": "p-AL112",
+      "name": "Lina Ben Salah",
+      "email": "lina.bensalah@family.alamal.edu",
+      "phone": "+971 644 24 80",
+      "childKeys": [
+        "s-AL145"
+      ]
+    },
+    {
+      "key": "p-AL113",
+      "name": "Ilyes Ben Salah",
+      "email": "ilyes.bensalah@family.alamal.edu",
+      "phone": "+971 641 84 73",
+      "childKeys": [
+        "s-AL146"
+      ]
+    },
+    {
+      "key": "p-AL114",
+      "name": "Rym Roy",
+      "email": "rym.roy@family.alamal.edu",
+      "phone": "+971 682 56 68",
+      "childKeys": [
+        "s-AL147"
+      ]
+    },
+    {
+      "key": "p-AL115",
+      "name": "Mehdi Rahmani",
+      "email": "mehdi.rahmani@family.alamal.edu",
+      "phone": "+971 547 42 45",
+      "childKeys": [
+        "s-AL148"
+      ]
+    },
+    {
+      "key": "p-AL116",
+      "name": "Mariam Rahmani",
+      "email": "mariam.rahmani@family.alamal.edu",
+      "phone": "+971 533 10 81",
+      "childKeys": [
+        "s-AL149"
+      ]
+    },
+    {
+      "key": "p-AL117",
+      "name": "Anis Ben Salah",
+      "email": "anis.bensalah@family.alamal.edu",
+      "phone": "+971 558 56 36",
+      "childKeys": [
+        "s-AL150"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-AL1",
+      "name": "Mehdi Haddadi",
+      "type": "ADULT",
+      "email": "student@alamal.edu",
+      "dateOfBirth": "2007-01-09",
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-05-08",
+      "status": "active"
+    },
+    {
+      "key": "s-AL2",
+      "name": "Noor El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-26",
+      "guardianKeys": [
+        "p-AL2"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-05-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL3",
+      "name": "Maya Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2019-04-13",
+      "guardianKeys": [
+        "p-AL3"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-AL4",
+      "name": "Sami Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-11-22",
+      "guardianKeys": [
+        "p-AL4"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-05-23",
+      "status": "active"
+    },
+    {
+      "key": "s-AL5",
+      "name": "Omar Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-19",
+      "guardianKeys": [
+        "p-AL4"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-03-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL6",
+      "name": "Meriem Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2016-05-24",
+      "guardianKeys": [
+        "p-AL5"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-07-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL7",
+      "name": "Walid Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-20",
+      "guardianKeys": [
+        "p-AL6"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL8",
+      "name": "Lina Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2018-12-22",
+      "guardianKeys": [
+        "p-AL4"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL9",
+      "name": "Hana Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-05",
+      "guardianKeys": [
+        "p-AL7"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-AL10",
+      "name": "Amine Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-17",
+      "guardianKeys": [
+        "p-AL8"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-08-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL11",
+      "name": "Nadia El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-02",
+      "guardianKeys": [
+        "p-AL9"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-08-28",
+      "status": "active"
+    },
+    {
+      "key": "s-AL12",
+      "name": "Hana Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2018-05-21",
+      "guardianKeys": [
+        "p-AL10"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-04-30",
+      "status": "active"
+    },
+    {
+      "key": "s-AL13",
+      "name": "Nadia Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-14",
+      "guardianKeys": [
+        "p-AL11"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL14",
+      "name": "Bilal El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-02-07",
+      "guardianKeys": [
+        "p-AL2"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-06-16",
+      "status": "active"
+    },
+    {
+      "key": "s-AL15",
+      "name": "Rania Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-11",
+      "guardianKeys": [
+        "p-AL12"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-11-12",
+      "status": "active"
+    },
+    {
+      "key": "s-AL16",
+      "name": "Adam Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2016-09-22",
+      "guardianKeys": [
+        "p-AL13"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-12-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL17",
+      "name": "Khaled Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-14",
+      "guardianKeys": [
+        "p-AL14"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-04-29",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL18",
+      "name": "Maya Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-04-15",
+      "guardianKeys": [
+        "p-AL15"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL19",
+      "name": "Ziad Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-24",
+      "guardianKeys": [
+        "p-AL16"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-04-14",
+      "status": "active"
+    },
+    {
+      "key": "s-AL20",
+      "name": "Rania Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-16",
+      "guardianKeys": [
+        "p-AL17"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-30",
+      "status": "active"
+    },
+    {
+      "key": "s-AL21",
+      "name": "Salma Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-18",
+      "guardianKeys": [
+        "p-AL10"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-12-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL22",
+      "name": "Lucas Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-06",
+      "guardianKeys": [
+        "p-AL18"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL23",
+      "name": "Ayoub Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2018-04-09",
+      "guardianKeys": [
+        "p-AL19"
+      ],
+      "classKey": "sch-alamal-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-01-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL24",
+      "name": "Imane Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-14",
+      "guardianKeys": [
+        "p-AL1"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-AL25",
+      "name": "Malik Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2019-04-25",
+      "guardianKeys": [
+        "p-AL21"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL26",
+      "name": "Dounia Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-31",
+      "guardianKeys": [
+        "p-AL22"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-AL27",
+      "name": "Khaled Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-11",
+      "guardianKeys": [
+        "p-AL23"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-05",
+      "status": "active"
+    },
+    {
+      "key": "s-AL28",
+      "name": "Farah Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-06",
+      "guardianKeys": [
+        "p-AL24"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-28",
+      "status": "active"
+    },
+    {
+      "key": "s-AL29",
+      "name": "Dounia Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-15",
+      "guardianKeys": [
+        "p-AL25"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-06-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL30",
+      "name": "Walid Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-10",
+      "guardianKeys": [
+        "p-AL26"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-10-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL31",
+      "name": "Amine Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2017-04-07",
+      "guardianKeys": [
+        "p-AL8"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-05-28",
+      "status": "active"
+    },
+    {
+      "key": "s-AL32",
+      "name": "Rym Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2016-05-21",
+      "guardianKeys": [
+        "p-AL27"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-08-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL33",
+      "name": "Yanis Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-30",
+      "guardianKeys": [
+        "p-AL28"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-AL34",
+      "name": "Imane Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-26",
+      "guardianKeys": [
+        "p-AL29"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-03-31",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL35",
+      "name": "Zineb Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-18",
+      "guardianKeys": [
+        "p-AL30"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-13",
+      "status": "active"
+    },
+    {
+      "key": "s-AL36",
+      "name": "Ziad Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2016-10-07",
+      "guardianKeys": [
+        "p-AL31"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-AL37",
+      "name": "Elias Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-09",
+      "guardianKeys": [
+        "p-AL32"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-05-01",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL38",
+      "name": "Elias Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-05",
+      "guardianKeys": [
+        "p-AL32"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-09-16",
+      "status": "active"
+    },
+    {
+      "key": "s-AL39",
+      "name": "Yasmine Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-11",
+      "guardianKeys": [
+        "p-AL33"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL40",
+      "name": "Amira Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-01-08",
+      "guardianKeys": [
+        "p-AL34"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-03-06",
+      "status": "active"
+    },
+    {
+      "key": "s-AL41",
+      "name": "Inès Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-16",
+      "guardianKeys": [
+        "p-AL31"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-08-18",
+      "status": "active"
+    },
+    {
+      "key": "s-AL42",
+      "name": "Nassim Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2019-01-15",
+      "guardianKeys": [
+        "p-AL35"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL43",
+      "name": "Yanis El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-10-24",
+      "guardianKeys": [
+        "p-AL9"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-02-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL44",
+      "name": "Khaled Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-04",
+      "guardianKeys": [
+        "p-AL20"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-12-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL45",
+      "name": "Omar Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-04",
+      "guardianKeys": [
+        "p-AL36"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-05-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL46",
+      "name": "Rayan Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-31",
+      "guardianKeys": [
+        "p-AL37"
+      ],
+      "classKey": "sch-alamal-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-06-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL47",
+      "name": "Mehdi Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2017-02-02",
+      "guardianKeys": [
+        "p-AL38"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL48",
+      "name": "Noah Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-07",
+      "guardianKeys": [
+        "p-AL39"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-10-06",
+      "status": "active"
+    },
+    {
+      "key": "s-AL49",
+      "name": "Hana Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2016-04-24",
+      "guardianKeys": [
+        "p-AL40"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-03-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL50",
+      "name": "Layla Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2017-05-05",
+      "guardianKeys": [
+        "p-AL11"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL51",
+      "name": "Rayan Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-03-07",
+      "guardianKeys": [
+        "p-AL15"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-12-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL52",
+      "name": "Lucas Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2018-10-30",
+      "guardianKeys": [
+        "p-AL37"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-11-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL53",
+      "name": "Emma El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-25",
+      "guardianKeys": [
+        "p-AL9"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-AL54",
+      "name": "Amine Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2016-10-18",
+      "guardianKeys": [
+        "p-AL41"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-12-30",
+      "status": "active"
+    },
+    {
+      "key": "s-AL55",
+      "name": "Youssef Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-22",
+      "guardianKeys": [
+        "p-AL28"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-AL56",
+      "name": "Kenza Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-14",
+      "guardianKeys": [
+        "p-AL42"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-10-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL57",
+      "name": "Imane Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-22",
+      "guardianKeys": [
+        "p-AL43"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-02-23",
+      "status": "active"
+    },
+    {
+      "key": "s-AL58",
+      "name": "Ethan Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-18",
+      "guardianKeys": [
+        "p-AL21"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-AL59",
+      "name": "Camille Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-06-16",
+      "guardianKeys": [
+        "p-AL44"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL60",
+      "name": "Hamza Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2015-11-28",
+      "guardianKeys": [
+        "p-AL45"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-09-26",
+      "status": "active"
+    },
+    {
+      "key": "s-AL61",
+      "name": "Nassim Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2016-06-29",
+      "guardianKeys": [
+        "p-AL46"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL62",
+      "name": "Farah Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-07-01",
+      "guardianKeys": [
+        "p-AL47"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-08",
+      "status": "active"
+    },
+    {
+      "key": "s-AL63",
+      "name": "Ethan Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2018-02-03",
+      "guardianKeys": [
+        "p-AL48"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-AL64",
+      "name": "Amine Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2019-02-25",
+      "guardianKeys": [
+        "p-AL49"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-AL65",
+      "name": "Ismail Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-06-20",
+      "guardianKeys": [
+        "p-AL50"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-07-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL66",
+      "name": "Jade Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-26",
+      "guardianKeys": [
+        "p-AL51"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL67",
+      "name": "Adam Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-05",
+      "guardianKeys": [
+        "p-AL52"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-26",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL68",
+      "name": "Sara Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-10",
+      "guardianKeys": [
+        "p-AL53"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-12",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL69",
+      "name": "Anis Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-19",
+      "guardianKeys": [
+        "p-AL27"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-02-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL70",
+      "name": "Farah Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2017-06-27",
+      "guardianKeys": [
+        "p-AL54"
+      ],
+      "classKey": "sch-alamal-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-01-18",
+      "status": "active"
+    },
+    {
+      "key": "s-AL71",
+      "name": "Rym Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-28",
+      "guardianKeys": [
+        "p-AL55"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-14",
+      "status": "active"
+    },
+    {
+      "key": "s-AL72",
+      "name": "Hamza Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-15",
+      "guardianKeys": [
+        "p-AL52"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL73",
+      "name": "Aya Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-21",
+      "guardianKeys": [
+        "p-AL56"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-01-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL74",
+      "name": "Léo Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-28",
+      "guardianKeys": [
+        "p-AL57"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-AL75",
+      "name": "Ilyes Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-13",
+      "guardianKeys": [
+        "p-AL58"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-07-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL76",
+      "name": "Chloé Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-18",
+      "guardianKeys": [
+        "p-AL59"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-AL77",
+      "name": "Sami Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-22",
+      "guardianKeys": [
+        "p-AL56"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-03-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL78",
+      "name": "Idris Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-03",
+      "guardianKeys": [
+        "p-AL60"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-03-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL79",
+      "name": "Anis Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-05",
+      "guardianKeys": [
+        "p-AL61"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-04-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL80",
+      "name": "Imane Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-07",
+      "guardianKeys": [
+        "p-AL62"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-03-08",
+      "status": "active"
+    },
+    {
+      "key": "s-AL81",
+      "name": "Imane Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-08",
+      "guardianKeys": [
+        "p-AL35"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-03-18",
+      "status": "active"
+    },
+    {
+      "key": "s-AL82",
+      "name": "Rania Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-02",
+      "guardianKeys": [
+        "p-AL63"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-07-27",
+      "status": "active"
+    },
+    {
+      "key": "s-AL83",
+      "name": "Tarek Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-26",
+      "guardianKeys": [
+        "p-AL64"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-09-05",
+      "status": "active"
+    },
+    {
+      "key": "s-AL84",
+      "name": "Farah Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-15",
+      "guardianKeys": [
+        "p-AL65"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-AL85",
+      "name": "Ilyes Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-15",
+      "guardianKeys": [
+        "p-AL66"
+      ],
+      "classKey": "sch-alamal-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL86",
+      "name": "Salma Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-02",
+      "guardianKeys": [
+        "p-AL67"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-10-13",
+      "status": "active"
+    },
+    {
+      "key": "s-AL87",
+      "name": "Malik Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-12",
+      "guardianKeys": [
+        "p-AL68"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-06-18",
+      "status": "active"
+    },
+    {
+      "key": "s-AL88",
+      "name": "Walid Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-06",
+      "guardianKeys": [
+        "p-AL66"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-03-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL89",
+      "name": "Hana Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-04",
+      "guardianKeys": [
+        "p-AL69"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-07-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL90",
+      "name": "Rayan Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-27",
+      "guardianKeys": [
+        "p-AL70"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-10-25",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL91",
+      "name": "Karim Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-13",
+      "guardianKeys": [
+        "p-AL71"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-10-11",
+      "status": "active"
+    },
+    {
+      "key": "s-AL92",
+      "name": "Youssef Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-07",
+      "guardianKeys": [
+        "p-AL64"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-09-11",
+      "status": "active"
+    },
+    {
+      "key": "s-AL93",
+      "name": "Khaled Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-18",
+      "guardianKeys": [
+        "p-AL72"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-05-19",
+      "status": "active"
+    },
+    {
+      "key": "s-AL94",
+      "name": "Bilal Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-02",
+      "guardianKeys": [
+        "p-AL73"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-07-31",
+      "status": "active"
+    },
+    {
+      "key": "s-AL95",
+      "name": "Mehdi Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-03",
+      "guardianKeys": [
+        "p-AL74"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-10-16",
+      "status": "active"
+    },
+    {
+      "key": "s-AL96",
+      "name": "Sami Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-08",
+      "guardianKeys": [
+        "p-AL75"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-08-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL97",
+      "name": "Lina Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-04",
+      "guardianKeys": [
+        "p-AL76"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-12-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL98",
+      "name": "Nadia Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-01",
+      "guardianKeys": [
+        "p-AL21"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-08-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL99",
+      "name": "Nadia Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-24",
+      "guardianKeys": [
+        "p-AL29"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-06-14",
+      "status": "active"
+    },
+    {
+      "key": "s-AL100",
+      "name": "Omar Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-04",
+      "guardianKeys": [
+        "p-AL77"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-10-14",
+      "status": "active"
+    },
+    {
+      "key": "s-AL101",
+      "name": "Lucas Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-03",
+      "guardianKeys": [
+        "p-AL78"
+      ],
+      "classKey": "sch-alamal-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-04-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL102",
+      "name": "Karim Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-26",
+      "guardianKeys": [
+        "p-AL79"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-04-26",
+      "status": "active"
+    },
+    {
+      "key": "s-AL103",
+      "name": "Rania Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-21",
+      "guardianKeys": [
+        "p-AL28"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-07-09",
+      "status": "active"
+    },
+    {
+      "key": "s-AL104",
+      "name": "Idris Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-03",
+      "guardianKeys": [
+        "p-AL67"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-09-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL105",
+      "name": "Hana Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-15",
+      "guardianKeys": [
+        "p-AL60"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-02-20",
+      "status": "active"
+    },
+    {
+      "key": "s-AL106",
+      "name": "Inès Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-09",
+      "guardianKeys": [
+        "p-AL80"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-04-03",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL107",
+      "name": "Mehdi Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-14",
+      "guardianKeys": [
+        "p-AL33"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-09-03",
+      "status": "active"
+    },
+    {
+      "key": "s-AL108",
+      "name": "Noor Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-08",
+      "guardianKeys": [
+        "p-AL81"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-08-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL109",
+      "name": "Noor Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-10",
+      "guardianKeys": [
+        "p-AL82"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-11-09",
+      "status": "active"
+    },
+    {
+      "key": "s-AL110",
+      "name": "Sara Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-15",
+      "guardianKeys": [
+        "p-AL83"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-01-05",
+      "status": "active"
+    },
+    {
+      "key": "s-AL111",
+      "name": "Imane Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-25",
+      "guardianKeys": [
+        "p-AL84"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-06-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL112",
+      "name": "Chloé Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-19",
+      "guardianKeys": [
+        "p-AL81"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL113",
+      "name": "Yanis Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-30",
+      "guardianKeys": [
+        "p-AL85"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-03-11",
+      "status": "active"
+    },
+    {
+      "key": "s-AL114",
+      "name": "Zakaria Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-07",
+      "guardianKeys": [
+        "p-AL86"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-AL115",
+      "name": "Mariam Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-15",
+      "guardianKeys": [
+        "p-AL87"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-10-20",
+      "status": "active"
+    },
+    {
+      "key": "s-AL116",
+      "name": "Maya Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-13",
+      "guardianKeys": [
+        "p-AL88"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-02-20",
+      "status": "active"
+    },
+    {
+      "key": "s-AL117",
+      "name": "Léa Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-20",
+      "guardianKeys": [
+        "p-AL89"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-07-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL118",
+      "name": "Ziad Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-21",
+      "guardianKeys": [
+        "p-AL90"
+      ],
+      "classKey": "sch-alamal-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-08-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL119",
+      "name": "Farah Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-05",
+      "guardianKeys": [
+        "p-AL91"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-01-16",
+      "status": "active"
+    },
+    {
+      "key": "s-AL120",
+      "name": "Imane Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-18",
+      "guardianKeys": [
+        "p-AL92"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-07-06",
+      "status": "active"
+    },
+    {
+      "key": "s-AL121",
+      "name": "Imane Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-28",
+      "guardianKeys": [
+        "p-AL93"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-AL122",
+      "name": "Yasmine Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-25",
+      "guardianKeys": [
+        "p-AL94"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-AL123",
+      "name": "Khaled Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-13",
+      "guardianKeys": [
+        "p-AL95"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-07-06",
+      "status": "active"
+    },
+    {
+      "key": "s-AL124",
+      "name": "Dounia Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-12",
+      "guardianKeys": [
+        "p-AL96"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-10-22",
+      "status": "active"
+    },
+    {
+      "key": "s-AL125",
+      "name": "Camille Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2010-10-30",
+      "guardianKeys": [
+        "p-AL97"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-AL126",
+      "name": "Liam Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-27",
+      "guardianKeys": [
+        "p-AL98"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-07-29",
+      "status": "active"
+    },
+    {
+      "key": "s-AL127",
+      "name": "Tarek Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-27",
+      "guardianKeys": [
+        "p-AL99"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-AL128",
+      "name": "Hugo Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-19",
+      "guardianKeys": [
+        "p-AL100"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-AL129",
+      "name": "Layla Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-28",
+      "guardianKeys": [
+        "p-AL101"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2026-01-28",
+      "status": "active"
+    },
+    {
+      "key": "s-AL130",
+      "name": "Lucas Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-16",
+      "guardianKeys": [
+        "p-AL102"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-07-24",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL131",
+      "name": "Maya Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-28",
+      "guardianKeys": [
+        "p-AL103"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-06-01",
+      "status": "active"
+    },
+    {
+      "key": "s-AL132",
+      "name": "Mariam Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-27",
+      "guardianKeys": [
+        "p-AL86"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "female",
+      "enrolledAt": "2024-12-10",
+      "status": "active"
+    },
+    {
+      "key": "s-AL133",
+      "name": "Rayan Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-09",
+      "guardianKeys": [
+        "p-AL104"
+      ],
+      "classKey": "sch-alamal-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-01-16",
+      "status": "active"
+    },
+    {
+      "key": "s-AL134",
+      "name": "Mehdi Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-01",
+      "guardianKeys": [
+        "p-AL105"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-08-07",
+      "status": "active"
+    },
+    {
+      "key": "s-AL135",
+      "name": "Ethan Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2009-12-18",
+      "guardianKeys": [
+        "p-AL32"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-04-05",
+      "status": "active"
+    },
+    {
+      "key": "s-AL136",
+      "name": "Youssef Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-18",
+      "guardianKeys": [
+        "p-AL24"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-AL137",
+      "name": "Sofia El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-10-11",
+      "guardianKeys": [
+        "p-AL106"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-05-26",
+      "status": "inactive"
+    },
+    {
+      "key": "s-AL138",
+      "name": "Zakaria Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-02-13",
+      "guardianKeys": [
+        "p-AL107"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-08-31",
+      "status": "active"
+    },
+    {
+      "key": "s-AL139",
+      "name": "Ilyes Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-02-04",
+      "guardianKeys": [
+        "p-AL26"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-07-21",
+      "status": "active"
+    },
+    {
+      "key": "s-AL140",
+      "name": "Noah Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-25",
+      "guardianKeys": [
+        "p-AL108"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-06-25",
+      "status": "active"
+    },
+    {
+      "key": "s-AL141",
+      "name": "Tarek Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-07",
+      "guardianKeys": [
+        "p-AL14"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-11-09",
+      "status": "active"
+    },
+    {
+      "key": "s-AL142",
+      "name": "Ziad Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-27",
+      "guardianKeys": [
+        "p-AL109"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-AL143",
+      "name": "Sofia Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-10",
+      "guardianKeys": [
+        "p-AL110"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-08-11",
+      "status": "active"
+    },
+    {
+      "key": "s-AL144",
+      "name": "Bilal Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-06",
+      "guardianKeys": [
+        "p-AL111"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-10-06",
+      "status": "active"
+    },
+    {
+      "key": "s-AL145",
+      "name": "Hana Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2009-12-04",
+      "guardianKeys": [
+        "p-AL112"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-01-05",
+      "status": "active"
+    },
+    {
+      "key": "s-AL146",
+      "name": "Amira Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-03",
+      "guardianKeys": [
+        "p-AL113"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-11-17",
+      "status": "active"
+    },
+    {
+      "key": "s-AL147",
+      "name": "Zineb Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2011-07-12",
+      "guardianKeys": [
+        "p-AL114"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-AL148",
+      "name": "Mariam Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-06",
+      "guardianKeys": [
+        "p-AL115"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-07-30",
+      "status": "active"
+    },
+    {
+      "key": "s-AL149",
+      "name": "Nadia Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-17",
+      "guardianKeys": [
+        "p-AL116"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "female",
+      "enrolledAt": "2024-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-AL150",
+      "name": "Hugo Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-03",
+      "guardianKeys": [
+        "p-AL117"
+      ],
+      "classKey": "sch-alamal-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-09-06",
+      "status": "active"
+    }
+  ]
+}

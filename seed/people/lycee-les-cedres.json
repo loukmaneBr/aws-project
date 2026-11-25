@@ -1,0 +1,2846 @@
+{
+  "slug": "lycee-les-cedres",
+  "teachers": [
+    {
+      "key": "t-LYC1",
+      "name": "Layla Amrani",
+      "email": "teacher@cedres.edu",
+      "phone": "+212 642 36 53",
+      "subjectArea": "Mathematics",
+      "hireDate": "2023-03-15",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls3",
+        "sch-cedres-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC2",
+      "name": "Amira Belkacem",
+      "email": "amira.belkacem@cedres.edu",
+      "phone": "+212 765 72 34",
+      "subjectArea": "Mathematics",
+      "hireDate": "2022-01-10",
+      "classKeys": [
+        "sch-cedres-cls2",
+        "sch-cedres-cls4",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC3",
+      "name": "Layla Zerrouki",
+      "email": "layla.zerrouki@cedres.edu",
+      "phone": "+212 579 18 53",
+      "subjectArea": "Science",
+      "hireDate": "2022-06-16",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls3",
+        "sch-cedres-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC4",
+      "name": "Karim Mekki",
+      "email": "karim.mekki@cedres.edu",
+      "phone": "+212 767 89 24",
+      "subjectArea": "Science",
+      "hireDate": "2021-07-30",
+      "classKeys": [
+        "sch-cedres-cls2",
+        "sch-cedres-cls4",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC5",
+      "name": "Noor Boudiaf",
+      "email": "noor.boudiaf@cedres.edu",
+      "phone": "+212 542 96 82",
+      "subjectArea": "English",
+      "hireDate": "2020-12-22",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls3",
+        "sch-cedres-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC6",
+      "name": "Nassim Slimani",
+      "email": "nassim.slimani@cedres.edu",
+      "phone": "+212 570 58 94",
+      "subjectArea": "English",
+      "hireDate": "2018-11-09",
+      "classKeys": [
+        "sch-cedres-cls2",
+        "sch-cedres-cls4",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC7",
+      "name": "Selma Haddad",
+      "email": "selma.haddad@cedres.edu",
+      "phone": "+212 763 44 60",
+      "subjectArea": "French",
+      "hireDate": "2018-08-15",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls3",
+        "sch-cedres-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC8",
+      "name": "Malik Trabelsi",
+      "email": "malik.trabelsi@cedres.edu",
+      "phone": "+212 545 83 49",
+      "subjectArea": "French",
+      "hireDate": "2019-02-11",
+      "classKeys": [
+        "sch-cedres-cls2",
+        "sch-cedres-cls4",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC9",
+      "name": "Lamia Jebali",
+      "email": "lamia.jebali@cedres.edu",
+      "phone": "+212 779 70 88",
+      "subjectArea": "Arabic",
+      "hireDate": "2020-02-02",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls2",
+        "sch-cedres-cls3",
+        "sch-cedres-cls4",
+        "sch-cedres-cls5",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC10",
+      "name": "Omar Alaoui",
+      "email": "omar.alaoui@cedres.edu",
+      "phone": "+212 691 53 99",
+      "subjectArea": "History & Geography",
+      "hireDate": "2023-11-12",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls2",
+        "sch-cedres-cls3",
+        "sch-cedres-cls4",
+        "sch-cedres-cls5",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC11",
+      "name": "Khaled Lambert",
+      "email": "khaled.lambert@cedres.edu",
+      "phone": "+212 573 14 31",
+      "subjectArea": "Physical Education",
+      "hireDate": "2024-05-13",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls2",
+        "sch-cedres-cls3",
+        "sch-cedres-cls4",
+        "sch-cedres-cls5",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-LYC12",
+      "name": "Emma Hassan",
+      "email": "emma.hassan@cedres.edu",
+      "phone": "+212 726 65 40",
+      "subjectArea": "Computer Science",
+      "hireDate": "2022-07-31",
+      "classKeys": [
+        "sch-cedres-cls1",
+        "sch-cedres-cls2",
+        "sch-cedres-cls3",
+        "sch-cedres-cls4",
+        "sch-cedres-cls5",
+        "sch-cedres-cls6"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-LYC1",
+      "name": "Nassim Trabelsi",
+      "email": "parent@cedres.edu",
+      "phone": "+212 545 17 39",
+      "childKeys": [
+        "s-LYC3"
+      ]
+    },
+    {
+      "key": "p-LYC2",
+      "name": "Ethan Ben Salah",
+      "email": "ethan.bensalah@family.cedres.edu",
+      "phone": "+212 693 86 63",
+      "childKeys": [
+        "s-LYC2"
+      ]
+    },
+    {
+      "key": "p-LYC3",
+      "name": "Khaled Moreau",
+      "email": "khaled.moreau@family.cedres.edu",
+      "phone": "+212 677 50 95",
+      "childKeys": [
+        "s-LYC4",
+        "s-LYC25"
+      ]
+    },
+    {
+      "key": "p-LYC4",
+      "name": "Rayan Haddadi",
+      "email": "rayan.haddadi@family.cedres.edu",
+      "phone": "+212 551 25 53",
+      "childKeys": [
+        "s-LYC5"
+      ]
+    },
+    {
+      "key": "p-LYC5",
+      "name": "Zakaria Lambert",
+      "email": "zakaria.lambert@family.cedres.edu",
+      "phone": "+212 672 85 92",
+      "childKeys": [
+        "s-LYC6"
+      ]
+    },
+    {
+      "key": "p-LYC6",
+      "name": "Amira Amrani",
+      "email": "amira.amrani@family.cedres.edu",
+      "phone": "+212 681 88 42",
+      "childKeys": [
+        "s-LYC7"
+      ]
+    },
+    {
+      "key": "p-LYC7",
+      "name": "Kenza Berrada",
+      "email": "kenza.berrada@family.cedres.edu",
+      "phone": "+212 716 14 64",
+      "childKeys": [
+        "s-LYC8",
+        "s-LYC85"
+      ]
+    },
+    {
+      "key": "p-LYC8",
+      "name": "Meriem Berrada",
+      "email": "meriem.berrada@family.cedres.edu",
+      "phone": "+212 546 72 60",
+      "childKeys": [
+        "s-LYC9"
+      ]
+    },
+    {
+      "key": "p-LYC9",
+      "name": "Sofia Moreau",
+      "email": "sofia.moreau@family.cedres.edu",
+      "phone": "+212 568 50 84",
+      "childKeys": [
+        "s-LYC10"
+      ]
+    },
+    {
+      "key": "p-LYC10",
+      "name": "Rania Bouzid",
+      "email": "rania.bouzid@family.cedres.edu",
+      "phone": "+212 686 60 61",
+      "childKeys": [
+        "s-LYC11",
+        "s-LYC66"
+      ]
+    },
+    {
+      "key": "p-LYC11",
+      "name": "Zineb Fassi",
+      "email": "zineb.fassi@family.cedres.edu",
+      "phone": "+212 725 39 33",
+      "childKeys": [
+        "s-LYC12"
+      ]
+    },
+    {
+      "key": "p-LYC12",
+      "name": "Omar Mekki",
+      "email": "omar.mekki@family.cedres.edu",
+      "phone": "+212 796 92 45",
+      "childKeys": [
+        "s-LYC13"
+      ]
+    },
+    {
+      "key": "p-LYC13",
+      "name": "Ethan El Idrissi",
+      "email": "ethan.elidrissi@family.cedres.edu",
+      "phone": "+212 643 82 20",
+      "childKeys": [
+        "s-LYC14"
+      ]
+    },
+    {
+      "key": "p-LYC14",
+      "name": "Ethan Nasser",
+      "email": "ethan.nasser@family.cedres.edu",
+      "phone": "+212 715 31 42",
+      "childKeys": [
+        "s-LYC15"
+      ]
+    },
+    {
+      "key": "p-LYC15",
+      "name": "Karim Farouk",
+      "email": "karim.farouk@family.cedres.edu",
+      "phone": "+212 586 87 63",
+      "childKeys": [
+        "s-LYC16",
+        "s-LYC72"
+      ]
+    },
+    {
+      "key": "p-LYC16",
+      "name": "Tarek Zerrouki",
+      "email": "tarek.zerrouki@family.cedres.edu",
+      "phone": "+212 527 72 58",
+      "childKeys": [
+        "s-LYC17",
+        "s-LYC61"
+      ]
+    },
+    {
+      "key": "p-LYC17",
+      "name": "Zineb Belkacem",
+      "email": "zineb.belkacem@family.cedres.edu",
+      "phone": "+212 575 75 22",
+      "childKeys": [
+        "s-LYC18"
+      ]
+    },
+    {
+      "key": "p-LYC18",
+      "name": "Selma Laurent",
+      "email": "selma.laurent@family.cedres.edu",
+      "phone": "+212 539 57 98",
+      "childKeys": [
+        "s-LYC19"
+      ]
+    },
+    {
+      "key": "p-LYC19",
+      "name": "Kenza Boudiaf",
+      "email": "kenza.boudiaf@family.cedres.edu",
+      "phone": "+212 525 91 59",
+      "childKeys": [
+        "s-LYC20"
+      ]
+    },
+    {
+      "key": "p-LYC20",
+      "name": "Malik Khelifi",
+      "email": "malik.khelifi@family.cedres.edu",
+      "phone": "+212 537 94 64",
+      "childKeys": [
+        "s-LYC21",
+        "s-LYC106"
+      ]
+    },
+    {
+      "key": "p-LYC21",
+      "name": "Yanis Cherif",
+      "email": "yanis.cherif@family.cedres.edu",
+      "phone": "+212 757 36 22",
+      "childKeys": [
+        "s-LYC22"
+      ]
+    },
+    {
+      "key": "p-LYC22",
+      "name": "Aya Lounis",
+      "email": "aya.lounis@family.cedres.edu",
+      "phone": "+212 772 57 36",
+      "childKeys": [
+        "s-LYC23"
+      ]
+    },
+    {
+      "key": "p-LYC23",
+      "name": "Salma Gagnon",
+      "email": "salma.gagnon@family.cedres.edu",
+      "phone": "+212 737 52 25",
+      "childKeys": [
+        "s-LYC24"
+      ]
+    },
+    {
+      "key": "p-LYC24",
+      "name": "Noah Zerrouki",
+      "email": "noah.zerrouki@family.cedres.edu",
+      "phone": "+212 625 63 10",
+      "childKeys": [
+        "s-LYC26"
+      ]
+    },
+    {
+      "key": "p-LYC25",
+      "name": "Salma Saidi",
+      "email": "salma.saidi@family.cedres.edu",
+      "phone": "+212 722 79 93",
+      "childKeys": [
+        "s-LYC27"
+      ]
+    },
+    {
+      "key": "p-LYC26",
+      "name": "Walid Farouk",
+      "email": "walid.farouk@family.cedres.edu",
+      "phone": "+212 638 41 84",
+      "childKeys": [
+        "s-LYC28"
+      ]
+    },
+    {
+      "key": "p-LYC27",
+      "name": "Rayan Bennani",
+      "email": "rayan.bennani@family.cedres.edu",
+      "phone": "+212 768 60 88",
+      "childKeys": [
+        "s-LYC29",
+        "s-LYC39"
+      ]
+    },
+    {
+      "key": "p-LYC28",
+      "name": "Adam Gagnon",
+      "email": "adam.gagnon@family.cedres.edu",
+      "phone": "+212 774 75 87",
+      "childKeys": [
+        "s-LYC30"
+      ]
+    },
+    {
+      "key": "p-LYC29",
+      "name": "Rania Bouchard",
+      "email": "rania.bouchard@family.cedres.edu",
+      "phone": "+212 544 64 71",
+      "childKeys": [
+        "s-LYC31",
+        "s-LYC83"
+      ]
+    },
+    {
+      "key": "p-LYC30",
+      "name": "Ayoub Rahmani",
+      "email": "ayoub.rahmani@family.cedres.edu",
+      "phone": "+212 593 48 48",
+      "childKeys": [
+        "s-LYC32"
+      ]
+    },
+    {
+      "key": "p-LYC31",
+      "name": "Sofia Bouchard",
+      "email": "sofia.bouchard@family.cedres.edu",
+      "phone": "+212 651 99 70",
+      "childKeys": [
+        "s-LYC33"
+      ]
+    },
+    {
+      "key": "p-LYC32",
+      "name": "Léo Toumi",
+      "email": "leo.toumi@family.cedres.edu",
+      "phone": "+212 630 60 56",
+      "childKeys": [
+        "s-LYC34"
+      ]
+    },
+    {
+      "key": "p-LYC33",
+      "name": "Lucas Slimani",
+      "email": "lucas.slimani@family.cedres.edu",
+      "phone": "+212 554 12 78",
+      "childKeys": [
+        "s-LYC35"
+      ]
+    },
+    {
+      "key": "p-LYC34",
+      "name": "Salma Saidi",
+      "email": "salma.saidi2@family.cedres.edu",
+      "phone": "+212 537 81 20",
+      "childKeys": [
+        "s-LYC36"
+      ]
+    },
+    {
+      "key": "p-LYC35",
+      "name": "Ilyes Amrani",
+      "email": "ilyes.amrani@family.cedres.edu",
+      "phone": "+212 759 59 83",
+      "childKeys": [
+        "s-LYC37"
+      ]
+    },
+    {
+      "key": "p-LYC36",
+      "name": "Yanis Haddadi",
+      "email": "yanis.haddadi@family.cedres.edu",
+      "phone": "+212 721 64 52",
+      "childKeys": [
+        "s-LYC38"
+      ]
+    },
+    {
+      "key": "p-LYC37",
+      "name": "Youssef Tremblay",
+      "email": "youssef.tremblay@family.cedres.edu",
+      "phone": "+212 628 57 70",
+      "childKeys": [
+        "s-LYC40",
+        "s-LYC94"
+      ]
+    },
+    {
+      "key": "p-LYC38",
+      "name": "Liam Haddadi",
+      "email": "liam.haddadi@family.cedres.edu",
+      "phone": "+212 723 44 78",
+      "childKeys": [
+        "s-LYC41"
+      ]
+    },
+    {
+      "key": "p-LYC39",
+      "name": "Salma Haddadi",
+      "email": "salma.haddadi@family.cedres.edu",
+      "phone": "+212 562 41 56",
+      "childKeys": [
+        "s-LYC42"
+      ]
+    },
+    {
+      "key": "p-LYC40",
+      "name": "Léa Cherif",
+      "email": "lea.cherif@family.cedres.edu",
+      "phone": "+212 766 29 93",
+      "childKeys": [
+        "s-LYC43"
+      ]
+    },
+    {
+      "key": "p-LYC41",
+      "name": "Sofia Dubois",
+      "email": "sofia.dubois@family.cedres.edu",
+      "phone": "+212 691 37 79",
+      "childKeys": [
+        "s-LYC44"
+      ]
+    },
+    {
+      "key": "p-LYC42",
+      "name": "Ismail Haddadi",
+      "email": "ismail.haddadi@family.cedres.edu",
+      "phone": "+212 581 35 33",
+      "childKeys": [
+        "s-LYC45"
+      ]
+    },
+    {
+      "key": "p-LYC43",
+      "name": "Léa Jebali",
+      "email": "lea.jebali@family.cedres.edu",
+      "phone": "+212 791 86 36",
+      "childKeys": [
+        "s-LYC46"
+      ]
+    },
+    {
+      "key": "p-LYC44",
+      "name": "Léa Rahmani",
+      "email": "lea.rahmani@family.cedres.edu",
+      "phone": "+212 798 85 54",
+      "childKeys": [
+        "s-LYC47"
+      ]
+    },
+    {
+      "key": "p-LYC45",
+      "name": "Lucas Boudiaf",
+      "email": "lucas.boudiaf@family.cedres.edu",
+      "phone": "+212 526 61 86",
+      "childKeys": [
+        "s-LYC48"
+      ]
+    },
+    {
+      "key": "p-LYC46",
+      "name": "Aya Farouk",
+      "email": "aya.farouk@family.cedres.edu",
+      "phone": "+212 535 16 33",
+      "childKeys": [
+        "s-LYC49"
+      ]
+    },
+    {
+      "key": "p-LYC47",
+      "name": "Yasmine Belkacem",
+      "email": "yasmine.belkacem@family.cedres.edu",
+      "phone": "+212 518 15 69",
+      "childKeys": [
+        "s-LYC50"
+      ]
+    },
+    {
+      "key": "p-LYC48",
+      "name": "Noah Jebali",
+      "email": "noah.jebali@family.cedres.edu",
+      "phone": "+212 626 48 16",
+      "childKeys": [
+        "s-LYC51"
+      ]
+    },
+    {
+      "key": "p-LYC49",
+      "name": "Salma Mekki",
+      "email": "salma.mekki@family.cedres.edu",
+      "phone": "+212 690 60 28",
+      "childKeys": [
+        "s-LYC52"
+      ]
+    },
+    {
+      "key": "p-LYC50",
+      "name": "Karim Laurent",
+      "email": "karim.laurent@family.cedres.edu",
+      "phone": "+212 778 36 28",
+      "childKeys": [
+        "s-LYC53"
+      ]
+    },
+    {
+      "key": "p-LYC51",
+      "name": "Inès Roy",
+      "email": "ines.roy@family.cedres.edu",
+      "phone": "+212 746 98 30",
+      "childKeys": [
+        "s-LYC54"
+      ]
+    },
+    {
+      "key": "p-LYC52",
+      "name": "Idris Cherif",
+      "email": "idris.cherif@family.cedres.edu",
+      "phone": "+212 777 74 61",
+      "childKeys": [
+        "s-LYC55"
+      ]
+    },
+    {
+      "key": "p-LYC53",
+      "name": "Zineb Ben Salah",
+      "email": "zineb.bensalah@family.cedres.edu",
+      "phone": "+212 697 54 41",
+      "childKeys": [
+        "s-LYC56"
+      ]
+    },
+    {
+      "key": "p-LYC54",
+      "name": "Omar Hassan",
+      "email": "omar.hassan@family.cedres.edu",
+      "phone": "+212 535 37 73",
+      "childKeys": [
+        "s-LYC57"
+      ]
+    },
+    {
+      "key": "p-LYC55",
+      "name": "Hugo Jebali",
+      "email": "hugo.jebali@family.cedres.edu",
+      "phone": "+212 719 38 37",
+      "childKeys": [
+        "s-LYC58",
+        "s-LYC101"
+      ]
+    },
+    {
+      "key": "p-LYC56",
+      "name": "Rayan Roy",
+      "email": "rayan.roy@family.cedres.edu",
+      "phone": "+212 668 72 54",
+      "childKeys": [
+        "s-LYC59"
+      ]
+    },
+    {
+      "key": "p-LYC57",
+      "name": "Inès Moreau",
+      "email": "ines.moreau@family.cedres.edu",
+      "phone": "+212 736 75 75",
+      "childKeys": [
+        "s-LYC60"
+      ]
+    },
+    {
+      "key": "p-LYC58",
+      "name": "Noor Bouzid",
+      "email": "noor.bouzid@family.cedres.edu",
+      "phone": "+212 623 98 60",
+      "childKeys": [
+        "s-LYC62"
+      ]
+    },
+    {
+      "key": "p-LYC59",
+      "name": "Selma Zerrouki",
+      "email": "selma.zerrouki@family.cedres.edu",
+      "phone": "+212 610 89 25",
+      "childKeys": [
+        "s-LYC63"
+      ]
+    },
+    {
+      "key": "p-LYC60",
+      "name": "Chloé Mekki",
+      "email": "chloe.mekki@family.cedres.edu",
+      "phone": "+212 579 26 83",
+      "childKeys": [
+        "s-LYC64"
+      ]
+    },
+    {
+      "key": "p-LYC61",
+      "name": "Adam Tremblay",
+      "email": "adam.tremblay@family.cedres.edu",
+      "phone": "+212 651 44 77",
+      "childKeys": [
+        "s-LYC65"
+      ]
+    },
+    {
+      "key": "p-LYC62",
+      "name": "Nadia Trabelsi",
+      "email": "nadia.trabelsi@family.cedres.edu",
+      "phone": "+212 751 28 38",
+      "childKeys": [
+        "s-LYC67"
+      ]
+    },
+    {
+      "key": "p-LYC63",
+      "name": "Zakaria Trabelsi",
+      "email": "zakaria.trabelsi@family.cedres.edu",
+      "phone": "+212 652 59 80",
+      "childKeys": [
+        "s-LYC68"
+      ]
+    },
+    {
+      "key": "p-LYC64",
+      "name": "Yanis Zerrouki",
+      "email": "yanis.zerrouki@family.cedres.edu",
+      "phone": "+212 658 67 59",
+      "childKeys": [
+        "s-LYC69"
+      ]
+    },
+    {
+      "key": "p-LYC65",
+      "name": "Mariam Saidi",
+      "email": "mariam.saidi@family.cedres.edu",
+      "phone": "+212 561 54 50",
+      "childKeys": [
+        "s-LYC70"
+      ]
+    },
+    {
+      "key": "p-LYC66",
+      "name": "Elias Gagnon",
+      "email": "elias.gagnon@family.cedres.edu",
+      "phone": "+212 742 29 34",
+      "childKeys": [
+        "s-LYC71"
+      ]
+    },
+    {
+      "key": "p-LYC67",
+      "name": "Layla Slimani",
+      "email": "layla.slimani@family.cedres.edu",
+      "phone": "+212 665 62 53",
+      "childKeys": [
+        "s-LYC73",
+        "s-LYC80",
+        "s-LYC105"
+      ]
+    },
+    {
+      "key": "p-LYC68",
+      "name": "Kenza Martin",
+      "email": "kenza.martin@family.cedres.edu",
+      "phone": "+212 783 77 90",
+      "childKeys": [
+        "s-LYC74"
+      ]
+    },
+    {
+      "key": "p-LYC69",
+      "name": "Tarek Gagnon",
+      "email": "tarek.gagnon@family.cedres.edu",
+      "phone": "+212 665 82 65",
+      "childKeys": [
+        "s-LYC75"
+      ]
+    },
+    {
+      "key": "p-LYC70",
+      "name": "Sofia Belkacem",
+      "email": "sofia.belkacem@family.cedres.edu",
+      "phone": "+212 712 44 33",
+      "childKeys": [
+        "s-LYC76"
+      ]
+    },
+    {
+      "key": "p-LYC71",
+      "name": "Hugo Martin",
+      "email": "hugo.martin@family.cedres.edu",
+      "phone": "+212 677 60 63",
+      "childKeys": [
+        "s-LYC77"
+      ]
+    },
+    {
+      "key": "p-LYC72",
+      "name": "Idris Bennani",
+      "email": "idris.bennani@family.cedres.edu",
+      "phone": "+212 653 77 22",
+      "childKeys": [
+        "s-LYC78"
+      ]
+    },
+    {
+      "key": "p-LYC73",
+      "name": "Karim Zerrouki",
+      "email": "karim.zerrouki@family.cedres.edu",
+      "phone": "+212 558 17 82",
+      "childKeys": [
+        "s-LYC79"
+      ]
+    },
+    {
+      "key": "p-LYC74",
+      "name": "Sofia Berrada",
+      "email": "sofia.berrada@family.cedres.edu",
+      "phone": "+212 510 24 20",
+      "childKeys": [
+        "s-LYC81"
+      ]
+    },
+    {
+      "key": "p-LYC75",
+      "name": "Tarek Slimani",
+      "email": "tarek.slimani@family.cedres.edu",
+      "phone": "+212 664 35 60",
+      "childKeys": [
+        "s-LYC82"
+      ]
+    },
+    {
+      "key": "p-LYC76",
+      "name": "Yasmine Hassan",
+      "email": "yasmine.hassan@family.cedres.edu",
+      "phone": "+212 785 96 30",
+      "childKeys": [
+        "s-LYC84"
+      ]
+    },
+    {
+      "key": "p-LYC77",
+      "name": "Amine Belkacem",
+      "email": "amine.belkacem@family.cedres.edu",
+      "phone": "+212 551 43 45",
+      "childKeys": [
+        "s-LYC86"
+      ]
+    },
+    {
+      "key": "p-LYC78",
+      "name": "Anis Fassi",
+      "email": "anis.fassi@family.cedres.edu",
+      "phone": "+212 621 72 19",
+      "childKeys": [
+        "s-LYC87"
+      ]
+    },
+    {
+      "key": "p-LYC79",
+      "name": "Malik Haddad",
+      "email": "malik.haddad@family.cedres.edu",
+      "phone": "+212 738 72 35",
+      "childKeys": [
+        "s-LYC88"
+      ]
+    },
+    {
+      "key": "p-LYC80",
+      "name": "Nassim Laurent",
+      "email": "nassim.laurent@family.cedres.edu",
+      "phone": "+212 651 27 38",
+      "childKeys": [
+        "s-LYC89"
+      ]
+    },
+    {
+      "key": "p-LYC81",
+      "name": "Anis Mansouri",
+      "email": "anis.mansouri@family.cedres.edu",
+      "phone": "+212 735 50 24",
+      "childKeys": [
+        "s-LYC90",
+        "s-LYC112"
+      ]
+    },
+    {
+      "key": "p-LYC82",
+      "name": "Maya Gagnon",
+      "email": "maya.gagnon@family.cedres.edu",
+      "phone": "+212 680 71 64",
+      "childKeys": [
+        "s-LYC91"
+      ]
+    },
+    {
+      "key": "p-LYC83",
+      "name": "Maya Boudiaf",
+      "email": "maya.boudiaf@family.cedres.edu",
+      "phone": "+212 798 82 89",
+      "childKeys": [
+        "s-LYC92"
+      ]
+    },
+    {
+      "key": "p-LYC84",
+      "name": "Mehdi Bennani",
+      "email": "mehdi.bennani@family.cedres.edu",
+      "phone": "+212 710 14 75",
+      "childKeys": [
+        "s-LYC93"
+      ]
+    },
+    {
+      "key": "p-LYC85",
+      "name": "Ismail Boudiaf",
+      "email": "ismail.boudiaf@family.cedres.edu",
+      "phone": "+212 768 36 53",
+      "childKeys": [
+        "s-LYC95"
+      ]
+    },
+    {
+      "key": "p-LYC86",
+      "name": "Léa Gagnon",
+      "email": "lea.gagnon@family.cedres.edu",
+      "phone": "+212 511 94 19",
+      "childKeys": [
+        "s-LYC96"
+      ]
+    },
+    {
+      "key": "p-LYC87",
+      "name": "Karim Roy",
+      "email": "karim.roy@family.cedres.edu",
+      "phone": "+212 589 75 62",
+      "childKeys": [
+        "s-LYC97"
+      ]
+    },
+    {
+      "key": "p-LYC88",
+      "name": "Hugo Jebali",
+      "email": "hugo.jebali2@family.cedres.edu",
+      "phone": "+212 646 65 90",
+      "childKeys": [
+        "s-LYC98"
+      ]
+    },
+    {
+      "key": "p-LYC89",
+      "name": "Liam Farouk",
+      "email": "liam.farouk@family.cedres.edu",
+      "phone": "+212 789 42 43",
+      "childKeys": [
+        "s-LYC99"
+      ]
+    },
+    {
+      "key": "p-LYC90",
+      "name": "Lamia Haddad",
+      "email": "lamia.haddad@family.cedres.edu",
+      "phone": "+212 556 49 68",
+      "childKeys": [
+        "s-LYC100"
+      ]
+    },
+    {
+      "key": "p-LYC91",
+      "name": "Hana Mekki",
+      "email": "hana.mekki@family.cedres.edu",
+      "phone": "+212 755 35 51",
+      "childKeys": [
+        "s-LYC102"
+      ]
+    },
+    {
+      "key": "p-LYC92",
+      "name": "Sara Fassi",
+      "email": "sara.fassi@family.cedres.edu",
+      "phone": "+212 714 33 89",
+      "childKeys": [
+        "s-LYC103"
+      ]
+    },
+    {
+      "key": "p-LYC93",
+      "name": "Inès Slimani",
+      "email": "ines.slimani@family.cedres.edu",
+      "phone": "+212 633 50 50",
+      "childKeys": [
+        "s-LYC104"
+      ]
+    },
+    {
+      "key": "p-LYC94",
+      "name": "Ismail Al Mansoori",
+      "email": "ismail.almansoori@family.cedres.edu",
+      "phone": "+212 674 58 16",
+      "childKeys": [
+        "s-LYC107"
+      ]
+    },
+    {
+      "key": "p-LYC95",
+      "name": "Layla Fassi",
+      "email": "layla.fassi@family.cedres.edu",
+      "phone": "+212 761 57 35",
+      "childKeys": [
+        "s-LYC108"
+      ]
+    },
+    {
+      "key": "p-LYC96",
+      "name": "Idris Alaoui",
+      "email": "idris.alaoui@family.cedres.edu",
+      "phone": "+212 576 73 98",
+      "childKeys": [
+        "s-LYC109"
+      ]
+    },
+    {
+      "key": "p-LYC97",
+      "name": "Lamia Toumi",
+      "email": "lamia.toumi@family.cedres.edu",
+      "phone": "+212 682 51 30",
+      "childKeys": [
+        "s-LYC110"
+      ]
+    },
+    {
+      "key": "p-LYC98",
+      "name": "Camille Ouali",
+      "email": "camille.ouali@family.cedres.edu",
+      "phone": "+212 772 33 92",
+      "childKeys": [
+        "s-LYC111"
+      ]
+    },
+    {
+      "key": "p-LYC99",
+      "name": "Bilal Mekki",
+      "email": "bilal.mekki@family.cedres.edu",
+      "phone": "+212 559 97 68",
+      "childKeys": [
+        "s-LYC113"
+      ]
+    },
+    {
+      "key": "p-LYC100",
+      "name": "Aya Bouzid",
+      "email": "aya.bouzid@family.cedres.edu",
+      "phone": "+212 633 44 12",
+      "childKeys": [
+        "s-LYC114"
+      ]
+    },
+    {
+      "key": "p-LYC101",
+      "name": "Emma Benali",
+      "email": "emma.benali@family.cedres.edu",
+      "phone": "+212 534 13 49",
+      "childKeys": [
+        "s-LYC115"
+      ]
+    },
+    {
+      "key": "p-LYC102",
+      "name": "Rania Jebali",
+      "email": "rania.jebali@family.cedres.edu",
+      "phone": "+212 640 86 89",
+      "childKeys": [
+        "s-LYC116"
+      ]
+    },
+    {
+      "key": "p-LYC103",
+      "name": "Noah Zerrouki",
+      "email": "noah.zerrouki2@family.cedres.edu",
+      "phone": "+212 782 15 32",
+      "childKeys": [
+        "s-LYC117"
+      ]
+    },
+    {
+      "key": "p-LYC104",
+      "name": "Maya Mansouri",
+      "email": "maya.mansouri@family.cedres.edu",
+      "phone": "+212 617 44 11",
+      "childKeys": [
+        "s-LYC118"
+      ]
+    },
+    {
+      "key": "p-LYC105",
+      "name": "Mariam Toumi",
+      "email": "mariam.toumi@family.cedres.edu",
+      "phone": "+212 723 33 70",
+      "childKeys": [
+        "s-LYC119"
+      ]
+    },
+    {
+      "key": "p-LYC106",
+      "name": "Kenza Mekki",
+      "email": "kenza.mekki@family.cedres.edu",
+      "phone": "+212 570 39 24",
+      "childKeys": [
+        "s-LYC120"
+      ]
+    },
+    {
+      "key": "p-LYC107",
+      "name": "Sara Haddadi",
+      "email": "sara.haddadi@family.cedres.edu",
+      "phone": "+212 794 86 76",
+      "childKeys": [
+        "s-LYC121"
+      ]
+    },
+    {
+      "key": "p-LYC108",
+      "name": "Farah Fassi",
+      "email": "farah.fassi@family.cedres.edu",
+      "phone": "+212 514 66 67",
+      "childKeys": [
+        "s-LYC122"
+      ]
+    },
+    {
+      "key": "p-LYC109",
+      "name": "Rym Berrada",
+      "email": "rym.berrada@family.cedres.edu",
+      "phone": "+212 741 23 63",
+      "childKeys": [
+        "s-LYC123"
+      ]
+    },
+    {
+      "key": "p-LYC110",
+      "name": "Adam Al Mansoori",
+      "email": "adam.almansoori@family.cedres.edu",
+      "phone": "+212 791 96 67",
+      "childKeys": [
+        "s-LYC124"
+      ]
+    },
+    {
+      "key": "p-LYC111",
+      "name": "Sofia Haddadi",
+      "email": "sofia.haddadi@family.cedres.edu",
+      "phone": "+212 782 75 44",
+      "childKeys": [
+        "s-LYC125"
+      ]
+    },
+    {
+      "key": "p-LYC112",
+      "name": "Elias Saidi",
+      "email": "elias.saidi@family.cedres.edu",
+      "phone": "+212 747 43 76",
+      "childKeys": [
+        "s-LYC126"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-LYC1",
+      "name": "Lamia Trabelsi",
+      "type": "ADULT",
+      "email": "student@cedres.edu",
+      "dateOfBirth": "2007-12-15",
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-14",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC2",
+      "name": "Noor Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-13",
+      "guardianKeys": [
+        "p-LYC2"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-06-29",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC3",
+      "name": "Imane Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-12",
+      "guardianKeys": [
+        "p-LYC1"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-08-16",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC4",
+      "name": "Layla Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-14",
+      "guardianKeys": [
+        "p-LYC3"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC5",
+      "name": "Zineb Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-08",
+      "guardianKeys": [
+        "p-LYC4"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-09-03",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC6",
+      "name": "Idris Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-05",
+      "guardianKeys": [
+        "p-LYC5"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-11-05",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC7",
+      "name": "Noah Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-22",
+      "guardianKeys": [
+        "p-LYC6"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-08-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC8",
+      "name": "Adam Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-08",
+      "guardianKeys": [
+        "p-LYC7"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-07-05",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC9",
+      "name": "Malik Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-16",
+      "guardianKeys": [
+        "p-LYC8"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-05-09",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC10",
+      "name": "Rania Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-14",
+      "guardianKeys": [
+        "p-LYC9"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-09",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC11",
+      "name": "Yanis Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-10-31",
+      "guardianKeys": [
+        "p-LYC10"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-11-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC12",
+      "name": "Kenza Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-07",
+      "guardianKeys": [
+        "p-LYC11"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-10-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC13",
+      "name": "Yasmine Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-25",
+      "guardianKeys": [
+        "p-LYC12"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-07-29",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC14",
+      "name": "Sara El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-30",
+      "guardianKeys": [
+        "p-LYC13"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC15",
+      "name": "Ilyes Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-18",
+      "guardianKeys": [
+        "p-LYC14"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-04",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC16",
+      "name": "Amine Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-06",
+      "guardianKeys": [
+        "p-LYC15"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC17",
+      "name": "Léa Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-06",
+      "guardianKeys": [
+        "p-LYC16"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC18",
+      "name": "Nadia Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-17",
+      "guardianKeys": [
+        "p-LYC17"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-28",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC19",
+      "name": "Noor Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-24",
+      "guardianKeys": [
+        "p-LYC18"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC20",
+      "name": "Malik Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-09",
+      "guardianKeys": [
+        "p-LYC19"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-10-23",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC21",
+      "name": "Mehdi Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-04",
+      "guardianKeys": [
+        "p-LYC20"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-08-13",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC22",
+      "name": "Ayoub Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-29",
+      "guardianKeys": [
+        "p-LYC21"
+      ],
+      "classKey": "sch-cedres-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-18",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC23",
+      "name": "Maya Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-23",
+      "guardianKeys": [
+        "p-LYC22"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-08-18",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC24",
+      "name": "Zakaria Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-07",
+      "guardianKeys": [
+        "p-LYC23"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-07-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC25",
+      "name": "Rym Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-10",
+      "guardianKeys": [
+        "p-LYC3"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-11-04",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC26",
+      "name": "Liam Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-14",
+      "guardianKeys": [
+        "p-LYC24"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC27",
+      "name": "Chloé Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-21",
+      "guardianKeys": [
+        "p-LYC25"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-01-02",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC28",
+      "name": "Kenza Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-09",
+      "guardianKeys": [
+        "p-LYC26"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-02-11",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC29",
+      "name": "Rayan Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-01-11",
+      "guardianKeys": [
+        "p-LYC27"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-02-09",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC30",
+      "name": "Omar Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-01",
+      "guardianKeys": [
+        "p-LYC28"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-06-03",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC31",
+      "name": "Léo Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-12",
+      "guardianKeys": [
+        "p-LYC29"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC32",
+      "name": "Mehdi Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-21",
+      "guardianKeys": [
+        "p-LYC30"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-07",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC33",
+      "name": "Rayan Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-15",
+      "guardianKeys": [
+        "p-LYC31"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC34",
+      "name": "Léo Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-09",
+      "guardianKeys": [
+        "p-LYC32"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-08-15",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC35",
+      "name": "Rym Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-23",
+      "guardianKeys": [
+        "p-LYC33"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-09-12",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC36",
+      "name": "Sofia Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-02",
+      "guardianKeys": [
+        "p-LYC34"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-08-17",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC37",
+      "name": "Ilyes Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-16",
+      "guardianKeys": [
+        "p-LYC35"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-06-28",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC38",
+      "name": "Maya Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-07",
+      "guardianKeys": [
+        "p-LYC36"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-07-02",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC39",
+      "name": "Lamia Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-05",
+      "guardianKeys": [
+        "p-LYC27"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-07-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC40",
+      "name": "Jade Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-21",
+      "guardianKeys": [
+        "p-LYC37"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-08-15",
+      "status": "inactive"
+    },
+    {
+      "key": "s-LYC41",
+      "name": "Yasmine Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-22",
+      "guardianKeys": [
+        "p-LYC38"
+      ],
+      "classKey": "sch-cedres-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-20",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC42",
+      "name": "Léo Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-16",
+      "guardianKeys": [
+        "p-LYC39"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-12-19",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC43",
+      "name": "Ethan Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-22",
+      "guardianKeys": [
+        "p-LYC40"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC44",
+      "name": "Nour Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-24",
+      "guardianKeys": [
+        "p-LYC41"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-02-25",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC45",
+      "name": "Layla Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-21",
+      "guardianKeys": [
+        "p-LYC42"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-05",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC46",
+      "name": "Nassim Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-14",
+      "guardianKeys": [
+        "p-LYC43"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-01-11",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC47",
+      "name": "Rania Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-16",
+      "guardianKeys": [
+        "p-LYC44"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-11-25",
+      "status": "inactive"
+    },
+    {
+      "key": "s-LYC48",
+      "name": "Elias Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-03",
+      "guardianKeys": [
+        "p-LYC45"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-05-21",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC49",
+      "name": "Hana Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-06",
+      "guardianKeys": [
+        "p-LYC46"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-05-08",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC50",
+      "name": "Rania Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-03",
+      "guardianKeys": [
+        "p-LYC47"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC51",
+      "name": "Zakaria Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-16",
+      "guardianKeys": [
+        "p-LYC48"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-09-23",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC52",
+      "name": "Amine Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-14",
+      "guardianKeys": [
+        "p-LYC49"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC53",
+      "name": "Aya Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-09",
+      "guardianKeys": [
+        "p-LYC50"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-12-20",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC54",
+      "name": "Layla Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-01",
+      "guardianKeys": [
+        "p-LYC51"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-05-16",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC55",
+      "name": "Sara Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-12",
+      "guardianKeys": [
+        "p-LYC52"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC56",
+      "name": "Léo Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-14",
+      "guardianKeys": [
+        "p-LYC53"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-05-26",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC57",
+      "name": "Hamza Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-01",
+      "guardianKeys": [
+        "p-LYC54"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-03-19",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC58",
+      "name": "Khaled Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-26",
+      "guardianKeys": [
+        "p-LYC55"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-04-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC59",
+      "name": "Bilal Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-27",
+      "guardianKeys": [
+        "p-LYC56"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-07-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC60",
+      "name": "Sofia Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-19",
+      "guardianKeys": [
+        "p-LYC57"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-05-08",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC61",
+      "name": "Liam Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-19",
+      "guardianKeys": [
+        "p-LYC16"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-01-21",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC62",
+      "name": "Nadia Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-28",
+      "guardianKeys": [
+        "p-LYC58"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-08-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC63",
+      "name": "Elias Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-22",
+      "guardianKeys": [
+        "p-LYC59"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-03-16",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC64",
+      "name": "Khaled Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-19",
+      "guardianKeys": [
+        "p-LYC60"
+      ],
+      "classKey": "sch-cedres-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-07-12",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC65",
+      "name": "Bilal Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-27",
+      "guardianKeys": [
+        "p-LYC61"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-06-13",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC66",
+      "name": "Ilyes Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-08",
+      "guardianKeys": [
+        "p-LYC10"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-07-22",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC67",
+      "name": "Inès Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-09",
+      "guardianKeys": [
+        "p-LYC62"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-12-17",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC68",
+      "name": "Mehdi Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-01",
+      "guardianKeys": [
+        "p-LYC63"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-01-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC69",
+      "name": "Mariam Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-23",
+      "guardianKeys": [
+        "p-LYC64"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-06-03",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC70",
+      "name": "Léo Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-26",
+      "guardianKeys": [
+        "p-LYC65"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-07-08",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC71",
+      "name": "Tarek Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-17",
+      "guardianKeys": [
+        "p-LYC66"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-03-05",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC72",
+      "name": "Noor Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-07",
+      "guardianKeys": [
+        "p-LYC15"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-07-31",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC73",
+      "name": "Rania Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-24",
+      "guardianKeys": [
+        "p-LYC67"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-02-26",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC74",
+      "name": "Maya Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2011-02-06",
+      "guardianKeys": [
+        "p-LYC68"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC75",
+      "name": "Nassim Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-19",
+      "guardianKeys": [
+        "p-LYC69"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-11-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC76",
+      "name": "Maya Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2011-04-24",
+      "guardianKeys": [
+        "p-LYC70"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-02-15",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC77",
+      "name": "Noor Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-08",
+      "guardianKeys": [
+        "p-LYC71"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-06-28",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC78",
+      "name": "Layla Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-19",
+      "guardianKeys": [
+        "p-LYC72"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-02-23",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC79",
+      "name": "Nassim Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-20",
+      "guardianKeys": [
+        "p-LYC73"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-02",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC80",
+      "name": "Aya Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-15",
+      "guardianKeys": [
+        "p-LYC67"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-09-14",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC81",
+      "name": "Tarek Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-23",
+      "guardianKeys": [
+        "p-LYC74"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-04-11",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC82",
+      "name": "Nadia Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-29",
+      "guardianKeys": [
+        "p-LYC75"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-04-14",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC83",
+      "name": "Ethan Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-06",
+      "guardianKeys": [
+        "p-LYC29"
+      ],
+      "classKey": "sch-cedres-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-04-21",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC84",
+      "name": "Mehdi Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-03",
+      "guardianKeys": [
+        "p-LYC76"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-12-09",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC85",
+      "name": "Zineb Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-19",
+      "guardianKeys": [
+        "p-LYC7"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC86",
+      "name": "Bilal Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-20",
+      "guardianKeys": [
+        "p-LYC77"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-03-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC87",
+      "name": "Ziad Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-06-26",
+      "guardianKeys": [
+        "p-LYC78"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC88",
+      "name": "Ilyes Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-20",
+      "guardianKeys": [
+        "p-LYC79"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-06-15",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC89",
+      "name": "Ethan Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-28",
+      "guardianKeys": [
+        "p-LYC80"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-07-09",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC90",
+      "name": "Rania Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-24",
+      "guardianKeys": [
+        "p-LYC81"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC91",
+      "name": "Nour Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-02",
+      "guardianKeys": [
+        "p-LYC82"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-18",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC92",
+      "name": "Sara Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-08",
+      "guardianKeys": [
+        "p-LYC83"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-08-13",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC93",
+      "name": "Imane Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-06",
+      "guardianKeys": [
+        "p-LYC84"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-10-28",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC94",
+      "name": "Walid Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-25",
+      "guardianKeys": [
+        "p-LYC37"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-12-16",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC95",
+      "name": "Amira Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-07",
+      "guardianKeys": [
+        "p-LYC85"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-21",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC96",
+      "name": "Maya Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-05",
+      "guardianKeys": [
+        "p-LYC86"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-10",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC97",
+      "name": "Ismail Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-20",
+      "guardianKeys": [
+        "p-LYC87"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-09-21",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC98",
+      "name": "Malik Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-10-26",
+      "guardianKeys": [
+        "p-LYC88"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-12-15",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC99",
+      "name": "Walid Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-28",
+      "guardianKeys": [
+        "p-LYC89"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-11-04",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC100",
+      "name": "Camille Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-12",
+      "guardianKeys": [
+        "p-LYC90"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-06-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC101",
+      "name": "Lamia Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-29",
+      "guardianKeys": [
+        "p-LYC55"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-02-02",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC102",
+      "name": "Léo Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-23",
+      "guardianKeys": [
+        "p-LYC91"
+      ],
+      "classKey": "sch-cedres-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC103",
+      "name": "Nadia Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-24",
+      "guardianKeys": [
+        "p-LYC92"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC104",
+      "name": "Chloé Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-04",
+      "guardianKeys": [
+        "p-LYC93"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-06-06",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC105",
+      "name": "Tarek Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-03",
+      "guardianKeys": [
+        "p-LYC67"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-07-25",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC106",
+      "name": "Selma Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-19",
+      "guardianKeys": [
+        "p-LYC20"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-05-04",
+      "status": "inactive"
+    },
+    {
+      "key": "s-LYC107",
+      "name": "Lamia Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-11",
+      "guardianKeys": [
+        "p-LYC94"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-03-14",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC108",
+      "name": "Lina Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-10-05",
+      "guardianKeys": [
+        "p-LYC95"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-10-04",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC109",
+      "name": "Nassim Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-02",
+      "guardianKeys": [
+        "p-LYC96"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-03-31",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC110",
+      "name": "Léa Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-11",
+      "guardianKeys": [
+        "p-LYC97"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-04-22",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC111",
+      "name": "Rym Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-10",
+      "guardianKeys": [
+        "p-LYC98"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-11-10",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC112",
+      "name": "Aya Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-22",
+      "guardianKeys": [
+        "p-LYC81"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-03-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC113",
+      "name": "Anis Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-30",
+      "guardianKeys": [
+        "p-LYC99"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-11-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC114",
+      "name": "Rym Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-18",
+      "guardianKeys": [
+        "p-LYC100"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-05-25",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC115",
+      "name": "Sofia Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-20",
+      "guardianKeys": [
+        "p-LYC101"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC116",
+      "name": "Adam Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-10",
+      "guardianKeys": [
+        "p-LYC102"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-10-26",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC117",
+      "name": "Amine Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-30",
+      "guardianKeys": [
+        "p-LYC103"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-05-20",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC118",
+      "name": "Maya Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-03",
+      "guardianKeys": [
+        "p-LYC104"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-08-08",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC119",
+      "name": "Selma Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-26",
+      "guardianKeys": [
+        "p-LYC105"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-01-30",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC120",
+      "name": "Lina Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-19",
+      "guardianKeys": [
+        "p-LYC106"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC121",
+      "name": "Malik Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-25",
+      "guardianKeys": [
+        "p-LYC107"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-07-11",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC122",
+      "name": "Ilyes Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-18",
+      "guardianKeys": [
+        "p-LYC108"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-10-25",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC123",
+      "name": "Sofia Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-09",
+      "guardianKeys": [
+        "p-LYC109"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-09-27",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC124",
+      "name": "Imane Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-26",
+      "guardianKeys": [
+        "p-LYC110"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-02-05",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC125",
+      "name": "Omar Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-02-27",
+      "guardianKeys": [
+        "p-LYC111"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-LYC126",
+      "name": "Hamza Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-24",
+      "guardianKeys": [
+        "p-LYC112"
+      ],
+      "classKey": "sch-cedres-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-08-02",
+      "status": "active"
+    }
+  ]
+}

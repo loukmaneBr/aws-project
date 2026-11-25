@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: organization-service
+  # datasource / jpa / flyway / rabbitmq come from config-server (config-repo/organization-service.yml)
+  # in real runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      # School branding uploads (logo <= 1 MB, cover / gallery photo <= 5 MB — enforced per kind in
+      # SchoolMediaService). These are only the servlet-level ceilings above that.
+      max-file-size: ${MEDIA_MAX_FILE_SIZE:6MB}
+      max-request-size: ${MEDIA_MAX_REQUEST_SIZE:7MB}
+  rabbitmq:
+    # Publisher confirms: the outbox republisher marks a row SENT only once the broker acks receipt
+    # (Phase 12), so a committed registry event is provably delivered, never merely handed off.
+    publisher-confirm-type: correlated
+  # Flyway seed placeholders for org #1 — defaults here so tests (no config-server) can seed.
+  # Overridden by config-repo/organization-service.yml at runtime.
+  flyway:
+    placeholders:
+      default_org_slug: ${AULARA_DEFAULT_ORG_SLUG:aulara}
+      default_org_name: ${AULARA_DEFAULT_ORG_NAME:Aulara Center}
+      default_org_timezone: ${AULARA_DEFAULT_ORG_TIMEZONE:UTC}
+      default_branch_name: ${AULARA_DEFAULT_BRANCH_NAME:Main}
+
+server:
+  port: 8087
+
+# Platform-admin login: HS256 signing (shared secret with api-gateway) + bootstrap operator
+# credential. The credential is unset by default (login disabled) until provided via the environment.
+aulara:
+  # School branding media (logo / cover / gallery). The bytes live on this directory (a mounted volume in
+  # docker-compose), never in the database; API responses carry ABSOLUTE image URLs built from public-base-url
+  # (the browser-facing origin of the API gateway).
+  media:
+    dir: ${AULARA_MEDIA_DIR:./storage}
+    public-base-url: ${AULARA_MEDIA_PUBLIC_BASE_URL:http://localhost:8080}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef}
+      # Own variable, deliberately not JWT_EXPIRY_HOURS (Phase 14): tenant access tokens are 1h and
+      # renewed by refresh tokens, whereas platform-admin login has no refresh path — sharing one
+      # variable would let a change to either lifetime silently alter the other.
+      expiry-hours: ${PLATFORM_JWT_EXPIRY_HOURS:24}
+  platform:
+    admin:
+      email: ${AULARA_PLATFORM_ADMIN_EMAIL:}
+      password: ${AULARA_PLATFORM_ADMIN_PASSWORD:}
+  # Commercial spine (Phase 17). A new tenant trials for this many days on the default band; the
+  # nightly sweep only moves lapsed trials to PAST_DUE — nothing here ever suspends a centre.
+  commercial:
+    trial-days: ${AULARA_TRIAL_DAYS:30}
+    default-band: ${AULARA_DEFAULT_BAND:SMALL}
+    trial-sweep-cron: ${AULARA_TRIAL_SWEEP_CRON:0 15 2 * * *}
+  # Usage reconciliation (Phase 18): nightly heal of the active-student counter against course-service.
+  usage:
+    reconcile-cron: ${AULARA_USAGE_RECONCILE_CRON:0 45 2 * * *}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

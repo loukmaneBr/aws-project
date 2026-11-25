@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: subscription-service
+  # datasource / jpa / flyway / rabbitmq come from config-server (config-repo/subscription-service.yml)
+  # in real runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+  # A handler failure is retried with backoff; exhausting retries rejects the message into the
+  # dead-letter exchange (see EventTopology) instead of looping forever (Step 15).
+  rabbitmq:
+    # Publisher confirms: the outbox republisher only marks a row SENT once the broker acks receipt
+    # (Phase 12) — without this the confirm future never completes and delivery cannot be proven.
+    publisher-confirm-type: correlated
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 4
+          initial-interval: 2000
+          multiplier: 2.0
+          max-interval: 10000
+
+server:
+  port: 8084
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+aulara:
+  subscription:
+    # EXPIRING_SOON when endDate is within this many days OR this few sessions remain.
+    expiring-days: ${SUBSCRIPTION_EXPIRING_DAYS:3}
+    expiring-sessions-left: ${SUBSCRIPTION_EXPIRING_SESSIONS_LEFT:2}
+    # Nightly safety-net recompute (statuses also refresh inline on every touch).
+    recompute-cron: "0 0 2 * * *"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

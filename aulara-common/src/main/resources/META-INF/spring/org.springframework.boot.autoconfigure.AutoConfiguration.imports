@@ -1,0 +1,5 @@
+com.aulara.common.autoconfigure.AularaCommonAutoConfiguration
+com.aulara.common.autoconfigure.AularaSecurityAutoConfiguration
+com.aulara.common.autoconfigure.AularaMessagingAutoConfiguration
+com.aulara.common.autoconfigure.AularaRlsAutoConfiguration
+com.aulara.common.autoconfigure.AularaResilienceAutoConfiguration

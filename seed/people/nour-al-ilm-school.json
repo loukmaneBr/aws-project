@@ -1,0 +1,4233 @@
+{
+  "slug": "nour-al-ilm-school",
+  "teachers": [
+    {
+      "key": "t-NOU1",
+      "name": "Bilal Mekki",
+      "email": "teacher@nouralilm.edu",
+      "phone": "+20 10 550 29 32",
+      "subjectArea": "Mathematics",
+      "hireDate": "2019-08-15",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls4",
+        "sch-nour-cls7",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU2",
+      "name": "Layla Mansouri",
+      "email": "layla.mansouri@nouralilm.edu",
+      "phone": "+20 10 726 74 36",
+      "subjectArea": "Mathematics",
+      "hireDate": "2020-07-15",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls5",
+        "sch-nour-cls8"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU3",
+      "name": "Yanis Cherif",
+      "email": "yanis.cherif@nouralilm.edu",
+      "phone": "+20 10 587 38 66",
+      "subjectArea": "Mathematics",
+      "hireDate": "2019-11-16",
+      "classKeys": [
+        "sch-nour-cls3",
+        "sch-nour-cls6",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU4",
+      "name": "Hugo Benali",
+      "email": "hugo.benali@nouralilm.edu",
+      "phone": "+20 10 764 72 50",
+      "subjectArea": "Science",
+      "hireDate": "2018-04-11",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls3",
+        "sch-nour-cls5",
+        "sch-nour-cls7",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU5",
+      "name": "Idris Fassi",
+      "email": "idris.fassi@nouralilm.edu",
+      "phone": "+20 10 558 17 21",
+      "subjectArea": "Science",
+      "hireDate": "2018-03-27",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls4",
+        "sch-nour-cls6",
+        "sch-nour-cls8",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU6",
+      "name": "Lucas Bennani",
+      "email": "lucas.bennani@nouralilm.edu",
+      "phone": "+20 10 574 27 67",
+      "subjectArea": "English",
+      "hireDate": "2023-10-21",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls3",
+        "sch-nour-cls5",
+        "sch-nour-cls7",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU7",
+      "name": "Ismail El Idrissi",
+      "email": "ismail.elidrissi@nouralilm.edu",
+      "phone": "+20 10 748 44 15",
+      "subjectArea": "English",
+      "hireDate": "2023-06-15",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls4",
+        "sch-nour-cls6",
+        "sch-nour-cls8",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU8",
+      "name": "Khaled Amrani",
+      "email": "khaled.amrani@nouralilm.edu",
+      "phone": "+20 10 633 30 75",
+      "subjectArea": "French",
+      "hireDate": "2019-10-17",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls3",
+        "sch-nour-cls5",
+        "sch-nour-cls7",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU9",
+      "name": "Zakaria Amrani",
+      "email": "zakaria.amrani@nouralilm.edu",
+      "phone": "+20 10 637 10 49",
+      "subjectArea": "French",
+      "hireDate": "2024-05-13",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls4",
+        "sch-nour-cls6",
+        "sch-nour-cls8",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU10",
+      "name": "Sara Rahmani",
+      "email": "sara.rahmani@nouralilm.edu",
+      "phone": "+20 10 729 56 76",
+      "subjectArea": "Arabic",
+      "hireDate": "2024-04-11",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls3",
+        "sch-nour-cls5",
+        "sch-nour-cls7",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU11",
+      "name": "Nadia Trabelsi",
+      "email": "nadia.trabelsi@nouralilm.edu",
+      "phone": "+20 10 657 53 49",
+      "subjectArea": "Arabic",
+      "hireDate": "2025-10-17",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls4",
+        "sch-nour-cls6",
+        "sch-nour-cls8",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU12",
+      "name": "Idris Lambert",
+      "email": "idris.lambert@nouralilm.edu",
+      "phone": "+20 10 761 95 34",
+      "subjectArea": "History & Geography",
+      "hireDate": "2025-02-24",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls3",
+        "sch-nour-cls5",
+        "sch-nour-cls7",
+        "sch-nour-cls9"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU13",
+      "name": "Maya Alaoui",
+      "email": "maya.alaoui@nouralilm.edu",
+      "phone": "+20 10 750 52 34",
+      "subjectArea": "History & Geography",
+      "hireDate": "2024-03-28",
+      "classKeys": [
+        "sch-nour-cls2",
+        "sch-nour-cls4",
+        "sch-nour-cls6",
+        "sch-nour-cls8",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU14",
+      "name": "Yanis Laurent",
+      "email": "yanis.laurent@nouralilm.edu",
+      "phone": "+20 10 661 70 85",
+      "subjectArea": "Physical Education",
+      "hireDate": "2020-08-06",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls2",
+        "sch-nour-cls3",
+        "sch-nour-cls4",
+        "sch-nour-cls5",
+        "sch-nour-cls6",
+        "sch-nour-cls7",
+        "sch-nour-cls8",
+        "sch-nour-cls9",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-NOU15",
+      "name": "Liam Lounis",
+      "email": "liam.lounis@nouralilm.edu",
+      "phone": "+20 10 725 52 12",
+      "subjectArea": "Computer Science",
+      "hireDate": "2024-09-11",
+      "classKeys": [
+        "sch-nour-cls1",
+        "sch-nour-cls2",
+        "sch-nour-cls3",
+        "sch-nour-cls4",
+        "sch-nour-cls5",
+        "sch-nour-cls6",
+        "sch-nour-cls7",
+        "sch-nour-cls8",
+        "sch-nour-cls9",
+        "sch-nour-cls10"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-NOU1",
+      "name": "Amine Kaci",
+      "email": "parent@nouralilm.edu",
+      "phone": "+20 10 765 57 85",
+      "childKeys": [
+        "s-NOU2"
+      ]
+    },
+    {
+      "key": "p-NOU2",
+      "name": "Sofia Martin",
+      "email": "sofia.martin@family.nouralilm.edu",
+      "phone": "+20 10 614 78 96",
+      "childKeys": [
+        "s-NOU3",
+        "s-NOU5"
+      ]
+    },
+    {
+      "key": "p-NOU3",
+      "name": "Tarek Ouali",
+      "email": "tarek.ouali@family.nouralilm.edu",
+      "phone": "+20 10 768 57 41",
+      "childKeys": [
+        "s-NOU4",
+        "s-NOU13"
+      ]
+    },
+    {
+      "key": "p-NOU4",
+      "name": "Camille El Idrissi",
+      "email": "camille.elidrissi@family.nouralilm.edu",
+      "phone": "+20 10 638 73 63",
+      "childKeys": [
+        "s-NOU6"
+      ]
+    },
+    {
+      "key": "p-NOU5",
+      "name": "Malik Nasser",
+      "email": "malik.nasser@family.nouralilm.edu",
+      "phone": "+20 10 668 54 56",
+      "childKeys": [
+        "s-NOU7"
+      ]
+    },
+    {
+      "key": "p-NOU6",
+      "name": "Adam Gagnon",
+      "email": "adam.gagnon@family.nouralilm.edu",
+      "phone": "+20 10 636 78 21",
+      "childKeys": [
+        "s-NOU8",
+        "s-NOU170"
+      ]
+    },
+    {
+      "key": "p-NOU7",
+      "name": "Adam Bennani",
+      "email": "adam.bennani@family.nouralilm.edu",
+      "phone": "+20 10 673 45 21",
+      "childKeys": [
+        "s-NOU9"
+      ]
+    },
+    {
+      "key": "p-NOU8",
+      "name": "Meriem Moreau",
+      "email": "meriem.moreau@family.nouralilm.edu",
+      "phone": "+20 10 796 56 32",
+      "childKeys": [
+        "s-NOU10"
+      ]
+    },
+    {
+      "key": "p-NOU9",
+      "name": "Tarek Zerrouki",
+      "email": "tarek.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 783 71 91",
+      "childKeys": [
+        "s-NOU11",
+        "s-NOU23"
+      ]
+    },
+    {
+      "key": "p-NOU10",
+      "name": "Rania Haddadi",
+      "email": "rania.haddadi@family.nouralilm.edu",
+      "phone": "+20 10 516 31 18",
+      "childKeys": [
+        "s-NOU12"
+      ]
+    },
+    {
+      "key": "p-NOU11",
+      "name": "Emma Belkacem",
+      "email": "emma.belkacem@family.nouralilm.edu",
+      "phone": "+20 10 631 74 43",
+      "childKeys": [
+        "s-NOU14",
+        "s-NOU18"
+      ]
+    },
+    {
+      "key": "p-NOU12",
+      "name": "Léo Trabelsi",
+      "email": "leo.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 658 89 47",
+      "childKeys": [
+        "s-NOU15",
+        "s-NOU16"
+      ]
+    },
+    {
+      "key": "p-NOU13",
+      "name": "Tarek Bouchard",
+      "email": "tarek.bouchard@family.nouralilm.edu",
+      "phone": "+20 10 521 64 34",
+      "childKeys": [
+        "s-NOU17"
+      ]
+    },
+    {
+      "key": "p-NOU14",
+      "name": "Hamza Boudiaf",
+      "email": "hamza.boudiaf@family.nouralilm.edu",
+      "phone": "+20 10 627 51 66",
+      "childKeys": [
+        "s-NOU19"
+      ]
+    },
+    {
+      "key": "p-NOU15",
+      "name": "Ayoub Amrani",
+      "email": "ayoub.amrani@family.nouralilm.edu",
+      "phone": "+20 10 518 64 49",
+      "childKeys": [
+        "s-NOU20"
+      ]
+    },
+    {
+      "key": "p-NOU16",
+      "name": "Nassim Trabelsi",
+      "email": "nassim.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 690 39 39",
+      "childKeys": [
+        "s-NOU21"
+      ]
+    },
+    {
+      "key": "p-NOU17",
+      "name": "Hamza Moreau",
+      "email": "hamza.moreau@family.nouralilm.edu",
+      "phone": "+20 10 619 73 26",
+      "childKeys": [
+        "s-NOU22",
+        "s-NOU49"
+      ]
+    },
+    {
+      "key": "p-NOU18",
+      "name": "Noor Moreau",
+      "email": "noor.moreau@family.nouralilm.edu",
+      "phone": "+20 10 697 77 72",
+      "childKeys": [
+        "s-NOU24"
+      ]
+    },
+    {
+      "key": "p-NOU19",
+      "name": "Amine Bennani",
+      "email": "amine.bennani@family.nouralilm.edu",
+      "phone": "+20 10 594 71 52",
+      "childKeys": [
+        "s-NOU25",
+        "s-NOU97"
+      ]
+    },
+    {
+      "key": "p-NOU20",
+      "name": "Sami Laurent",
+      "email": "sami.laurent@family.nouralilm.edu",
+      "phone": "+20 10 571 65 59",
+      "childKeys": [
+        "s-NOU26"
+      ]
+    },
+    {
+      "key": "p-NOU21",
+      "name": "Rania Lounis",
+      "email": "rania.lounis@family.nouralilm.edu",
+      "phone": "+20 10 774 47 66",
+      "childKeys": [
+        "s-NOU27"
+      ]
+    },
+    {
+      "key": "p-NOU22",
+      "name": "Nassim Toumi",
+      "email": "nassim.toumi@family.nouralilm.edu",
+      "phone": "+20 10 586 70 16",
+      "childKeys": [
+        "s-NOU28"
+      ]
+    },
+    {
+      "key": "p-NOU23",
+      "name": "Hana Laurent",
+      "email": "hana.laurent@family.nouralilm.edu",
+      "phone": "+20 10 584 50 12",
+      "childKeys": [
+        "s-NOU29",
+        "s-NOU99"
+      ]
+    },
+    {
+      "key": "p-NOU24",
+      "name": "Malik Dubois",
+      "email": "malik.dubois@family.nouralilm.edu",
+      "phone": "+20 10 722 34 24",
+      "childKeys": [
+        "s-NOU30"
+      ]
+    },
+    {
+      "key": "p-NOU25",
+      "name": "Mehdi Hassan",
+      "email": "mehdi.hassan@family.nouralilm.edu",
+      "phone": "+20 10 560 94 64",
+      "childKeys": [
+        "s-NOU31",
+        "s-NOU80"
+      ]
+    },
+    {
+      "key": "p-NOU26",
+      "name": "Chloé Bouzid",
+      "email": "chloe.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 765 17 87",
+      "childKeys": [
+        "s-NOU32"
+      ]
+    },
+    {
+      "key": "p-NOU27",
+      "name": "Sara Bennani",
+      "email": "sara.bennani@family.nouralilm.edu",
+      "phone": "+20 10 537 54 28",
+      "childKeys": [
+        "s-NOU33"
+      ]
+    },
+    {
+      "key": "p-NOU28",
+      "name": "Ziad Toumi",
+      "email": "ziad.toumi@family.nouralilm.edu",
+      "phone": "+20 10 542 11 71",
+      "childKeys": [
+        "s-NOU34"
+      ]
+    },
+    {
+      "key": "p-NOU29",
+      "name": "Nassim Bouzid",
+      "email": "nassim.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 547 39 55",
+      "childKeys": [
+        "s-NOU35"
+      ]
+    },
+    {
+      "key": "p-NOU30",
+      "name": "Léo Fassi",
+      "email": "leo.fassi@family.nouralilm.edu",
+      "phone": "+20 10 796 69 86",
+      "childKeys": [
+        "s-NOU36"
+      ]
+    },
+    {
+      "key": "p-NOU31",
+      "name": "Rayan Roy",
+      "email": "rayan.roy@family.nouralilm.edu",
+      "phone": "+20 10 674 20 10",
+      "childKeys": [
+        "s-NOU37",
+        "s-NOU95"
+      ]
+    },
+    {
+      "key": "p-NOU32",
+      "name": "Layla Belkacem",
+      "email": "layla.belkacem@family.nouralilm.edu",
+      "phone": "+20 10 579 99 84",
+      "childKeys": [
+        "s-NOU38",
+        "s-NOU59"
+      ]
+    },
+    {
+      "key": "p-NOU33",
+      "name": "Jade Ouali",
+      "email": "jade.ouali@family.nouralilm.edu",
+      "phone": "+20 10 522 26 74",
+      "childKeys": [
+        "s-NOU39",
+        "s-NOU76"
+      ]
+    },
+    {
+      "key": "p-NOU34",
+      "name": "Noah Ben Salah",
+      "email": "noah.bensalah@family.nouralilm.edu",
+      "phone": "+20 10 614 77 23",
+      "childKeys": [
+        "s-NOU40"
+      ]
+    },
+    {
+      "key": "p-NOU35",
+      "name": "Kenza Trabelsi",
+      "email": "kenza.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 737 37 87",
+      "childKeys": [
+        "s-NOU41"
+      ]
+    },
+    {
+      "key": "p-NOU36",
+      "name": "Malik Roy",
+      "email": "malik.roy@family.nouralilm.edu",
+      "phone": "+20 10 641 23 83",
+      "childKeys": [
+        "s-NOU42"
+      ]
+    },
+    {
+      "key": "p-NOU37",
+      "name": "Kenza Ouali",
+      "email": "kenza.ouali@family.nouralilm.edu",
+      "phone": "+20 10 734 76 15",
+      "childKeys": [
+        "s-NOU43"
+      ]
+    },
+    {
+      "key": "p-NOU38",
+      "name": "Ilyes Tremblay",
+      "email": "ilyes.tremblay@family.nouralilm.edu",
+      "phone": "+20 10 712 43 14",
+      "childKeys": [
+        "s-NOU44"
+      ]
+    },
+    {
+      "key": "p-NOU39",
+      "name": "Walid Lounis",
+      "email": "walid.lounis@family.nouralilm.edu",
+      "phone": "+20 10 676 59 58",
+      "childKeys": [
+        "s-NOU45"
+      ]
+    },
+    {
+      "key": "p-NOU40",
+      "name": "Adam Slimani",
+      "email": "adam.slimani@family.nouralilm.edu",
+      "phone": "+20 10 698 72 61",
+      "childKeys": [
+        "s-NOU46"
+      ]
+    },
+    {
+      "key": "p-NOU41",
+      "name": "Ayoub Jebali",
+      "email": "ayoub.jebali@family.nouralilm.edu",
+      "phone": "+20 10 620 29 15",
+      "childKeys": [
+        "s-NOU47"
+      ]
+    },
+    {
+      "key": "p-NOU42",
+      "name": "Nassim Lambert",
+      "email": "nassim.lambert@family.nouralilm.edu",
+      "phone": "+20 10 531 82 40",
+      "childKeys": [
+        "s-NOU48"
+      ]
+    },
+    {
+      "key": "p-NOU43",
+      "name": "Léa Farouk",
+      "email": "lea.farouk@family.nouralilm.edu",
+      "phone": "+20 10 748 76 66",
+      "childKeys": [
+        "s-NOU50"
+      ]
+    },
+    {
+      "key": "p-NOU44",
+      "name": "Mariam Nasser",
+      "email": "mariam.nasser@family.nouralilm.edu",
+      "phone": "+20 10 533 26 48",
+      "childKeys": [
+        "s-NOU51"
+      ]
+    },
+    {
+      "key": "p-NOU45",
+      "name": "Sami Saidi",
+      "email": "sami.saidi@family.nouralilm.edu",
+      "phone": "+20 10 551 18 77",
+      "childKeys": [
+        "s-NOU52"
+      ]
+    },
+    {
+      "key": "p-NOU46",
+      "name": "Aya Mansouri",
+      "email": "aya.mansouri@family.nouralilm.edu",
+      "phone": "+20 10 691 57 33",
+      "childKeys": [
+        "s-NOU53"
+      ]
+    },
+    {
+      "key": "p-NOU47",
+      "name": "Nadia Bouzid",
+      "email": "nadia.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 640 39 77",
+      "childKeys": [
+        "s-NOU54",
+        "s-NOU140"
+      ]
+    },
+    {
+      "key": "p-NOU48",
+      "name": "Sofia Kaci",
+      "email": "sofia.kaci@family.nouralilm.edu",
+      "phone": "+20 10 598 42 14",
+      "childKeys": [
+        "s-NOU55"
+      ]
+    },
+    {
+      "key": "p-NOU49",
+      "name": "Camille Toumi",
+      "email": "camille.toumi@family.nouralilm.edu",
+      "phone": "+20 10 655 82 98",
+      "childKeys": [
+        "s-NOU56"
+      ]
+    },
+    {
+      "key": "p-NOU50",
+      "name": "Jade Kaci",
+      "email": "jade.kaci@family.nouralilm.edu",
+      "phone": "+20 10 693 39 48",
+      "childKeys": [
+        "s-NOU57"
+      ]
+    },
+    {
+      "key": "p-NOU51",
+      "name": "Nour Zerrouki",
+      "email": "nour.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 510 55 51",
+      "childKeys": [
+        "s-NOU58",
+        "s-NOU141"
+      ]
+    },
+    {
+      "key": "p-NOU52",
+      "name": "Ayoub Al Mansoori",
+      "email": "ayoub.almansoori@family.nouralilm.edu",
+      "phone": "+20 10 782 90 36",
+      "childKeys": [
+        "s-NOU60"
+      ]
+    },
+    {
+      "key": "p-NOU53",
+      "name": "Lina Jebali",
+      "email": "lina.jebali@family.nouralilm.edu",
+      "phone": "+20 10 669 22 95",
+      "childKeys": [
+        "s-NOU61"
+      ]
+    },
+    {
+      "key": "p-NOU54",
+      "name": "Nassim Mekki",
+      "email": "nassim.mekki@family.nouralilm.edu",
+      "phone": "+20 10 582 96 73",
+      "childKeys": [
+        "s-NOU62"
+      ]
+    },
+    {
+      "key": "p-NOU55",
+      "name": "Bilal Amrani",
+      "email": "bilal.amrani@family.nouralilm.edu",
+      "phone": "+20 10 594 93 37",
+      "childKeys": [
+        "s-NOU63"
+      ]
+    },
+    {
+      "key": "p-NOU56",
+      "name": "Noah Mekki",
+      "email": "noah.mekki@family.nouralilm.edu",
+      "phone": "+20 10 549 95 82",
+      "childKeys": [
+        "s-NOU64"
+      ]
+    },
+    {
+      "key": "p-NOU57",
+      "name": "Walid Zerrouki",
+      "email": "walid.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 638 48 40",
+      "childKeys": [
+        "s-NOU65"
+      ]
+    },
+    {
+      "key": "p-NOU58",
+      "name": "Salma Tremblay",
+      "email": "salma.tremblay@family.nouralilm.edu",
+      "phone": "+20 10 796 22 24",
+      "childKeys": [
+        "s-NOU66"
+      ]
+    },
+    {
+      "key": "p-NOU59",
+      "name": "Lamia Farouk",
+      "email": "lamia.farouk@family.nouralilm.edu",
+      "phone": "+20 10 586 32 47",
+      "childKeys": [
+        "s-NOU67"
+      ]
+    },
+    {
+      "key": "p-NOU60",
+      "name": "Salma Kaci",
+      "email": "salma.kaci@family.nouralilm.edu",
+      "phone": "+20 10 678 31 99",
+      "childKeys": [
+        "s-NOU68"
+      ]
+    },
+    {
+      "key": "p-NOU61",
+      "name": "Camille Fassi",
+      "email": "camille.fassi@family.nouralilm.edu",
+      "phone": "+20 10 546 64 59",
+      "childKeys": [
+        "s-NOU69"
+      ]
+    },
+    {
+      "key": "p-NOU62",
+      "name": "Nadia Nasser",
+      "email": "nadia.nasser@family.nouralilm.edu",
+      "phone": "+20 10 710 97 47",
+      "childKeys": [
+        "s-NOU70"
+      ]
+    },
+    {
+      "key": "p-NOU63",
+      "name": "Rym El Idrissi",
+      "email": "rym.elidrissi@family.nouralilm.edu",
+      "phone": "+20 10 654 56 47",
+      "childKeys": [
+        "s-NOU71"
+      ]
+    },
+    {
+      "key": "p-NOU64",
+      "name": "Omar Bennani",
+      "email": "omar.bennani@family.nouralilm.edu",
+      "phone": "+20 10 573 97 48",
+      "childKeys": [
+        "s-NOU72"
+      ]
+    },
+    {
+      "key": "p-NOU65",
+      "name": "Mariam Bouzid",
+      "email": "mariam.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 728 43 32",
+      "childKeys": [
+        "s-NOU73"
+      ]
+    },
+    {
+      "key": "p-NOU66",
+      "name": "Camille Zerrouki",
+      "email": "camille.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 586 64 32",
+      "childKeys": [
+        "s-NOU74",
+        "s-NOU118"
+      ]
+    },
+    {
+      "key": "p-NOU67",
+      "name": "Camille Bouzid",
+      "email": "camille.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 540 12 30",
+      "childKeys": [
+        "s-NOU75"
+      ]
+    },
+    {
+      "key": "p-NOU68",
+      "name": "Amine Mekki",
+      "email": "amine.mekki@family.nouralilm.edu",
+      "phone": "+20 10 784 28 26",
+      "childKeys": [
+        "s-NOU77"
+      ]
+    },
+    {
+      "key": "p-NOU69",
+      "name": "Khaled Boudiaf",
+      "email": "khaled.boudiaf@family.nouralilm.edu",
+      "phone": "+20 10 590 21 64",
+      "childKeys": [
+        "s-NOU78"
+      ]
+    },
+    {
+      "key": "p-NOU70",
+      "name": "Ziad Ouali",
+      "email": "ziad.ouali@family.nouralilm.edu",
+      "phone": "+20 10 788 20 70",
+      "childKeys": [
+        "s-NOU79"
+      ]
+    },
+    {
+      "key": "p-NOU71",
+      "name": "Salma Rahmani",
+      "email": "salma.rahmani@family.nouralilm.edu",
+      "phone": "+20 10 518 83 27",
+      "childKeys": [
+        "s-NOU81"
+      ]
+    },
+    {
+      "key": "p-NOU72",
+      "name": "Lucas Jebali",
+      "email": "lucas.jebali@family.nouralilm.edu",
+      "phone": "+20 10 755 32 52",
+      "childKeys": [
+        "s-NOU82"
+      ]
+    },
+    {
+      "key": "p-NOU73",
+      "name": "Ismail Hassan",
+      "email": "ismail.hassan@family.nouralilm.edu",
+      "phone": "+20 10 748 53 26",
+      "childKeys": [
+        "s-NOU83",
+        "s-NOU98"
+      ]
+    },
+    {
+      "key": "p-NOU74",
+      "name": "Camille Mansouri",
+      "email": "camille.mansouri@family.nouralilm.edu",
+      "phone": "+20 10 665 56 25",
+      "childKeys": [
+        "s-NOU84"
+      ]
+    },
+    {
+      "key": "p-NOU75",
+      "name": "Ilyes Jebali",
+      "email": "ilyes.jebali@family.nouralilm.edu",
+      "phone": "+20 10 673 84 32",
+      "childKeys": [
+        "s-NOU85"
+      ]
+    },
+    {
+      "key": "p-NOU76",
+      "name": "Hamza Alaoui",
+      "email": "hamza.alaoui@family.nouralilm.edu",
+      "phone": "+20 10 739 72 65",
+      "childKeys": [
+        "s-NOU86"
+      ]
+    },
+    {
+      "key": "p-NOU77",
+      "name": "Mehdi Mansouri",
+      "email": "mehdi.mansouri@family.nouralilm.edu",
+      "phone": "+20 10 757 51 48",
+      "childKeys": [
+        "s-NOU87"
+      ]
+    },
+    {
+      "key": "p-NOU78",
+      "name": "Adam Martin",
+      "email": "adam.martin@family.nouralilm.edu",
+      "phone": "+20 10 521 14 25",
+      "childKeys": [
+        "s-NOU88",
+        "s-NOU94"
+      ]
+    },
+    {
+      "key": "p-NOU79",
+      "name": "Léo Nasser",
+      "email": "leo.nasser@family.nouralilm.edu",
+      "phone": "+20 10 744 70 98",
+      "childKeys": [
+        "s-NOU89",
+        "s-NOU155"
+      ]
+    },
+    {
+      "key": "p-NOU80",
+      "name": "Mariam Toumi",
+      "email": "mariam.toumi@family.nouralilm.edu",
+      "phone": "+20 10 719 41 84",
+      "childKeys": [
+        "s-NOU90"
+      ]
+    },
+    {
+      "key": "p-NOU81",
+      "name": "Imane Haddadi",
+      "email": "imane.haddadi@family.nouralilm.edu",
+      "phone": "+20 10 761 29 79",
+      "childKeys": [
+        "s-NOU91"
+      ]
+    },
+    {
+      "key": "p-NOU82",
+      "name": "Ethan Lambert",
+      "email": "ethan.lambert@family.nouralilm.edu",
+      "phone": "+20 10 690 56 71",
+      "childKeys": [
+        "s-NOU92"
+      ]
+    },
+    {
+      "key": "p-NOU83",
+      "name": "Yasmine Fassi",
+      "email": "yasmine.fassi@family.nouralilm.edu",
+      "phone": "+20 10 625 82 38",
+      "childKeys": [
+        "s-NOU93"
+      ]
+    },
+    {
+      "key": "p-NOU84",
+      "name": "Yanis Trabelsi",
+      "email": "yanis.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 663 15 12",
+      "childKeys": [
+        "s-NOU96"
+      ]
+    },
+    {
+      "key": "p-NOU85",
+      "name": "Maya Bennani",
+      "email": "maya.bennani@family.nouralilm.edu",
+      "phone": "+20 10 691 28 81",
+      "childKeys": [
+        "s-NOU100"
+      ]
+    },
+    {
+      "key": "p-NOU86",
+      "name": "Maya Al Mansoori",
+      "email": "maya.almansoori@family.nouralilm.edu",
+      "phone": "+20 10 675 10 97",
+      "childKeys": [
+        "s-NOU101"
+      ]
+    },
+    {
+      "key": "p-NOU87",
+      "name": "Amine Bouchard",
+      "email": "amine.bouchard@family.nouralilm.edu",
+      "phone": "+20 10 687 25 35",
+      "childKeys": [
+        "s-NOU102"
+      ]
+    },
+    {
+      "key": "p-NOU88",
+      "name": "Kenza Lambert",
+      "email": "kenza.lambert@family.nouralilm.edu",
+      "phone": "+20 10 712 90 13",
+      "childKeys": [
+        "s-NOU103"
+      ]
+    },
+    {
+      "key": "p-NOU89",
+      "name": "Hugo Laurent",
+      "email": "hugo.laurent@family.nouralilm.edu",
+      "phone": "+20 10 768 53 10",
+      "childKeys": [
+        "s-NOU104"
+      ]
+    },
+    {
+      "key": "p-NOU90",
+      "name": "Elias Bouchard",
+      "email": "elias.bouchard@family.nouralilm.edu",
+      "phone": "+20 10 647 12 17",
+      "childKeys": [
+        "s-NOU105"
+      ]
+    },
+    {
+      "key": "p-NOU91",
+      "name": "Maya Trabelsi",
+      "email": "maya.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 650 71 51",
+      "childKeys": [
+        "s-NOU106"
+      ]
+    },
+    {
+      "key": "p-NOU92",
+      "name": "Idris Alaoui",
+      "email": "idris.alaoui@family.nouralilm.edu",
+      "phone": "+20 10 746 64 84",
+      "childKeys": [
+        "s-NOU107"
+      ]
+    },
+    {
+      "key": "p-NOU93",
+      "name": "Mehdi Gagnon",
+      "email": "mehdi.gagnon@family.nouralilm.edu",
+      "phone": "+20 10 580 21 54",
+      "childKeys": [
+        "s-NOU108"
+      ]
+    },
+    {
+      "key": "p-NOU94",
+      "name": "Sami Khelifi",
+      "email": "sami.khelifi@family.nouralilm.edu",
+      "phone": "+20 10 623 37 17",
+      "childKeys": [
+        "s-NOU109"
+      ]
+    },
+    {
+      "key": "p-NOU95",
+      "name": "Hamza Jebali",
+      "email": "hamza.jebali@family.nouralilm.edu",
+      "phone": "+20 10 669 65 39",
+      "childKeys": [
+        "s-NOU110"
+      ]
+    },
+    {
+      "key": "p-NOU96",
+      "name": "Rayan Zerrouki",
+      "email": "rayan.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 573 78 23",
+      "childKeys": [
+        "s-NOU111"
+      ]
+    },
+    {
+      "key": "p-NOU97",
+      "name": "Elias Jebali",
+      "email": "elias.jebali@family.nouralilm.edu",
+      "phone": "+20 10 679 30 90",
+      "childKeys": [
+        "s-NOU112"
+      ]
+    },
+    {
+      "key": "p-NOU98",
+      "name": "Inès Dubois",
+      "email": "ines.dubois@family.nouralilm.edu",
+      "phone": "+20 10 745 10 14",
+      "childKeys": [
+        "s-NOU113"
+      ]
+    },
+    {
+      "key": "p-NOU99",
+      "name": "Lina Saidi",
+      "email": "lina.saidi@family.nouralilm.edu",
+      "phone": "+20 10 715 10 89",
+      "childKeys": [
+        "s-NOU114"
+      ]
+    },
+    {
+      "key": "p-NOU100",
+      "name": "Jade Farouk",
+      "email": "jade.farouk@family.nouralilm.edu",
+      "phone": "+20 10 659 42 31",
+      "childKeys": [
+        "s-NOU115"
+      ]
+    },
+    {
+      "key": "p-NOU101",
+      "name": "Hamza Cherif",
+      "email": "hamza.cherif@family.nouralilm.edu",
+      "phone": "+20 10 779 23 81",
+      "childKeys": [
+        "s-NOU116"
+      ]
+    },
+    {
+      "key": "p-NOU102",
+      "name": "Lina Slimani",
+      "email": "lina.slimani@family.nouralilm.edu",
+      "phone": "+20 10 780 64 49",
+      "childKeys": [
+        "s-NOU117"
+      ]
+    },
+    {
+      "key": "p-NOU103",
+      "name": "Sami Martin",
+      "email": "sami.martin@family.nouralilm.edu",
+      "phone": "+20 10 534 56 82",
+      "childKeys": [
+        "s-NOU119"
+      ]
+    },
+    {
+      "key": "p-NOU104",
+      "name": "Kenza Tremblay",
+      "email": "kenza.tremblay@family.nouralilm.edu",
+      "phone": "+20 10 774 68 11",
+      "childKeys": [
+        "s-NOU120"
+      ]
+    },
+    {
+      "key": "p-NOU105",
+      "name": "Zineb Lounis",
+      "email": "zineb.lounis@family.nouralilm.edu",
+      "phone": "+20 10 663 14 85",
+      "childKeys": [
+        "s-NOU121"
+      ]
+    },
+    {
+      "key": "p-NOU106",
+      "name": "Emma Haddad",
+      "email": "emma.haddad@family.nouralilm.edu",
+      "phone": "+20 10 567 87 57",
+      "childKeys": [
+        "s-NOU122"
+      ]
+    },
+    {
+      "key": "p-NOU107",
+      "name": "Khaled Laurent",
+      "email": "khaled.laurent@family.nouralilm.edu",
+      "phone": "+20 10 515 77 13",
+      "childKeys": [
+        "s-NOU123"
+      ]
+    },
+    {
+      "key": "p-NOU108",
+      "name": "Dounia Lambert",
+      "email": "dounia.lambert@family.nouralilm.edu",
+      "phone": "+20 10 640 22 93",
+      "childKeys": [
+        "s-NOU124"
+      ]
+    },
+    {
+      "key": "p-NOU109",
+      "name": "Anis Moreau",
+      "email": "anis.moreau@family.nouralilm.edu",
+      "phone": "+20 10 719 95 81",
+      "childKeys": [
+        "s-NOU125"
+      ]
+    },
+    {
+      "key": "p-NOU110",
+      "name": "Emma Mansouri",
+      "email": "emma.mansouri@family.nouralilm.edu",
+      "phone": "+20 10 765 57 42",
+      "childKeys": [
+        "s-NOU126"
+      ]
+    },
+    {
+      "key": "p-NOU111",
+      "name": "Noor Fassi",
+      "email": "noor.fassi@family.nouralilm.edu",
+      "phone": "+20 10 610 41 65",
+      "childKeys": [
+        "s-NOU127"
+      ]
+    },
+    {
+      "key": "p-NOU112",
+      "name": "Karim Cherif",
+      "email": "karim.cherif@family.nouralilm.edu",
+      "phone": "+20 10 632 39 64",
+      "childKeys": [
+        "s-NOU128"
+      ]
+    },
+    {
+      "key": "p-NOU113",
+      "name": "Ethan Haddad",
+      "email": "ethan.haddad@family.nouralilm.edu",
+      "phone": "+20 10 670 28 58",
+      "childKeys": [
+        "s-NOU129"
+      ]
+    },
+    {
+      "key": "p-NOU114",
+      "name": "Sofia Fassi",
+      "email": "sofia.fassi@family.nouralilm.edu",
+      "phone": "+20 10 724 74 16",
+      "childKeys": [
+        "s-NOU130"
+      ]
+    },
+    {
+      "key": "p-NOU115",
+      "name": "Lucas Nasser",
+      "email": "lucas.nasser@family.nouralilm.edu",
+      "phone": "+20 10 518 10 65",
+      "childKeys": [
+        "s-NOU131"
+      ]
+    },
+    {
+      "key": "p-NOU116",
+      "name": "Farah Benali",
+      "email": "farah.benali@family.nouralilm.edu",
+      "phone": "+20 10 583 50 56",
+      "childKeys": [
+        "s-NOU132"
+      ]
+    },
+    {
+      "key": "p-NOU117",
+      "name": "Ismail Haddad",
+      "email": "ismail.haddad@family.nouralilm.edu",
+      "phone": "+20 10 590 91 78",
+      "childKeys": [
+        "s-NOU133"
+      ]
+    },
+    {
+      "key": "p-NOU118",
+      "name": "Amira Nasser",
+      "email": "amira.nasser@family.nouralilm.edu",
+      "phone": "+20 10 544 80 61",
+      "childKeys": [
+        "s-NOU134"
+      ]
+    },
+    {
+      "key": "p-NOU119",
+      "name": "Rym Ben Salah",
+      "email": "rym.bensalah@family.nouralilm.edu",
+      "phone": "+20 10 766 94 19",
+      "childKeys": [
+        "s-NOU135"
+      ]
+    },
+    {
+      "key": "p-NOU120",
+      "name": "Lucas Belkacem",
+      "email": "lucas.belkacem@family.nouralilm.edu",
+      "phone": "+20 10 642 11 52",
+      "childKeys": [
+        "s-NOU136"
+      ]
+    },
+    {
+      "key": "p-NOU121",
+      "name": "Yasmine Zerrouki",
+      "email": "yasmine.zerrouki@family.nouralilm.edu",
+      "phone": "+20 10 723 74 34",
+      "childKeys": [
+        "s-NOU137"
+      ]
+    },
+    {
+      "key": "p-NOU122",
+      "name": "Lina Tremblay",
+      "email": "lina.tremblay@family.nouralilm.edu",
+      "phone": "+20 10 592 79 37",
+      "childKeys": [
+        "s-NOU138",
+        "s-NOU184"
+      ]
+    },
+    {
+      "key": "p-NOU123",
+      "name": "Elias Jebali",
+      "email": "elias.jebali2@family.nouralilm.edu",
+      "phone": "+20 10 624 44 11",
+      "childKeys": [
+        "s-NOU139"
+      ]
+    },
+    {
+      "key": "p-NOU124",
+      "name": "Rania Bouzid",
+      "email": "rania.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 690 89 53",
+      "childKeys": [
+        "s-NOU142"
+      ]
+    },
+    {
+      "key": "p-NOU125",
+      "name": "Lina Nasser",
+      "email": "lina.nasser@family.nouralilm.edu",
+      "phone": "+20 10 540 87 49",
+      "childKeys": [
+        "s-NOU143"
+      ]
+    },
+    {
+      "key": "p-NOU126",
+      "name": "Hamza Mekki",
+      "email": "hamza.mekki@family.nouralilm.edu",
+      "phone": "+20 10 514 42 85",
+      "childKeys": [
+        "s-NOU144"
+      ]
+    },
+    {
+      "key": "p-NOU127",
+      "name": "Selma Laurent",
+      "email": "selma.laurent@family.nouralilm.edu",
+      "phone": "+20 10 513 59 48",
+      "childKeys": [
+        "s-NOU145"
+      ]
+    },
+    {
+      "key": "p-NOU128",
+      "name": "Imane Farouk",
+      "email": "imane.farouk@family.nouralilm.edu",
+      "phone": "+20 10 555 93 93",
+      "childKeys": [
+        "s-NOU146"
+      ]
+    },
+    {
+      "key": "p-NOU129",
+      "name": "Malik Haddad",
+      "email": "malik.haddad@family.nouralilm.edu",
+      "phone": "+20 10 622 80 72",
+      "childKeys": [
+        "s-NOU147"
+      ]
+    },
+    {
+      "key": "p-NOU130",
+      "name": "Ziad Ouali",
+      "email": "ziad.ouali2@family.nouralilm.edu",
+      "phone": "+20 10 711 14 34",
+      "childKeys": [
+        "s-NOU148"
+      ]
+    },
+    {
+      "key": "p-NOU131",
+      "name": "Tarek Haddad",
+      "email": "tarek.haddad@family.nouralilm.edu",
+      "phone": "+20 10 658 65 11",
+      "childKeys": [
+        "s-NOU149"
+      ]
+    },
+    {
+      "key": "p-NOU132",
+      "name": "Karim Ouali",
+      "email": "karim.ouali@family.nouralilm.edu",
+      "phone": "+20 10 741 24 67",
+      "childKeys": [
+        "s-NOU150"
+      ]
+    },
+    {
+      "key": "p-NOU133",
+      "name": "Youssef Al Mansoori",
+      "email": "youssef.almansoori@family.nouralilm.edu",
+      "phone": "+20 10 535 71 39",
+      "childKeys": [
+        "s-NOU151"
+      ]
+    },
+    {
+      "key": "p-NOU134",
+      "name": "Aya Mekki",
+      "email": "aya.mekki@family.nouralilm.edu",
+      "phone": "+20 10 755 92 68",
+      "childKeys": [
+        "s-NOU152"
+      ]
+    },
+    {
+      "key": "p-NOU135",
+      "name": "Hamza Belkacem",
+      "email": "hamza.belkacem@family.nouralilm.edu",
+      "phone": "+20 10 517 55 35",
+      "childKeys": [
+        "s-NOU153",
+        "s-NOU180"
+      ]
+    },
+    {
+      "key": "p-NOU136",
+      "name": "Sami El Idrissi",
+      "email": "sami.elidrissi@family.nouralilm.edu",
+      "phone": "+20 10 798 10 62",
+      "childKeys": [
+        "s-NOU154"
+      ]
+    },
+    {
+      "key": "p-NOU137",
+      "name": "Ethan Dubois",
+      "email": "ethan.dubois@family.nouralilm.edu",
+      "phone": "+20 10 756 62 20",
+      "childKeys": [
+        "s-NOU156"
+      ]
+    },
+    {
+      "key": "p-NOU138",
+      "name": "Léo Rahmani",
+      "email": "leo.rahmani@family.nouralilm.edu",
+      "phone": "+20 10 694 41 84",
+      "childKeys": [
+        "s-NOU157"
+      ]
+    },
+    {
+      "key": "p-NOU139",
+      "name": "Léa Benali",
+      "email": "lea.benali@family.nouralilm.edu",
+      "phone": "+20 10 756 38 23",
+      "childKeys": [
+        "s-NOU158"
+      ]
+    },
+    {
+      "key": "p-NOU140",
+      "name": "Ziad Alaoui",
+      "email": "ziad.alaoui@family.nouralilm.edu",
+      "phone": "+20 10 746 59 12",
+      "childKeys": [
+        "s-NOU159"
+      ]
+    },
+    {
+      "key": "p-NOU141",
+      "name": "Ziad Al Mansoori",
+      "email": "ziad.almansoori@family.nouralilm.edu",
+      "phone": "+20 10 619 62 67",
+      "childKeys": [
+        "s-NOU160"
+      ]
+    },
+    {
+      "key": "p-NOU142",
+      "name": "Selma Boudiaf",
+      "email": "selma.boudiaf@family.nouralilm.edu",
+      "phone": "+20 10 757 95 53",
+      "childKeys": [
+        "s-NOU161"
+      ]
+    },
+    {
+      "key": "p-NOU143",
+      "name": "Lucas Belkacem",
+      "email": "lucas.belkacem2@family.nouralilm.edu",
+      "phone": "+20 10 620 52 12",
+      "childKeys": [
+        "s-NOU162"
+      ]
+    },
+    {
+      "key": "p-NOU144",
+      "name": "Zakaria Bennani",
+      "email": "zakaria.bennani@family.nouralilm.edu",
+      "phone": "+20 10 515 55 16",
+      "childKeys": [
+        "s-NOU163"
+      ]
+    },
+    {
+      "key": "p-NOU145",
+      "name": "Maya Martin",
+      "email": "maya.martin@family.nouralilm.edu",
+      "phone": "+20 10 687 48 78",
+      "childKeys": [
+        "s-NOU164"
+      ]
+    },
+    {
+      "key": "p-NOU146",
+      "name": "Liam Benali",
+      "email": "liam.benali@family.nouralilm.edu",
+      "phone": "+20 10 656 57 14",
+      "childKeys": [
+        "s-NOU165"
+      ]
+    },
+    {
+      "key": "p-NOU147",
+      "name": "Rym Hassan",
+      "email": "rym.hassan@family.nouralilm.edu",
+      "phone": "+20 10 581 87 43",
+      "childKeys": [
+        "s-NOU166"
+      ]
+    },
+    {
+      "key": "p-NOU148",
+      "name": "Lamia Haddad",
+      "email": "lamia.haddad@family.nouralilm.edu",
+      "phone": "+20 10 767 87 70",
+      "childKeys": [
+        "s-NOU167"
+      ]
+    },
+    {
+      "key": "p-NOU149",
+      "name": "Sami Tremblay",
+      "email": "sami.tremblay@family.nouralilm.edu",
+      "phone": "+20 10 741 35 14",
+      "childKeys": [
+        "s-NOU168"
+      ]
+    },
+    {
+      "key": "p-NOU150",
+      "name": "Bilal Fassi",
+      "email": "bilal.fassi@family.nouralilm.edu",
+      "phone": "+20 10 664 75 21",
+      "childKeys": [
+        "s-NOU169"
+      ]
+    },
+    {
+      "key": "p-NOU151",
+      "name": "Khaled Alaoui",
+      "email": "khaled.alaoui@family.nouralilm.edu",
+      "phone": "+20 10 571 97 70",
+      "childKeys": [
+        "s-NOU171"
+      ]
+    },
+    {
+      "key": "p-NOU152",
+      "name": "Kenza Toumi",
+      "email": "kenza.toumi@family.nouralilm.edu",
+      "phone": "+20 10 593 18 71",
+      "childKeys": [
+        "s-NOU172"
+      ]
+    },
+    {
+      "key": "p-NOU153",
+      "name": "Idris Moreau",
+      "email": "idris.moreau@family.nouralilm.edu",
+      "phone": "+20 10 515 91 32",
+      "childKeys": [
+        "s-NOU173"
+      ]
+    },
+    {
+      "key": "p-NOU154",
+      "name": "Inès Mansouri",
+      "email": "ines.mansouri@family.nouralilm.edu",
+      "phone": "+20 10 725 90 90",
+      "childKeys": [
+        "s-NOU174"
+      ]
+    },
+    {
+      "key": "p-NOU155",
+      "name": "Karim Dubois",
+      "email": "karim.dubois@family.nouralilm.edu",
+      "phone": "+20 10 595 39 87",
+      "childKeys": [
+        "s-NOU175"
+      ]
+    },
+    {
+      "key": "p-NOU156",
+      "name": "Hana Saidi",
+      "email": "hana.saidi@family.nouralilm.edu",
+      "phone": "+20 10 790 66 57",
+      "childKeys": [
+        "s-NOU176"
+      ]
+    },
+    {
+      "key": "p-NOU157",
+      "name": "Lamia Farouk",
+      "email": "lamia.farouk2@family.nouralilm.edu",
+      "phone": "+20 10 643 58 13",
+      "childKeys": [
+        "s-NOU177"
+      ]
+    },
+    {
+      "key": "p-NOU158",
+      "name": "Chloé Nasser",
+      "email": "chloe.nasser@family.nouralilm.edu",
+      "phone": "+20 10 713 10 75",
+      "childKeys": [
+        "s-NOU178"
+      ]
+    },
+    {
+      "key": "p-NOU159",
+      "name": "Mehdi Benali",
+      "email": "mehdi.benali@family.nouralilm.edu",
+      "phone": "+20 10 711 81 48",
+      "childKeys": [
+        "s-NOU179"
+      ]
+    },
+    {
+      "key": "p-NOU160",
+      "name": "Tarek Boudiaf",
+      "email": "tarek.boudiaf@family.nouralilm.edu",
+      "phone": "+20 10 628 84 29",
+      "childKeys": [
+        "s-NOU181"
+      ]
+    },
+    {
+      "key": "p-NOU161",
+      "name": "Idris Roy",
+      "email": "idris.roy@family.nouralilm.edu",
+      "phone": "+20 10 670 92 51",
+      "childKeys": [
+        "s-NOU182"
+      ]
+    },
+    {
+      "key": "p-NOU162",
+      "name": "Salma Fassi",
+      "email": "salma.fassi@family.nouralilm.edu",
+      "phone": "+20 10 661 84 56",
+      "childKeys": [
+        "s-NOU183"
+      ]
+    },
+    {
+      "key": "p-NOU163",
+      "name": "Karim Alaoui",
+      "email": "karim.alaoui@family.nouralilm.edu",
+      "phone": "+20 10 728 46 69",
+      "childKeys": [
+        "s-NOU185"
+      ]
+    },
+    {
+      "key": "p-NOU164",
+      "name": "Ismail Belkacem",
+      "email": "ismail.belkacem@family.nouralilm.edu",
+      "phone": "+20 10 596 55 22",
+      "childKeys": [
+        "s-NOU186"
+      ]
+    },
+    {
+      "key": "p-NOU165",
+      "name": "Maya Bouzid",
+      "email": "maya.bouzid@family.nouralilm.edu",
+      "phone": "+20 10 528 72 51",
+      "childKeys": [
+        "s-NOU187"
+      ]
+    },
+    {
+      "key": "p-NOU166",
+      "name": "Adam Trabelsi",
+      "email": "adam.trabelsi@family.nouralilm.edu",
+      "phone": "+20 10 683 67 87",
+      "childKeys": [
+        "s-NOU188"
+      ]
+    },
+    {
+      "key": "p-NOU167",
+      "name": "Lamia Laurent",
+      "email": "lamia.laurent@family.nouralilm.edu",
+      "phone": "+20 10 766 61 29",
+      "childKeys": [
+        "s-NOU189"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-NOU1",
+      "name": "Liam Kaci",
+      "type": "ADULT",
+      "email": "student@nouralilm.edu",
+      "dateOfBirth": "2007-07-20",
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-03-27",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU2",
+      "name": "Youssef Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2017-12-01",
+      "guardianKeys": [
+        "p-NOU1"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-01-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU3",
+      "name": "Idris Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2016-05-25",
+      "guardianKeys": [
+        "p-NOU2"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-11-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU4",
+      "name": "Bilal Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2018-10-18",
+      "guardianKeys": [
+        "p-NOU3"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-07-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU5",
+      "name": "Salma Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2016-11-18",
+      "guardianKeys": [
+        "p-NOU2"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-07-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU6",
+      "name": "Ethan El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-01-30",
+      "guardianKeys": [
+        "p-NOU4"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-03-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU7",
+      "name": "Idris Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2018-11-24",
+      "guardianKeys": [
+        "p-NOU5"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-12-11",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU8",
+      "name": "Lamia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-31",
+      "guardianKeys": [
+        "p-NOU6"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-10-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU9",
+      "name": "Dounia Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2017-07-07",
+      "guardianKeys": [
+        "p-NOU7"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU10",
+      "name": "Walid Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-24",
+      "guardianKeys": [
+        "p-NOU8"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU11",
+      "name": "Layla Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-04",
+      "guardianKeys": [
+        "p-NOU9"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU12",
+      "name": "Hugo Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-07-11",
+      "guardianKeys": [
+        "p-NOU10"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-02-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU13",
+      "name": "Tarek Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-17",
+      "guardianKeys": [
+        "p-NOU3"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-11-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU14",
+      "name": "Salma Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-03",
+      "guardianKeys": [
+        "p-NOU11"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-06-11",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU15",
+      "name": "Sami Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2016-05-03",
+      "guardianKeys": [
+        "p-NOU12"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-27",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU16",
+      "name": "Lina Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-07-21",
+      "guardianKeys": [
+        "p-NOU12"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-08-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU17",
+      "name": "Elias Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-26",
+      "guardianKeys": [
+        "p-NOU13"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-01-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU18",
+      "name": "Nadia Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-21",
+      "guardianKeys": [
+        "p-NOU11"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-05-04",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU19",
+      "name": "Rania Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2019-08-18",
+      "guardianKeys": [
+        "p-NOU14"
+      ],
+      "classKey": "sch-nour-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-05-08",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU20",
+      "name": "Rym Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-03-11",
+      "guardianKeys": [
+        "p-NOU15"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-05-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU21",
+      "name": "Chloé Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-03-11",
+      "guardianKeys": [
+        "p-NOU16"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-01-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU22",
+      "name": "Anis Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2017-08-12",
+      "guardianKeys": [
+        "p-NOU17"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-12-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU23",
+      "name": "Kenza Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2018-11-27",
+      "guardianKeys": [
+        "p-NOU9"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU24",
+      "name": "Amira Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-27",
+      "guardianKeys": [
+        "p-NOU18"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU25",
+      "name": "Youssef Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2016-12-09",
+      "guardianKeys": [
+        "p-NOU19"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-11-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU26",
+      "name": "Idris Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2019-05-25",
+      "guardianKeys": [
+        "p-NOU20"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-12-20",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU27",
+      "name": "Ismail Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-13",
+      "guardianKeys": [
+        "p-NOU21"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-12-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU28",
+      "name": "Ayoub Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2018-08-29",
+      "guardianKeys": [
+        "p-NOU22"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-08-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU29",
+      "name": "Selma Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2018-01-06",
+      "guardianKeys": [
+        "p-NOU23"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-05-14",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU30",
+      "name": "Selma Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-17",
+      "guardianKeys": [
+        "p-NOU24"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-06-14",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU31",
+      "name": "Hamza Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2018-07-25",
+      "guardianKeys": [
+        "p-NOU25"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-03-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU32",
+      "name": "Mariam Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-23",
+      "guardianKeys": [
+        "p-NOU26"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-11-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU33",
+      "name": "Youssef Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2015-10-10",
+      "guardianKeys": [
+        "p-NOU27"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU34",
+      "name": "Lucas Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2017-03-24",
+      "guardianKeys": [
+        "p-NOU28"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-09-15",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU35",
+      "name": "Ilyes Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2017-01-04",
+      "guardianKeys": [
+        "p-NOU29"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU36",
+      "name": "Zakaria Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2019-04-07",
+      "guardianKeys": [
+        "p-NOU30"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU37",
+      "name": "Maya Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2018-09-12",
+      "guardianKeys": [
+        "p-NOU31"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-07-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU38",
+      "name": "Karim Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2017-07-04",
+      "guardianKeys": [
+        "p-NOU32"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-01",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU39",
+      "name": "Youssef Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2016-08-12",
+      "guardianKeys": [
+        "p-NOU33"
+      ],
+      "classKey": "sch-nour-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU40",
+      "name": "Yanis Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-08",
+      "guardianKeys": [
+        "p-NOU34"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-05-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU41",
+      "name": "Elias Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-30",
+      "guardianKeys": [
+        "p-NOU35"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-10-11",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU42",
+      "name": "Maya Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-18",
+      "guardianKeys": [
+        "p-NOU36"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-01",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU43",
+      "name": "Anis Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-09",
+      "guardianKeys": [
+        "p-NOU37"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-03-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU44",
+      "name": "Sofia Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-21",
+      "guardianKeys": [
+        "p-NOU38"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-03-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU45",
+      "name": "Rayan Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-01",
+      "guardianKeys": [
+        "p-NOU39"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-09-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU46",
+      "name": "Meriem Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-09",
+      "guardianKeys": [
+        "p-NOU40"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-12-06",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU47",
+      "name": "Lina Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-06",
+      "guardianKeys": [
+        "p-NOU41"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU48",
+      "name": "Sofia Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-02-14",
+      "guardianKeys": [
+        "p-NOU42"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-09-04",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU49",
+      "name": "Layla Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-05",
+      "guardianKeys": [
+        "p-NOU17"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-11-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU50",
+      "name": "Lucas Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-08",
+      "guardianKeys": [
+        "p-NOU43"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU51",
+      "name": "Kenza Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-18",
+      "guardianKeys": [
+        "p-NOU44"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-04-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU52",
+      "name": "Amine Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-07",
+      "guardianKeys": [
+        "p-NOU45"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-04-13",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU53",
+      "name": "Amira Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-11",
+      "guardianKeys": [
+        "p-NOU46"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-07-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU54",
+      "name": "Rym Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-19",
+      "guardianKeys": [
+        "p-NOU47"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-05-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU55",
+      "name": "Lamia Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-09",
+      "guardianKeys": [
+        "p-NOU48"
+      ],
+      "classKey": "sch-nour-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-12-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU56",
+      "name": "Amine Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-13",
+      "guardianKeys": [
+        "p-NOU49"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU57",
+      "name": "Walid Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-03",
+      "guardianKeys": [
+        "p-NOU50"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU58",
+      "name": "Maya Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-07",
+      "guardianKeys": [
+        "p-NOU51"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU59",
+      "name": "Amira Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-05",
+      "guardianKeys": [
+        "p-NOU32"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-06-17",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU60",
+      "name": "Farah Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-22",
+      "guardianKeys": [
+        "p-NOU52"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU61",
+      "name": "Karim Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-07-01",
+      "guardianKeys": [
+        "p-NOU53"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU62",
+      "name": "Kenza Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-23",
+      "guardianKeys": [
+        "p-NOU54"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU63",
+      "name": "Léo Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-31",
+      "guardianKeys": [
+        "p-NOU55"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-11-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU64",
+      "name": "Nadia Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-13",
+      "guardianKeys": [
+        "p-NOU56"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-12-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU65",
+      "name": "Yanis Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2014-06-04",
+      "guardianKeys": [
+        "p-NOU57"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU66",
+      "name": "Ethan Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-28",
+      "guardianKeys": [
+        "p-NOU58"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-05-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU67",
+      "name": "Meriem Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-31",
+      "guardianKeys": [
+        "p-NOU59"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-06-26",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU68",
+      "name": "Lamia Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-25",
+      "guardianKeys": [
+        "p-NOU60"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-02-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU69",
+      "name": "Yanis Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-30",
+      "guardianKeys": [
+        "p-NOU61"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-04-15",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU70",
+      "name": "Lucas Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-08",
+      "guardianKeys": [
+        "p-NOU62"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-01-12",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU71",
+      "name": "Ismail El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-12",
+      "guardianKeys": [
+        "p-NOU63"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU72",
+      "name": "Ayoub Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-12",
+      "guardianKeys": [
+        "p-NOU64"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-11",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU73",
+      "name": "Selma Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-04",
+      "guardianKeys": [
+        "p-NOU65"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-10-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU74",
+      "name": "Maya Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-25",
+      "guardianKeys": [
+        "p-NOU66"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU75",
+      "name": "Zineb Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-20",
+      "guardianKeys": [
+        "p-NOU67"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU76",
+      "name": "Noor Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-14",
+      "guardianKeys": [
+        "p-NOU33"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-12-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU77",
+      "name": "Ilyes Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-12",
+      "guardianKeys": [
+        "p-NOU68"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-05-26",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU78",
+      "name": "Léo Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-12",
+      "guardianKeys": [
+        "p-NOU69"
+      ],
+      "classKey": "sch-nour-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU79",
+      "name": "Nour Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-08",
+      "guardianKeys": [
+        "p-NOU70"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-02-26",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU80",
+      "name": "Yanis Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-27",
+      "guardianKeys": [
+        "p-NOU25"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-01-29",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU81",
+      "name": "Yanis Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-02",
+      "guardianKeys": [
+        "p-NOU71"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-09-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU82",
+      "name": "Bilal Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-31",
+      "guardianKeys": [
+        "p-NOU72"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-07-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU83",
+      "name": "Youssef Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-11",
+      "guardianKeys": [
+        "p-NOU73"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-03-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU84",
+      "name": "Ziad Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-23",
+      "guardianKeys": [
+        "p-NOU74"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-08-21",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU85",
+      "name": "Noah Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-15",
+      "guardianKeys": [
+        "p-NOU75"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-11-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU86",
+      "name": "Nour Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-11",
+      "guardianKeys": [
+        "p-NOU76"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-10-28",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU87",
+      "name": "Léa Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-03-21",
+      "guardianKeys": [
+        "p-NOU77"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-02-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU88",
+      "name": "Ismail Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-08",
+      "guardianKeys": [
+        "p-NOU78"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-04-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU89",
+      "name": "Inès Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-23",
+      "guardianKeys": [
+        "p-NOU79"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU90",
+      "name": "Hana Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-02",
+      "guardianKeys": [
+        "p-NOU80"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-03-29",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU91",
+      "name": "Idris Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-08",
+      "guardianKeys": [
+        "p-NOU81"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-11-04",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU92",
+      "name": "Mehdi Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-24",
+      "guardianKeys": [
+        "p-NOU82"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU93",
+      "name": "Ethan Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-02",
+      "guardianKeys": [
+        "p-NOU83"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-05-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU94",
+      "name": "Nour Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-26",
+      "guardianKeys": [
+        "p-NOU78"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-11-15",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU95",
+      "name": "Hana Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-27",
+      "guardianKeys": [
+        "p-NOU31"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-01-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU96",
+      "name": "Noah Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-10",
+      "guardianKeys": [
+        "p-NOU84"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-05-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU97",
+      "name": "Amira Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-26",
+      "guardianKeys": [
+        "p-NOU19"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-07-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU98",
+      "name": "Ismail Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-30",
+      "guardianKeys": [
+        "p-NOU73"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-01-21",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU99",
+      "name": "Maya Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-21",
+      "guardianKeys": [
+        "p-NOU23"
+      ],
+      "classKey": "sch-nour-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-08-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU100",
+      "name": "Nassim Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-12",
+      "guardianKeys": [
+        "p-NOU85"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-06-17",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU101",
+      "name": "Yasmine Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-23",
+      "guardianKeys": [
+        "p-NOU86"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU102",
+      "name": "Aya Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-11",
+      "guardianKeys": [
+        "p-NOU87"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-07-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU103",
+      "name": "Léa Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-12",
+      "guardianKeys": [
+        "p-NOU88"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-01-21",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU104",
+      "name": "Selma Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-13",
+      "guardianKeys": [
+        "p-NOU89"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-10-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU105",
+      "name": "Zineb Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-02",
+      "guardianKeys": [
+        "p-NOU90"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2026-07-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU106",
+      "name": "Bilal Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-07",
+      "guardianKeys": [
+        "p-NOU91"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-05-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU107",
+      "name": "Lucas Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-22",
+      "guardianKeys": [
+        "p-NOU92"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-05-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU108",
+      "name": "Sami Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-09",
+      "guardianKeys": [
+        "p-NOU93"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-06-27",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU109",
+      "name": "Adam Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-10-05",
+      "guardianKeys": [
+        "p-NOU94"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-12-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU110",
+      "name": "Nour Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-12",
+      "guardianKeys": [
+        "p-NOU95"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-07-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU111",
+      "name": "Anis Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-05",
+      "guardianKeys": [
+        "p-NOU96"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2025-04-17",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU112",
+      "name": "Emma Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-26",
+      "guardianKeys": [
+        "p-NOU97"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-11-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU113",
+      "name": "Nassim Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-16",
+      "guardianKeys": [
+        "p-NOU98"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2024-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU114",
+      "name": "Amira Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-09",
+      "guardianKeys": [
+        "p-NOU99"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-06-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU115",
+      "name": "Sara Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2008-09-24",
+      "guardianKeys": [
+        "p-NOU100"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2024-05-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU116",
+      "name": "Omar Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-12",
+      "guardianKeys": [
+        "p-NOU101"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "male",
+      "enrolledAt": "2026-04-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU117",
+      "name": "Imane Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-12-27",
+      "guardianKeys": [
+        "p-NOU102"
+      ],
+      "classKey": "sch-nour-cls6",
+      "gender": "female",
+      "enrolledAt": "2025-10-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU118",
+      "name": "Karim Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-14",
+      "guardianKeys": [
+        "p-NOU66"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-11-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU119",
+      "name": "Chloé Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-22",
+      "guardianKeys": [
+        "p-NOU103"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2026-04-13",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU120",
+      "name": "Hugo Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-07",
+      "guardianKeys": [
+        "p-NOU104"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2026-07-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU121",
+      "name": "Tarek Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-26",
+      "guardianKeys": [
+        "p-NOU105"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-04-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU122",
+      "name": "Khaled Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-16",
+      "guardianKeys": [
+        "p-NOU106"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-04-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU123",
+      "name": "Inès Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-04",
+      "guardianKeys": [
+        "p-NOU107"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-02-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU124",
+      "name": "Camille Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-19",
+      "guardianKeys": [
+        "p-NOU108"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2024-09-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU125",
+      "name": "Rym Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-28",
+      "guardianKeys": [
+        "p-NOU109"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2025-01-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU126",
+      "name": "Omar Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2008-09-28",
+      "guardianKeys": [
+        "p-NOU110"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2026-08-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU127",
+      "name": "Adam Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-02",
+      "guardianKeys": [
+        "p-NOU111"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-05-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU128",
+      "name": "Noor Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-03",
+      "guardianKeys": [
+        "p-NOU112"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2024-09-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU129",
+      "name": "Ayoub Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-01",
+      "guardianKeys": [
+        "p-NOU113"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2024-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU130",
+      "name": "Léo Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-27",
+      "guardianKeys": [
+        "p-NOU114"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "male",
+      "enrolledAt": "2025-03-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU131",
+      "name": "Yasmine Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-15",
+      "guardianKeys": [
+        "p-NOU115"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2026-02-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU132",
+      "name": "Dounia Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-14",
+      "guardianKeys": [
+        "p-NOU116"
+      ],
+      "classKey": "sch-nour-cls7",
+      "gender": "female",
+      "enrolledAt": "2024-05-15",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU133",
+      "name": "Layla Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-02",
+      "guardianKeys": [
+        "p-NOU117"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-07-04",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU134",
+      "name": "Imane Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-02",
+      "guardianKeys": [
+        "p-NOU118"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-02-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU135",
+      "name": "Maya Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-16",
+      "guardianKeys": [
+        "p-NOU119"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-07-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU136",
+      "name": "Imane Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-26",
+      "guardianKeys": [
+        "p-NOU120"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-08-08",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU137",
+      "name": "Karim Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-09",
+      "guardianKeys": [
+        "p-NOU121"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2026-02-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU138",
+      "name": "Noor Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-19",
+      "guardianKeys": [
+        "p-NOU122"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-05-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU139",
+      "name": "Noah Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-03",
+      "guardianKeys": [
+        "p-NOU123"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2026-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU140",
+      "name": "Lina Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-04-06",
+      "guardianKeys": [
+        "p-NOU47"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2025-01-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU141",
+      "name": "Farah Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-09-14",
+      "guardianKeys": [
+        "p-NOU51"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2024-12-18",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU142",
+      "name": "Sami Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-30",
+      "guardianKeys": [
+        "p-NOU124"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-01-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU143",
+      "name": "Meriem Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-05",
+      "guardianKeys": [
+        "p-NOU125"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU144",
+      "name": "Amine Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-18",
+      "guardianKeys": [
+        "p-NOU126"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-06-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU145",
+      "name": "Idris Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-06",
+      "guardianKeys": [
+        "p-NOU127"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-07-13",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU146",
+      "name": "Malik Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-04",
+      "guardianKeys": [
+        "p-NOU128"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2026-08-23",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU147",
+      "name": "Nadia Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-21",
+      "guardianKeys": [
+        "p-NOU129"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2026-01-14",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU148",
+      "name": "Amine Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-31",
+      "guardianKeys": [
+        "p-NOU130"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2025-12-29",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU149",
+      "name": "Yanis Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-18",
+      "guardianKeys": [
+        "p-NOU131"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-11-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU150",
+      "name": "Youssef Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-05",
+      "guardianKeys": [
+        "p-NOU132"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-11-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU151",
+      "name": "Mehdi Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-24",
+      "guardianKeys": [
+        "p-NOU133"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "male",
+      "enrolledAt": "2024-09-17",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU152",
+      "name": "Layla Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-13",
+      "guardianKeys": [
+        "p-NOU134"
+      ],
+      "classKey": "sch-nour-cls8",
+      "gender": "female",
+      "enrolledAt": "2024-08-21",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU153",
+      "name": "Zakaria Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2007-12-30",
+      "guardianKeys": [
+        "p-NOU135"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU154",
+      "name": "Kenza El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-03",
+      "guardianKeys": [
+        "p-NOU136"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU155",
+      "name": "Selma Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-08",
+      "guardianKeys": [
+        "p-NOU79"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-09-05",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU156",
+      "name": "Anis Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-23",
+      "guardianKeys": [
+        "p-NOU137"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-01-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU157",
+      "name": "Mariam Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2007-10-12",
+      "guardianKeys": [
+        "p-NOU138"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2024-06-12",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU158",
+      "name": "Lucas Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-22",
+      "guardianKeys": [
+        "p-NOU139"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU159",
+      "name": "Mehdi Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2008-03-30",
+      "guardianKeys": [
+        "p-NOU140"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU160",
+      "name": "Nadia Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2008-05-23",
+      "guardianKeys": [
+        "p-NOU141"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-04-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU161",
+      "name": "Layla Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2008-03-18",
+      "guardianKeys": [
+        "p-NOU142"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-03-25",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU162",
+      "name": "Walid Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-08",
+      "guardianKeys": [
+        "p-NOU143"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-05-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU163",
+      "name": "Karim Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2007-12-30",
+      "guardianKeys": [
+        "p-NOU144"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2024-04-13",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU164",
+      "name": "Léa Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-21",
+      "guardianKeys": [
+        "p-NOU145"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2026-08-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU165",
+      "name": "Sofia Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-06-23",
+      "guardianKeys": [
+        "p-NOU146"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-01-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU166",
+      "name": "Tarek Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-21",
+      "guardianKeys": [
+        "p-NOU147"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2026-02-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU167",
+      "name": "Noor Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-15",
+      "guardianKeys": [
+        "p-NOU148"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-11-27",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU168",
+      "name": "Camille Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2007-12-16",
+      "guardianKeys": [
+        "p-NOU149"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2025-03-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU169",
+      "name": "Jade Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-15",
+      "guardianKeys": [
+        "p-NOU150"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2026-05-15",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU170",
+      "name": "Tarek Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-18",
+      "guardianKeys": [
+        "p-NOU6"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "male",
+      "enrolledAt": "2024-10-26",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU171",
+      "name": "Imane Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2007-12-19",
+      "guardianKeys": [
+        "p-NOU151"
+      ],
+      "classKey": "sch-nour-cls9",
+      "gender": "female",
+      "enrolledAt": "2026-01-24",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU172",
+      "name": "Maya Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-25",
+      "guardianKeys": [
+        "p-NOU152"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2025-05-21",
+      "status": "inactive"
+    },
+    {
+      "key": "s-NOU173",
+      "name": "Zineb Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2008-07-30",
+      "guardianKeys": [
+        "p-NOU153"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2025-12-10",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU174",
+      "name": "Meriem Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2008-07-24",
+      "guardianKeys": [
+        "p-NOU154"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2024-05-28",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU175",
+      "name": "Chloé Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2010-01-24",
+      "guardianKeys": [
+        "p-NOU155"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2025-09-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU176",
+      "name": "Aya Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-20",
+      "guardianKeys": [
+        "p-NOU156"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2025-09-03",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU177",
+      "name": "Maya Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-01",
+      "guardianKeys": [
+        "p-NOU157"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2024-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU178",
+      "name": "Tarek Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2009-02-19",
+      "guardianKeys": [
+        "p-NOU158"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2025-03-09",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU179",
+      "name": "Ayoub Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-04",
+      "guardianKeys": [
+        "p-NOU159"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2024-12-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU180",
+      "name": "Bilal Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-29",
+      "guardianKeys": [
+        "p-NOU135"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2026-04-17",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU181",
+      "name": "Hugo Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-30",
+      "guardianKeys": [
+        "p-NOU160"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2025-06-30",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU182",
+      "name": "Hugo Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-13",
+      "guardianKeys": [
+        "p-NOU161"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2026-06-05",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU183",
+      "name": "Liam Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2007-11-23",
+      "guardianKeys": [
+        "p-NOU162"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2026-05-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU184",
+      "name": "Nadia Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-29",
+      "guardianKeys": [
+        "p-NOU122"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2026-06-07",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU185",
+      "name": "Farah Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-15",
+      "guardianKeys": [
+        "p-NOU163"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2025-03-29",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU186",
+      "name": "Rayan Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-11",
+      "guardianKeys": [
+        "p-NOU164"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2026-03-19",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU187",
+      "name": "Meriem Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-09",
+      "guardianKeys": [
+        "p-NOU165"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "female",
+      "enrolledAt": "2026-01-16",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU188",
+      "name": "Karim Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-06-09",
+      "guardianKeys": [
+        "p-NOU166"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2025-07-06",
+      "status": "active"
+    },
+    {
+      "key": "s-NOU189",
+      "name": "Adam Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2008-03-26",
+      "guardianKeys": [
+        "p-NOU167"
+      ],
+      "classKey": "sch-nour-cls10",
+      "gender": "male",
+      "enrolledAt": "2025-03-21",
+      "status": "active"
+    }
+  ]
+}

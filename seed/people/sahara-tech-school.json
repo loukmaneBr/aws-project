@@ -1,0 +1,1808 @@
+{
+  "slug": "sahara-tech-school",
+  "teachers": [
+    {
+      "key": "t-SAH1",
+      "name": "Ziad Mansouri",
+      "email": "teacher@saharatech.edu",
+      "phone": "+213 787 59 39",
+      "subjectArea": "Mathematics",
+      "hireDate": "2019-11-24",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH2",
+      "name": "Omar Rahmani",
+      "email": "omar.rahmani@saharatech.edu",
+      "phone": "+213 623 65 19",
+      "subjectArea": "Science",
+      "hireDate": "2024-04-02",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH3",
+      "name": "Omar Cherif",
+      "email": "omar.cherif@saharatech.edu",
+      "phone": "+213 519 65 51",
+      "subjectArea": "English",
+      "hireDate": "2021-12-25",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH4",
+      "name": "Yanis Haddadi",
+      "email": "yanis.haddadi@saharatech.edu",
+      "phone": "+213 592 86 92",
+      "subjectArea": "French",
+      "hireDate": "2018-05-15",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH5",
+      "name": "Aya Mansouri",
+      "email": "aya.mansouri@saharatech.edu",
+      "phone": "+213 787 64 86",
+      "subjectArea": "Arabic",
+      "hireDate": "2022-10-05",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH6",
+      "name": "Tarek Gagnon",
+      "email": "tarek.gagnon@saharatech.edu",
+      "phone": "+213 696 86 44",
+      "subjectArea": "History & Geography",
+      "hireDate": "2019-04-09",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH7",
+      "name": "Karim Khelifi",
+      "email": "karim.khelifi@saharatech.edu",
+      "phone": "+213 643 73 55",
+      "subjectArea": "Physical Education",
+      "hireDate": "2020-05-26",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-SAH8",
+      "name": "Hugo Fassi",
+      "email": "hugo.fassi@saharatech.edu",
+      "phone": "+213 559 84 39",
+      "subjectArea": "Computer Science",
+      "hireDate": "2022-08-29",
+      "classKeys": [
+        "sch-sahara-cls1",
+        "sch-sahara-cls2",
+        "sch-sahara-cls3",
+        "sch-sahara-cls4"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-SAH1",
+      "name": "Noah Gagnon",
+      "email": "parent@saharatech.edu",
+      "phone": "+213 557 63 87",
+      "childKeys": [
+        "s-SAH20"
+      ]
+    },
+    {
+      "key": "p-SAH2",
+      "name": "Anis Kaci",
+      "email": "anis.kaci@family.saharatech.edu",
+      "phone": "+213 782 66 13",
+      "childKeys": [
+        "s-SAH2"
+      ]
+    },
+    {
+      "key": "p-SAH3",
+      "name": "Camille Khelifi",
+      "email": "camille.khelifi@family.saharatech.edu",
+      "phone": "+213 747 50 56",
+      "childKeys": [
+        "s-SAH3"
+      ]
+    },
+    {
+      "key": "p-SAH4",
+      "name": "Ismail Amrani",
+      "email": "ismail.amrani@family.saharatech.edu",
+      "phone": "+213 665 21 16",
+      "childKeys": [
+        "s-SAH4",
+        "s-SAH79"
+      ]
+    },
+    {
+      "key": "p-SAH5",
+      "name": "Kenza Toumi",
+      "email": "kenza.toumi@family.saharatech.edu",
+      "phone": "+213 566 39 48",
+      "childKeys": [
+        "s-SAH5"
+      ]
+    },
+    {
+      "key": "p-SAH6",
+      "name": "Ziad Gagnon",
+      "email": "ziad.gagnon@family.saharatech.edu",
+      "phone": "+213 734 64 62",
+      "childKeys": [
+        "s-SAH6"
+      ]
+    },
+    {
+      "key": "p-SAH7",
+      "name": "Yasmine Mansouri",
+      "email": "yasmine.mansouri@family.saharatech.edu",
+      "phone": "+213 698 87 72",
+      "childKeys": [
+        "s-SAH7",
+        "s-SAH11"
+      ]
+    },
+    {
+      "key": "p-SAH8",
+      "name": "Salma Al Mansoori",
+      "email": "salma.almansoori@family.saharatech.edu",
+      "phone": "+213 785 34 34",
+      "childKeys": [
+        "s-SAH8"
+      ]
+    },
+    {
+      "key": "p-SAH9",
+      "name": "Omar Alaoui",
+      "email": "omar.alaoui@family.saharatech.edu",
+      "phone": "+213 680 20 14",
+      "childKeys": [
+        "s-SAH9"
+      ]
+    },
+    {
+      "key": "p-SAH10",
+      "name": "Hamza Bouzid",
+      "email": "hamza.bouzid@family.saharatech.edu",
+      "phone": "+213 618 99 92",
+      "childKeys": [
+        "s-SAH10",
+        "s-SAH26"
+      ]
+    },
+    {
+      "key": "p-SAH11",
+      "name": "Rania Lounis",
+      "email": "rania.lounis@family.saharatech.edu",
+      "phone": "+213 592 37 90",
+      "childKeys": [
+        "s-SAH12"
+      ]
+    },
+    {
+      "key": "p-SAH12",
+      "name": "Omar Benali",
+      "email": "omar.benali@family.saharatech.edu",
+      "phone": "+213 514 40 15",
+      "childKeys": [
+        "s-SAH13"
+      ]
+    },
+    {
+      "key": "p-SAH13",
+      "name": "Camille Roy",
+      "email": "camille.roy@family.saharatech.edu",
+      "phone": "+213 581 87 86",
+      "childKeys": [
+        "s-SAH14"
+      ]
+    },
+    {
+      "key": "p-SAH14",
+      "name": "Zineb Ouali",
+      "email": "zineb.ouali@family.saharatech.edu",
+      "phone": "+213 652 59 95",
+      "childKeys": [
+        "s-SAH15",
+        "s-SAH16"
+      ]
+    },
+    {
+      "key": "p-SAH15",
+      "name": "Ziad Tremblay",
+      "email": "ziad.tremblay@family.saharatech.edu",
+      "phone": "+213 649 76 88",
+      "childKeys": [
+        "s-SAH17"
+      ]
+    },
+    {
+      "key": "p-SAH16",
+      "name": "Yasmine Bouchard",
+      "email": "yasmine.bouchard@family.saharatech.edu",
+      "phone": "+213 758 76 80",
+      "childKeys": [
+        "s-SAH18"
+      ]
+    },
+    {
+      "key": "p-SAH17",
+      "name": "Jade Rahmani",
+      "email": "jade.rahmani@family.saharatech.edu",
+      "phone": "+213 591 33 44",
+      "childKeys": [
+        "s-SAH19",
+        "s-SAH31"
+      ]
+    },
+    {
+      "key": "p-SAH19",
+      "name": "Karim Fassi",
+      "email": "karim.fassi@family.saharatech.edu",
+      "phone": "+213 568 93 19",
+      "childKeys": [
+        "s-SAH21"
+      ]
+    },
+    {
+      "key": "p-SAH20",
+      "name": "Maya Cherif",
+      "email": "maya.cherif@family.saharatech.edu",
+      "phone": "+213 643 32 58",
+      "childKeys": [
+        "s-SAH22"
+      ]
+    },
+    {
+      "key": "p-SAH21",
+      "name": "Imane Haddad",
+      "email": "imane.haddad@family.saharatech.edu",
+      "phone": "+213 595 30 12",
+      "childKeys": [
+        "s-SAH23"
+      ]
+    },
+    {
+      "key": "p-SAH22",
+      "name": "Mehdi Ouali",
+      "email": "mehdi.ouali@family.saharatech.edu",
+      "phone": "+213 580 11 76",
+      "childKeys": [
+        "s-SAH24"
+      ]
+    },
+    {
+      "key": "p-SAH23",
+      "name": "Camille Hassan",
+      "email": "camille.hassan@family.saharatech.edu",
+      "phone": "+213 639 77 43",
+      "childKeys": [
+        "s-SAH25"
+      ]
+    },
+    {
+      "key": "p-SAH24",
+      "name": "Ilyes Kaci",
+      "email": "ilyes.kaci@family.saharatech.edu",
+      "phone": "+213 756 12 34",
+      "childKeys": [
+        "s-SAH27"
+      ]
+    },
+    {
+      "key": "p-SAH25",
+      "name": "Youssef Bennani",
+      "email": "youssef.bennani@family.saharatech.edu",
+      "phone": "+213 748 11 24",
+      "childKeys": [
+        "s-SAH28"
+      ]
+    },
+    {
+      "key": "p-SAH26",
+      "name": "Ziad Dubois",
+      "email": "ziad.dubois@family.saharatech.edu",
+      "phone": "+213 562 22 72",
+      "childKeys": [
+        "s-SAH29"
+      ]
+    },
+    {
+      "key": "p-SAH27",
+      "name": "Idris Benali",
+      "email": "idris.benali@family.saharatech.edu",
+      "phone": "+213 751 47 87",
+      "childKeys": [
+        "s-SAH30"
+      ]
+    },
+    {
+      "key": "p-SAH28",
+      "name": "Ethan Bouzid",
+      "email": "ethan.bouzid@family.saharatech.edu",
+      "phone": "+213 626 72 49",
+      "childKeys": [
+        "s-SAH32"
+      ]
+    },
+    {
+      "key": "p-SAH29",
+      "name": "Liam Slimani",
+      "email": "liam.slimani@family.saharatech.edu",
+      "phone": "+213 688 28 31",
+      "childKeys": [
+        "s-SAH33"
+      ]
+    },
+    {
+      "key": "p-SAH30",
+      "name": "Salma Amrani",
+      "email": "salma.amrani@family.saharatech.edu",
+      "phone": "+213 710 51 47",
+      "childKeys": [
+        "s-SAH34"
+      ]
+    },
+    {
+      "key": "p-SAH31",
+      "name": "Amira Mekki",
+      "email": "amira.mekki@family.saharatech.edu",
+      "phone": "+213 767 14 59",
+      "childKeys": [
+        "s-SAH35"
+      ]
+    },
+    {
+      "key": "p-SAH32",
+      "name": "Malik Moreau",
+      "email": "malik.moreau@family.saharatech.edu",
+      "phone": "+213 721 14 51",
+      "childKeys": [
+        "s-SAH36"
+      ]
+    },
+    {
+      "key": "p-SAH33",
+      "name": "Meriem Farouk",
+      "email": "meriem.farouk@family.saharatech.edu",
+      "phone": "+213 626 65 28",
+      "childKeys": [
+        "s-SAH37"
+      ]
+    },
+    {
+      "key": "p-SAH34",
+      "name": "Ilyes Boudiaf",
+      "email": "ilyes.boudiaf@family.saharatech.edu",
+      "phone": "+213 751 47 93",
+      "childKeys": [
+        "s-SAH38"
+      ]
+    },
+    {
+      "key": "p-SAH35",
+      "name": "Emma Farouk",
+      "email": "emma.farouk@family.saharatech.edu",
+      "phone": "+213 713 97 32",
+      "childKeys": [
+        "s-SAH39"
+      ]
+    },
+    {
+      "key": "p-SAH36",
+      "name": "Zakaria Benali",
+      "email": "zakaria.benali@family.saharatech.edu",
+      "phone": "+213 792 53 26",
+      "childKeys": [
+        "s-SAH40"
+      ]
+    },
+    {
+      "key": "p-SAH37",
+      "name": "Khaled Roy",
+      "email": "khaled.roy@family.saharatech.edu",
+      "phone": "+213 666 45 13",
+      "childKeys": [
+        "s-SAH41"
+      ]
+    },
+    {
+      "key": "p-SAH38",
+      "name": "Lamia Kaci",
+      "email": "lamia.kaci@family.saharatech.edu",
+      "phone": "+213 676 50 51",
+      "childKeys": [
+        "s-SAH42"
+      ]
+    },
+    {
+      "key": "p-SAH39",
+      "name": "Idris Benali",
+      "email": "idris.benali2@family.saharatech.edu",
+      "phone": "+213 539 98 58",
+      "childKeys": [
+        "s-SAH43"
+      ]
+    },
+    {
+      "key": "p-SAH40",
+      "name": "Adam Slimani",
+      "email": "adam.slimani@family.saharatech.edu",
+      "phone": "+213 769 29 77",
+      "childKeys": [
+        "s-SAH44"
+      ]
+    },
+    {
+      "key": "p-SAH41",
+      "name": "Malik Bennani",
+      "email": "malik.bennani@family.saharatech.edu",
+      "phone": "+213 523 53 37",
+      "childKeys": [
+        "s-SAH45"
+      ]
+    },
+    {
+      "key": "p-SAH42",
+      "name": "Khaled Trabelsi",
+      "email": "khaled.trabelsi@family.saharatech.edu",
+      "phone": "+213 526 66 14",
+      "childKeys": [
+        "s-SAH46"
+      ]
+    },
+    {
+      "key": "p-SAH43",
+      "name": "Lucas Mansouri",
+      "email": "lucas.mansouri@family.saharatech.edu",
+      "phone": "+213 762 80 60",
+      "childKeys": [
+        "s-SAH47",
+        "s-SAH77"
+      ]
+    },
+    {
+      "key": "p-SAH44",
+      "name": "Omar Benali",
+      "email": "omar.benali2@family.saharatech.edu",
+      "phone": "+213 583 47 86",
+      "childKeys": [
+        "s-SAH48"
+      ]
+    },
+    {
+      "key": "p-SAH45",
+      "name": "Rayan Tremblay",
+      "email": "rayan.tremblay@family.saharatech.edu",
+      "phone": "+213 787 26 15",
+      "childKeys": [
+        "s-SAH49"
+      ]
+    },
+    {
+      "key": "p-SAH46",
+      "name": "Liam Saidi",
+      "email": "liam.saidi@family.saharatech.edu",
+      "phone": "+213 711 66 73",
+      "childKeys": [
+        "s-SAH50"
+      ]
+    },
+    {
+      "key": "p-SAH47",
+      "name": "Yanis Toumi",
+      "email": "yanis.toumi@family.saharatech.edu",
+      "phone": "+213 546 87 67",
+      "childKeys": [
+        "s-SAH51"
+      ]
+    },
+    {
+      "key": "p-SAH48",
+      "name": "Emma Benali",
+      "email": "emma.benali@family.saharatech.edu",
+      "phone": "+213 539 24 12",
+      "childKeys": [
+        "s-SAH52"
+      ]
+    },
+    {
+      "key": "p-SAH49",
+      "name": "Yanis Kaci",
+      "email": "yanis.kaci@family.saharatech.edu",
+      "phone": "+213 791 71 65",
+      "childKeys": [
+        "s-SAH53"
+      ]
+    },
+    {
+      "key": "p-SAH50",
+      "name": "Sami Bennani",
+      "email": "sami.bennani@family.saharatech.edu",
+      "phone": "+213 571 41 86",
+      "childKeys": [
+        "s-SAH54"
+      ]
+    },
+    {
+      "key": "p-SAH51",
+      "name": "Ethan Mekki",
+      "email": "ethan.mekki@family.saharatech.edu",
+      "phone": "+213 631 86 83",
+      "childKeys": [
+        "s-SAH55"
+      ]
+    },
+    {
+      "key": "p-SAH52",
+      "name": "Amine Lambert",
+      "email": "amine.lambert@family.saharatech.edu",
+      "phone": "+213 720 93 67",
+      "childKeys": [
+        "s-SAH56"
+      ]
+    },
+    {
+      "key": "p-SAH53",
+      "name": "Yasmine El Idrissi",
+      "email": "yasmine.elidrissi@family.saharatech.edu",
+      "phone": "+213 650 30 73",
+      "childKeys": [
+        "s-SAH57"
+      ]
+    },
+    {
+      "key": "p-SAH54",
+      "name": "Chloé Cherif",
+      "email": "chloe.cherif@family.saharatech.edu",
+      "phone": "+213 588 46 25",
+      "childKeys": [
+        "s-SAH58"
+      ]
+    },
+    {
+      "key": "p-SAH55",
+      "name": "Nadia Slimani",
+      "email": "nadia.slimani@family.saharatech.edu",
+      "phone": "+213 775 38 11",
+      "childKeys": [
+        "s-SAH59"
+      ]
+    },
+    {
+      "key": "p-SAH56",
+      "name": "Nadia Bennani",
+      "email": "nadia.bennani@family.saharatech.edu",
+      "phone": "+213 510 17 14",
+      "childKeys": [
+        "s-SAH60"
+      ]
+    },
+    {
+      "key": "p-SAH57",
+      "name": "Rym Martin",
+      "email": "rym.martin@family.saharatech.edu",
+      "phone": "+213 639 42 69",
+      "childKeys": [
+        "s-SAH61"
+      ]
+    },
+    {
+      "key": "p-SAH58",
+      "name": "Liam Dubois",
+      "email": "liam.dubois@family.saharatech.edu",
+      "phone": "+213 780 43 25",
+      "childKeys": [
+        "s-SAH62"
+      ]
+    },
+    {
+      "key": "p-SAH59",
+      "name": "Karim Gagnon",
+      "email": "karim.gagnon@family.saharatech.edu",
+      "phone": "+213 678 73 52",
+      "childKeys": [
+        "s-SAH63"
+      ]
+    },
+    {
+      "key": "p-SAH60",
+      "name": "Lucas Saidi",
+      "email": "lucas.saidi@family.saharatech.edu",
+      "phone": "+213 577 68 48",
+      "childKeys": [
+        "s-SAH64"
+      ]
+    },
+    {
+      "key": "p-SAH61",
+      "name": "Anis Haddad",
+      "email": "anis.haddad@family.saharatech.edu",
+      "phone": "+213 695 78 80",
+      "childKeys": [
+        "s-SAH65"
+      ]
+    },
+    {
+      "key": "p-SAH62",
+      "name": "Idris El Idrissi",
+      "email": "idris.elidrissi@family.saharatech.edu",
+      "phone": "+213 617 48 96",
+      "childKeys": [
+        "s-SAH66"
+      ]
+    },
+    {
+      "key": "p-SAH63",
+      "name": "Malik Toumi",
+      "email": "malik.toumi@family.saharatech.edu",
+      "phone": "+213 559 41 55",
+      "childKeys": [
+        "s-SAH67"
+      ]
+    },
+    {
+      "key": "p-SAH64",
+      "name": "Selma Saidi",
+      "email": "selma.saidi@family.saharatech.edu",
+      "phone": "+213 695 97 49",
+      "childKeys": [
+        "s-SAH68"
+      ]
+    },
+    {
+      "key": "p-SAH65",
+      "name": "Omar Bouchard",
+      "email": "omar.bouchard@family.saharatech.edu",
+      "phone": "+213 511 59 97",
+      "childKeys": [
+        "s-SAH69"
+      ]
+    },
+    {
+      "key": "p-SAH66",
+      "name": "Sara Ben Salah",
+      "email": "sara.bensalah@family.saharatech.edu",
+      "phone": "+213 739 54 80",
+      "childKeys": [
+        "s-SAH70"
+      ]
+    },
+    {
+      "key": "p-SAH67",
+      "name": "Farah Mekki",
+      "email": "farah.mekki@family.saharatech.edu",
+      "phone": "+213 633 90 51",
+      "childKeys": [
+        "s-SAH71"
+      ]
+    },
+    {
+      "key": "p-SAH68",
+      "name": "Sara Moreau",
+      "email": "sara.moreau@family.saharatech.edu",
+      "phone": "+213 599 55 31",
+      "childKeys": [
+        "s-SAH72"
+      ]
+    },
+    {
+      "key": "p-SAH69",
+      "name": "Nadia Ouali",
+      "email": "nadia.ouali@family.saharatech.edu",
+      "phone": "+213 591 90 89",
+      "childKeys": [
+        "s-SAH73"
+      ]
+    },
+    {
+      "key": "p-SAH70",
+      "name": "Ilyes Cherif",
+      "email": "ilyes.cherif@family.saharatech.edu",
+      "phone": "+213 680 78 92",
+      "childKeys": [
+        "s-SAH74"
+      ]
+    },
+    {
+      "key": "p-SAH71",
+      "name": "Sofia Moreau",
+      "email": "sofia.moreau@family.saharatech.edu",
+      "phone": "+213 758 92 51",
+      "childKeys": [
+        "s-SAH75"
+      ]
+    },
+    {
+      "key": "p-SAH72",
+      "name": "Noah Nasser",
+      "email": "noah.nasser@family.saharatech.edu",
+      "phone": "+213 776 30 63",
+      "childKeys": [
+        "s-SAH76"
+      ]
+    },
+    {
+      "key": "p-SAH73",
+      "name": "Zakaria Boudiaf",
+      "email": "zakaria.boudiaf@family.saharatech.edu",
+      "phone": "+213 564 50 38",
+      "childKeys": [
+        "s-SAH78"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-SAH1",
+      "name": "Mehdi Gagnon",
+      "type": "ADULT",
+      "email": "student@saharatech.edu",
+      "dateOfBirth": "2007-08-02",
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-03-18",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH2",
+      "name": "Imane Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-18",
+      "guardianKeys": [
+        "p-SAH2"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-04-16",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH3",
+      "name": "Zakaria Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-08",
+      "guardianKeys": [
+        "p-SAH3"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-08-11",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH4",
+      "name": "Idris Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-23",
+      "guardianKeys": [
+        "p-SAH4"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-12-24",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH5",
+      "name": "Ziad Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-18",
+      "guardianKeys": [
+        "p-SAH5"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-16",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH6",
+      "name": "Dounia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-30",
+      "guardianKeys": [
+        "p-SAH6"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-05-07",
+      "status": "inactive"
+    },
+    {
+      "key": "s-SAH7",
+      "name": "Léa Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-30",
+      "guardianKeys": [
+        "p-SAH7"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-09-12",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH8",
+      "name": "Malik Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-25",
+      "guardianKeys": [
+        "p-SAH8"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-03-31",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH9",
+      "name": "Mariam Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-04",
+      "guardianKeys": [
+        "p-SAH9"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH10",
+      "name": "Hugo Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-01",
+      "guardianKeys": [
+        "p-SAH10"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-12-26",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH11",
+      "name": "Aya Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-04",
+      "guardianKeys": [
+        "p-SAH7"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-04-25",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH12",
+      "name": "Lamia Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-08",
+      "guardianKeys": [
+        "p-SAH11"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-06-02",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH13",
+      "name": "Imane Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-28",
+      "guardianKeys": [
+        "p-SAH12"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH14",
+      "name": "Khaled Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-09",
+      "guardianKeys": [
+        "p-SAH13"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-11-18",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH15",
+      "name": "Aya Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-04-11",
+      "guardianKeys": [
+        "p-SAH14"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-12-14",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH16",
+      "name": "Khaled Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-12",
+      "guardianKeys": [
+        "p-SAH14"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-06-18",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH17",
+      "name": "Layla Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2009-06-10",
+      "guardianKeys": [
+        "p-SAH15"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-08-05",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH18",
+      "name": "Sara Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-13",
+      "guardianKeys": [
+        "p-SAH16"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-16",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH19",
+      "name": "Zakaria Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2008-09-29",
+      "guardianKeys": [
+        "p-SAH17"
+      ],
+      "classKey": "sch-sahara-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-08-17",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH20",
+      "name": "Noah Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-28",
+      "guardianKeys": [
+        "p-SAH1"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-04-07",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH21",
+      "name": "Lina Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-14",
+      "guardianKeys": [
+        "p-SAH19"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-15",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH22",
+      "name": "Ismail Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-07",
+      "guardianKeys": [
+        "p-SAH20"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-12-15",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH23",
+      "name": "Mariam Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-07",
+      "guardianKeys": [
+        "p-SAH21"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-08-19",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH24",
+      "name": "Léo Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-07",
+      "guardianKeys": [
+        "p-SAH22"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-05-28",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH25",
+      "name": "Elias Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2009-02-24",
+      "guardianKeys": [
+        "p-SAH23"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-10-29",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH26",
+      "name": "Bilal Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-09",
+      "guardianKeys": [
+        "p-SAH10"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-27",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH27",
+      "name": "Liam Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-05",
+      "guardianKeys": [
+        "p-SAH24"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-08-04",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH28",
+      "name": "Noor Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-06-03",
+      "guardianKeys": [
+        "p-SAH25"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-01-12",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH29",
+      "name": "Ayoub Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2011-04-07",
+      "guardianKeys": [
+        "p-SAH26"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-04-29",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH30",
+      "name": "Nour Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-29",
+      "guardianKeys": [
+        "p-SAH27"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-02-28",
+      "status": "inactive"
+    },
+    {
+      "key": "s-SAH31",
+      "name": "Sara Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-18",
+      "guardianKeys": [
+        "p-SAH17"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-04-23",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH32",
+      "name": "Ilyes Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-07-12",
+      "guardianKeys": [
+        "p-SAH28"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-07-13",
+      "status": "inactive"
+    },
+    {
+      "key": "s-SAH33",
+      "name": "Meriem Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-24",
+      "guardianKeys": [
+        "p-SAH29"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-02-10",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH34",
+      "name": "Ayoub Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-02-11",
+      "guardianKeys": [
+        "p-SAH30"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-01-15",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH35",
+      "name": "Meriem Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-19",
+      "guardianKeys": [
+        "p-SAH31"
+      ],
+      "classKey": "sch-sahara-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-06-29",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH36",
+      "name": "Hamza Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-04-12",
+      "guardianKeys": [
+        "p-SAH32"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-01-21",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH37",
+      "name": "Rania Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2009-06-03",
+      "guardianKeys": [
+        "p-SAH33"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-05-11",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH38",
+      "name": "Elias Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-05",
+      "guardianKeys": [
+        "p-SAH34"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH39",
+      "name": "Léa Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-18",
+      "guardianKeys": [
+        "p-SAH35"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-11-13",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH40",
+      "name": "Hugo Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-08",
+      "guardianKeys": [
+        "p-SAH36"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-08",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH41",
+      "name": "Ilyes Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2010-09-24",
+      "guardianKeys": [
+        "p-SAH37"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-06-20",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH42",
+      "name": "Liam Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-09",
+      "guardianKeys": [
+        "p-SAH38"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-11-17",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH43",
+      "name": "Walid Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-03",
+      "guardianKeys": [
+        "p-SAH39"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-03-18",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH44",
+      "name": "Idris Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-14",
+      "guardianKeys": [
+        "p-SAH40"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-02-04",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH45",
+      "name": "Youssef Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-04",
+      "guardianKeys": [
+        "p-SAH41"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-07-03",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH46",
+      "name": "Hana Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-02",
+      "guardianKeys": [
+        "p-SAH42"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-08-26",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH47",
+      "name": "Karim Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-10",
+      "guardianKeys": [
+        "p-SAH43"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-02-28",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH48",
+      "name": "Tarek Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-08",
+      "guardianKeys": [
+        "p-SAH44"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH49",
+      "name": "Noor Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2011-07-07",
+      "guardianKeys": [
+        "p-SAH45"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-04-12",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH50",
+      "name": "Rayan Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-18",
+      "guardianKeys": [
+        "p-SAH46"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-24",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH51",
+      "name": "Anis Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-07",
+      "guardianKeys": [
+        "p-SAH47"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-01-28",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH52",
+      "name": "Youssef Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-20",
+      "guardianKeys": [
+        "p-SAH48"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-20",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH53",
+      "name": "Tarek Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-17",
+      "guardianKeys": [
+        "p-SAH49"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-10",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH54",
+      "name": "Youssef Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-03",
+      "guardianKeys": [
+        "p-SAH50"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-04-18",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH55",
+      "name": "Amira Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-11",
+      "guardianKeys": [
+        "p-SAH51"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH56",
+      "name": "Kenza Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-18",
+      "guardianKeys": [
+        "p-SAH52"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-09-07",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH57",
+      "name": "Emma El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-27",
+      "guardianKeys": [
+        "p-SAH53"
+      ],
+      "classKey": "sch-sahara-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH58",
+      "name": "Idris Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2011-07-24",
+      "guardianKeys": [
+        "p-SAH54"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-03-13",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH59",
+      "name": "Camille Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-31",
+      "guardianKeys": [
+        "p-SAH55"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-03-06",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH60",
+      "name": "Bilal Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-23",
+      "guardianKeys": [
+        "p-SAH56"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-02-20",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH61",
+      "name": "Adam Martin",
+      "type": "MINOR",
+      "dateOfBirth": "2009-12-02",
+      "guardianKeys": [
+        "p-SAH57"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-04-09",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH62",
+      "name": "Walid Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-12",
+      "guardianKeys": [
+        "p-SAH58"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-03-17",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH63",
+      "name": "Ethan Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-04-15",
+      "guardianKeys": [
+        "p-SAH59"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-11",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH64",
+      "name": "Rania Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-10-14",
+      "guardianKeys": [
+        "p-SAH60"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-03-30",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH65",
+      "name": "Ethan Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-10",
+      "guardianKeys": [
+        "p-SAH61"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-05-09",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH66",
+      "name": "Jade El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-04-30",
+      "guardianKeys": [
+        "p-SAH62"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-07-29",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH67",
+      "name": "Ilyes Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-10",
+      "guardianKeys": [
+        "p-SAH63"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-09-21",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH68",
+      "name": "Anis Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-12-09",
+      "guardianKeys": [
+        "p-SAH64"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-07-23",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH69",
+      "name": "Omar Bouchard",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-08",
+      "guardianKeys": [
+        "p-SAH65"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-27",
+      "status": "inactive"
+    },
+    {
+      "key": "s-SAH70",
+      "name": "Selma Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-11",
+      "guardianKeys": [
+        "p-SAH66"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-02-01",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH71",
+      "name": "Noor Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-20",
+      "guardianKeys": [
+        "p-SAH67"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-05-01",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH72",
+      "name": "Elias Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-22",
+      "guardianKeys": [
+        "p-SAH68"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-08-20",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH73",
+      "name": "Emma Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-21",
+      "guardianKeys": [
+        "p-SAH69"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-07-05",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH74",
+      "name": "Léo Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-08",
+      "guardianKeys": [
+        "p-SAH70"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-17",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH75",
+      "name": "Amira Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-08",
+      "guardianKeys": [
+        "p-SAH71"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-06-14",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH76",
+      "name": "Lamia Nasser",
+      "type": "MINOR",
+      "dateOfBirth": "2008-12-13",
+      "guardianKeys": [
+        "p-SAH72"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH77",
+      "name": "Youssef Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2009-11-01",
+      "guardianKeys": [
+        "p-SAH43"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-08-11",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH78",
+      "name": "Sami Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-27",
+      "guardianKeys": [
+        "p-SAH73"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-11-01",
+      "status": "active"
+    },
+    {
+      "key": "s-SAH79",
+      "name": "Yasmine Amrani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-24",
+      "guardianKeys": [
+        "p-SAH4"
+      ],
+      "classKey": "sch-sahara-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-04-06",
+      "status": "active"
+    }
+  ]
+}

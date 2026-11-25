@@ -1,0 +1,66 @@
+# User Service — identity, authentication, roles (Step 6).
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/user_db
+    username: ${POSTGRES_USER:aulara}
+    password: ${POSTGRES_PASSWORD:aulara}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations
+  # Redis: JWT blacklist written on logout (Step 6).
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  # RabbitMQ: consumes organization.* registry events into the local read-model (Phase 03).
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+# HS256 signing key shared with api-gateway (validator). Dev default only —
+# production MUST supply JWT_SECRET via the environment.
+aulara:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef}
+      # Phase 14: access tokens are short-lived (1h) — a leaked one expires fast. Clients keep the
+      # session alive with the rotating refresh token instead of holding a 24h bearer.
+      expiry-hours: ${JWT_EXPIRY_HOURS:1}
+      # Phase 29 (PR-C): stamped into each token's `kid` header so the gateway can rotate signing keys.
+      # Must match the gateway's active-kid.
+      active-kid: ${JWT_ACTIVE_KID:v1}
+    # Rotating refresh tokens: one family per device/login, rotated on every refresh, whole family
+    # revoked if a rotated token is ever presented again (see docs/AUTH.md).
+    refresh:
+      ttl-days: ${REFRESH_TTL_DAYS:30}
+      max-devices: ${REFRESH_MAX_DEVICES:5}
+      purge-grace-days: ${REFRESH_PURGE_GRACE_DAYS:7}
+      purge-cron: ${REFRESH_PURGE_CRON:0 30 3 * * *}
+    # SEC-001: per-account failed-login backoff (Redis, keyed by org:email — independent of client IP).
+    # After max-attempts failures within the window the account is refused with 429 until it expires.
+    login-lockout:
+      max-attempts: ${LOGIN_LOCKOUT_MAX:10}
+      window-seconds: ${LOGIN_LOCKOUT_WINDOW_SECONDS:900}
+  # No public registration: the first ADMIN is seeded from the environment on an empty system. Opt-in and
+  # idempotent — blank credentials seed nothing (the runner just warns), and it never overwrites an existing
+  # owner. Prod posture (A8): LEAVE THESE BLANK in production and instead set the platform operator
+  # (AULARA_PLATFORM_ADMIN_*), then create real schools and their owners through the Super-Admin console
+  # (POST /api/platform/organizations + /owner). Set them only for dev/staging seeding.
+  bootstrap:
+    admin:
+      email: ${AULARA_BOOTSTRAP_ADMIN_EMAIL:}
+      password: ${AULARA_BOOTSTRAP_ADMIN_PASSWORD:}
+      name: ${AULARA_BOOTSTRAP_ADMIN_NAME:Administrator}
+
+# Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,redis,rabbit

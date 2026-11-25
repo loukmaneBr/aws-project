@@ -1,0 +1,59 @@
+# Organization Service — tenant registry, branches, provisioning (BUILD_PLAN_V3 Phase 02).
+server:
+  port: 8087
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/organization_db
+    username: ${POSTGRES_USER:aulara}
+    password: ${POSTGRES_PASSWORD:aulara}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  # Org #1 (the existing center) is seeded by Flyway from these placeholders. The name must not
+  # contain a single quote (it is substituted into the seed migration).
+  flyway:
+    placeholders:
+      default_org_slug: ${AULARA_DEFAULT_ORG_SLUG:aulara}
+      default_org_name: ${AULARA_DEFAULT_ORG_NAME:Aulara Center}
+      default_org_timezone: ${AULARA_DEFAULT_ORG_TIMEZONE:UTC}
+      default_branch_name: ${AULARA_DEFAULT_BRANCH_NAME:Main}
+
+# Platform-admin login (mints PLATFORM_ADMIN tokens). Secret MUST match api-gateway.
+aulara:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef}
+      # Own variable, deliberately not JWT_EXPIRY_HOURS (Phase 14): tenant access tokens are 1h and
+      # renewed by refresh tokens, whereas platform-admin login has no refresh path — sharing one
+      # variable would let a change to either lifetime silently alter the other.
+      expiry-hours: ${PLATFORM_JWT_EXPIRY_HOURS:24}
+      # Phase 29 (PR-C): stamped into each token's `kid` header so the gateway can rotate signing keys.
+      # Must match the gateway's active-kid.
+      active-kid: ${JWT_ACTIVE_KID:v1}
+  platform:
+    admin:
+      email: ${AULARA_PLATFORM_ADMIN_EMAIL:}
+      password: ${AULARA_PLATFORM_ADMIN_PASSWORD:}
+  # Commercial spine (Phase 17). Trial length and default band on provisioning; the nightly sweep
+  # only lapses expired trials to PAST_DUE — nothing here ever suspends a centre.
+  commercial:
+    trial-days: ${AULARA_TRIAL_DAYS:30}
+    default-band: ${AULARA_DEFAULT_BAND:SMALL}
+    trial-sweep-cron: ${AULARA_TRIAL_SWEEP_CRON:0 15 2 * * *}
+  # Usage reconciliation (Phase 18): nightly heal of the active-student counter against course-service.
+  usage:
+    reconcile-cron: ${AULARA_USAGE_RECONCILE_CRON:0 45 2 * * *}
+
+# Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,rabbit

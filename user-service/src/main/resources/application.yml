@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: user-service
+  # datasource / jpa / flyway / redis come from config-server (config-repo/user-service.yml)
+  # in real runs, and from Testcontainers in tests.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      # Bulk import (V14): bound uploads at the servlet layer, just above SpreadsheetReader's own 5 MB
+      # byte guard, so an oversized file is refused early with a clean 400 (see GlobalExceptionHandler).
+      max-file-size: ${IMPORT_MAX_FILE_SIZE:5MB}
+      max-request-size: ${IMPORT_MAX_REQUEST_SIZE:6MB}
+
+server:
+  port: 8081
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}
+
+# Shared HS256 signing key — MUST match api-gateway (the validator). Same dev default as
+# config-repo/user-service.yml; override both with JWT_SECRET in real environments.
+aulara:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef}
+      # Phase 14: 1h access tokens; sessions live on via the rotating refresh token.
+      expiry-hours: ${JWT_EXPIRY_HOURS:1}
+  # First-run seeding: there is no public registration, so an empty system creates one ADMIN
+  # from these values (no-op once any ADMIN exists).
+  bootstrap:
+    admin:
+      email: ${AULARA_BOOTSTRAP_ADMIN_EMAIL:}
+      password: ${AULARA_BOOTSTRAP_ADMIN_PASSWORD:}
+      name: ${AULARA_BOOTSTRAP_ADMIN_NAME:Administrator}
+  # Bulk import (V14): how long an un-confirmed preview (with its staged PII) survives before the nightly
+  # purge marks it EXPIRED and drops the staged rows.
+  imports:
+    stale-preview-hours: ${IMPORT_STALE_PREVIEW_HOURS:24}
+    purge-cron: ${IMPORT_PURGE_CRON:0 30 3 * * *}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

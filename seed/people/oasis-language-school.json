@@ -1,0 +1,2477 @@
+{
+  "slug": "oasis-language-school",
+  "teachers": [
+    {
+      "key": "t-OAS1",
+      "name": "Camille Mekki",
+      "email": "teacher@oasis.edu",
+      "phone": "+216 529 13 98",
+      "subjectArea": "Mathematics",
+      "hireDate": "2022-08-06",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls3",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS2",
+      "name": "Noah Ben Salah",
+      "email": "noah.bensalah@oasis.edu",
+      "phone": "+216 570 91 98",
+      "subjectArea": "Mathematics",
+      "hireDate": "2025-01-04",
+      "classKeys": [
+        "sch-oasis-cls2",
+        "sch-oasis-cls4"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS3",
+      "name": "Youssef Lambert",
+      "email": "youssef.lambert@oasis.edu",
+      "phone": "+216 760 17 40",
+      "subjectArea": "Science",
+      "hireDate": "2024-03-26",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS4",
+      "name": "Ismail Toumi",
+      "email": "ismail.toumi@oasis.edu",
+      "phone": "+216 687 89 77",
+      "subjectArea": "English",
+      "hireDate": "2022-11-10",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS5",
+      "name": "Sofia Roy",
+      "email": "sofia.roy@oasis.edu",
+      "phone": "+216 768 48 63",
+      "subjectArea": "French",
+      "hireDate": "2020-01-07",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS6",
+      "name": "Dounia Laurent",
+      "email": "dounia.laurent@oasis.edu",
+      "phone": "+216 554 27 51",
+      "subjectArea": "Arabic",
+      "hireDate": "2019-09-07",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS7",
+      "name": "Liam Nasser",
+      "email": "liam.nasser@oasis.edu",
+      "phone": "+216 726 50 73",
+      "subjectArea": "History & Geography",
+      "hireDate": "2021-02-19",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS8",
+      "name": "Selma Nasser",
+      "email": "selma.nasser@oasis.edu",
+      "phone": "+216 627 50 88",
+      "subjectArea": "Physical Education",
+      "hireDate": "2025-05-02",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    },
+    {
+      "key": "t-OAS9",
+      "name": "Léa Laurent",
+      "email": "lea.laurent@oasis.edu",
+      "phone": "+216 544 86 68",
+      "subjectArea": "Computer Science",
+      "hireDate": "2021-01-26",
+      "classKeys": [
+        "sch-oasis-cls1",
+        "sch-oasis-cls2",
+        "sch-oasis-cls3",
+        "sch-oasis-cls4",
+        "sch-oasis-cls5"
+      ],
+      "status": "active"
+    }
+  ],
+  "parents": [
+    {
+      "key": "p-OAS1",
+      "name": "Sara Haddad",
+      "email": "parent@oasis.edu",
+      "phone": "+216 555 52 27",
+      "childKeys": [
+        "s-OAS29"
+      ]
+    },
+    {
+      "key": "p-OAS2",
+      "name": "Tarek Gagnon",
+      "email": "tarek.gagnon@family.oasis.edu",
+      "phone": "+216 586 52 84",
+      "childKeys": [
+        "s-OAS2",
+        "s-OAS45"
+      ]
+    },
+    {
+      "key": "p-OAS3",
+      "name": "Noor Fassi",
+      "email": "noor.fassi@family.oasis.edu",
+      "phone": "+216 628 55 94",
+      "childKeys": [
+        "s-OAS3"
+      ]
+    },
+    {
+      "key": "p-OAS4",
+      "name": "Adam Bennani",
+      "email": "adam.bennani@family.oasis.edu",
+      "phone": "+216 658 72 25",
+      "childKeys": [
+        "s-OAS4",
+        "s-OAS6"
+      ]
+    },
+    {
+      "key": "p-OAS5",
+      "name": "Noah Mansouri",
+      "email": "noah.mansouri@family.oasis.edu",
+      "phone": "+216 777 94 21",
+      "childKeys": [
+        "s-OAS5"
+      ]
+    },
+    {
+      "key": "p-OAS6",
+      "name": "Jade Dubois",
+      "email": "jade.dubois@family.oasis.edu",
+      "phone": "+216 561 55 45",
+      "childKeys": [
+        "s-OAS7"
+      ]
+    },
+    {
+      "key": "p-OAS7",
+      "name": "Léo Moreau",
+      "email": "leo.moreau@family.oasis.edu",
+      "phone": "+216 686 69 97",
+      "childKeys": [
+        "s-OAS8"
+      ]
+    },
+    {
+      "key": "p-OAS8",
+      "name": "Sami Berrada",
+      "email": "sami.berrada@family.oasis.edu",
+      "phone": "+216 635 53 16",
+      "childKeys": [
+        "s-OAS9"
+      ]
+    },
+    {
+      "key": "p-OAS9",
+      "name": "Chloé Laurent",
+      "email": "chloe.laurent@family.oasis.edu",
+      "phone": "+216 783 26 38",
+      "childKeys": [
+        "s-OAS10",
+        "s-OAS25"
+      ]
+    },
+    {
+      "key": "p-OAS10",
+      "name": "Walid Mekki",
+      "email": "walid.mekki@family.oasis.edu",
+      "phone": "+216 554 16 28",
+      "childKeys": [
+        "s-OAS11"
+      ]
+    },
+    {
+      "key": "p-OAS11",
+      "name": "Amine Jebali",
+      "email": "amine.jebali@family.oasis.edu",
+      "phone": "+216 616 50 64",
+      "childKeys": [
+        "s-OAS12"
+      ]
+    },
+    {
+      "key": "p-OAS12",
+      "name": "Imane Mansouri",
+      "email": "imane.mansouri@family.oasis.edu",
+      "phone": "+216 716 55 74",
+      "childKeys": [
+        "s-OAS13"
+      ]
+    },
+    {
+      "key": "p-OAS13",
+      "name": "Sofia Jebali",
+      "email": "sofia.jebali@family.oasis.edu",
+      "phone": "+216 725 71 49",
+      "childKeys": [
+        "s-OAS14"
+      ]
+    },
+    {
+      "key": "p-OAS14",
+      "name": "Léa Lounis",
+      "email": "lea.lounis@family.oasis.edu",
+      "phone": "+216 762 87 36",
+      "childKeys": [
+        "s-OAS15"
+      ]
+    },
+    {
+      "key": "p-OAS15",
+      "name": "Sami Lounis",
+      "email": "sami.lounis@family.oasis.edu",
+      "phone": "+216 638 55 79",
+      "childKeys": [
+        "s-OAS16"
+      ]
+    },
+    {
+      "key": "p-OAS16",
+      "name": "Noah Belkacem",
+      "email": "noah.belkacem@family.oasis.edu",
+      "phone": "+216 576 69 10",
+      "childKeys": [
+        "s-OAS17"
+      ]
+    },
+    {
+      "key": "p-OAS17",
+      "name": "Youssef Slimani",
+      "email": "youssef.slimani@family.oasis.edu",
+      "phone": "+216 638 46 42",
+      "childKeys": [
+        "s-OAS18",
+        "s-OAS30"
+      ]
+    },
+    {
+      "key": "p-OAS18",
+      "name": "Imane Ben Salah",
+      "email": "imane.bensalah@family.oasis.edu",
+      "phone": "+216 675 68 28",
+      "childKeys": [
+        "s-OAS19"
+      ]
+    },
+    {
+      "key": "p-OAS19",
+      "name": "Nour Al Mansoori",
+      "email": "nour.almansoori@family.oasis.edu",
+      "phone": "+216 557 14 38",
+      "childKeys": [
+        "s-OAS20",
+        "s-OAS71"
+      ]
+    },
+    {
+      "key": "p-OAS20",
+      "name": "Aya Dubois",
+      "email": "aya.dubois@family.oasis.edu",
+      "phone": "+216 511 56 72",
+      "childKeys": [
+        "s-OAS21"
+      ]
+    },
+    {
+      "key": "p-OAS21",
+      "name": "Hamza Hassan",
+      "email": "hamza.hassan@family.oasis.edu",
+      "phone": "+216 781 35 66",
+      "childKeys": [
+        "s-OAS22"
+      ]
+    },
+    {
+      "key": "p-OAS22",
+      "name": "Inès Haddadi",
+      "email": "ines.haddadi@family.oasis.edu",
+      "phone": "+216 563 65 72",
+      "childKeys": [
+        "s-OAS23"
+      ]
+    },
+    {
+      "key": "p-OAS23",
+      "name": "Léo Rahmani",
+      "email": "leo.rahmani@family.oasis.edu",
+      "phone": "+216 649 43 32",
+      "childKeys": [
+        "s-OAS24"
+      ]
+    },
+    {
+      "key": "p-OAS24",
+      "name": "Tarek Lambert",
+      "email": "tarek.lambert@family.oasis.edu",
+      "phone": "+216 665 36 79",
+      "childKeys": [
+        "s-OAS26",
+        "s-OAS99"
+      ]
+    },
+    {
+      "key": "p-OAS25",
+      "name": "Malik Al Mansoori",
+      "email": "malik.almansoori@family.oasis.edu",
+      "phone": "+216 562 11 92",
+      "childKeys": [
+        "s-OAS27"
+      ]
+    },
+    {
+      "key": "p-OAS26",
+      "name": "Liam Dubois",
+      "email": "liam.dubois@family.oasis.edu",
+      "phone": "+216 644 52 95",
+      "childKeys": [
+        "s-OAS28"
+      ]
+    },
+    {
+      "key": "p-OAS27",
+      "name": "Hugo Gagnon",
+      "email": "hugo.gagnon@family.oasis.edu",
+      "phone": "+216 722 58 11",
+      "childKeys": [
+        "s-OAS31",
+        "s-OAS34"
+      ]
+    },
+    {
+      "key": "p-OAS28",
+      "name": "Ethan Mansouri",
+      "email": "ethan.mansouri@family.oasis.edu",
+      "phone": "+216 571 64 54",
+      "childKeys": [
+        "s-OAS32"
+      ]
+    },
+    {
+      "key": "p-OAS29",
+      "name": "Léa Jebali",
+      "email": "lea.jebali@family.oasis.edu",
+      "phone": "+216 774 91 63",
+      "childKeys": [
+        "s-OAS33"
+      ]
+    },
+    {
+      "key": "p-OAS30",
+      "name": "Ziad Tremblay",
+      "email": "ziad.tremblay@family.oasis.edu",
+      "phone": "+216 542 69 89",
+      "childKeys": [
+        "s-OAS35"
+      ]
+    },
+    {
+      "key": "p-OAS31",
+      "name": "Yasmine El Idrissi",
+      "email": "yasmine.elidrissi@family.oasis.edu",
+      "phone": "+216 656 85 51",
+      "childKeys": [
+        "s-OAS36"
+      ]
+    },
+    {
+      "key": "p-OAS32",
+      "name": "Imane Tremblay",
+      "email": "imane.tremblay@family.oasis.edu",
+      "phone": "+216 633 52 22",
+      "childKeys": [
+        "s-OAS37"
+      ]
+    },
+    {
+      "key": "p-OAS33",
+      "name": "Noor Berrada",
+      "email": "noor.berrada@family.oasis.edu",
+      "phone": "+216 669 25 53",
+      "childKeys": [
+        "s-OAS38"
+      ]
+    },
+    {
+      "key": "p-OAS34",
+      "name": "Noah Khelifi",
+      "email": "noah.khelifi@family.oasis.edu",
+      "phone": "+216 798 10 22",
+      "childKeys": [
+        "s-OAS39"
+      ]
+    },
+    {
+      "key": "p-OAS35",
+      "name": "Ethan Hassan",
+      "email": "ethan.hassan@family.oasis.edu",
+      "phone": "+216 599 86 16",
+      "childKeys": [
+        "s-OAS40"
+      ]
+    },
+    {
+      "key": "p-OAS36",
+      "name": "Amira Haddadi",
+      "email": "amira.haddadi@family.oasis.edu",
+      "phone": "+216 629 53 80",
+      "childKeys": [
+        "s-OAS41"
+      ]
+    },
+    {
+      "key": "p-OAS37",
+      "name": "Adam Tremblay",
+      "email": "adam.tremblay@family.oasis.edu",
+      "phone": "+216 623 96 33",
+      "childKeys": [
+        "s-OAS42"
+      ]
+    },
+    {
+      "key": "p-OAS38",
+      "name": "Karim Boudiaf",
+      "email": "karim.boudiaf@family.oasis.edu",
+      "phone": "+216 729 24 29",
+      "childKeys": [
+        "s-OAS43"
+      ]
+    },
+    {
+      "key": "p-OAS39",
+      "name": "Yanis Jebali",
+      "email": "yanis.jebali@family.oasis.edu",
+      "phone": "+216 627 68 21",
+      "childKeys": [
+        "s-OAS44"
+      ]
+    },
+    {
+      "key": "p-OAS40",
+      "name": "Sami Trabelsi",
+      "email": "sami.trabelsi@family.oasis.edu",
+      "phone": "+216 549 93 10",
+      "childKeys": [
+        "s-OAS46"
+      ]
+    },
+    {
+      "key": "p-OAS41",
+      "name": "Nour Bouzid",
+      "email": "nour.bouzid@family.oasis.edu",
+      "phone": "+216 682 22 90",
+      "childKeys": [
+        "s-OAS47"
+      ]
+    },
+    {
+      "key": "p-OAS42",
+      "name": "Mehdi Bouzid",
+      "email": "mehdi.bouzid@family.oasis.edu",
+      "phone": "+216 791 58 74",
+      "childKeys": [
+        "s-OAS48"
+      ]
+    },
+    {
+      "key": "p-OAS43",
+      "name": "Lina Cherif",
+      "email": "lina.cherif@family.oasis.edu",
+      "phone": "+216 749 69 94",
+      "childKeys": [
+        "s-OAS49"
+      ]
+    },
+    {
+      "key": "p-OAS44",
+      "name": "Elias Fassi",
+      "email": "elias.fassi@family.oasis.edu",
+      "phone": "+216 765 33 65",
+      "childKeys": [
+        "s-OAS50"
+      ]
+    },
+    {
+      "key": "p-OAS45",
+      "name": "Khaled Gagnon",
+      "email": "khaled.gagnon@family.oasis.edu",
+      "phone": "+216 787 60 12",
+      "childKeys": [
+        "s-OAS51"
+      ]
+    },
+    {
+      "key": "p-OAS46",
+      "name": "Lucas Slimani",
+      "email": "lucas.slimani@family.oasis.edu",
+      "phone": "+216 743 27 42",
+      "childKeys": [
+        "s-OAS52"
+      ]
+    },
+    {
+      "key": "p-OAS47",
+      "name": "Omar Gagnon",
+      "email": "omar.gagnon@family.oasis.edu",
+      "phone": "+216 675 64 81",
+      "childKeys": [
+        "s-OAS53"
+      ]
+    },
+    {
+      "key": "p-OAS48",
+      "name": "Léa Roy",
+      "email": "lea.roy@family.oasis.edu",
+      "phone": "+216 593 96 90",
+      "childKeys": [
+        "s-OAS54"
+      ]
+    },
+    {
+      "key": "p-OAS49",
+      "name": "Liam Moreau",
+      "email": "liam.moreau@family.oasis.edu",
+      "phone": "+216 663 38 73",
+      "childKeys": [
+        "s-OAS55"
+      ]
+    },
+    {
+      "key": "p-OAS50",
+      "name": "Hana Dubois",
+      "email": "hana.dubois@family.oasis.edu",
+      "phone": "+216 532 28 12",
+      "childKeys": [
+        "s-OAS56"
+      ]
+    },
+    {
+      "key": "p-OAS51",
+      "name": "Selma Ben Salah",
+      "email": "selma.bensalah@family.oasis.edu",
+      "phone": "+216 547 27 16",
+      "childKeys": [
+        "s-OAS57"
+      ]
+    },
+    {
+      "key": "p-OAS52",
+      "name": "Kenza Saidi",
+      "email": "kenza.saidi@family.oasis.edu",
+      "phone": "+216 624 23 70",
+      "childKeys": [
+        "s-OAS58"
+      ]
+    },
+    {
+      "key": "p-OAS53",
+      "name": "Walid Tremblay",
+      "email": "walid.tremblay@family.oasis.edu",
+      "phone": "+216 646 87 74",
+      "childKeys": [
+        "s-OAS59",
+        "s-OAS87"
+      ]
+    },
+    {
+      "key": "p-OAS54",
+      "name": "Yanis Toumi",
+      "email": "yanis.toumi@family.oasis.edu",
+      "phone": "+216 651 39 31",
+      "childKeys": [
+        "s-OAS60"
+      ]
+    },
+    {
+      "key": "p-OAS55",
+      "name": "Ayoub Lambert",
+      "email": "ayoub.lambert@family.oasis.edu",
+      "phone": "+216 752 54 28",
+      "childKeys": [
+        "s-OAS61"
+      ]
+    },
+    {
+      "key": "p-OAS56",
+      "name": "Noor Zerrouki",
+      "email": "noor.zerrouki@family.oasis.edu",
+      "phone": "+216 614 32 58",
+      "childKeys": [
+        "s-OAS62"
+      ]
+    },
+    {
+      "key": "p-OAS57",
+      "name": "Noah Haddad",
+      "email": "noah.haddad@family.oasis.edu",
+      "phone": "+216 575 85 67",
+      "childKeys": [
+        "s-OAS63"
+      ]
+    },
+    {
+      "key": "p-OAS58",
+      "name": "Sara Haddad",
+      "email": "sara.haddad2@family.oasis.edu",
+      "phone": "+216 589 21 71",
+      "childKeys": [
+        "s-OAS64"
+      ]
+    },
+    {
+      "key": "p-OAS59",
+      "name": "Rania Rahmani",
+      "email": "rania.rahmani@family.oasis.edu",
+      "phone": "+216 591 63 13",
+      "childKeys": [
+        "s-OAS65"
+      ]
+    },
+    {
+      "key": "p-OAS60",
+      "name": "Emma Fassi",
+      "email": "emma.fassi@family.oasis.edu",
+      "phone": "+216 754 52 52",
+      "childKeys": [
+        "s-OAS66"
+      ]
+    },
+    {
+      "key": "p-OAS61",
+      "name": "Hugo Toumi",
+      "email": "hugo.toumi@family.oasis.edu",
+      "phone": "+216 790 48 87",
+      "childKeys": [
+        "s-OAS67"
+      ]
+    },
+    {
+      "key": "p-OAS62",
+      "name": "Karim Dubois",
+      "email": "karim.dubois@family.oasis.edu",
+      "phone": "+216 632 32 90",
+      "childKeys": [
+        "s-OAS68"
+      ]
+    },
+    {
+      "key": "p-OAS63",
+      "name": "Malik Gagnon",
+      "email": "malik.gagnon@family.oasis.edu",
+      "phone": "+216 612 49 45",
+      "childKeys": [
+        "s-OAS69"
+      ]
+    },
+    {
+      "key": "p-OAS64",
+      "name": "Rym Laurent",
+      "email": "rym.laurent@family.oasis.edu",
+      "phone": "+216 765 72 24",
+      "childKeys": [
+        "s-OAS70"
+      ]
+    },
+    {
+      "key": "p-OAS65",
+      "name": "Nour Farouk",
+      "email": "nour.farouk@family.oasis.edu",
+      "phone": "+216 729 24 18",
+      "childKeys": [
+        "s-OAS72"
+      ]
+    },
+    {
+      "key": "p-OAS66",
+      "name": "Imane Zerrouki",
+      "email": "imane.zerrouki@family.oasis.edu",
+      "phone": "+216 711 34 89",
+      "childKeys": [
+        "s-OAS73"
+      ]
+    },
+    {
+      "key": "p-OAS67",
+      "name": "Sara Gagnon",
+      "email": "sara.gagnon@family.oasis.edu",
+      "phone": "+216 658 34 64",
+      "childKeys": [
+        "s-OAS74"
+      ]
+    },
+    {
+      "key": "p-OAS68",
+      "name": "Lina Al Mansoori",
+      "email": "lina.almansoori@family.oasis.edu",
+      "phone": "+216 788 94 29",
+      "childKeys": [
+        "s-OAS75"
+      ]
+    },
+    {
+      "key": "p-OAS69",
+      "name": "Rania Jebali",
+      "email": "rania.jebali@family.oasis.edu",
+      "phone": "+216 577 43 89",
+      "childKeys": [
+        "s-OAS76"
+      ]
+    },
+    {
+      "key": "p-OAS70",
+      "name": "Mehdi Alaoui",
+      "email": "mehdi.alaoui@family.oasis.edu",
+      "phone": "+216 548 73 66",
+      "childKeys": [
+        "s-OAS77",
+        "s-OAS101"
+      ]
+    },
+    {
+      "key": "p-OAS71",
+      "name": "Youssef Ouali",
+      "email": "youssef.ouali@family.oasis.edu",
+      "phone": "+216 746 99 54",
+      "childKeys": [
+        "s-OAS78",
+        "s-OAS80"
+      ]
+    },
+    {
+      "key": "p-OAS72",
+      "name": "Amine Saidi",
+      "email": "amine.saidi@family.oasis.edu",
+      "phone": "+216 698 60 39",
+      "childKeys": [
+        "s-OAS79"
+      ]
+    },
+    {
+      "key": "p-OAS73",
+      "name": "Khaled Kaci",
+      "email": "khaled.kaci@family.oasis.edu",
+      "phone": "+216 689 53 35",
+      "childKeys": [
+        "s-OAS81"
+      ]
+    },
+    {
+      "key": "p-OAS74",
+      "name": "Zakaria Slimani",
+      "email": "zakaria.slimani@family.oasis.edu",
+      "phone": "+216 645 99 25",
+      "childKeys": [
+        "s-OAS82"
+      ]
+    },
+    {
+      "key": "p-OAS75",
+      "name": "Liam Lounis",
+      "email": "liam.lounis@family.oasis.edu",
+      "phone": "+216 558 15 64",
+      "childKeys": [
+        "s-OAS83"
+      ]
+    },
+    {
+      "key": "p-OAS76",
+      "name": "Nour Moreau",
+      "email": "nour.moreau@family.oasis.edu",
+      "phone": "+216 569 11 21",
+      "childKeys": [
+        "s-OAS84"
+      ]
+    },
+    {
+      "key": "p-OAS77",
+      "name": "Chloé Berrada",
+      "email": "chloe.berrada@family.oasis.edu",
+      "phone": "+216 544 89 64",
+      "childKeys": [
+        "s-OAS85"
+      ]
+    },
+    {
+      "key": "p-OAS78",
+      "name": "Liam Khelifi",
+      "email": "liam.khelifi@family.oasis.edu",
+      "phone": "+216 637 37 61",
+      "childKeys": [
+        "s-OAS86"
+      ]
+    },
+    {
+      "key": "p-OAS79",
+      "name": "Hana Mansouri",
+      "email": "hana.mansouri@family.oasis.edu",
+      "phone": "+216 759 28 56",
+      "childKeys": [
+        "s-OAS88"
+      ]
+    },
+    {
+      "key": "p-OAS80",
+      "name": "Lamia Toumi",
+      "email": "lamia.toumi@family.oasis.edu",
+      "phone": "+216 675 26 10",
+      "childKeys": [
+        "s-OAS89"
+      ]
+    },
+    {
+      "key": "p-OAS81",
+      "name": "Léo Cherif",
+      "email": "leo.cherif@family.oasis.edu",
+      "phone": "+216 530 32 83",
+      "childKeys": [
+        "s-OAS90"
+      ]
+    },
+    {
+      "key": "p-OAS82",
+      "name": "Zineb Mekki",
+      "email": "zineb.mekki@family.oasis.edu",
+      "phone": "+216 757 47 62",
+      "childKeys": [
+        "s-OAS91"
+      ]
+    },
+    {
+      "key": "p-OAS83",
+      "name": "Meriem Gagnon",
+      "email": "meriem.gagnon@family.oasis.edu",
+      "phone": "+216 573 98 95",
+      "childKeys": [
+        "s-OAS92"
+      ]
+    },
+    {
+      "key": "p-OAS84",
+      "name": "Hugo Dubois",
+      "email": "hugo.dubois@family.oasis.edu",
+      "phone": "+216 798 12 75",
+      "childKeys": [
+        "s-OAS93"
+      ]
+    },
+    {
+      "key": "p-OAS85",
+      "name": "Sara Laurent",
+      "email": "sara.laurent@family.oasis.edu",
+      "phone": "+216 686 18 97",
+      "childKeys": [
+        "s-OAS94"
+      ]
+    },
+    {
+      "key": "p-OAS86",
+      "name": "Hugo Benali",
+      "email": "hugo.benali@family.oasis.edu",
+      "phone": "+216 772 91 71",
+      "childKeys": [
+        "s-OAS95"
+      ]
+    },
+    {
+      "key": "p-OAS87",
+      "name": "Amira Rahmani",
+      "email": "amira.rahmani@family.oasis.edu",
+      "phone": "+216 588 52 54",
+      "childKeys": [
+        "s-OAS96"
+      ]
+    },
+    {
+      "key": "p-OAS88",
+      "name": "Adam Cherif",
+      "email": "adam.cherif@family.oasis.edu",
+      "phone": "+216 650 33 44",
+      "childKeys": [
+        "s-OAS97"
+      ]
+    },
+    {
+      "key": "p-OAS89",
+      "name": "Ayoub Roy",
+      "email": "ayoub.roy@family.oasis.edu",
+      "phone": "+216 682 71 69",
+      "childKeys": [
+        "s-OAS98"
+      ]
+    },
+    {
+      "key": "p-OAS90",
+      "name": "Ziad Farouk",
+      "email": "ziad.farouk@family.oasis.edu",
+      "phone": "+216 622 48 76",
+      "childKeys": [
+        "s-OAS100"
+      ]
+    },
+    {
+      "key": "p-OAS91",
+      "name": "Sofia Moreau",
+      "email": "sofia.moreau@family.oasis.edu",
+      "phone": "+216 538 23 20",
+      "childKeys": [
+        "s-OAS102"
+      ]
+    },
+    {
+      "key": "p-OAS92",
+      "name": "Mehdi Bennani",
+      "email": "mehdi.bennani@family.oasis.edu",
+      "phone": "+216 641 30 73",
+      "childKeys": [
+        "s-OAS103"
+      ]
+    },
+    {
+      "key": "p-OAS93",
+      "name": "Mehdi Ouali",
+      "email": "mehdi.ouali@family.oasis.edu",
+      "phone": "+216 681 38 44",
+      "childKeys": [
+        "s-OAS104"
+      ]
+    },
+    {
+      "key": "p-OAS94",
+      "name": "Rania Dubois",
+      "email": "rania.dubois@family.oasis.edu",
+      "phone": "+216 537 82 86",
+      "childKeys": [
+        "s-OAS105"
+      ]
+    },
+    {
+      "key": "p-OAS95",
+      "name": "Youssef Alaoui",
+      "email": "youssef.alaoui@family.oasis.edu",
+      "phone": "+216 666 43 51",
+      "childKeys": [
+        "s-OAS106"
+      ]
+    },
+    {
+      "key": "p-OAS96",
+      "name": "Jade Haddadi",
+      "email": "jade.haddadi@family.oasis.edu",
+      "phone": "+216 584 35 19",
+      "childKeys": [
+        "s-OAS107"
+      ]
+    },
+    {
+      "key": "p-OAS97",
+      "name": "Ayoub Laurent",
+      "email": "ayoub.laurent@family.oasis.edu",
+      "phone": "+216 656 72 42",
+      "childKeys": [
+        "s-OAS108"
+      ]
+    },
+    {
+      "key": "p-OAS98",
+      "name": "Anis Ben Salah",
+      "email": "anis.bensalah@family.oasis.edu",
+      "phone": "+216 615 66 96",
+      "childKeys": [
+        "s-OAS109"
+      ]
+    },
+    {
+      "key": "p-OAS99",
+      "name": "Aya Gagnon",
+      "email": "aya.gagnon@family.oasis.edu",
+      "phone": "+216 721 72 85",
+      "childKeys": [
+        "s-OAS110"
+      ]
+    }
+  ],
+  "students": [
+    {
+      "key": "s-OAS1",
+      "name": "Léa Haddad",
+      "type": "ADULT",
+      "email": "student@oasis.edu",
+      "dateOfBirth": "2007-11-23",
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS2",
+      "name": "Adam Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-19",
+      "guardianKeys": [
+        "p-OAS2"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-01-02",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS3",
+      "name": "Chloé Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-31",
+      "guardianKeys": [
+        "p-OAS3"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-05-14",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS4",
+      "name": "Walid Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-01",
+      "guardianKeys": [
+        "p-OAS4"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS5",
+      "name": "Adam Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-23",
+      "guardianKeys": [
+        "p-OAS5"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2024-08-01",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS6",
+      "name": "Ziad Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-02-22",
+      "guardianKeys": [
+        "p-OAS4"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-06-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS7",
+      "name": "Nadia Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-15",
+      "guardianKeys": [
+        "p-OAS6"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-05-01",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS8",
+      "name": "Farah Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2012-08-31",
+      "guardianKeys": [
+        "p-OAS7"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-03-14",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS9",
+      "name": "Mehdi Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-07",
+      "guardianKeys": [
+        "p-OAS8"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2026-04-24",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS10",
+      "name": "Khaled Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2012-10-21",
+      "guardianKeys": [
+        "p-OAS9"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-05-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS11",
+      "name": "Nadia Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-13",
+      "guardianKeys": [
+        "p-OAS10"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-08-25",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS12",
+      "name": "Layla Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-25",
+      "guardianKeys": [
+        "p-OAS11"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-05-27",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS13",
+      "name": "Noah Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-22",
+      "guardianKeys": [
+        "p-OAS12"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-12-08",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS14",
+      "name": "Idris Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2013-07-17",
+      "guardianKeys": [
+        "p-OAS13"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-05-01",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS15",
+      "name": "Amine Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2013-04-14",
+      "guardianKeys": [
+        "p-OAS14"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "male",
+      "enrolledAt": "2025-03-23",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS16",
+      "name": "Yasmine Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2013-11-11",
+      "guardianKeys": [
+        "p-OAS15"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2025-05-02",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS17",
+      "name": "Noor Belkacem",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-18",
+      "guardianKeys": [
+        "p-OAS16"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-08-16",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS18",
+      "name": "Léa Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-03-31",
+      "guardianKeys": [
+        "p-OAS17"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-04-18",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS19",
+      "name": "Farah Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-17",
+      "guardianKeys": [
+        "p-OAS18"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2026-04-17",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS20",
+      "name": "Nour Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-25",
+      "guardianKeys": [
+        "p-OAS19"
+      ],
+      "classKey": "sch-oasis-cls1",
+      "gender": "female",
+      "enrolledAt": "2024-06-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS21",
+      "name": "Yasmine Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-05",
+      "guardianKeys": [
+        "p-OAS20"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-10-03",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS22",
+      "name": "Inès Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-20",
+      "guardianKeys": [
+        "p-OAS21"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS23",
+      "name": "Noor Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-18",
+      "guardianKeys": [
+        "p-OAS22"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2026-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS24",
+      "name": "Adam Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-11-19",
+      "guardianKeys": [
+        "p-OAS23"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-11-05",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS25",
+      "name": "Tarek Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-25",
+      "guardianKeys": [
+        "p-OAS9"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-09-13",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS26",
+      "name": "Maya Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-25",
+      "guardianKeys": [
+        "p-OAS24"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-11-08",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS27",
+      "name": "Chloé Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-03",
+      "guardianKeys": [
+        "p-OAS25"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-11-03",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS28",
+      "name": "Amine Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-29",
+      "guardianKeys": [
+        "p-OAS26"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-04-24",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS29",
+      "name": "Elias Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2012-04-19",
+      "guardianKeys": [
+        "p-OAS1"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-07-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS30",
+      "name": "Nadia Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-14",
+      "guardianKeys": [
+        "p-OAS17"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2025-10-08",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS31",
+      "name": "Liam Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-27",
+      "guardianKeys": [
+        "p-OAS27"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-12-31",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS32",
+      "name": "Dounia Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-26",
+      "guardianKeys": [
+        "p-OAS28"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-04-15",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS33",
+      "name": "Zakaria Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-15",
+      "guardianKeys": [
+        "p-OAS29"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-01-04",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS34",
+      "name": "Imane Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-09",
+      "guardianKeys": [
+        "p-OAS27"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-09-24",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS35",
+      "name": "Idris Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-05-03",
+      "guardianKeys": [
+        "p-OAS30"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2024-07-17",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS36",
+      "name": "Tarek El Idrissi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-22",
+      "guardianKeys": [
+        "p-OAS31"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-03-31",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS37",
+      "name": "Amira Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-13",
+      "guardianKeys": [
+        "p-OAS32"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "female",
+      "enrolledAt": "2024-12-14",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS38",
+      "name": "Adam Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-07",
+      "guardianKeys": [
+        "p-OAS33"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-10-08",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS39",
+      "name": "Ismail Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-28",
+      "guardianKeys": [
+        "p-OAS34"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-05-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS40",
+      "name": "Nassim Hassan",
+      "type": "MINOR",
+      "dateOfBirth": "2012-05-05",
+      "guardianKeys": [
+        "p-OAS35"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS41",
+      "name": "Bilal Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-27",
+      "guardianKeys": [
+        "p-OAS36"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-02-19",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS42",
+      "name": "Ziad Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2013-06-15",
+      "guardianKeys": [
+        "p-OAS37"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2025-03-29",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS43",
+      "name": "Amine Boudiaf",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-25",
+      "guardianKeys": [
+        "p-OAS38"
+      ],
+      "classKey": "sch-oasis-cls2",
+      "gender": "male",
+      "enrolledAt": "2026-05-08",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS44",
+      "name": "Yasmine Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2011-10-20",
+      "guardianKeys": [
+        "p-OAS39"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-09-24",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS45",
+      "name": "Ziad Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-09-17",
+      "guardianKeys": [
+        "p-OAS2"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-03-09",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS46",
+      "name": "Léa Trabelsi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-02",
+      "guardianKeys": [
+        "p-OAS40"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-03-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS47",
+      "name": "Ayoub Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2012-02-13",
+      "guardianKeys": [
+        "p-OAS41"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-12-09",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS48",
+      "name": "Aya Bouzid",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-18",
+      "guardianKeys": [
+        "p-OAS42"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-05-18",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS49",
+      "name": "Nassim Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-28",
+      "guardianKeys": [
+        "p-OAS43"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-10-15",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS50",
+      "name": "Anis Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2012-06-24",
+      "guardianKeys": [
+        "p-OAS44"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-10-21",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS51",
+      "name": "Sofia Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-12-15",
+      "guardianKeys": [
+        "p-OAS45"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-04-05",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS52",
+      "name": "Tarek Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2012-01-09",
+      "guardianKeys": [
+        "p-OAS46"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-05-02",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS53",
+      "name": "Farah Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2012-07-19",
+      "guardianKeys": [
+        "p-OAS47"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-07-20",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS54",
+      "name": "Zakaria Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2012-12-01",
+      "guardianKeys": [
+        "p-OAS48"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-03-10",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS55",
+      "name": "Farah Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-11-02",
+      "guardianKeys": [
+        "p-OAS49"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-05-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS56",
+      "name": "Youssef Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2013-08-26",
+      "guardianKeys": [
+        "p-OAS50"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-10-31",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS57",
+      "name": "Maya Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-01",
+      "guardianKeys": [
+        "p-OAS51"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-01-20",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS58",
+      "name": "Bilal Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2013-01-05",
+      "guardianKeys": [
+        "p-OAS52"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-09-17",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS59",
+      "name": "Mariam Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2014-03-28",
+      "guardianKeys": [
+        "p-OAS53"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2025-08-30",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS60",
+      "name": "Ziad Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-04-02",
+      "guardianKeys": [
+        "p-OAS54"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-05-10",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS61",
+      "name": "Sofia Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2014-09-02",
+      "guardianKeys": [
+        "p-OAS55"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2026-07-02",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS62",
+      "name": "Amine Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-18",
+      "guardianKeys": [
+        "p-OAS56"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-12",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS63",
+      "name": "Dounia Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2013-09-24",
+      "guardianKeys": [
+        "p-OAS57"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "female",
+      "enrolledAt": "2024-08-12",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS64",
+      "name": "Léo Haddad",
+      "type": "MINOR",
+      "dateOfBirth": "2013-05-05",
+      "guardianKeys": [
+        "p-OAS58"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2024-12-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS65",
+      "name": "Ethan Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2013-12-20",
+      "guardianKeys": [
+        "p-OAS59"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2025-09-13",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS66",
+      "name": "Idris Fassi",
+      "type": "MINOR",
+      "dateOfBirth": "2014-08-07",
+      "guardianKeys": [
+        "p-OAS60"
+      ],
+      "classKey": "sch-oasis-cls3",
+      "gender": "male",
+      "enrolledAt": "2026-08-27",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS67",
+      "name": "Camille Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-18",
+      "guardianKeys": [
+        "p-OAS61"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-01-31",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS68",
+      "name": "Amine Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2011-07-07",
+      "guardianKeys": [
+        "p-OAS62"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-06-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS69",
+      "name": "Sara Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-17",
+      "guardianKeys": [
+        "p-OAS63"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-09-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS70",
+      "name": "Malik Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-06",
+      "guardianKeys": [
+        "p-OAS64"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-05-20",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS71",
+      "name": "Mariam Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-27",
+      "guardianKeys": [
+        "p-OAS19"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-01-07",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS72",
+      "name": "Rania Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-05-09",
+      "guardianKeys": [
+        "p-OAS65"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-04-06",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS73",
+      "name": "Kenza Zerrouki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-20",
+      "guardianKeys": [
+        "p-OAS66"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-07-28",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS74",
+      "name": "Omar Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-08",
+      "guardianKeys": [
+        "p-OAS67"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-12-27",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS75",
+      "name": "Jade Al Mansoori",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-10",
+      "guardianKeys": [
+        "p-OAS68"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-11-04",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS76",
+      "name": "Lamia Jebali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-03-05",
+      "guardianKeys": [
+        "p-OAS69"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-02-18",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS77",
+      "name": "Chloé Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-02-27",
+      "guardianKeys": [
+        "p-OAS70"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2024-04-30",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS78",
+      "name": "Inès Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-19",
+      "guardianKeys": [
+        "p-OAS71"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2026-04-04",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS79",
+      "name": "Noah Saidi",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-04",
+      "guardianKeys": [
+        "p-OAS72"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-12-06",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS80",
+      "name": "Amine Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-09-17",
+      "guardianKeys": [
+        "p-OAS71"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-02-17",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS81",
+      "name": "Ethan Kaci",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-23",
+      "guardianKeys": [
+        "p-OAS73"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-06-04",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS82",
+      "name": "Adam Slimani",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-15",
+      "guardianKeys": [
+        "p-OAS74"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2026-06-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS83",
+      "name": "Anis Lounis",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-04",
+      "guardianKeys": [
+        "p-OAS75"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2025-02-28",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS84",
+      "name": "Omar Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-27",
+      "guardianKeys": [
+        "p-OAS76"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "male",
+      "enrolledAt": "2024-10-15",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS85",
+      "name": "Léa Berrada",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-29",
+      "guardianKeys": [
+        "p-OAS77"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-06-05",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS86",
+      "name": "Maya Khelifi",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-12",
+      "guardianKeys": [
+        "p-OAS78"
+      ],
+      "classKey": "sch-oasis-cls4",
+      "gender": "female",
+      "enrolledAt": "2025-04-12",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS87",
+      "name": "Rym Tremblay",
+      "type": "MINOR",
+      "dateOfBirth": "2011-06-10",
+      "guardianKeys": [
+        "p-OAS53"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-09-16",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS88",
+      "name": "Salma Mansouri",
+      "type": "MINOR",
+      "dateOfBirth": "2009-10-27",
+      "guardianKeys": [
+        "p-OAS79"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-10-09",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS89",
+      "name": "Chloé Toumi",
+      "type": "MINOR",
+      "dateOfBirth": "2011-02-09",
+      "guardianKeys": [
+        "p-OAS80"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-11-06",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS90",
+      "name": "Layla Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2009-01-18",
+      "guardianKeys": [
+        "p-OAS81"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-07-29",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS91",
+      "name": "Youssef Mekki",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-14",
+      "guardianKeys": [
+        "p-OAS82"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS92",
+      "name": "Hamza Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2010-02-08",
+      "guardianKeys": [
+        "p-OAS83"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2026-04-27",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS93",
+      "name": "Nour Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2009-07-02",
+      "guardianKeys": [
+        "p-OAS84"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-19",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS94",
+      "name": "Léa Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-17",
+      "guardianKeys": [
+        "p-OAS85"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-03-10",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS95",
+      "name": "Sami Benali",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-25",
+      "guardianKeys": [
+        "p-OAS86"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-10-10",
+      "status": "inactive"
+    },
+    {
+      "key": "s-OAS96",
+      "name": "Camille Rahmani",
+      "type": "MINOR",
+      "dateOfBirth": "2010-08-06",
+      "guardianKeys": [
+        "p-OAS87"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2026-06-07",
+      "status": "inactive"
+    },
+    {
+      "key": "s-OAS97",
+      "name": "Ilyes Cherif",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-20",
+      "guardianKeys": [
+        "p-OAS88"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS98",
+      "name": "Sara Roy",
+      "type": "MINOR",
+      "dateOfBirth": "2009-05-05",
+      "guardianKeys": [
+        "p-OAS89"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-05-28",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS99",
+      "name": "Sara Lambert",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-25",
+      "guardianKeys": [
+        "p-OAS24"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-06-21",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS100",
+      "name": "Nadia Farouk",
+      "type": "MINOR",
+      "dateOfBirth": "2010-12-22",
+      "guardianKeys": [
+        "p-OAS90"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-07-26",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS101",
+      "name": "Amira Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-05-10",
+      "guardianKeys": [
+        "p-OAS70"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-08-22",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS102",
+      "name": "Imane Moreau",
+      "type": "MINOR",
+      "dateOfBirth": "2009-08-18",
+      "guardianKeys": [
+        "p-OAS91"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-12-25",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS103",
+      "name": "Mariam Bennani",
+      "type": "MINOR",
+      "dateOfBirth": "2011-01-04",
+      "guardianKeys": [
+        "p-OAS92"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-02-14",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS104",
+      "name": "Sofia Ouali",
+      "type": "MINOR",
+      "dateOfBirth": "2009-03-23",
+      "guardianKeys": [
+        "p-OAS93"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-08-14",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS105",
+      "name": "Ethan Dubois",
+      "type": "MINOR",
+      "dateOfBirth": "2010-07-25",
+      "guardianKeys": [
+        "p-OAS94"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-04-12",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS106",
+      "name": "Zineb Alaoui",
+      "type": "MINOR",
+      "dateOfBirth": "2011-03-02",
+      "guardianKeys": [
+        "p-OAS95"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-07-29",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS107",
+      "name": "Zakaria Haddadi",
+      "type": "MINOR",
+      "dateOfBirth": "2008-11-10",
+      "guardianKeys": [
+        "p-OAS96"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2024-09-15",
+      "status": "inactive"
+    },
+    {
+      "key": "s-OAS108",
+      "name": "Nassim Laurent",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-03",
+      "guardianKeys": [
+        "p-OAS97"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "male",
+      "enrolledAt": "2025-04-19",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS109",
+      "name": "Léa Ben Salah",
+      "type": "MINOR",
+      "dateOfBirth": "2011-08-27",
+      "guardianKeys": [
+        "p-OAS98"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2024-05-16",
+      "status": "active"
+    },
+    {
+      "key": "s-OAS110",
+      "name": "Aya Gagnon",
+      "type": "MINOR",
+      "dateOfBirth": "2010-11-19",
+      "guardianKeys": [
+        "p-OAS99"
+      ],
+      "classKey": "sch-oasis-cls5",
+      "gender": "female",
+      "enrolledAt": "2025-02-03",
+      "status": "active"
+    }
+  ]
+}

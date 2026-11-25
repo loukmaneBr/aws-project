@@ -1,0 +1,25 @@
+# Session Service — sessions, attendance, event producer (Step 9).
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/session_db
+    username: ${POSTGRES_USER:aulara}
+    password: ${POSTGRES_PASSWORD:aulara}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+# Readiness (Phase 27): route traffic only when this service's own dependencies are reachable.
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,rabbit

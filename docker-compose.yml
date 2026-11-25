@@ -1,0 +1,310 @@
+# Aulara — full system. Prerequisites:
+#   1) cp .env.example .env   (edit secrets)
+#   2) ./mvnw -B package -DskipTests
+#   3) docker compose up -d --build
+# Startup order is enforced by healthchecks (blueprint §15.2): stores/broker -> config ->
+# discovery -> gateway -> domain services. Java healthchecks use bash's /dev/tcp (the JRE
+# image ships no curl).
+#
+# SECURITY (SEC-004): every published port is bound to 127.0.0.1, so this file is safe to run on a
+# shared host — nothing is reachable off the loopback interface. Because downstream services trust the
+# gateway's X-User-*/X-Org-Id headers with no service-to-service auth, exposing a service port off-host
+# would allow a full header-forgery admin bypass; loopback binding prevents that. The datastore
+# credentials below are DEV-ONLY defaults and are likewise only reachable on loopback. This base file is
+# for local development ONLY — for any non-loopback/off-host or production deployment use the hardened
+# docker-compose.deploy.yml overlay (managed datastores, only the gateway published) with real secrets.
+
+x-java-env: &java-env
+  CONFIG_SERVER_URI: http://config-server:8888
+  EUREKA_URI: http://discovery-server:8761/eureka
+  # Containers must advertise a routable address to Eureka (container hostnames don't resolve).
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aulara}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aulara-local-pg}
+    volumes:
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/postgres-init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aulara}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongodb:
+    image: mongo:7
+    volumes:
+      - mongodata:/data/db
+    ports:
+      - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping: 1})' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  config-server:
+    image: ${IMAGE_PREFIX:-aulara}-config-server:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: config-server } }
+    environment:
+      CONFIG_REPO_PATH: file:/config-repo
+    volumes:
+      - ./config-repo:/config-repo:ro
+    ports:
+      - "127.0.0.1:8888:8888"
+    healthcheck: &java-health-8888
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8888'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  discovery-server:
+    image: ${IMAGE_PREFIX:-aulara}-discovery-server:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: discovery-server } }
+    environment:
+      CONFIG_SERVER_URI: http://config-server:8888
+    depends_on:
+      config-server: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8761:8761"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8761'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  api-gateway:
+    image: ${IMAGE_PREFIX:-aulara}-api-gateway:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: api-gateway } }
+    environment:
+      <<: *java-env
+      REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  organization-service:
+    image: ${IMAGE_PREFIX:-aulara}-organization-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: organization-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      RABBITMQ_HOST: rabbitmq
+      JWT_SECRET: ${JWT_SECRET}
+      AULARA_DEFAULT_ORG_SLUG: ${AULARA_DEFAULT_ORG_SLUG:-aulara}
+      AULARA_DEFAULT_ORG_NAME: ${AULARA_DEFAULT_ORG_NAME:-Aulara Center}
+      AULARA_DEFAULT_ORG_TIMEZONE: ${AULARA_DEFAULT_ORG_TIMEZONE:-UTC}
+      AULARA_DEFAULT_BRANCH_NAME: ${AULARA_DEFAULT_BRANCH_NAME:-Main}
+      AULARA_PLATFORM_ADMIN_EMAIL: ${AULARA_PLATFORM_ADMIN_EMAIL:-}
+      AULARA_PLATFORM_ADMIN_PASSWORD: ${AULARA_PLATFORM_ADMIN_PASSWORD:-}
+      # School branding media (logo/cover/gallery) lives on a named volume so uploads survive container
+      # recreation; the bytes are served back through the gateway at /api/public/media/schools/<slug>/<file>.
+      AULARA_MEDIA_DIR: /var/lib/aulara/media
+      AULARA_MEDIA_PUBLIC_BASE_URL: ${AULARA_MEDIA_PUBLIC_BASE_URL:-http://localhost:8080}
+    volumes:
+      - org_media:/var/lib/aulara/media
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8087:8087"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8087'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  user-service:
+    image: ${IMAGE_PREFIX:-aulara}-user-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: user-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+      JWT_SECRET: ${JWT_SECRET}
+      AULARA_BOOTSTRAP_ADMIN_EMAIL: ${AULARA_BOOTSTRAP_ADMIN_EMAIL}
+      AULARA_BOOTSTRAP_ADMIN_PASSWORD: ${AULARA_BOOTSTRAP_ADMIN_PASSWORD}
+      AULARA_BOOTSTRAP_ADMIN_NAME: ${AULARA_BOOTSTRAP_ADMIN_NAME:-Administrator}
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8081'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  course-service:
+    image: ${IMAGE_PREFIX:-aulara}-course-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: course-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8082:8082"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8082'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  session-service:
+    image: ${IMAGE_PREFIX:-aulara}-session-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: session-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8083:8083"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8083'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  subscription-service:
+    image: ${IMAGE_PREFIX:-aulara}-subscription-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: subscription-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8084:8084"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8084'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  payment-service:
+    image: ${IMAGE_PREFIX:-aulara}-payment-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: payment-service } }
+    environment:
+      <<: *java-env
+      POSTGRES_HOST: postgres
+      # SEC-003: services connect as the NON-SUPERUSER app role so RLS (FORCE) applies. The postgres
+      # container itself still initialises as the POSTGRES_USER superuser (above) to create the DBs/role.
+      POSTGRES_USER: ${POSTGRES_APP_USER:-aulara_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-aulara-local-app}
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8085:8085"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8085'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  notification-service:
+    image: ${IMAGE_PREFIX:-aulara}-notification-service:${IMAGE_TAG:-local}
+    build: { context: ., args: { SERVICE: notification-service } }
+    environment:
+      <<: *java-env
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/notification_db}
+      RABBITMQ_HOST: rabbitmq
+    depends_on:
+      discovery-server: { condition: service_healthy }
+      mongodb: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8086:8086"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8086'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+volumes:
+  pgdata:
+  mongodata:
+  org_media:

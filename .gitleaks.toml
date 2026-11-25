@@ -1,0 +1,26 @@
+# gitleaks config (BUILD_PLAN_V3 Phase 29). Extends the default ruleset and allowlists the documented
+# dev-only defaults and placeholders that live in the repo by design — they are not real secrets. Real
+# deployed-environment secrets are SOPS-encrypted (secrets/*.sops) and never appear in plaintext here.
+title = "Aulara gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dev-only defaults and documented placeholders — not real secrets"
+regexes = [
+  '''aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef''',
+  '''change-me-to-a-long-random-secret-0123456789abcdef0123456789''',
+  '''__from_secret_store__''',
+  '''set-in-secret-store''',
+  '''aulara-local-pg''',
+  '''admin-change-me''',
+  '''platform-secret-1''',
+]
+paths = [
+  '''\.env\.example''',
+  '''\.env\.deploy\.example''',
+  # Demo seed data (fake schools/people/classes for local demos). Fields like "classKey" are benign
+  # identifiers (e.g. "sch-greenvalley-cls1") that trip the generic-api-key heuristic; no real secrets here.
+  '''^seed/''',
+]

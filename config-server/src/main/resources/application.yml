@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: config-server
+  # Backend selection is profile-driven:
+  #  - native (default): serve straight from the config-repo/ directory. Dev-friendly —
+  #    uncommitted config edits are visible immediately, no JGit clone involved.
+  #  - git: production source of truth; activate with SPRING_PROFILES_ACTIVE=git (see below).
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # Resolved against the working directory — run from the repo root locally.
+          # In a container, set CONFIG_REPO_PATH=file:/config-repo (Step 14).
+          search-locations: ${CONFIG_REPO_PATH:file:./config-repo}
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8888
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+---
+# Production alternative: Git-backed configuration.
+# Activate with SPRING_PROFILES_ACTIVE=git and set CONFIG_GIT_URI
+# (e.g. https://github.com/<org>/aulara.git or a dedicated config repository).
+spring:
+  config:
+    activate:
+      on-profile: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_GIT_URI}
+          default-label: ${CONFIG_GIT_LABEL:main}
+          search-paths: ${CONFIG_GIT_SEARCH_PATHS:config-repo}
+          clone-on-start: true
