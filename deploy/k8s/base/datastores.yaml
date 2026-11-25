@@ -185,9 +185,12 @@ spec:
           volumeMounts:
             - { name: data, mountPath: /var/lib/rabbitmq }
           readinessProbe:
+            # rabbitmq-diagnostics spins up a CLI Erlang node (~4s), so the probe needs a generous
+            # timeout — the default 1s would always fail and keep the pod out of its Service endpoints.
             exec: { command: ["rabbitmq-diagnostics", "-q", "ping"] }
-            initialDelaySeconds: 15
-            periodSeconds: 10
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            timeoutSeconds: 10
             failureThreshold: 6
           resources:
             requests: { memory: 256Mi, cpu: 100m }

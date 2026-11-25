@@ -55,7 +55,9 @@ secretGenerator:
     literals:
       - POSTGRES_PASSWORD=aulara-local-app
       - RABBITMQ_PASSWORD=aulara
-      - JWT_SECRET=aulara-dev-only-jwt-secret-change-me-in-production-0123456789abcdef
+      # Non-default local value (a strong secret; the app refuses the committed dev default outside a
+      # dev/test profile). Real deployments inject this from a secret store.
+      - JWT_SECRET=local-kind-273e138a9d3f5f108c0f7a3f2e7f3381e8bef9c134b881f96e38455d
       - AULARA_PLATFORM_ADMIN_EMAIL=admin@aulara.local
       - AULARA_PLATFORM_ADMIN_PASSWORD=admin-change-me
       - AULARA_BOOTSTRAP_ADMIN_EMAIL=admin@aulara.local

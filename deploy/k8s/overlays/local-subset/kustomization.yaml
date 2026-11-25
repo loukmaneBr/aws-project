@@ -1,0 +1,91 @@
+# Local RAM-constrained validation overlay (kind / Docker Desktop ~7.6 GB).
+# Keeps the minimum set that proves config externalization, K8s DNS discovery, probes and a smoke
+# login: Postgres + Redis + RabbitMQ + organization-service + user-service + api-gateway + frontend.
+# The full 13-pod stack is validated on EKS (2x t3.large). Drops the services/datastores not needed
+# for the smoke path.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aulara
+resources:
+  - ../../base
+# Local only: activate the dev profile so the default-org fallback + bootstrap-admin seeding are
+# allowed (needed to log in for the smoke test). The base stays prod-neutral; the EKS overlay will
+# instead be platform-admin-only with no dev profile.
+configMapGenerator:
+  - name: aulara-values
+    behavior: merge
+    literals:
+      - SPRING_PROFILES_ACTIVE=dev
+patches:
+  - target: { kind: Deployment, name: course-service }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: course-service, namespace: aulara }
+  - target: { kind: Service, name: course-service }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: course-service, namespace: aulara }
+  - target: { kind: Deployment, name: session-service }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: session-service, namespace: aulara }
+  - target: { kind: Service, name: session-service }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: session-service, namespace: aulara }
+  - target: { kind: Deployment, name: subscription-service }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: subscription-service, namespace: aulara }
+  - target: { kind: Service, name: subscription-service }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: subscription-service, namespace: aulara }
+  - target: { kind: Deployment, name: payment-service }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: payment-service, namespace: aulara }
+  - target: { kind: Service, name: payment-service }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: payment-service, namespace: aulara }
+  - target: { kind: Deployment, name: notification-service }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: notification-service, namespace: aulara }
+  - target: { kind: Service, name: notification-service }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: notification-service, namespace: aulara }
+  - target: { kind: StatefulSet, name: mongodb }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: mongodb, namespace: aulara }
+  - target: { kind: Service, name: mongodb }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: mongodb, namespace: aulara }
