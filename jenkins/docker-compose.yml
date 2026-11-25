@@ -1,0 +1,14 @@
+# Local Jenkins for validating/running the Aulara pipeline. Mounts the host Docker socket so pipeline
+# image builds work. LOCAL ONLY (security disabled by the controller image).
+services:
+  jenkins:
+    build: .
+    image: aulara-jenkins:local
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  jenkins_home:
