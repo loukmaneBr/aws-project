@@ -1,0 +1,85 @@
+# Aulara alert rules as a PrometheusRule CRD (picked up by kube-prometheus-stack's ruleSelector via the
+# release label). Groups are copied verbatim from monitoring/alerts.yml — keep the two in sync.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: aulara-rules
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: aulara-availability
+      rules:
+        - alert: ServiceDown
+          expr: up == 0
+          for: 2m
+          labels: { severity: critical }
+          annotations:
+            summary: "{{ $labels.job }} is down"
+            runbook: "Check the container/process and its readiness probe; restart, and if a bad deploy, roll back to the previous tag."
+    - name: aulara-money-events
+      rules:
+        - alert: OutboxOldestAgeHigh
+          expr: aulara_outbox_oldest_age_seconds > 600
+          for: 5m
+          labels: { severity: critical }
+          annotations:
+            summary: "Undelivered outbox events on {{ $labels.job }} older than 10m"
+            runbook: "Check RabbitMQ reachability and the OutboxRepublisher logs; the events are safe (still PENDING) — clear the broker fault and they drain automatically."
+        - alert: OutboxBacklogGrowing
+          expr: aulara_outbox_pending > 100
+          for: 10m
+          labels: { severity: warning }
+          annotations:
+            summary: "Outbox backlog on {{ $labels.job }} above 100 pending"
+            runbook: "Confirm the drainer is running and publisher confirms are returning; investigate a slow/unavailable broker."
+        - alert: OutboxEventsParkedFailed
+          expr: aulara_outbox_failed > 0
+          for: 5m
+          labels: { severity: warning }
+          annotations:
+            summary: "Outbox rows parked FAILED on {{ $labels.job }} (exhausted retries)"
+            runbook: "Read the OutboxRepublisher error logs for the parked row id and reason; fix the cause, then replay by resetting the row to status='PENDING', attempts=0."
+    - name: aulara-jobs
+      rules:
+        - alert: NightlyJobMissed
+          expr: time() - aulara_job_last_success_seconds > 93600
+          for: 10m
+          labels: { severity: warning }
+          annotations:
+            summary: "Job {{ $labels.job }} has not succeeded in over 26h"
+            runbook: "Query job_runs for the last outcome; check the scheduler/cron and dependencies, then trigger the job's on-demand endpoint if one exists."
+        - alert: JobFailing
+          expr: increase(aulara_job_runs_total{outcome="FAILED"}[1h]) > 0
+          labels: { severity: warning }
+          annotations:
+            summary: "Job {{ $labels.job }} recorded a FAILED run"
+            runbook: "Read the job_runs.detail for the failure and the service logs at that timestamp; fix and let the next scheduled run recover, or trigger on demand."
+    - name: aulara-resilience
+      rules:
+        - alert: DuplicateDeliveryStorm
+          expr: sum by (job) (rate(aulara_events_duplicate_suppressed_total[5m])) > 5
+          for: 10m
+          labels: { severity: info }
+          annotations:
+            summary: "Elevated duplicate event suppression on {{ $labels.job }}"
+            runbook: "Duplicates are deduped safely; investigate broker/consumer connection churn or a stuck consumer forcing redeliveries."
+    - name: aulara-saturation
+      rules:
+        - alert: DbPoolSaturated
+          expr: (hikaricp_connections_active / hikaricp_connections_max) > 0.9
+          for: 5m
+          labels: { severity: warning }
+          annotations:
+            summary: "DB connection pool on {{ $labels.job }} above 90% for 5m"
+            runbook: "Look for slow queries / a leak; raise the pool size only after confirming it is not a query problem."
+        - alert: HighHttpErrorRate
+          expr: |
+            sum by (job) (rate(http_server_requests_seconds_count{outcome="SERVER_ERROR"}[5m]))
+              / sum by (job) (rate(http_server_requests_seconds_count[5m])) > 0.05
+          for: 5m
+          labels: { severity: warning }
+          annotations:
+            summary: "5xx rate on {{ $labels.job }} above 5% for 5m"
+            runbook: "Open the trace for a failing request (traceId in the logs), find the failing span/dependency, and address it."

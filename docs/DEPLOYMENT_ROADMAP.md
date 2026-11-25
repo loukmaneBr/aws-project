@@ -113,4 +113,7 @@ backup DB to S3 → destroy compute (keep ECR + S3 + DynamoDB + state). Idle ≈
 ---
 
 ## Change log
-- **P1 (in progress):** Prometheus registry dependency in `aulara-common`; gateway route URIs parameterized for K8s DNS.
+- **P1 ✅** Prometheus registry dependency in `aulara-common`; gateway route URIs parameterized for K8s DNS. Build green.
+- **P2 ✅** Frontend multi-stage image (nginx) builds + serves (health/SPA/fallback 200).
+- **P3 ✅** K8s manifests + ConfigMap config externalization; **runtime-validated on kind** (login → JWT, no Eureka/Config-Server). Fixes: real JWT secret, RabbitMQ probe timeout, dev profile in the local overlay.
+- **P4 ✅** Observability. `/actuator/prometheus` scraped for all backend Services (via `aulara-metrics` label + named `http` port); EKS artifacts (ServiceMonitor, PrometheusRule from `alerts.yml`, Grafana dashboard ConfigMap) + a Helm-free local Prometheus+Grafana stack. **Validated on kind:** 3 targets `up`, alert rules loaded/evaluating (ok), "Aulara — Overview" dashboard imported. (Helm's Windows binary is blocked by Application Control, so local uses a plain Prometheus/Grafana; EKS uses kube-prometheus-stack with the same ServiceMonitor/PrometheusRule.)
