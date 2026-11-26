@@ -19,6 +19,11 @@ spec:
         - name: app
           image: aulara-organization-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -67,6 +72,11 @@ spec:
         - name: app
           image: aulara-user-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -115,6 +125,11 @@ spec:
         - name: app
           image: aulara-course-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -163,6 +178,11 @@ spec:
         - name: app
           image: aulara-session-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -211,6 +231,11 @@ spec:
         - name: app
           image: aulara-subscription-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -259,6 +284,11 @@ spec:
         - name: app
           image: aulara-payment-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }
@@ -307,6 +337,11 @@ spec:
         - name: app
           image: aulara-notification-service:local
           imagePullPolicy: IfNotPresent
+          lifecycle:
+            # Give kube-proxy/endpoints time to drop this pod before the process stops, so in-flight
+            # routing never hits a terminated container during rolling updates (P8 finding).
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 5"] }
           envFrom:
             - configMapRef: { name: aulara-values }
             - secretRef: { name: aulara-secrets }

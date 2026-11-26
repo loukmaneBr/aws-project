@@ -47,6 +47,9 @@ configMapGenerator:
       - EUREKA_CLIENT_ENABLED=false
       - SERVER_SHUTDOWN=graceful
       - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,info,metrics,prometheus
+      # Publish http_server_requests_seconds_bucket so Prometheus can compute latency percentiles (the
+      # dashboard's p95 panel uses histogram_quantile). Map key binds via relaxed env binding (P8 finding).
+      - MANAGEMENT_METRICS_DISTRIBUTION_PERCENTILESHISTOGRAM_HTTP_SERVER_REQUESTS=true
       - JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=65.0
 
 # Dev-only secret values for local/kind validation. Real values come from a secret store in the AWS phase.

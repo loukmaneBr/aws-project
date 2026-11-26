@@ -260,7 +260,9 @@ function honorsIdempotencyKey(method, path) {
 }
 
 function buildUrl(path, query) {
-  const url = new URL(`${API_BASE}${path}`);
+  // The base argument makes a RELATIVE API_BASE work (the container build uses an empty base so the SPA
+  // calls /api on its own origin behind nginx). With an absolute API_BASE it is ignored — unchanged.
+  const url = new URL(`${API_BASE}${path}`, window.location.origin);
   for (const [key, value] of Object.entries(query ?? {})) {
     if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value);
   }
