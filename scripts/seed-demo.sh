@@ -33,7 +33,9 @@ J='Content-Type: application/json'
 post() {
   local out code
   for attempt in 1 2 3 4; do
-    out=$(curl -s -w $'\n%{http_code}' "$BASE$1" -H "$AUTH" -H "$J" -d "$2")
+    # Body via stdin, not as an argument: on Windows Git-Bash, arguments to curl.exe are re-encoded to the
+    # ANSI code page, turning UTF-8 like "—" into invalid bytes (0x97). Stdin passes the bytes untouched.
+    out=$(curl -s -w $'\n%{http_code}' "$BASE$1" -H "$AUTH" -H "$J" --data-binary @- <<<"$2")
     code=${out##*$'\n'}; out=${out%$'\n'*}
     if [ "${code:0:1}" != "5" ]; then echo "$out"; return 0; fi
     sleep 5

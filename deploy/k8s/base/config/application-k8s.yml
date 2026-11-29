@@ -1,0 +1,22 @@
+# ============================================================================
+# Kubernetes-only overrides (loaded from the mounted ConfigMap when the `k8s` profile is active).
+# Not part of config-repo: docker-compose keeps Eureka + Config-Server and never sees this file.
+# ============================================================================
+# Inter-service discovery without Eureka. Every @LoadBalanced RestClient resolves its target through
+# Spring Cloud LoadBalancer; with the Eureka client disabled, the SimpleDiscoveryClient serves these
+# static instances — each pointing at the Kubernetes Service DNS name (kube-proxy load-balances across
+# the pods behind it). Without this, service-to-service calls fail with "No instances available".
+spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            organization-service: [{ uri: "http://organization-service:8087" }]
+            user-service:         [{ uri: "http://user-service:8081" }]
+            course-service:       [{ uri: "http://course-service:8082" }]
+            session-service:      [{ uri: "http://session-service:8083" }]
+            subscription-service: [{ uri: "http://subscription-service:8084" }]
+            payment-service:      [{ uri: "http://payment-service:8085" }]
+            notification-service: [{ uri: "http://notification-service:8086" }]
+            api-gateway:          [{ uri: "http://api-gateway:8080" }]

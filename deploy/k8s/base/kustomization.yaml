@@ -15,6 +15,7 @@ configMapGenerator:
   - name: aulara-config
     files:
       - config/application.yml
+      - config/application-k8s.yml
       - config/api-gateway.yml
       - config/organization-service.yml
       - config/user-service.yml
@@ -43,6 +44,8 @@ configMapGenerator:
       # K8s mode: load the mounted shared config, drop Config-Server + Eureka, graceful shutdown,
       # expose the Prometheus endpoint, and give the JVM room under the pod memory limit.
       - SPRING_CONFIG_ADDITIONAL_LOCATION=optional:file:/config/
+      # Activates /config/application-k8s.yml (K8s DNS discovery for @LoadBalanced clients).
+      - SPRING_PROFILES_ACTIVE=k8s
       - SPRING_CLOUD_CONFIG_ENABLED=false
       - EUREKA_CLIENT_ENABLED=false
       - SERVER_SHUTDOWN=graceful

@@ -1,40 +1,17 @@
-# Local RAM-constrained validation overlay (kind / Docker Desktop ~7.6 GB).
-# Keeps the minimum set that proves config externalization, K8s DNS discovery, probes and a smoke
-# login: Postgres + Redis + RabbitMQ + organization-service + user-service + api-gateway + frontend.
-# The full 13-pod stack is validated on EKS (2x t3.large). Drops the services/datastores not needed
-# for the smoke path.
+# Local RAM-constrained subset: local-full minus the services not needed for the smoke path
+# (course/session/subscription/payment/notification + Mongo). Use it when memory is tight.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: aulara
 resources:
-  - ../../base
-  - dynamodb-local.yaml
-# Local only: activate the dev profile so the default-org fallback + bootstrap-admin seeding are
-# allowed (needed to log in for the smoke test). The base stays prod-neutral; the EKS overlay will
-# instead be platform-admin-only with no dev profile.
-configMapGenerator:
-  - name: aulara-values
-    behavior: merge
-    literals:
-      - SPRING_PROFILES_ACTIVE=dev
-      # The browser's public origin for the SPA (here: kubectl port-forward svc/frontend 18090:80).
-      # Browsers send Origin on every POST/PUT/PATCH/DELETE even same-origin, and nginx proxies /api to
-      # the gateway, so the gateway must allow the origin the SPA is served from (P8 finding). On EKS this
-      # is the NLB DNS name / public domain.
-      - CORS_ALLOWED_ORIGINS=http://localhost:18090
+  - ../local-full
 patches:
-  # P6: enable the DynamoDB audit mirror on organization-service against DynamoDB Local.
+  # Only user-service consumes registry events in the subset; don't wait for absent services' queues.
   - target: { kind: Deployment, name: organization-service }
     patch: |
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: { name: AULARA_AUDIT_DYNAMODB_ENABLED, value: "true" }
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: { name: AULARA_AUDIT_DYNAMODB_ENDPOINT, value: "http://dynamodb-local:8000" }
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: { name: AULARA_AUDIT_DYNAMODB_CREATE_TABLE, value: "true" }
+      - op: replace
+        path: /spec/template/spec/initContainers/0/env/0/value
+        value: organization.registry.user.queue
   - target: { kind: Deployment, name: course-service }
     patch: |
       $patch: delete

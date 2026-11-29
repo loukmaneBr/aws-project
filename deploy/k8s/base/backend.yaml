@@ -15,6 +15,37 @@ spec:
     metadata:
       labels: { app: organization-service }
     spec:
+      # Fresh-cluster race (found running the full stack): on start-up organization-service republishes
+      # organization.created for the default org; if a consumer's queue isn't declared yet, RabbitMQ drops
+      # the event and that service's organizations_ref read-model stays empty (login by slug -> 401).
+      # Every Learner Lab session starts a fresh cluster, so wait for the consumer queues first (5-min cap).
+      initContainers:
+        - name: wait-for-registry-consumers
+          image: curlimages/curl:8.11.1
+          envFrom:
+            - configMapRef: { name: aulara-values }
+            - secretRef: { name: aulara-secrets }
+          env:
+            - name: REGISTRY_QUEUES
+              value: >-
+                organization.registry.user.queue organization.registry.course.queue
+                organization.registry.session.queue organization.registry.subscription.queue
+                organization.registry.payment.queue organization.registry.notification.queue
+          command:
+            - sh
+            - -c
+            - |
+              deadline=$(( $(date +%s) + 300 ))
+              for q in $REGISTRY_QUEUES; do
+                until curl -sf -o /dev/null -u "$RABBITMQ_USER:$RABBITMQ_PASSWORD" "http://rabbitmq:15672/api/queues/%2F/$q"; do
+                  if [ "$(date +%s)" -ge "$deadline" ]; then echo "WARN: $q not declared after 5 min - starting anyway"; break; fi
+                  echo "waiting for consumer queue $q"; sleep 3
+                done
+              done
+              echo "registry consumer queues ready"
+          resources:
+            requests: { memory: 16Mi, cpu: 10m }
+            limits: { memory: 64Mi, cpu: 100m }
       containers:
         - name: app
           image: aulara-organization-service:local
