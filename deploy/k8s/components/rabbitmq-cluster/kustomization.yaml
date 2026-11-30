@@ -1,0 +1,80 @@
+# RabbitMQ high availability (DEMO, OPTIONAL — see AWS_ARCHITECTURE.md capacity table): a 3-member cluster
+# whose shared queues are QUORUM queues (Raft-replicated on all 3 members, majority 2).
+#
+#  - Cluster formation: classic_config peer discovery with the 3 stable pod DNS names (no Kubernetes API
+#    access / RBAC needed). Pods start in parallel; the shared Erlang cookie comes from the Secret.
+#  - Queue type: AULARA_MESSAGING_QUEUE_TYPE=quorum makes every service declare its durable queues (event
+#    queues, registry queues, DLQ, e-mail queue) as quorum queues — dead-lettering, publisher confirms and
+#    acks keep working unchanged. Every service must agree, hence one ConfigMap value for all of them.
+#  - Clients keep using the `rabbitmq` ClusterIP Service (any member accepts connections for every queue); on
+#    a member loss they reconnect through it to a live member and the quorum queues elect a new leader.
+#  - pause_minority: a member cut off from the majority stops serving instead of diverging.
+#
+# The using overlay MUST add RABBITMQ_ERLANG_COOKIE to the aulara-secrets Secret (a long random string).
+# Switching an EXISTING single broker to this component: see scripts/aws/rabbitmq-queue-migration.sh.
+# Capacity: +2 pods x (256Mi / 100m requests, 512Mi limit).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - rabbitmq-ha.yaml
+
+configMapGenerator:
+  - name: aulara-values
+    behavior: merge
+    literals:
+      - AULARA_MESSAGING_QUEUE_TYPE=quorum
+
+patches:
+  - target: { kind: StatefulSet, name: rabbitmq }
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 3
+      - op: replace
+        path: /spec/serviceName
+        value: rabbitmq-headless
+      - op: add
+        path: /spec/podManagementPolicy
+        value: Parallel
+      - op: add
+        path: /spec/template/spec/affinity
+        value:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  topologyKey: kubernetes.io/hostname
+                  labelSelector: { matchLabels: { app: rabbitmq } }
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - maxSkew: 1
+            topologyKey: topology.kubernetes.io/zone
+            whenUnsatisfiable: ScheduleAnyway
+            labelSelector: { matchLabels: { app: rabbitmq } }
+      - op: add
+        path: /spec/template/spec/volumes
+        value:
+          - name: cluster-conf
+            configMap: { name: rabbitmq-cluster-conf }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: POD_NAME, valueFrom: { fieldRef: { fieldPath: metadata.name } } }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: POD_NAMESPACE, valueFrom: { fieldRef: { fieldPath: metadata.namespace } } }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: RABBITMQ_USE_LONGNAME, value: "true" }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: RABBITMQ_NODENAME, value: "rabbit@$(POD_NAME).rabbitmq-headless.$(POD_NAMESPACE).svc.cluster.local" }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: RABBITMQ_ERLANG_COOKIE
+          valueFrom: { secretKeyRef: { name: aulara-secrets, key: RABBITMQ_ERLANG_COOKIE } }
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value: { name: cluster-conf, mountPath: /etc/rabbitmq/conf.d/20-cluster.conf, subPath: 20-cluster.conf }

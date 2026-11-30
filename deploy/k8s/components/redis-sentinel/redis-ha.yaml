@@ -1,0 +1,89 @@
+# Stable per-pod DNS (redis-N.redis-headless) for replication and Sentinel. Not-ready addresses are published
+# so pods can resolve each other while they are still starting (a replica must reach the primary first).
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-headless
+  namespace: aulara
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app: redis }
+  ports:
+    - { name: redis, port: 6379, targetPort: 6379 }
+    - { name: sentinel, port: 26379, targetPort: 26379 }
+---
+# Keep a Sentinel majority (2 of 3) and a primary + replica during voluntary disruptions (node drains).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: redis
+  namespace: aulara
+spec:
+  minAvailable: 2
+  selector: { matchLabels: { app: redis } }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: redis-ha-scripts
+  namespace: aulara
+data:
+  # Who is the primary? Ask the OTHER pods' Sentinels (this pod's own Sentinel restarts with it). Nobody
+  # answers on a brand-new cluster -> redis-0 is the primary. A former primary restarted after a failover
+  # therefore comes back as a replica of the promoted pod instead of a second primary.
+  find-primary.sh: |
+    #!/bin/sh
+    SVC=redis-headless
+    ME="$(hostname).$SVC.$NAMESPACE.svc.cluster.local"
+    export REDISCLI_AUTH="$REDIS_PASSWORD"
+    for i in 0 1 2; do
+      s="redis-$i.$SVC.$NAMESPACE.svc.cluster.local"
+      [ "$s" = "$ME" ] && continue
+      m=$(timeout 3 redis-cli --no-auth-warning -h "$s" -p 26379 SENTINEL get-master-addr-by-name mymaster 2>/dev/null | head -1)
+      if [ -n "$m" ]; then echo "$m"; exit 0; fi
+    done
+    echo "redis-0.$SVC.$NAMESPACE.svc.cluster.local"
+  redis.sh: |
+    #!/bin/sh
+    set -eu
+    ME="$(hostname).redis-headless.$NAMESPACE.svc.cluster.local"
+    PRIMARY="$(/scripts/find-primary.sh)"
+    # The password goes into a config file (not the command line, which `ps` would show).
+    cat > /conf/redis.conf <<EOF
+    appendonly yes
+    dir /data
+    protected-mode no
+    requirepass $REDIS_PASSWORD
+    masterauth $REDIS_PASSWORD
+    replica-announce-ip $ME
+    EOF
+    if [ "$PRIMARY" = "$ME" ]; then
+      echo "starting as PRIMARY ($ME)"
+    else
+      echo "replicaof $PRIMARY 6379" >> /conf/redis.conf
+      echo "starting as REPLICA of $PRIMARY"
+    fi
+    exec redis-server /conf/redis.conf
+  sentinel.sh: |
+    #!/bin/sh
+    set -eu
+    ME="$(hostname).redis-headless.$NAMESPACE.svc.cluster.local"
+    PRIMARY="$(/scripts/find-primary.sh)"
+    # Sentinel refuses to start if the primary's name does not resolve yet: wait for the headless DNS record.
+    for _ in $(seq 1 60); do nslookup "$PRIMARY" >/dev/null 2>&1 && break; sleep 2; done
+    cat > /conf/sentinel.conf <<EOF
+    port 26379
+    sentinel resolve-hostnames yes
+    sentinel announce-hostnames yes
+    sentinel announce-ip $ME
+    requirepass $REDIS_PASSWORD
+    sentinel sentinel-pass $REDIS_PASSWORD
+    sentinel monitor mymaster $PRIMARY 6379 2
+    sentinel auth-pass mymaster $REDIS_PASSWORD
+    sentinel down-after-milliseconds mymaster 5000
+    sentinel failover-timeout mymaster 30000
+    sentinel parallel-syncs mymaster 1
+    EOF
+    echo "sentinel monitoring $PRIMARY"
+    exec redis-server /conf/sentinel.conf --sentinel
