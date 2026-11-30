@@ -1,6 +1,8 @@
 package com.aulara.common.autoconfigure;
 
 import com.aulara.common.messaging.AmqpCorrelationBeanPostProcessor;
+import com.aulara.common.messaging.QueueTypeBeanPostProcessor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -19,5 +21,15 @@ public class AularaMessagingAutoConfiguration {
     @Bean
     public static BeanPostProcessor amqpCorrelationBeanPostProcessor() {
         return new AmqpCorrelationBeanPostProcessor();
+    }
+
+    /**
+     * HA brokers only (DEMO): {@code AULARA_MESSAGING_QUEUE_TYPE=quorum} declares every shared queue as a
+     * replicated quorum queue. Absent / {@code classic} (default) leaves the topology unchanged.
+     */
+    @Bean
+    @ConditionalOnProperty(name = "aulara.messaging.queue-type", havingValue = "quorum")
+    public static BeanPostProcessor quorumQueueTypeBeanPostProcessor() {
+        return new QueueTypeBeanPostProcessor("quorum");
     }
 }

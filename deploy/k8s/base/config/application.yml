@@ -55,6 +55,11 @@ logging:
 # deploy overlay's managed role); a superuser would silently bypass it. Harmless on non-relational
 # services (no DataSource to wrap). Rollback is the flag — set RLS_ENABLED=false — never a down-migration.
 aulara:
+  # RabbitMQ queue type for every shared queue: classic (single broker: compose, kind, DEV) or quorum (3-member
+  # cluster, DEMO). Mapped explicitly because relaxed env binding would read AULARA_MESSAGING_QUEUE_TYPE as
+  # aulara.messaging.queue.type. All services must agree (see QueueTypeBeanPostProcessor).
+  messaging:
+    queue-type: ${AULARA_MESSAGING_QUEUE_TYPE:classic}
   rls:
     enabled: ${RLS_ENABLED:true}
   # Phase K: delegable write powers. ON by default: BRANCH_MANAGER and STAFF hold real, campus-limited capabilities

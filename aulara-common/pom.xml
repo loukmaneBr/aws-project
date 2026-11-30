@@ -140,6 +140,12 @@
             <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- ApplicationContextRunner for auto-configuration condition tests (quorum queue switch). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-test</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Real PostgreSQL for the replica-safety test (outbox FOR UPDATE SKIP LOCKED). -->
         <dependency>
             <groupId>org.postgresql</groupId>
