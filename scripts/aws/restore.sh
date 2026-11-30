@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Restores a backup taken by backup.sh into the in-cluster datastores (e.g. right after a fresh
 # `terraform apply` + deploy at the start of a Learner Lab session), then verifies row counts match
-# the ones recorded at backup time.
+# the ones recorded at backup time. Order: Postgres (kind/local only — on EKS it is RDS and is kept),
+# Mongo, the Redis JWT revocation state (BEFORE the gateway takes traffic again, with the original
+# absolute expiries), and the dead-letter queue (republished for operator replay; RESTORE_DLQ=0 skips).
 #
 #   RESTORE_CONFIRM=yes ./scripts/aws/restore.sh backups/20261126T101500Z
 #   RESTORE_CONFIRM=yes ./scripts/aws/restore.sh s3://my-bucket/backups/20261126T101500Z   (AWS phase)
@@ -25,7 +27,10 @@ else
   dir="$src"
 fi
 [ -d "$dir" ] || die "backup dir $dir not found"
-has_pod "$PG_POD" || die "Postgres pod $PG_POD not found in namespace $NS"
+S3_BUCKET="" "$(dirname "$0")/verify-backup.sh" "$dir"   # never restore from a damaged backup
+if ls "$dir"/*.dump >/dev/null 2>&1; then
+  has_pod "$PG_POD" || die "backup has Postgres dumps but $PG_POD is absent (on EKS, Postgres is RDS: restore it with rds-lifecycle.sh)"
+fi
 
 # --- quiesce the app (remember replica counts) ---
 declare -A replicas=()
@@ -65,6 +70,25 @@ if [ -s "$dir/notification_db.archive" ]; then
     k exec "$MONGO_POD" -- rm -f /tmp/notification_db.archive
   else
     log "WARNING: backup has a Mongo archive but $MONGO_POD is absent — not restored"
+  fi
+fi
+
+# --- Redis JWT revocation state (the gateway is still scaled to 0: no request is served before this) ---
+if [ -f "$dir/redis-revocations.tsv" ]; then
+  if has_pod "$REDIS_POD"; then
+    "$(dirname "$0")/redis-state.sh" restore "$dir/redis-revocations.tsv"
+  else
+    die "backup has Redis revocation state but $REDIS_POD is absent — refusing to bring the gateway back without it"
+  fi
+fi
+
+# --- RabbitMQ dead-letter queue ---
+if [ -f "$dir/rabbitmq-dlq.json" ] && [ "${RESTORE_DLQ:-1}" = "1" ] && has_pod "$RABBIT_POD"; then
+  if [ "$(rabbit_dlq_depth)" = "0" ]; then
+    log "republishing exported DLQ messages to $DLX_NAME"
+    with_rabbit_api py "$(dirname "$0")/rabbit_dlq.py" republish "$dir/rabbitmq-dlq.json" >&2
+  else
+    log "DLQ already holds messages — not republishing (avoid duplicates; RESTORE_DLQ=0 to silence)"
   fi
 fi
 

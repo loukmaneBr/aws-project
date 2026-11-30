@@ -9,11 +9,14 @@ source "$(dirname "$0")/lib.sh"
 # Exact total live rows across all user tables (generic; no table list to maintain).
 COUNT_SQL="SELECT COALESCE(sum((xpath('/row/cnt/text()', query_to_xml(format('SELECT count(*) AS cnt FROM %I.%I', schemaname, relname), false, true, '')))[1]::text::bigint), 0) FROM pg_stat_user_tables;"
 
-has_pod "$PG_POD" || die "Postgres pod $PG_POD not found in namespace $NS"
-for db in "${DBS[@]}"; do
-  rows=$(k exec "$PG_POD" -- psql -U "$PG_SUPERUSER" -d "$db" -tAqc "$COUNT_SQL" 2>/dev/null | tr -d '\r' || echo ERR)
-  printf '%-17s %s\n' "$db" "${rows:-ERR}"
-done
+# On EKS PostgreSQL is RDS (no pod): it is not part of the teardown — RDS snapshots protect it — and the
+# app role could not count RLS-protected rows anyway, so only the in-cluster stores are counted.
+if has_pod "$PG_POD"; then
+  for db in "${DBS[@]}"; do
+    rows=$(k exec "$PG_POD" -- psql -U "$PG_SUPERUSER" -d "$db" -tAqc "$COUNT_SQL" 2>/dev/null | tr -d '\r' || echo ERR)
+    printf '%-17s %s\n' "$db" "${rows:-ERR}"
+  done
+fi
 
 if has_pod "$MONGO_POD"; then
   docs=$(k exec "$MONGO_POD" -- mongosh --quiet notification_db --eval \

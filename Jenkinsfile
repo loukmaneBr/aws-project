@@ -43,13 +43,17 @@ pipeline {
         sh '''
           set -euo pipefail
           aws eks update-kubeconfig --name "${EKS_CLUSTER}" --region "${AWS_REGION}"
+          # Session shutdown in progress (scripts/aws/cleanup.sh sets this annotation): never deploy into a
+          # namespace that is being drained and backed up.
+          freeze=$(kubectl get namespace aulara -o go-template='{{range $k, $v := .metadata.annotations}}{{if eq $k "aulara.io/deploy-freeze"}}{{$v}}{{end}}{{end}}' 2>/dev/null || true)
+          if [ -n "$freeze" ]; then echo "Deploy blocked: namespace aulara is frozen ($freeze)"; exit 1; fi
+          # One deployment at a time: at most one surge pod exists at any moment (capacity, see AWS_ARCHITECTURE §8).
           for svc in ${SERVICES}; do
             kubectl -n aulara set image deployment/${svc} app=${REG}/aulara-${svc}:${ROLLBACK_TAG} || true
-          done
-          kubectl -n aulara set image deployment/frontend frontend=${REG}/aulara-frontend:${ROLLBACK_TAG} || true
-          for svc in ${SERVICES} frontend; do
             kubectl -n aulara rollout status deployment/${svc} --timeout=180s
           done
+          kubectl -n aulara set image deployment/frontend frontend=${REG}/aulara-frontend:${ROLLBACK_TAG} || true
+          kubectl -n aulara rollout status deployment/frontend --timeout=180s
         '''
       }
     }
@@ -142,13 +146,17 @@ pipeline {
         sh '''
           set -euo pipefail
           aws eks update-kubeconfig --name "${EKS_CLUSTER}" --region "${AWS_REGION}"
+          # Session shutdown in progress (scripts/aws/cleanup.sh sets this annotation): never deploy into a
+          # namespace that is being drained and backed up.
+          freeze=$(kubectl get namespace aulara -o go-template='{{range $k, $v := .metadata.annotations}}{{if eq $k "aulara.io/deploy-freeze"}}{{$v}}{{end}}{{end}}' 2>/dev/null || true)
+          if [ -n "$freeze" ]; then echo "Deploy blocked: namespace aulara is frozen ($freeze)"; exit 1; fi
+          # One deployment at a time: at most one surge pod exists at any moment (capacity, see AWS_ARCHITECTURE §8).
           for svc in ${SERVICES}; do
             kubectl -n aulara set image deployment/${svc} app=${REG}/aulara-${svc}:${TAG}
-          done
-          kubectl -n aulara set image deployment/frontend frontend=${REG}/aulara-frontend:${TAG}
-          for svc in ${SERVICES} frontend; do
             kubectl -n aulara rollout status deployment/${svc} --timeout=240s
           done
+          kubectl -n aulara set image deployment/frontend frontend=${REG}/aulara-frontend:${TAG}
+          kubectl -n aulara rollout status deployment/frontend --timeout=240s
         '''
       }
     }

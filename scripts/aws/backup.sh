@@ -1,36 +1,48 @@
 #!/usr/bin/env bash
-# Backs up every in-cluster datastore BEFORE a session teardown (FinOps: compute is destroyed each
-# Learner Lab session; data survives through these backups).
-#   - Postgres: pg_dump -Fc per service database, taken as the superuser (RLS must not filter rows)
+# Backs up every datastore that does NOT survive a session teardown, then verifies the backup.
+#   - Postgres: pg_dump -Fc per service database as the superuser (in-cluster postgres-0: kind/local).
+#               On EKS PostgreSQL is RDS and survives the teardown; RDS_SNAPSHOT=1 also takes a manual
+#               RDS snapshot through rds-lifecycle.sh.
 #   - Mongo (notification_db): mongodump archive, if the Mongo pod exists
-#   - counts.txt: exact row counts at backup time (restore.sh verifies against them)
+#   - Redis: JWT revocation state with absolute expiries (redis-state.sh), if Redis runs
+#   - RabbitMQ: dead-letter queue exported as JSON (messages stay in the queue), if RabbitMQ runs
+#   - counts.txt: row/document counts at backup time (restore.sh compares against them)
+#   - SHA256SUMS over every file; then verify-backup.sh checks the whole set (and the S3 copy)
 # Files are written in the pod, then copied out with kubectl cp (no binary over exec stdout).
 #
 #   ./scripts/aws/backup.sh                              # -> backups/<UTC-stamp>/
 #   S3_BUCKET=my-bucket ./scripts/aws/backup.sh          # + upload to s3://my-bucket/backups/<stamp>/ (AWS phase)
 #
+# Exits non-zero if ANY step or the verification fails — cleanup.sh relies on that to abort before deleting.
 # Run from the repo root with a RELATIVE BACKUP_DIR (kubectl cp misreads Windows drive letters).
-# The last line printed is the backup directory, so it can be captured: dir=$(... | tail -1).
+# The last line printed on stdout is the backup directory: dir=$(./scripts/aws/backup.sh | tail -1).
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
 BACKUP_DIR="${BACKUP_DIR:-backups}"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 out="${BACKUP_DIR}/${stamp}"
+umask 077
 mkdir -p "$out"
-
-has_pod "$PG_POD" || die "Postgres pod $PG_POD not found in namespace $NS"
 
 log "counting rows (pre-backup snapshot)"
 "$(dirname "$0")/verify-counts.sh" > "$out/counts.txt"
 
-for db in "${DBS[@]}"; do
-  log "pg_dump $db"
-  k exec "$PG_POD" -- pg_dump -U "$PG_SUPERUSER" -Fc -f "/tmp/$db.dump" "$db"
-  k cp "$PG_POD:/tmp/$db.dump" "$out/$db.dump" >/dev/null
-  k exec "$PG_POD" -- rm -f "/tmp/$db.dump"
-  [ -s "$out/$db.dump" ] || die "empty dump for $db"
-done
+if has_pod "$PG_POD"; then
+  for db in "${DBS[@]}"; do
+    log "pg_dump $db"
+    k exec "$PG_POD" -- pg_dump -U "$PG_SUPERUSER" -Fc -f "/tmp/$db.dump" "$db"
+    k cp "$PG_POD:/tmp/$db.dump" "$out/$db.dump" >/dev/null
+    k exec "$PG_POD" -- rm -f "/tmp/$db.dump"
+    [ -s "$out/$db.dump" ] || die "empty dump for $db"
+  done
+else
+  log "no $PG_POD pod — PostgreSQL is on RDS (kept across sessions; protected by RDS backups)"
+  echo "postgres: RDS (not dumped; see rds-lifecycle.sh)" > "$out/postgres-on-rds.txt"
+  if [ "${RDS_SNAPSHOT:-}" = "1" ]; then
+    "$(dirname "$0")/rds-lifecycle.sh" snapshot "aulara-db-pre-teardown-$stamp"
+  fi
+fi
 
 if has_pod "$MONGO_POD"; then
   log "mongodump notification_db"
@@ -42,11 +54,29 @@ else
   log "no $MONGO_POD pod — skipping Mongo"
 fi
 
-if [ -n "${S3_BUCKET:-}" ]; then
-  log "uploading to s3://${S3_BUCKET}/backups/${stamp}/"
-  aws s3 cp --recursive "$out" "s3://${S3_BUCKET}/backups/${stamp}/"
+if has_pod "$REDIS_POD"; then
+  "$(dirname "$0")/redis-state.sh" backup "$out/redis-revocations.tsv"
+else
+  log "no $REDIS_POD pod — skipping Redis revocation state"
 fi
 
+if has_pod "$RABBIT_POD"; then
+  log "exporting the dead-letter queue ($DLQ_NAME)"
+  with_rabbit_api py "$(dirname "$0")/rabbit_dlq.py" export "$out/rabbitmq-dlq.json" >&2 \
+    || die "DLQ export failed or incomplete"
+else
+  log "no $RABBIT_POD pod — skipping the DLQ export"
+fi
+
+(cd "$out" && find . -type f ! -name SHA256SUMS | sed 's#^\./##' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
+
+if [ -n "${S3_BUCKET:-}" ]; then
+  log "uploading to s3://${S3_BUCKET}/backups/${stamp}/ (server-side encrypted)"
+  aws s3 cp --recursive --only-show-errors --sse AES256 "$out" "s3://${S3_BUCKET}/backups/${stamp}/"
+fi
+
+"$(dirname "$0")/verify-backup.sh" "$out"
+
 log "backup OK ($(du -sh "$out" | cut -f1)) — counts:"
-sed 's/^/    /' "$out/counts.txt"
+sed 's/^/    /' "$out/counts.txt" >&2
 echo "$out"
