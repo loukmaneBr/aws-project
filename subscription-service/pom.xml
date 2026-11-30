@@ -77,6 +77,15 @@
             <groupId>com.aulara</groupId>
             <artifactId>aulara-common</artifactId>
         </dependency>
+        <!-- Replica safety: at most one pod runs each @Scheduled business job (ShedLock on PostgreSQL) -->
+        <dependency>
+            <groupId>net.javacrumbs.shedlock</groupId>
+            <artifactId>shedlock-spring</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.javacrumbs.shedlock</groupId>
+            <artifactId>shedlock-provider-jdbc-template</artifactId>
+        </dependency>
 
         <!-- OpenAPI docs + Swagger UI (/swagger-ui.html, /v3/api-docs) -->
         <dependency>

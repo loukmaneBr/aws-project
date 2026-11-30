@@ -29,6 +29,8 @@
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <jjwt.version>0.12.6</jjwt.version>
         <mapstruct.version>1.6.3</mapstruct.version>
+        <!-- Distributed lock for @Scheduled jobs (PostgreSQL table "shedlock"); 7.x targets Spring 7 -->
+        <shedlock.version>7.11.0</shedlock.version>
         <springdoc.version>3.0.3</springdoc.version>
 
         <!-- Security patch overrides of Spring Boot 4.1.0 managed transitives (fixable CRITICAL,
@@ -61,6 +63,14 @@
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
                 <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>net.javacrumbs.shedlock</groupId>
+                <artifactId>shedlock-bom</artifactId>
+                <version>${shedlock.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

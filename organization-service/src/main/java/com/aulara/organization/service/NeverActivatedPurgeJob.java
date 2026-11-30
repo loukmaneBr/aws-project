@@ -2,6 +2,7 @@ package com.aulara.organization.service;
 
 import com.aulara.common.observability.JobRunRecorder;
 import com.aulara.organization.config.SignupProperties;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -26,6 +27,7 @@ public class NeverActivatedPurgeJob {
     }
 
     @Scheduled(cron = "${aulara.signup.purge-cron:0 30 3 * * *}")
+    @SchedulerLock(name = "organization.never-activated-purge", lockAtLeastFor = "PT5M")
     public void purge() {
         jobRuns.record("never-activated-purge", JobRunRecorder.SCOPE_ALL,
                 () -> run(LocalDateTime.now()));

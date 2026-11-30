@@ -6,6 +6,7 @@ import com.aulara.organization.domain.entity.SaasSubscription;
 import com.aulara.organization.repository.SaasSubscriptionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -39,6 +40,7 @@ public class UsageReconciliationJob {
     }
 
     @Scheduled(cron = "${aulara.usage.reconcile-cron:0 45 2 * * *}")
+    @SchedulerLock(name = "organization.usage-reconciliation", lockAtLeastFor = "PT5M")
     public void reconcile() {
         jobRuns.record("usage-reconciliation", JobRunRecorder.SCOPE_ALL, this::run);
     }

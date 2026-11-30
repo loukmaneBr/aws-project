@@ -5,6 +5,7 @@ import com.aulara.subscription.domain.enums.SubscriptionStatus;
 import com.aulara.subscription.repository.SubscriptionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -38,6 +39,7 @@ public class SubscriptionScheduler {
     }
 
     @Scheduled(cron = "${aulara.subscription.recompute-cron:0 0 2 * * *}")
+    @SchedulerLock(name = "subscription.recompute", lockAtLeastFor = "PT5M")
     public void recomputeAll() {
         jobRuns.record("subscription-recompute", () -> {
             List<Long> orgIds = subscriptions.findDistinctOrganizationIds();

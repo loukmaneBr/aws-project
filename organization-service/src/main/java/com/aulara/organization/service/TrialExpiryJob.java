@@ -7,6 +7,7 @@ import com.aulara.organization.repository.SaasSubscriptionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -47,6 +48,7 @@ public class TrialExpiryJob {
     }
 
     @Scheduled(cron = "${aulara.commercial.trial-sweep-cron:0 15 2 * * *}")
+    @SchedulerLock(name = "organization.trial-expiry", lockAtLeastFor = "PT5M")
     public void sweep() {
         jobRuns.record("trial-sweep", JobRunRecorder.SCOPE_ALL, () -> run(LocalDate.now()));
     }

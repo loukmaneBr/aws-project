@@ -1,6 +1,7 @@
 package com.aulara.organization.service;
 
 import com.aulara.common.observability.JobRunRecorder;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -23,6 +24,7 @@ public class OffboardingPurgeJob {
     }
 
     @Scheduled(cron = "${aulara.offboarding.purge-cron:0 45 3 * * *}")
+    @SchedulerLock(name = "organization.offboarding-purge", lockAtLeastFor = "PT5M")
     public void sweep() {
         jobRuns.record("offboarding-purge", JobRunRecorder.SCOPE_ALL, () -> run(LocalDateTime.now()));
     }

@@ -9,6 +9,7 @@ import com.aulara.organization.repository.SaasSubscriptionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -52,6 +53,7 @@ public class RenewalInvoiceJob {
     }
 
     @Scheduled(cron = "${aulara.commercial.renewal-cron:0 30 2 * * *}")
+    @SchedulerLock(name = "organization.renewal-invoice", lockAtLeastFor = "PT5M")
     public void sweep() {
         jobRuns.record("renewal-invoicing", JobRunRecorder.SCOPE_ALL, () -> run(LocalDate.now()));
     }

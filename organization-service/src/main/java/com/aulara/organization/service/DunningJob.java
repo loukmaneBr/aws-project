@@ -7,6 +7,7 @@ import com.aulara.organization.repository.SaasSubscriptionRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -51,6 +52,7 @@ public class DunningJob {
     }
 
     @Scheduled(cron = "${aulara.commercial.dunning-cron:0 45 2 * * *}")
+    @SchedulerLock(name = "organization.dunning", lockAtLeastFor = "PT5M")
     public void sweep() {
         jobRuns.record("dunning", JobRunRecorder.SCOPE_ALL, () -> run(LocalDate.now()));
     }

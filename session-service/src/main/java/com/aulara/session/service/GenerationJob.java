@@ -4,6 +4,7 @@ import com.aulara.common.observability.JobRunRecorder;
 import com.aulara.session.dto.response.GenerationRunSummary;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -29,6 +30,7 @@ public class GenerationJob {
     }
 
     @Scheduled(cron = "${aulara.generation.cron:0 30 2 * * *}")
+    @SchedulerLock(name = "session.generation", lockAtLeastFor = "PT5M")
     public void run() {
         jobRuns.record("session-generation", () -> {
             log.info("scheduled generation run starting");

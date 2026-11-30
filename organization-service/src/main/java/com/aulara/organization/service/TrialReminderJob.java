@@ -11,6 +11,7 @@ import com.aulara.organization.repository.SaasTrialReminderRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -54,6 +55,7 @@ public class TrialReminderJob {
     }
 
     @Scheduled(cron = "${aulara.commercial.trial-reminder-cron:0 0 8 * * *}")
+    @SchedulerLock(name = "organization.trial-reminder", lockAtLeastFor = "PT5M")
     public void sweep() {
         jobRuns.record("trial-reminders", JobRunRecorder.SCOPE_ALL, () -> run(LocalDate.now()));
     }
