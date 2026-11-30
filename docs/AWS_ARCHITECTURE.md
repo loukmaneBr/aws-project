@@ -1,11 +1,12 @@
-# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 2)
+# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 3)
 
 > Target: **Amazon EKS** on **AWS Academy Learner Lab**, region `us-east-1`, total credit **$50**, sessions of
-> ~4 hours. This revision replaces the first design (public worker nodes, NLB, two Terraform roots).
+> ~4 hours. Revision 2 replaced the first design (public worker nodes, NLB, two Terraform roots). **Revision 3
+> implements and locally validates the reliability work** (replica-safe outbox and jobs, Redis Sentinel,
+> RabbitMQ quorum cluster, revocation-state persistence, safe teardown, RDS procedures) — see **§21**.
 >
-> **This is a planning document.** No Terraform exists in the repository yet, no AWS resource has been created,
-> and nothing in this revision has run on AWS. Every figure marked *estimate* must be confirmed during the first
-> lab sessions.
+> No Terraform exists in the repository yet, no AWS resource has been created, and nothing has run on AWS.
+> Every figure marked *estimate* must be confirmed during the first lab sessions.
 
 ## Status legend
 
@@ -38,6 +39,18 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 | 6 | "2 replicas of critical services" (demo) | 2 replicas only where **safe**: frontend, gateway, user-service | organization / session / subscription run unlocked `@Scheduled` jobs → duplicates if replicated |
 | 7 | ~30 / ~42 pods | **~31 / ~48 pods** (recount incl. ALB controller, CloudWatch, HA replicas) | See §8 |
 | 8 | Jenkins t3.small | **t3.medium** (private subnet, no inbound port) | Maven + Testcontainers + 9 image builds do not fit in 2 GiB |
+
+**Revision 3 (implemented, validated on kind — details §21):**
+
+| # | Before | After |
+|---|---|---|
+| 9 | Outbox drained without row locking (duplicates with 2 pods) | `FOR UPDATE SKIP LOCKED` claim in one transaction — each event published once |
+| 10 | 9 `@Scheduled` business jobs unlocked | ShedLock on PostgreSQL — one pod runs each job |
+| 11 | Redis single instance in every environment — API-wide SPOF (fail-closed) | DEV single; **DEMO 1 primary + 2 replicas + 3 Sentinels**, AUTH, AOF on PVCs |
+| 12 | RabbitMQ single broker, classic queues | DEV single; **DEMO optional 3-member cluster with quorum queues** (switch `AULARA_MESSAGING_QUEUE_TYPE`) |
+| 13 | Redis revocation state lost at every teardown | Backed up / restored with absolute expiries |
+| 14 | `cleanup.sh`: backup → delete | Freeze deploys → pin autoscaling → block traffic → freeze jobs → drain outbox + queues → **verified** backup → delete; abort restores service |
+| 15 | RDS lifecycle described only | `rds-lifecycle.sh` (start/stop/7-day guard/snapshot/restore/endpoint/Multi-AZ/failover test) |
 
 ---
 
@@ -420,8 +433,10 @@ The gateway reads Redis on **every authenticated request** (token blacklist) and
 | | api-gateway | Deployment + HPA | 1 (HPA 1–5) | 2 (HPA **2**–5) |
 | | user-service | Deployment | 1 | 2 |
 | | organization, course, session, subscription, payment, notification | Deployment | 6 | 6 |
-| | rabbitmq-0, redis-0, mongodb-0 | StatefulSet | 3 | 3 |
-| | *subtotal* | | **12** | **15** |
+| | mongodb-0 | StatefulSet | 1 | 1 |
+| | redis (DEV single; DEMO 1 primary + 2 replicas, each pod with a Sentinel sidecar — rev. 3) | StatefulSet | 1 | **3** |
+| | rabbitmq (DEV single; DEMO 3-member quorum cluster — rev. 3, **optional**) | StatefulSet | 1 | **3** (1 if disabled) |
+| | *subtotal* | | **12** | **19** (17 without the RabbitMQ cluster) |
 | **monitoring** | Prometheus, Alertmanager, Grafana, operator, kube-state-metrics | StatefulSet / Deployment | 5 | 5 |
 | | node-exporter | DaemonSet | 2 | 3 |
 | **kube-system** | aws-node, kube-proxy, ebs-csi-node | DaemonSets | 6 | 9 |
@@ -432,7 +447,7 @@ The gateway reads Redis on **every authenticated request** (token blacklist) and
 | | cluster-autoscaler (optional) | Deployment | 0 | 1 |
 | **amazon-cloudwatch** | controller-manager | Deployment | 0 | 1 |
 | | cloudwatch-agent, fluent-bit | DaemonSets | 0 | 6 |
-| **Total (steady state)** | | | **31** | **48** |
+| **Total (steady state)** | | | **31** | **52** (50 without the RabbitMQ cluster) |
 
 Init containers are **not** pods (organization-service's `wait-for-registry-consumers` runs inside its pod).
 `config-server`, `discovery-server`, `postgres` and DynamoDB Local are **not deployed** on EKS.
@@ -441,8 +456,9 @@ Init containers are **not** pods (organization-service's `wait-for-registry-cons
 
 | Situation | DEV | DEMO |
 |---|---|---|
-| Gateway HPA at maximum (5) | +4 → 35 | +3 → 51 |
-| Rolling update — current `Jenkinsfile` calls `set image` on **all** deployments, then waits (🟦) | up to +9 surge pods → 40 | up to +11 → 59 |
+| Gateway HPA at maximum (5) | +4 → 35 | +3 → 55 |
+| Rolling update — `Jenkinsfile` now rolls **one deployment at a time** (rev. 3 ✅ change) | +1 surge pod → 32 | +1–2 → 54 |
+| Teardown SQL helper on EKS (`pg_sql` throwaway `psql` pod, seconds) | +1 | +1 |
 | One-off jobs: RDS init Job (first deployment only), kube-prometheus-stack admission hooks (install only) | +1–2, minutes | same |
 | Backup / restore (`scripts/aws/*.sh` use `kubectl exec` / `cp`, not Jobs) | +0 | +0 |
 | After losing one node | DaemonSet pods of that node disappear (−4 / −5); others reschedule | same |
@@ -458,33 +474,53 @@ Helm values must set them explicitly.
 | 7 business services (512 Mi / 100 m each; DEMO user ×2) | 3,584 Mi | 700 m | 4,096 Mi | 800 m |
 | api-gateway (384 Mi; CPU **250 m** proposed, see §11) | 384 Mi | 250 m | 768 Mi | 500 m |
 | frontend (32 Mi / 20 m) | 32 Mi | 20 m | 64 Mi | 40 m |
-| rabbitmq 256 Mi, redis 64 Mi, mongodb 256 Mi | 576 Mi | 250 m | 576 Mi | 250 m |
+| mongodb 256 Mi / 100 m | 256 Mi | 100 m | 256 Mi | 100 m |
+| redis: DEV 64 Mi / 50 m; DEMO 3 × (redis 64 Mi / 50 m + sentinel 32 Mi / 20 m) | 64 Mi | 50 m | 288 Mi | 210 m |
+| rabbitmq: 256 Mi / 100 m per member (DEMO 3 members, optional) | 256 Mi | 100 m | 768 Mi | 300 m |
 | Monitoring stack (Prometheus 512 Mi …) | ~960 Mi | ~300 m | ~1,000 Mi | ~320 m |
 | kube-system (incl. ALB controller, metrics-server, CA) | ~750 Mi | ~700 m | ~1,400 Mi | ~1,250 m |
 | CloudWatch agent + Fluent Bit (requests overridden to ~100 m / 128 Mi per agent) | – | – | ~500 Mi | ~500 m |
-| **Total requests** | **≈ 6.2 GiB** | **≈ 2.2 vCPU** | **≈ 8.2 GiB** | **≈ 3.7 vCPU** |
+| **Total requests** | **≈ 6.2 GiB** | **≈ 2.2 vCPU** | **≈ 8.9 GiB** | **≈ 4.0 vCPU** |
 | **Allocatable** | 14.0 GiB | 3.86 vCPU | 21.0 GiB | 5.79 vCPU |
-| **Utilisation of allocatable** | 44 % | 57 % | 39 % | 64 % |
+| **Utilisation of allocatable** | 44 % | 57 % | 42 % | 70 % (66 % without the RabbitMQ cluster) |
 
 Memory **limits** of the application alone add up to ~8.3 GiB (DEV) — overcommitted relative to requests, which
 is normal; the JVMs are capped at 65 % of their limit (`MaxRAMPercentage=65`), so the heap stays ≤ ~585 MiB.
 
-**Expected real usage (estimate, to be measured with `kubectl top`):** ~400–500 MiB per Spring service at rest
-→ ~4.2 GiB for the application + ~1.2 GiB monitoring + ~0.8 GiB system ≈ **6.2 GiB in DEV**. No per-pod
-measurement has been recorded yet in `docs/LOCAL_VALIDATION.md` — that is the first item of the validation
-plan.
+**Measured real usage (✅ `kubectl top`, kind, idle after seeding, 2026-11-30):**
+
+| Pod | Memory | CPU |
+|---|---|---|
+| organization / user / session / subscription / payment / course | 395 / 380 / 369 / 366 / 365 / 358 MiB | 3–7 m |
+| api-gateway / notification | 281 / 276 MiB | 3–4 m |
+| rabbitmq / mongodb / redis / frontend | 151 / 115 / 6 / 16 MiB | 112 / 6 / 6 / 1 m |
+| **Application total (DEV topology, no postgres pod)** | **≈ 3.1 GiB** | **< 0.2 vCPU** |
+
+Every Spring service runs at **70–77 % of its 512 MiB request** — requests are realistic, not inflated. CPU is
+near zero at rest; requests (100 m) cover startup bursts only through t3 credits. RabbitMQ is the only
+datastore with noticeable idle CPU (Erlang schedulers, ~110 m per member) — relevant for the 3-member cluster.
 
 ### 8.3 Failure capacity
 
 | Scenario | DEV (2 nodes) | DEMO (3 nodes) |
 |---|---|---|
-| One node lost | Survivor: 7.0 GiB / 1.93 vCPU allocatable vs ~6.0 GiB / ~2.0 vCPU of non-DaemonSet requests → **CPU over-committed: some pods stay Pending** until the replacement node joins (~3–5 min) | Survivors: 14 GiB / 3.86 vCPU vs ~7.9 GiB / ~3.3 vCPU → **fits** (85 % CPU) |
-| Lost node held a StatefulSet | Its pod **cannot move to the other AZ** (EBS is zonal) → Pending until a node returns in that AZ | same |
-| Full rolling update (all at once) + HPA at 5 | 10.7 GiB / 3.4 vCPU → fits | 13.5 GiB / 5.1 vCPU → fits, tight on CPU |
+| One node lost | Survivor: 7.0 GiB / 1.93 vCPU allocatable vs ~6.0 GiB / ~2.0 vCPU of non-DaemonSet requests → **CPU over-committed: some pods stay Pending** until the replacement node joins (~3–5 min) | Survivors: 14 GiB / 3.86 vCPU vs ~8.6 GiB / ~3.6 vCPU → fits at **93 % CPU** with both HA datastores, **88 %** with Redis HA only |
+| Lost node held a StatefulSet | Its pod **cannot move to the other AZ** (EBS is zonal) → Pending until a node returns in that AZ. **DEMO Redis/RabbitMQ:** the other members keep serving (Sentinel promotes a replica; quorum queues keep a majority) | same |
+| Rolling update (one deployment at a time) + HPA at 5 | 7.8 GiB / 2.7 vCPU → fits | 10.9 GiB / 4.6 vCPU → fits |
 
-Conclusions: DEV is **not** fault-tolerant (accepted for training); DEMO survives one node failure. Planned
-improvements: Jenkins rolls deployments **one at a time** (📝 `Jenkinsfile` change), and every Deployment uses
-`maxSurge: 1, maxUnavailable: 0`.
+**Capacity decision (rev. 3).** Both HA datastores fit in 3 × t3.large at steady state (70 % of allocatable CPU
+by requests, ~45 % of memory; real CPU use is far lower — see the measurements above). The tight case is a
+**node failure**: with both clusters the survivors are 93 % reserved, leaving almost no room for HPA scale-out.
+Therefore:
+1. **Redis Sentinel is ON in DEMO** — it removes the hard SPOF of the whole API (fail-closed token checks).
+2. **The RabbitMQ cluster is OPTIONAL** (`components/rabbitmq-cluster`): enable it for the rehearsal, run the
+   node-loss test (§9.5), and keep it for the defence only if every pod reschedules. Without it, a broker
+   outage only **delays** events — the outbox retains them and nothing is lost.
+3. If CPU requests block scheduling, the first lever is the CloudWatch agent requests (≈ 500 m in total), not
+   the application.
+
+DEV is **not** fault-tolerant (accepted for training). Jenkins now rolls deployments **one at a time** (✅
+`Jenkinsfile`); every Deployment should use `maxSurge: 1, maxUnavailable: 0` (📝 eks overlay).
 
 ### 8.4 IP consumption
 ≈ 24–36 IPs per node (VPC CNI warm pool) → DEV ≈ 60, DEMO ≈ 90 IPs across the two private /24 subnets (≤ 50 %
@@ -527,21 +563,23 @@ topology.kubernetes.io/zone` after deployment and after a node drain.
 
 ### 9.3 Which services can safely run 2 replicas
 
-Findings from the code (🟦):
-- `OutboxRepublisher` selects `PENDING` rows **without** `FOR UPDATE SKIP LOCKED` → two replicas publish the same
-  rows. Consumers' idempotent inbox makes this harmless, but it doubles the publishing work.
-- Scheduled business jobs have **no distributed lock** (no ShedLock):
+Revision 3 made every service **replica-safe** (✅ implemented and tested):
+- **Outbox:** `OutboxRepublisher` claims rows with `SELECT … FOR UPDATE SKIP LOCKED` inside one transaction
+  (claim → publish → await confirms → mark SENT → commit). Test: two concurrent drainers over 300 events on
+  PostgreSQL 17 publish each event **exactly once** (the same test fails on the old code). Publisher confirms,
+  bounded retries, FAILED parking, DLQ and idempotent inboxes are unchanged.
+- **Scheduled jobs:** ShedLock (PostgreSQL table `shedlock`, DB clock, `lockAtLeastFor = 5 min`) on all 9
+  business jobs. Test: 4 concurrent firings + a late one run the dunning job **once**.
 
 | Service | `@Scheduled` jobs | Replicate in DEMO? |
 |---|---|---|
 | user-service | refresh-token purge, import purge (idempotent deletes) | **Yes (2)** — on the login path of every demo |
-| organization-service | dunning, renewal invoices, trial expiry / reminder, purges, usage reconciliation | **No** — duplicate invoices / e-mails risk |
-| session-service | session generation | **No** — duplicate sessions risk |
-| subscription-service | expiry / renewal scheduler | **No** |
-| course, payment, notification | outbox only | Possible later (inbox + RabbitMQ competing consumers are safe); not needed for the demo |
+| organization-service | dunning, renewal invoices, trial expiry / reminder, purges, usage reconciliation — **now locked** | **Safe**; 1 by default (each replica = +512 Mi / +100 m), 2 if the rehearsal shows spare capacity |
+| session-service | session generation — **now locked** | Safe; 1 by default |
+| subscription-service | expiry / renewal scheduler — **now locked** | Safe; 1 by default |
+| course, payment, notification | outbox only (now claim-safe) | Safe; 1 by default |
 
-Replicating organization / session / subscription first requires a lock (ShedLock on Postgres, or Kubernetes
-leader election) — **application change, out of scope** for this revision.
+The limiting factor for more replicas is now **capacity** (§8.3) and **database connections**, not correctness.
 
 **Database connections:** no Hikari pool size is configured → default **10 per pod**. DEMO = 9 Postgres-using
 pods × 10 = 90 connections, plus rolling-update surge. A `db.t4g.micro` (~1 GiB) allows roughly 80–110
@@ -553,7 +591,7 @@ connections → **too tight**. Plan: `db.t4g.small` (~2 GiB, ~200 connections) a
 flowchart LR
   ALB --> FE[frontend ×2]
   ALB --> GW[api-gateway ×2]
-  GW --> R[(Redis ×1)]
+  GW --> R[(Redis 1+2, 3 Sentinels)]
   GW --> US[user-service ×2]
   US --> R
   US --> PG[(RDS)]
@@ -561,7 +599,7 @@ flowchart LR
   OS --> PG
   GW --> OTHER[course / session / subscription / payment ×1]
   OTHER --> PG
-  OTHER --> MQ[(RabbitMQ ×1)]
+  OTHER --> MQ[(RabbitMQ ×3 quorum, optional)]
   MQ --> NS[notification ×1] --> MG[(MongoDB ×1)]
   NS --> RESEND[Resend via NAT]
 ```
@@ -570,15 +608,15 @@ flowchart LR
 |---|---|---|---|---|
 | ALB | AWS-managed, 2 AZs | – | AWS | – |
 | frontend / gateway | 2 | none if one pod / node fails | Service routes to survivor; Deployment recreates | – |
-| **Redis** | 1 | Blacklist checks are **fail-closed** by default (`aulara.auth.revocation.fail-closed=true`): **every authenticated request is rejected** until Redis returns | Pod restart ~10–30 s (AOF on PVC); node loss → Pending until a node exists in its AZ | **Hard SPOF for the whole API** |
-| RabbitMQ | 1 | No event loss (outbox keeps rows `PENDING`), but notifications / registry / billing events are **delayed** | Pod restart; outbox republishes | Unconsumed messages live on a zonal EBS volume |
-| MongoDB | 1 | Notifications unavailable; core flows unaffected | Pod restart | zonal |
-| organization / session / subscription | 1 | Their features unavailable for ~30–60 s (JVM start) | Deployment recreates the pod | needs a scheduler lock before replication |
+| **Redis** | DEV 1 · **DEMO 1 primary + 2 replicas + 3 Sentinels** | Blacklist checks are **fail-closed** (`aulara.auth.revocation.fail-closed=true`, kept): while no primary is reachable every authenticated request is rejected | DEMO: Sentinel promotes a replica (`down-after` 5 s), Lettuce re-resolves the primary; measured on kind §21. DEV: pod restart ~10–30 s | DEV: SPOF (accepted). DEMO: a short fail-closed window during failover; asynchronous replication can lose the last writes of the old primary (a revocation written in that window) |
+| RabbitMQ | DEV 1 · DEMO 3 (optional) | Without the cluster: no event loss (outbox keeps rows `PENDING`), events **delayed**. With it: quorum queues keep serving with 2 of 3 members | Quorum leader election; clients reconnect through the `rabbitmq` Service | A majority (2) must survive; with the cluster disabled, unconsumed messages live on one zonal volume |
+| MongoDB | 1 | Notifications unavailable; core flows unaffected | Pod restart | zonal — still a SPOF for notifications only |
+| organization / session / subscription | 1 (replica-safe since rev. 3) | Their features unavailable for ~30–60 s (JVM start) | Deployment recreates the pod | Capacity, not correctness, limits replication |
 | RDS | Multi-AZ (DEMO) | Failover ~60–120 s; connections reset | Hikari reconnects | DEV Single-AZ: outage until reboot |
 | NAT Gateway | 1 | No e-mail, no image pulls, no Jenkins → GitHub; running pods keep serving | Re-create (session Terraform) | AZ-a dependency |
 | EKS control plane | AWS HA | Running pods keep serving | AWS | – |
 
-### 9.5 Failure types and the test plan (📝 not executed — runtime tests are excluded from this revision)
+### 9.5 Failure types and the test plan (Redis, RabbitMQ and teardown scenarios executed on kind — §21; the rest on EKS)
 
 | Failure | How to inject | What to measure |
 |---|---|---|
@@ -587,8 +625,8 @@ flowchart LR
 | Node loss | `kubectl drain` / terminate one EC2 | rescheduling time, Pending pods, error rate |
 | AZ loss (simulated) | cordon + drain all nodes of one AZ | which StatefulSets go Pending; API availability |
 | Database | `aws rds reboot-db-instance --force-failover` (Multi-AZ) | failover time, failed transactions |
-| Messaging | scale `rabbitmq` to 0 for 2 min | outbox backlog (`aulara.outbox` metrics), drain time, duplicates (should be 0 in business data) |
-| Redis | scale `redis` to 0 | confirms the fail-closed SPOF |
+| Messaging | DEMO: delete the quorum leader pod; DEV: scale `rabbitmq` to 0 for 2 min | leader re-election, messages kept, outbox backlog, duplicates — **kind: leader re-elected in 3 s, 0 messages lost** |
+| Redis | DEMO: hang the primary (`CLIENT PAUSE`); DEV: scale `redis` to 0 | failover time, rejected requests — **kind: promotion + 4 rejected requests over ~25 s** |
 | Network | remove the NAT route | which features degrade (e-mail, pulls) |
 
 Already measured locally ✅: rolling update **0 failed / 156 requests** with `preStop: sleep 5` (kind,
@@ -665,7 +703,7 @@ The AWS Academy resources `MainMonitoringFunction`, `ModLabRole`, `RoleCreationF
 |---|---|
 | Class | `db.t4g.small` (both environments; avoids a 5–10 min class change between DEV and DEMO) ⚠️ check allowed classes; fallback `db.t3.small` |
 | Storage | 20 GB gp3, storage autoscaling **off** (cost control) |
-| Multi-AZ | DEV off. DEMO: modify to Multi-AZ **at the start of a rehearsal/defence session** (online, ~20–40 min, no downtime) and back afterwards — or stay Single-AZ if the lab denies it ⚠️ |
+| Multi-AZ | DEV off. DEMO: **validated during a rehearsal session, never first tried on presentation day** — rehearsal: `multi-az on` (online, 20–40 min), `failover-test` (measured), keep the instance Multi-AZ until the defence (+$0.03/h while running, +$2.30/month storage while stopped), or revert with `multi-az off` if the budget requires. Single-AZ if the lab denies it ⚠️ |
 | Backups | automated, retention **1 day** (enables point-in-time restore; free up to the database size); manual snapshot before risky changes |
 | Protection | `deletion_protection = true`, final snapshot on delete, `publicly_accessible = false` |
 | Init | one-off Kubernetes Job running `postgres-init.sql` with the master user. 🟦 The script hard-codes the `aulara_app` password (`aulara-local-app`) → must take the password from a Secret (psql variable) on RDS |
@@ -688,7 +726,20 @@ ConfigMap. Certificate validation is never disabled.
 **Logical backups and RLS ⚠️:** tables owned by `aulara_app` use `FORCE ROW LEVEL SECURITY`; the RDS master
 user is not a superuser, so `pg_dump` may fail on RLS-protected tables unless a role with `BYPASSRLS` can be
 created on RDS. Therefore **RDS snapshots / PITR are the primary PostgreSQL backup**; `pg_dump` is a secondary,
-to be confirmed. `scripts/aws/backup.sh` currently dumps the in-cluster `postgres-0` and needs an EKS mode (📝).
+to be confirmed. `scripts/aws/backup.sh` (rev. 3 ✅) dumps Postgres only when the in-cluster `postgres-0` exists; on
+EKS it records "RDS" and, with `RDS_SNAPSHOT=1`, takes a manual snapshot.
+
+**Procedures — `scripts/aws/rds-lifecycle.sh` (✅ written; guards tested locally; ⚠️ AWS calls not executed):**
+
+| Command | Use |
+|---|---|
+| `start` / `stop` | Session start/end; `stop` tags `aulara:stopped-at`, `status` prints the auto-start date (stop + 7 days) |
+| `ensure-stopped` | Re-stop an instance AWS auto-started (run at session end and before day 7) |
+| `snapshot [id]` | Manual snapshot before risky changes or a teardown |
+| `delete-with-snapshot` | Gap > 7 days: final snapshot + delete (`RDS_DELETE_CONFIRM=yes`) |
+| `restore [snapshot]` | Re-create `aulara-db` from the latest final snapshot with the **same identifier** (same hostname), then `terraform plan` in the database layer to confirm no drift |
+| `endpoint` | Reads the **actual** endpoint after a start/restore and writes `.aws-session/rds.env` (`POSTGRES_HOST`, `POSTGRES_PORT`) for the EKS overlay — never hard-coded |
+| `multi-az on\|off`, `failover-test` | Multi-AZ conversion and forced-failover timing — **in a rehearsal session**; both refuse to run when `PRESENTATION_DAY=1` |
 
 ---
 
@@ -699,7 +750,7 @@ to be confirmed. `scripts/aws/backup.sh` currently dumps the in-cluster `postgre
 | PostgreSQL (6 DBs) | RDS | **Yes** | Automated backups + snapshots |
 | MongoDB (notifications) | PVC (zonal EBS, deleted with the namespace) | No | 🟦 `backup.sh`: `mongodump` → `kubectl cp` → S3 (`S3_BUCKET`); `restore.sh` next session |
 | RabbitMQ messages | PVC | No | **Drain before teardown** (§15 step 2): block new traffic, wait until every queue shows 0 messages, export any DLQ messages to S3 as JSON. Queues/exchanges need no backup — the services re-declare them at startup. Events not yet confirmed by the broker stay in the Postgres outbox (`PENDING`) and are republished next session |
-| Redis | PVC | No | **No backup needed:** access tokens live 1 h (`JWT_EXPIRY_HOURS=1`), so every blacklisted token has expired before the next session; lockout and rate-limit counters are meant to be temporary. Refresh tokens are in Postgres (RDS) |
+| Redis — JWT revocations (`aulara:jwt:blacklist:*`, `aulara:user:deactivated:*`) | PVC | No | ✅ **Backed up and restored** (rev. 3, `redis-state.sh`): key, value and **absolute expiry** (PEXPIRETIME → `SET … NX PXAT`); expired entries skipped; restored **before** the gateway takes traffic; works against the Sentinel primary. Access tokens live 1 h, but a teardown/restore inside that hour (e.g. a failed session restarted) would otherwise silently re-validate revoked tokens. Fail-closed policy unchanged. Rate-limit / lockout counters are intentionally not kept |
 | Prometheus data | PVC | No | Accepted; dashboards and rules are in git |
 | Jenkins | EC2 | No (optional cache volume) | Configuration in git (`jenkins/`, `Jenkinsfile`) |
 | DynamoDB, S3, ECR | AWS managed | **Yes** | – |
@@ -718,21 +769,24 @@ to be confirmed. `scripts/aws/backup.sh` currently dumps the in-cluster `postgre
 4. Secrets from Parameter Store / CloudShell input → `kubectl apply -k deploy/k8s/overlays/eks` (📝 overlay).
 5. Restore MongoDB; smoke test through the ALB.
 
-### 15.2 Shutdown sequence (📝 to be reflected in `scripts/aws/cleanup.sh`, which today covers backup →
-namespaces → optional destroy)
+### 15.2 Shutdown sequence — `scripts/aws/cleanup.sh` (✅ rev. 3; phases A–B validated on kind)
 
-| Step | Action | Why this order |
-|---|---|---|
-| 0 | Confirm account `637423465079`, context `aulara`, `DRY_RUN=1` preview | Never act on the wrong account / cluster |
-| 1 | Scale `api-gateway` to 0 (stop new writes) | Freezes business activity before the drain |
-| 2 | Wait until outbox tables are empty and RabbitMQ queues show 0 messages; export DLQs to S3 | No event lost |
-| 3 | `backup.sh` → MongoDB to S3; optional RDS manual snapshot | Data safe before anything is deleted |
-| 4 | **Delete the `Ingress`**; wait until no load balancer tagged `elbv2.k8s.aws/cluster=aulara` remains | The controller must delete the ALB, target groups and its SG **while it still runs** — otherwise they are orphaned and keep billing |
-| 5 | Delete namespaces `aulara`, `monitoring`; wait until no PV / `available` EBS volume tagged for the cluster remains | CSI driver deletes the volumes |
-| 6 | Uninstall Helm releases (ALB controller **last**) | – |
-| 7 | `terraform destroy` in `session/` | EKS, nodes, Jenkins, **NAT Gateway, EIP, NAT route**, alarms, log groups |
-| 8 | Stop RDS (or snapshot + delete for > 7 days) | – |
-| 9 | Verify: no `aulara`-tagged EKS cluster, EC2 instance, NAT Gateway, unattached EIP, ELB / target group, `available` EBS volume; RDS `stopped` | Lab-owned resources (`MainMonitoringFunction` etc.) are excluded from every query and never deleted |
+| Phase | Step | Action | Why |
+|---|---|---|---|
+| – | 0 | `CLEANUP_CONFIRM=yes` required; `DRY_RUN=1` prints the plan; context + namespace logged | Never act on the wrong cluster |
+| **A — reversible** | 1 | **Freeze deployments**: namespace annotation `aulara.io/deploy-freeze` — the `Jenkinsfile` Deploy/Rollback stages refuse to run; optional Jenkins quiet-down (`JENKINS_URL/USER/TOKEN`) | No rollout during the drain |
+| | 2 | **Disable autoscaling**: HPAs pinned (min = max = current); `cluster-autoscaler` scaled to 0 | Nothing scales during the drain |
+| | 3 | **Block incoming traffic**: frontend + api-gateway → 0 (ALB answers 503) | No new writes |
+| | 4 | **Stop scheduled producers**: hold all 9 ShedLock job locks (`aulara-maintenance-freeze`, DB clock, 6 h) | No job emits new events |
+| | 5 | **Drain**: outbox `PENDING` = 0 in the 3 outbox DBs **and** every queue except the DLQ empty (`DRAIN_TIMEOUT`, 600 s) | No event in flight is lost |
+| **B — verified backup** | 6 | `backup.sh` + `verify-backup.sh`: Mongo (test restore + count), Redis revocations, DLQ export, Postgres (kind) / RDS snapshot, SHA256SUMS, encrypted S3 copy compared file by file | **Any failure in A or B aborts and restores service** (HPAs, replicas, autoscaler, locks, freeze) — nothing is deleted |
+| **C — destructive** | 7 | Delete `Ingress` → wait until the controller removed every ALB tagged for the cluster | Otherwise orphaned ALBs keep billing |
+| | 8 | Delete namespaces `aulara`, `monitoring`; wait for PVs (EBS) to be released | CSI deletes the volumes |
+| | 9 | `terraform destroy` session (`TERRAFORM_DESTROY=1`) | EKS, nodes, Jenkins, **NAT Gateway, EIP, NAT route**, alarms, log groups |
+| | 10 | `RDS_ACTION=stop` (or `snapshot-delete` for > 7 days) | – |
+| | 11 | Verify (`AWS_VERIFY=1`): no `Project=aulara` NAT GW / EIP / LB / TG / volume / instance / cluster; RDS status | Lab-owned resources are never queried or touched |
+
+`QUIESCE_ONLY=1` runs phases A + B and then restores service — a safe rehearsal of the drain and backup.
 
 Kept: VPC, gateway endpoints, SGs, ECR, S3, DynamoDB, SNS/Lambda, state bucket, stopped RDS.
 
@@ -849,8 +903,15 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 | Kubernetes base manifests, probes, preStop, HPA, ConfigMap config, K8s DNS discovery, init container | ✅ (kind) |
 | Prometheus + Grafana dashboards and rules | ✅ (kind, plain stack) — ServiceMonitor / PrometheusRule 🟦 (kube-prometheus-stack not run) |
 | DynamoDB audit mirror | ✅ (DynamoDB Local) — real DynamoDB 🟦 |
-| Backup / restore / cleanup scripts | ✅ (kind) — EKS mode 📝 |
-| Jenkinsfile | 🟦 (declarative lint ✅; never run end-to-end against ECR/EKS) |
+| Replica-safe outbox (`SKIP LOCKED`) and ShedLock on 9 jobs | ✅ (Testcontainers PostgreSQL 17 + kind) |
+| Redis Sentinel component (DEMO) | ✅ (kind: failover, revocations survive, Spring/Lettuce follows the new primary) |
+| RabbitMQ 3-member quorum cluster component (DEMO, optional) | ✅ (kind: member loss, leader loss, 0 messages lost) |
+| Revocation-state backup/restore, DLQ export/republish, verified backups | ✅ (kind) |
+| `cleanup.sh` phases A–B (quiesce, drain, verified backup, abort + rollback) | ✅ (kind) — phase C AWS steps 🟦 |
+| `rds-lifecycle.sh` | 🟦 (guards tested; AWS calls never executed) |
+| `rabbitmq-queue-migration.sh` (in-place classic → quorum) | ✅ (kind, after two fixes found by the run — §21) |
+| Jenkinsfile (deploy freeze, one-at-a-time rollout) | 🟦 (lint ✅; freeze template tested against kind; never run against ECR/EKS) |
+| `cleanup.sh` → fresh deploy → `restore.sh` session loop | ✅ (kind, including the destructive namespace phase) |
 | `deploy/k8s/overlays/eks` (ECR images, gp3, Ingress, spreads, PDBs, DEMO replicas, RDS host) | 📝 |
 | Terraform (bootstrap, foundation, database, session) | 📝 — no files exist |
 | VPC with 6 subnets, NAT, gateway endpoints | 📝 ⚠️ NAT permission |
@@ -887,3 +948,89 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 8. Zone IDs of `us-east-1a` / `b` (avoid `use1-az3`)?
 9. Does Academy run t3 instances in *unlimited* or *standard* credit mode?
 10. Can the RDS master create a `BYPASSRLS` role (for `pg_dump`)?
+
+---
+
+## 21. Revision 3 — implementation and local validation results
+
+Everything below ran on **kind** (1 node, Docker Desktop 7.7 GB, Kubernetes 1.37) and **Testcontainers**
+(PostgreSQL 17, RabbitMQ 3.13). Nothing ran on AWS; no AWS API was called (the AWS CLI is not even installed on
+the workstation).
+
+### 21.1 Application changes
+
+| Change | Where | Evidence |
+|---|---|---|
+| Outbox claim `SELECT … FOR UPDATE SKIP LOCKED` in one transaction (claim → publish → confirms → mark SENT) | `aulara-common` `OutboxRepublisher` | `OutboxReplicaConcurrencyTest`: 2 concurrent drainers, 300 events → each published **exactly once**; the same test **fails on the old code** (duplicates) |
+| ShedLock 7.11.0, table `shedlock` (org V19, session V18, subscription V15), DB clock, `lockAtLeastFor = 5 min` on 9 jobs | 3 services | `SchedulerLockIntegrationTest`: 4 concurrent + 1 late firing → job body ran **once** |
+| Quorum switch: `aulara.messaging.queue-type` (`AULARA_MESSAGING_QUEUE_TYPE`, default `classic`) applies `x-queue-type=quorum` to every durable shared queue, including queues inside a `Declarables` bean | `aulara-common` `QueueTypeBeanPostProcessor` | unit + Spring-context tests; on kind **29/29 queues quorum** |
+| Redis Sentinel mode by configuration only (`SPRING_DATA_REDIS_SENTINEL_*`, password) | component | gateway + user-service follow failovers (below) |
+| Pre-existing test regression fixed (`GatewayRouteTableTest`, broken since routes became `${GW_URI_X:…}` in P1) | api-gateway test | — |
+| **Full suite: 565 tests, 0 failures** (+ the new common tests: 96 in `aulara-common`) | all modules | `./mvnw verify` |
+
+### 21.2 Kubernetes changes
+
+| Item | Content |
+|---|---|
+| `deploy/k8s/components/redis-sentinel` | 3-pod StatefulSet (redis + sentinel sidecar), headless Service, PDB `minAvailable: 2`, soft anti-affinity + zone spread, AUTH via Secret, primary discovery script (a restarted former primary rejoins as replica) |
+| `deploy/k8s/components/rabbitmq-cluster` | 3 members (classic_config peer discovery, Erlang cookie Secret, `pause_minority`, quorum membership reconciliation), headless Service, PDB `minAvailable: 2`, `AULARA_MESSAGING_QUEUE_TYPE=quorum` |
+| `deploy/k8s/overlays/local-ha` | local-full + both components (kind validation); the future EKS DEMO overlay includes the same components |
+| `config-repo/application.yml` (+ K8s snapshot) | `aulara.messaging.queue-type: ${AULARA_MESSAGING_QUEUE_TYPE:classic}` |
+
+### 21.3 Measured results on kind
+
+| Test | Result |
+|---|---|
+| Idle footprint | Spring services 358–395 MiB, gateway 281, notification 276; Redis HA 3 × (≈ 11 + 5 MiB), ≈ 60 m CPU in total; RabbitMQ cluster 135–214 MiB per member, ≈ 220 m CPU in total; whole node 5.6 GiB with the full HA stack |
+| **Redis primary hung** (`CLIENT PAUSE 25000 ALL`) while a client calls `/api/users/me` every second | Sentinel promoted `redis-2`; the old primary rejoined as replica; **4 requests rejected (fail-closed) during ~25 s**, then normal; the revoked token **stayed revoked**; new logins OK |
+| Redis primary pod deleted | Pod back as primary in ~30 s (restart faster than the 5 s down-after + election); 5 rejected requests |
+| **RabbitMQ follower member killed** | 20/20 persistent messages accepted during the outage; the restarted member serves all 21; 3 members back; 10/10 services ready |
+| **RabbitMQ quorum leader killed** | **new leader in 3 s**, no message lost, 7 application connections re-established |
+| Revocation backup → Redis emptied → restore | revoked token valid again after the loss (the problem), **rejected again after restore**, identical absolute expiries; expired entries skipped; second restore = no-op; works against the current Sentinel primary |
+| `restore.sh` end to end | 1 DLQ message + 3 revocations lost → both restored, row counts verified, 8 services ready |
+| `verify-backup.sh` | rejects a tampered dump (checksum), a truncated Mongo archive (test restore) and a truncated Postgres dump (full read) |
+| `cleanup.sh QUIESCE_ONLY=1` | 9 job locks held, outbox and queues drained, verified backup, service fully restored |
+| `cleanup.sh` abort paths | unconsumed message (drain timeout) → abort; failing S3 upload → abort; both: **nothing deleted, service restored**, locks released, freeze removed |
+| SQL helpers in RDS mode (`PG_POD=none`) | outbox count and job freeze/unfreeze through a throwaway `psql` pod |
+| **Full session loop** — `cleanup.sh` with phase C → `kubectl apply -k local-full` on an empty namespace → `restore.sh` | namespace and its 4 volumes deleted only after a verified backup; fresh stack up; restore verified (row counts, 3 revocations, DLQ); login OK |
+| **Clean in-place migration** local-full → local-ha (`rabbitmq-queue-migration.sh`) | drained, 29 classic queues deleted, StatefulSets re-created, **29/29 quorum queues on 3 members**, revocations kept, all 18 pods ready in ~5 min; login OK |
+| Jenkinsfile | `Jenkinsfile successfully validated` (declarative linter of a throwaway `aulara-jenkins:local`) |
+
+### 21.4 Problems found by the validation (and fixed)
+
+1. **Relaxed binding:** `AULARA_MESSAGING_QUEUE_TYPE` binds to `aulara.messaging.queue.type`, not
+   `queue-type` — the switch silently stayed off. Fixed with an explicit mapping in the shared config.
+2. **`Declarables` beans:** notification-service declares its queues as one collection bean; the first version of
+   the processor missed them and they stayed classic (→ `PRECONDITION_FAILED` for every other service). Fixed
+   and covered by a test.
+3. **Stale fat jars:** Maven did not repackage modules whose own sources were unchanged, so 5 images still
+   contained the old shared library. Images must be built from `./mvnw clean package` (the Jenkins pipeline
+   builds from a clean workspace).
+4. **Migration script:** a surviving application pod re-declared classic queues right after they were deleted,
+   and the RabbitMQ member check ran before the members had joined. Fixed: the script now requires zero
+   application pods before deleting queues and waits up to 3 min for 3 running members.
+5. **Unexplained empty export:** once, during the first (broken) migration attempt, the revocation export
+   returned 0 keys while the keys existed; not reproduced in later runs. Safeguard added: every export is
+   cross-checked with an independent `SCAN` count and rejected if it is short.
+6. Native Windows `curl` cannot write to `/dev/null` with MSYS path conversion disabled — scripts use shell
+   redirection instead.
+
+### 21.5 Capacity decision
+
+Both HA datastores fit in DEMO (3 × t3.large) at steady state (requests ≈ 70 % of allocatable CPU, ≈ 42 % of
+memory; real use far lower). After a node loss, requests reach **93 %** of the survivors' CPU with both clusters
+and **88 %** with Redis HA only. Therefore **Redis Sentinel is enabled in DEMO; the RabbitMQ cluster is optional**
+— enabled in the rehearsal, kept for the defence only if the node-loss test reschedules every pod. DEV keeps the
+single Redis and single broker (no cost or capacity change). Hourly cost is unchanged (same nodes); the extra
+4 × 1 GiB gp3 volumes cost < $0.01 per session.
+
+### 21.6 Still to validate on AWS
+
+- Sentinel and quorum cluster across **two AZs** (zonal EBS, pod anti-affinity on real nodes, node-loss test).
+- ALB IP targets + readiness gates with the longer `preStop`.
+- `cleanup.sh` phase C (ALB deletion wait, EBS release, `terraform destroy`, `AWS_VERIFY`), S3 upload/compare.
+- `rds-lifecycle.sh` against the real instance: stop/start, 7-day auto-start tag, snapshot + restore with the
+  same identifier, endpoint file, Multi-AZ conversion and forced failover **in a rehearsal session**.
+- `pg_sql` throwaway pod with `sslmode=require` against RDS; whether the RDS master can create a `BYPASSRLS` role.
+- Jenkins deploy freeze against EKS; Lettuce reconnect time with a real network partition (consider
+  `spring.data.redis.timeout` ≈ 2 s to shorten the fail-closed window).
