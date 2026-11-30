@@ -6,7 +6,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
@@ -40,7 +42,8 @@ public class OutboxRepublisher {
             FROM outbox_events
             WHERE status = 'PENDING' AND attempts < ?
             ORDER BY created_at
-            LIMIT ?""";
+            LIMIT ?
+            FOR UPDATE SKIP LOCKED""";
     private static final String MARK_SENT =
             "UPDATE outbox_events SET status = 'SENT', sent_at = now() WHERE id = ?";
     private static final String BUMP_ATTEMPTS =
@@ -64,19 +67,31 @@ public class OutboxRepublisher {
         this.batchSize = batchSize;
         this.confirmTimeoutMs = confirmTimeoutMs;
         this.maxAttempts = maxAttempts;
+        // Replica safety: the claim (SELECT … FOR UPDATE SKIP LOCKED), the publishes and the SENT/attempt
+        // updates run in ONE local transaction, so the claimed rows stay row-locked until this pass commits.
+        // A second replica draining concurrently skips them instead of publishing them again. The manager is
+        // built on the JdbcTemplate's own DataSource, so no wiring changes in the adopting services.
+        this.tx = new TransactionTemplate(new DataSourceTransactionManager(jdbc.getDataSource()));
     }
+
+    private final TransactionTemplate tx;
 
     @Scheduled(fixedDelayString = "${aulara.outbox.poll-interval-ms:1000}")
     public void drain() {
-        List<Map<String, Object>> rows;
         try {
-            rows = jdbc.queryForList(SELECT_PENDING, maxAttempts, batchSize);
+            tx.executeWithoutResult(status -> drainClaimed());
         } catch (Exception pollFailed) {
             // The datasource is momentarily unavailable (e.g. during shutdown, or a transient blip):
-            // skip this pass quietly — committed rows are still PENDING and drain on the next tick.
-            log.debug("outbox poll skipped: {}", pollFailed.toString());
-            return;
+            // skip this pass quietly — committed rows are still PENDING and drain on the next tick. A row
+            // confirmed by the broker but whose SENT update was lost here is simply republished later;
+            // the consumer inbox de-duplicates it.
+            log.debug("outbox pass skipped: {}", pollFailed.toString());
         }
+    }
+
+    /** One pass, inside the claiming transaction (rows locked until commit). */
+    private void drainClaimed() {
+        List<Map<String, Object>> rows = jdbc.queryForList(SELECT_PENDING, maxAttempts, batchSize);
         // L3: send the whole batch first, then collect confirms in a second pass. Publisher confirms
         // arrive asynchronously, so awaiting them serially (one blocking get() per message before sending
         // the next) made the scheduler thread wait for the SUM of the batch's confirm latencies; pipelining

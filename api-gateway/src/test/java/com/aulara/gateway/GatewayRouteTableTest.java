@@ -70,7 +70,9 @@ class GatewayRouteTableTest {
                     paths.addAll(List.of(predicate.substring("Path=".length()).split(",")));
                 }
             }
-            byService.computeIfAbsent(uri.replace("lb://", ""), key -> new ArrayList<>()).addAll(paths);
+            // Routes are overridable per environment (`${GW_URI_X:lb://x-service}`): check the default target.
+            String target = uri.replaceFirst("^\\$\\{[^:}]+:(.*)}$", "$1");
+            byService.computeIfAbsent(target.replace("lb://", ""), key -> new ArrayList<>()).addAll(paths);
         }
     }
 
