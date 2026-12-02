@@ -1,0 +1,14 @@
+# EKS DEV (training): 1 replica per service, single Redis, single RabbitMQ, RDS Single-AZ.
+#   ./scripts/aws/deploy-eks.sh dev      (renders, fills the placeholders, applies, prints the ALB hostname)
+# generated/secrets.env is written by deploy-eks.sh from environment variables and deleted after the apply.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aulara
+resources:
+  - ../../base
+components:
+  - ../../components/eks
+secretGenerator:
+  - name: aulara-secrets
+    behavior: replace
+    envs: [generated/secrets.env]

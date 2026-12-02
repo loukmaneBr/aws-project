@@ -1,0 +1,47 @@
+# kube-prometheus-stack on EKS (release name: kube-prometheus-stack, namespace: monitoring).
+# Explicit requests (they count in the capacity tables of AWS_ARCHITECTURE.md §8.2), 24 h retention on gp3,
+# control-plane scraping that EKS does not expose turned off. Grafana/Prometheus are reached with
+# `kubectl port-forward` only — no Service of type LoadBalancer, no Ingress.
+prometheus:
+  prometheusSpec:
+    retention: 24h
+    resources:
+      requests: { cpu: 100m, memory: 512Mi }
+      limits: { memory: 1Gi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources: { requests: { storage: 10Gi } }
+    # Pick up the Aulara ServiceMonitor / PrometheusRule (label release=kube-prometheus-stack).
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: 20m, memory: 64Mi }
+      limits: { memory: 128Mi }
+grafana:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }
+  persistence: { enabled: false }   # dashboards are provisioned from git (ConfigMap sidecar)
+  sidecar:
+    dashboards: { enabled: true, label: grafana_dashboard, searchNamespace: ALL }
+prometheusOperator:
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 256Mi }
+kube-state-metrics:
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { memory: 128Mi }
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 20m, memory: 32Mi }
+    limits: { memory: 64Mi }
+# Managed control plane: not scrapeable on EKS.
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }

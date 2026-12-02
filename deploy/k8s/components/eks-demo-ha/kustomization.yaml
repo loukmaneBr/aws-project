@@ -1,0 +1,51 @@
+# DEMO application-level HA: 2 replicas of the request path (frontend, api-gateway, user-service), gateway HPA
+# floor 2, PodDisruptionBudgets, SOFT spreading over nodes and AZs (never blocks rescheduling after a loss),
+# and 30 s eviction after a node becomes unreachable (default 300 s).
+# organization/session/subscription stay at 1 replica by default (replica-safe since rev. 3, but each copy
+# costs 512 Mi / 100 m — see AWS_ARCHITECTURE.md §8.3).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - pdb.yaml
+
+patches:
+  - target: { kind: Deployment, name: "frontend|api-gateway|user-service" }
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 2
+  - target: { kind: HorizontalPodAutoscaler, name: api-gateway }
+    patch: |
+      - op: replace
+        path: /spec/minReplicas
+        value: 2
+  - target: { kind: Deployment, name: frontend }
+    patch: |
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: frontend } } }
+          - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: frontend } } }
+  - target: { kind: Deployment, name: api-gateway }
+    patch: |
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api-gateway } } }
+          - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api-gateway } } }
+  - target: { kind: Deployment, name: user-service }
+    patch: |
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: user-service } } }
+          - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: user-service } } }
+  # Faster failover of stateless pods when a node is lost.
+  - target: { kind: Deployment }
+    patch: |
+      - op: add
+        path: /spec/template/spec/tolerations
+        value:
+          - { key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+          - { key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }

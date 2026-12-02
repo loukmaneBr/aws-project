@@ -1,0 +1,37 @@
+# Internet-facing Application Load Balancer, created and owned by the AWS Load Balancer Controller for the
+# duration of a session (deleted by scripts/aws/cleanup.sh before terraform destroy).
+#   - HTTPS on 443 with the persistent ACM certificate of the foundation layer (Namecheap-validated)
+#   - HTTP on 80 answers 301 -> HTTPS
+#   - /api  -> api-gateway pods, /  -> frontend pods (IP targets: ALB -> pod, no NodePort hop)
+# Placeholders (__X__) are filled by scripts/aws/deploy-eks.sh from the Terraform outputs.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aulara
+  namespace: aulara
+  annotations:
+    alb.ingress.kubernetes.io/load-balancer-name: aulara-alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/certificate-arn: __ACM_CERT_ARN__
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=30
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=60,routing.http.drop_invalid_header_fields.enabled=true
+    alb.ingress.kubernetes.io/tags: Project=aulara,Layer=session
+spec:
+  ingressClassName: alb
+  rules:
+    # No host condition: the ALB answers for its own DNS name too (useful before the Namecheap CNAME is
+    # updated); browsers reach it as https://__APP_DOMAIN__, the name on the certificate.
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: api-gateway, port: { number: 8080 } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 80 } }

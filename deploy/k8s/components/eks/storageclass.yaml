@@ -1,0 +1,15 @@
+# Default StorageClass on EKS: encrypted gp3 through the EBS CSI driver. WaitForFirstConsumer creates each
+# volume in the AZ where its pod was scheduled (EBS is zonal); Delete releases the volume with its PVC.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+allowVolumeExpansion: true
+parameters:
+  type: gp3
+  encrypted: "true"

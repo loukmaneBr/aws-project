@@ -1,0 +1,54 @@
+# One-off (and idempotent) RDS initialisation, run by scripts/aws/deploy-eks.sh BEFORE the application:
+# creates the NOSUPERUSER NOBYPASSRLS role aulara_app (password = the app Secret's POSTGRES_PASSWORD, kept in
+# sync on every run) and the six service databases, then gives aulara_app the public schema of each — the
+# master is NOT a superuser on RDS, so the script only uses CREATEROLE/CREATEDB rights (tested on kind) —
+# same result as deploy/k8s/base/config/postgres-init.sql on kind, without a hard-coded password.
+# Credentials come from the Secret `rds-master` that deploy-eks.sh creates from the Terraform outputs.
+# __POSTGRES_HOST__ is substituted by deploy-eks.sh.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-init
+  namespace: aulara
+spec:
+  backoffLimit: 4
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: psql
+          image: public.ecr.aws/docker/library/postgres:17-alpine
+          env:
+            - { name: PGHOST, value: __POSTGRES_HOST__ }
+            - { name: PGPORT, value: "5432" }
+            - { name: PGSSLMODE, value: require }
+            - { name: PGDATABASE, value: postgres }
+            - name: PGUSER
+              valueFrom: { secretKeyRef: { name: rds-master, key: username } }
+            - name: PGPASSWORD
+              valueFrom: { secretKeyRef: { name: rds-master, key: password } }
+            - name: APP_PASSWORD
+              valueFrom: { secretKeyRef: { name: rds-master, key: app_password } }
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              psql -v ON_ERROR_STOP=1 -v app_pw="$APP_PASSWORD" <<'SQL'
+              SELECT 'CREATE ROLE aulara_app WITH LOGIN NOSUPERUSER NOBYPASSRLS'
+               WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'aulara_app') \gexec
+              ALTER ROLE aulara_app WITH LOGIN PASSWORD :'app_pw';
+              -- PostgreSQL 16+: handing the schemas to aulara_app requires being able to SET ROLE to it.
+              GRANT aulara_app TO CURRENT_USER WITH SET TRUE, INHERIT FALSE;
+              SELECT format('CREATE DATABASE %I', d)
+                FROM unnest(ARRAY['organization_db','user_db','course_db','session_db','subscription_db','payment_db']) AS d
+               WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = d) \gexec
+              SQL
+              for db in organization_db user_db course_db session_db subscription_db payment_db; do
+                psql -v ON_ERROR_STOP=1 -d "$db" -c "GRANT ALL ON DATABASE $db TO aulara_app" \
+                     -c "ALTER SCHEMA public OWNER TO aulara_app"
+              done
+              echo "RDS initialised: role aulara_app + 6 databases"
+          resources:
+            requests: { memory: 32Mi, cpu: 20m }
+            limits: { memory: 128Mi, cpu: 200m }

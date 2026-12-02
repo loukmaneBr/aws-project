@@ -157,6 +157,9 @@ pipeline {
           done
           kubectl -n aulara set image deployment/frontend frontend=${REG}/aulara-frontend:${TAG}
           kubectl -n aulara rollout status deployment/frontend --timeout=240s
+          # The ALB is re-created every session: show its DNS name for the Namecheap CNAME.
+          alb=$(kubectl -n aulara get ingress aulara -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null || true)
+          echo "ALB DNS name: ${alb:-<not ready>}  -> Namecheap CNAME <app_subdomain> must point to it"
         '''
       }
     }

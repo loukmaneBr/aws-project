@@ -1,0 +1,99 @@
+# Common EKS settings for the DEV and DEMO overlays (both build on ../../base, never on the local overlays):
+#   - PostgreSQL is RDS: the in-cluster postgres StatefulSet/Service/init ConfigMap are removed and the pods
+#     use the REAL RDS hostname (TLS hostname verification works against it; no ExternalName alias)
+#   - images from ECR (application) and ECR Public (datastores: no Docker Hub rate limit behind one NAT IP)
+#   - ALB Ingress with HTTPS (ACM) + HTTP->HTTPS redirect; frontend Service becomes ClusterIP (IP targets)
+#   - client IP behind the ALB (TRUSTED_PROXY_COUNT=1), CORS for https://<domain>, DynamoDB audit mirror on
+#   - graceful rollouts behind the ALB: preStop 20 s, 45 s grace, pod readiness gates, maxSurge 1 / maxUnavailable 0
+#   - gateway CPU request 250m so the 70 % HPA target means something
+# Placeholders __X__ are substituted by scripts/aws/deploy-eks.sh; the Secret comes from generated/secrets.env
+# of the overlay (written from environment variables at deploy time, never committed).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - ingress.yaml
+  - storageclass.yaml
+
+images:
+  - { name: aulara-api-gateway, newName: __ECR_REGISTRY__/aulara-api-gateway, newTag: __IMAGE_TAG__ }
+  - { name: aulara-organization-service, newName: __ECR_REGISTRY__/aulara-organization-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-user-service, newName: __ECR_REGISTRY__/aulara-user-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-course-service, newName: __ECR_REGISTRY__/aulara-course-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-session-service, newName: __ECR_REGISTRY__/aulara-session-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-subscription-service, newName: __ECR_REGISTRY__/aulara-subscription-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-payment-service, newName: __ECR_REGISTRY__/aulara-payment-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-notification-service, newName: __ECR_REGISTRY__/aulara-notification-service, newTag: __IMAGE_TAG__ }
+  - { name: aulara-frontend, newName: __ECR_REGISTRY__/aulara-frontend, newTag: __IMAGE_TAG__ }
+  - { name: mongo, newName: public.ecr.aws/docker/library/mongo, newTag: "7" }
+  - { name: redis, newName: public.ecr.aws/docker/library/redis, newTag: 7-alpine }
+  - { name: rabbitmq, newName: public.ecr.aws/docker/library/rabbitmq, newTag: 3-management-alpine }
+
+configMapGenerator:
+  - name: aulara-values
+    behavior: merge
+    literals:
+      - POSTGRES_HOST=__POSTGRES_HOST__
+      - CORS_ALLOWED_ORIGINS=https://__APP_DOMAIN__
+      - TRUSTED_PROXY_COUNT=1
+      - AULARA_AUDIT_DYNAMODB_ENABLED=true
+      - AULARA_AUDIT_DYNAMODB_TABLE=aulara-audit
+      - AWS_REGION=us-east-1
+
+patches:
+  # PostgreSQL runs on RDS.
+  - target: { kind: StatefulSet, name: postgres }
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: postgres, namespace: aulara }
+  - target: { kind: Service, name: postgres }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: postgres, namespace: aulara }
+  - target: { kind: ConfigMap, name: postgres-initdb }
+    patch: |
+      $patch: delete
+      apiVersion: v1
+      kind: ConfigMap
+      metadata: { name: postgres-initdb, namespace: aulara }
+  # The ALB reaches the pods directly (IP targets): no LoadBalancer Service, no NLB.
+  - target: { kind: Service, name: frontend }
+    patch: |
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
+      - op: add
+        path: /metadata/annotations
+        value: { alb.ingress.kubernetes.io/healthcheck-path: /healthz }
+  - target: { kind: Service, name: api-gateway }
+    patch: |
+      - op: add
+        path: /metadata/annotations
+        value: { alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness }
+  # A new pod counts as ready only once the ALB target group reports it healthy (zero-error rollouts).
+  - target: { kind: Namespace, name: aulara }
+    patch: |
+      - op: add
+        path: /metadata/labels
+        value: { elbv2.k8s.aws/pod-readiness-gate-inject: enabled }
+  # Graceful rollouts behind the ALB (deregistration takes longer than an Endpoints update).
+  - target: { kind: Deployment }
+    patch: |
+      - op: replace
+        path: /spec/template/spec/containers/0/lifecycle/preStop/exec/command
+        value: ["sh", "-c", "sleep 20"]
+      - op: add
+        path: /spec/template/spec/terminationGracePeriodSeconds
+        value: 45
+      - op: add
+        path: /spec/strategy
+        value: { type: RollingUpdate, rollingUpdate: { maxSurge: 1, maxUnavailable: 0 } }
+  - target: { kind: Deployment, name: api-gateway }
+    patch: |
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: 250m

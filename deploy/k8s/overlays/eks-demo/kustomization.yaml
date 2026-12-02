@@ -1,0 +1,16 @@
+# EKS DEMO (presentation): DEV + 2 replicas of frontend/gateway/user-service, PDBs, soft spreading, and
+# Redis Sentinel (1 primary + 2 replicas + 3 Sentinels). Single RabbitMQ — see eks-demo-mq for the cluster.
+#   ./scripts/aws/deploy-eks.sh demo
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: aulara
+resources:
+  - ../../base
+components:
+  - ../../components/eks
+  - ../../components/eks-demo-ha
+  - ../../components/redis-sentinel
+secretGenerator:
+  - name: aulara-secrets
+    behavior: replace
+    envs: [generated/secrets.env]

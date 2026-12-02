@@ -1,0 +1,22 @@
+# One copy of each request-path service always stays up during voluntary disruptions (node drain, upgrade).
+# No PDB on single-replica Deployments: minAvailable 1 on one replica would block node drains forever.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: frontend, namespace: aulara }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: frontend } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: api-gateway, namespace: aulara }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: api-gateway } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: user-service, namespace: aulara }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: user-service } }
