@@ -1,11 +1,12 @@
-# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 3)
+# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 4)
 
 > Target: **Amazon EKS** on **AWS Academy Learner Lab**, region `us-east-1`, total credit **$50**, sessions of
 > ~4 hours. Revision 2 replaced the first design (public worker nodes, NLB, two Terraform roots). **Revision 3
 > implements and locally validates the reliability work** (replica-safe outbox and jobs, Redis Sentinel,
 > RabbitMQ quorum cluster, revocation-state persistence, safe teardown, RDS procedures) — see **§21**.
 >
-> No Terraform exists in the repository yet, no AWS resource has been created, and nothing has run on AWS.
+> **Revision 4 adds the Terraform (4 layers) and the EKS overlays with HTTPS through ACM and Namecheap DNS** —
+> see **§22**. Nothing has been applied: no AWS resource has been created and nothing has run on AWS.
 > Every figure marked *estimate* must be confirmed during the first lab sessions.
 
 ## Status legend
@@ -224,7 +225,7 @@ Internet ──► ALB (public A + B, listener 443; 80 → 301 to 443)
 | Client IP for login / refresh / sign-up rate limits | `aulara.auth.trusted-proxy-count: ${TRUSTED_PROXY_COUNT:0}` → uses the socket address | With IP targets the socket address is an **ALB node IP**: every user shares one rate-limit bucket → mass lockouts. Set `TRUSTED_PROXY_COUNT=1` (ALB appends exactly one `X-Forwarded-For` hop) |
 | CORS | `CORS_ALLOWED_ORIGINS` env; local finding: browsers send `Origin` on every POST ✅ | Set to the **public URL** (`https://app.<domain>` or the ALB DNS name). Behind TLS termination the gateway sees `http`, so a same-origin request still looks cross-origin unless the origin is allow-listed |
 | Graceful rollouts | `preStop: sleep 5` ✅ (0 failed / 156 requests through kube-proxy) | ALB target deregistration propagates in several seconds: raise `preStop` to **15–20 s**, `terminationGracePeriodSeconds ≥ 45`, target group `deregistration_delay = 20–30 s`, and enable **pod readiness gates** (namespace label `elbv2.k8s.aws/pod-readiness-gate-inject=enabled`) so a new pod counts as ready only once the ALB sees it healthy |
-| HTTPS | none | ACM certificate for `app.<own domain>` (DNS validation by CNAME at the registrar — free; Route 53 hosted zone optional at $0.50/month). ACM **cannot** issue for `*.elb.amazonaws.com` |
+| HTTPS | none | ACM certificate for `app.<own domain>` validated by CNAME records added **manually at Namecheap** (no Route 53, no Namecheap API — §22). ACM **cannot** issue for `*.elb.amazonaws.com` |
 
 **Without a domain:** DEV runs plain HTTP with demo accounts only (throwaway passwords). DEMO should use HTTPS.
 If ACM is denied ⚠️, an imported self-signed certificate encrypts the traffic but shows a browser warning —
@@ -912,13 +913,15 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 | `rabbitmq-queue-migration.sh` (in-place classic → quorum) | ✅ (kind, after two fixes found by the run — §21) |
 | Jenkinsfile (deploy freeze, one-at-a-time rollout) | 🟦 (lint ✅; freeze template tested against kind; never run against ECR/EKS) |
 | `cleanup.sh` → fresh deploy → `restore.sh` session loop | ✅ (kind, including the destructive namespace phase) |
-| `deploy/k8s/overlays/eks` (ECR images, gp3, Ingress, spreads, PDBs, DEMO replicas, RDS host) | 📝 |
-| Terraform (bootstrap, foundation, database, session) | 📝 — no files exist |
+| EKS overlays `eks-dev`, `eks-demo`, `eks-demo-mq` (ECR images, gp3, ALB Ingress + HTTPS, spreads, PDBs, DEMO replicas, RDS host) | ✅ rendered + server dry-run accepted on kind (§22); 🟦 never applied to EKS |
+| Terraform (bootstrap, foundation, database, session) | ✅ `fmt` + `validate` (§22); 🟦 never applied |
+| RDS init Job (`db-init`) | ✅ tested twice on kind against PostgreSQL 17 with a non-superuser master |
 | VPC with 6 subnets, NAT, gateway endpoints | 📝 ⚠️ NAT permission |
 | ALB controller + Ingress | 📝 ⚠️ IAM through `LabRole` |
 | RDS (Single / Multi-AZ), TLS verification | 📝 ⚠️ Multi-AZ, instance classes |
 | Container Insights, alarms, SNS, Lambda | 📝 ⚠️ |
-| Cluster Autoscaler, HTTPS / ACM, SSM | 📝 ⚠️ |
+| HTTPS: ACM certificate (foundation) validated by Namecheap CNAMEs, ALB 443 + HTTP→HTTPS redirect | 🟦 written and validated locally (§22); ⚠️ ACM permission in the lab |
+| Cluster Autoscaler, SSM | 🟦 (optional, scripted) ⚠️ |
 
 ---
 
@@ -1034,3 +1037,70 @@ single Redis and single broker (no cost or capacity change). Hourly cost is unch
 - `pg_sql` throwaway pod with `sslmode=require` against RDS; whether the RDS master can create a `BYPASSRLS` role.
 - Jenkins deploy freeze against EKS; Lettuce reconnect time with a real network partition (consider
   `spring.data.redis.timeout` ≈ 2 s to shorten the fail-closed window).
+
+---
+
+## 22. Revision 4 — Terraform, EKS overlays and HTTPS with Namecheap DNS
+
+### 22.1 What exists now (written and validated locally; nothing applied)
+
+| Item | Location |
+|---|---|
+| Terraform roots | `terraform/bootstrap`, `foundation`, `database`, `session` (S3 remote state, `use_lockfile = true`, AWS provider 6.72.0, Terraform ≥ 1.11) |
+| Environment files | `terraform/environments/foundation.tfvars` (domain), `dev.tfvars`, `demo.tfvars` (feature flags) |
+| EKS overlays | `deploy/k8s/overlays/eks-dev`, `eks-demo` (+ Redis Sentinel), `eks-demo-mq` (+ RabbitMQ quorum cluster) built from `components/eks` and `components/eks-demo-ha` |
+| RDS init | `deploy/k8s/eks/db-init-job.yaml` (role `aulara_app` + 6 databases, idempotent, no hard-coded password) |
+| Scripts | `install-cluster-addons.sh` (ALB controller, kube-prometheus-stack, optional Cluster Autoscaler), `deploy-eks.sh`, `show-endpoint.sh` |
+| Procedure | `terraform/README.md` |
+
+### 22.2 HTTPS design (Namecheap DNS, no Route 53)
+
+```text
+Namecheap DNS (manual)                         AWS
+  _xxxx.app  CNAME  _yyyy.acm-validations.aws  ──► ACM certificate app.<domain>   (foundation, persistent, free)
+  app        CNAME  aulara-alb-….elb.amazonaws.com ──► ALB (session, from the Ingress)
+                                                     ├─ :80   → 301 → https://
+                                                     └─ :443  TLS 1.2/1.3 (ELBSecurityPolicy-TLS13-1-2-2021-06)
+                                                           ├─ /api → api-gateway pods
+                                                           └─ /    → frontend pods
+```
+
+- **Certificate**: `aws_acm_certificate` (DNS validation) in the foundation layer, for `<app_subdomain>.<domain_name>`
+  (+ optional `extra_certificate_names`). Terraform prints the validation records already in Namecheap's format
+  (`namecheap_host` without the domain and without trailing dot). `wait_for_certificate_validation = true` on a
+  second apply waits until ACM reports `ISSUED`. Keeping the validation CNAMEs lets ACM renew automatically.
+- **ALB**: created by the AWS Load Balancer Controller from `components/eks/ingress.yaml` (`listen-ports`
+  80 + 443, `ssl-redirect: 443`, `certificate-arn` from the foundation output, IP targets, readiness gates).
+  It lives only during the session and is deleted by `cleanup.sh` before `terraform destroy`.
+- **Endpoint after each deployment**: `deploy-eks.sh` (and the Jenkins Deploy stage) prints the ALB DNS name and
+  the exact Namecheap CNAME to set (`Host: app`, TTL 1 min). `show-endpoint.sh` re-prints it and says whether
+  public DNS already points to the new ALB.
+- **Variables**: `domain_name`, `app_subdomain` (default `app`; the apex cannot be a CNAME), `enable_https`,
+  `extra_certificate_names`, `wait_for_certificate_validation`. `deploy-eks.sh HTTPS=0` serves HTTP only (e.g.
+  while the certificate is still pending).
+- **Application side**: `CORS_ALLOWED_ORIGINS=https://<app domain>`, `TRUSTED_PROXY_COUNT=1` (client IP behind the
+  ALB for the rate limits), frontend Service `ClusterIP`.
+
+**Trade-off of a session-scoped ALB:** its DNS name changes every session, so the `app` CNAME is edited at
+Namecheap each time (1 minute; TTL 1 min). The alternative, a permanent ALB, costs ~$16–22 per month idle —
+more than the whole idle budget — so it is not used.
+
+### 22.3 Local validation
+
+| Check | Result |
+|---|---|
+| `terraform fmt -recursive` (1.17.1) | formatted (one alignment fix) |
+| `terraform init -backend=false` + `validate` on bootstrap / foundation / database / session | **4 × valid** — found and fixed one real error (template interpolation in a comment of the Jenkins user-data) |
+| Jenkins user-data rendered with `templatefile()` | rendered, `bash -n` OK |
+| `kubectl kustomize` of eks-dev / eks-demo / eks-demo-mq | 31 / 36 / 39 objects (+ the db-init Job); PostgreSQL removed, frontend ClusterIP, gp3 default, preStop 20 s on all 9 Deployments, DEMO 2 replicas + HPA min 2 + PDBs, **no local secret** in the output |
+| `deploy-eks.sh RENDER_ONLY=1` (stub Terraform outputs) | every placeholder filled; HTTPS=1 → listeners 80+443, cert, redirect, `https://` CORS; HTTPS=0 → listener 80 only; temporary secrets file removed |
+| `kubectl apply --dry-run=server` on kind (empty namespace) | dev 32/32, demo 37/37, dev-HTTP 32/32 objects accepted |
+| `db-init` Job against PostgreSQL 17 with a **non-superuser** master (as on RDS), run twice | found and fixed two RDS-only failures (`ALTER ROLE … NOSUPERUSER` refused; PostgreSQL 16+ needs `GRANT aulara_app TO CURRENT_USER WITH SET`); then idempotent, role `NOSUPERUSER NOBYPASSRLS`, 6 databases, schemas owned by `aulara_app`, password rotation works |
+| `show-endpoint.sh` with a fake Ingress status | prints the ALB name and the Namecheap CNAME; reports the current DNS target |
+| Jenkinsfile | `successfully validated` |
+
+### 22.4 To verify in the first lab session
+ACM certificate creation and issuance after the Namecheap CNAMEs; ALB controller with `LabRole` via IMDS;
+`aws_eks_access_entry` for `LabRole` (remove it from `additional_admin_role_names` if the cluster is created *as*
+`LabRole`); the `metrics-server` and `amazon-cloudwatch-observability` managed add-ons on 1.37; Lambda creation
+with `LabRole`; NAT Gateway permission (else `network_mode = "public-nodes"`).
