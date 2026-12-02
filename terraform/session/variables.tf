@@ -84,10 +84,11 @@ variable "vpc_cni_network_policy" {
   description = "Enable Kubernetes NetworkPolicy enforcement in the VPC CNI (adds a node agent)."
 }
 
-# ---------------------------------------------------------------- optional components
+# ---------------------------------------------------------------- Jenkins (the CI/CD of both environments)
 variable "enable_jenkins" {
-  type    = bool
-  default = false
+  type        = bool
+  default     = true
+  description = "Jenkins is the only path to ECR and EKS; false only to debug a session without CI/CD."
 }
 
 variable "jenkins_instance_type" {
@@ -95,6 +96,18 @@ variable "jenkins_instance_type" {
   default = "t3.medium"
 }
 
+variable "jenkins_repo_url" {
+  type        = string
+  default     = "https://github.com/loukmaneBr/aws-project.git"
+  description = "Repository polled by the Jenkins job (private: token in SSM /aulara/jenkins/github-token)."
+}
+
+variable "jenkins_repo_branch" {
+  type    = string
+  default = "main"
+}
+
+# ---------------------------------------------------------------- optional components
 variable "enable_container_insights" {
   type    = bool
   default = false

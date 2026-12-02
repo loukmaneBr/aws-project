@@ -8,7 +8,7 @@ survives that, and how the teardown is made safe. (The compose-era `scripts/back
 | Script | What it does | Guard |
 |---|---|---|
 | `install-cluster-addons.sh dev\|demo` | Helm: AWS Load Balancer Controller (node role via IMDS, explicit region/VPC), kube-prometheus-stack with `deploy/k8s/monitoring/eks-values.yaml` + the Aulara ServiceMonitor/rules/dashboard, optional Cluster Autoscaler | — |
-| `deploy-eks.sh dev\|demo` | Reads the Terraform outputs + secrets from **environment variables**, initialises RDS (`db-init` Job), renders the overlay (ECR images, RDS host, domain, ACM ARN), applies, waits for the rollouts, prints the ALB name for Namecheap. `HTTPS=0` = HTTP only; `RENDER_ONLY=1` = print the manifest | `IMAGE_TAG` required; kube context must be the session cluster |
+| `deploy-eks.sh dev\|demo` | **Called by the Jenkins Deploy stage** (initial deployment of a session, or `FULL_DEPLOY`). Reads the Terraform outputs (`terraform output`, or the S3 state objects with `TF_STATE_BUCKET`) and the secrets (environment, or SSM Parameter Store with `SECRETS_SSM_PATH=/aulara/<env>`), initialises RDS (`db-init` Job), renders the overlay (ECR images, RDS host, domain, ACM ARN), applies, waits for the rollouts, prints the ALB name for Namecheap. `HTTPS=0` = HTTP only, `HTTPS=auto` = HTTPS only if the certificate is ISSUED; `RENDER_ONLY=1` = print the manifest | `IMAGE_TAG` required; kube context must be the session cluster |
 | `show-endpoint.sh` | ALB DNS name of this session + the exact Namecheap CNAME (`Host: app`), and whether public DNS already points to it | read-only |
 | `cleanup.sh` | **Phase A (reversible)**: freeze deploys (namespace annotation honoured by the Jenkinsfile; optional Jenkins quiet-down), pin HPAs + stop the Cluster Autoscaler, scale frontend/gateway to 0, hold the ShedLock job locks, wait until the outbox and every queue (except the DLQ) are empty. **Phase B**: verified backup. **Phase C (destructive)**: delete Ingresses (ALB) → namespaces (EBS) → `terraform destroy` session → RDS stop / snapshot-delete → billable-resource check. Any failure in A/B aborts and **restores service** | `CLEANUP_CONFIRM=yes`; `DRY_RUN=1`; `QUIESCE_ONLY=1` (rehearsal) |
 | `backup.sh` | Postgres `pg_dump -Fc` as superuser (kind) or an RDS note (+ `RDS_SNAPSHOT=1`), `mongodump`, Redis revocation state, DLQ export, `counts.txt`, `SHA256SUMS`, optional SSE-encrypted `S3_BUCKET` upload, then `verify-backup.sh`. Non-zero exit on any failure | — |
@@ -28,8 +28,9 @@ Run from the repo root; backups go to `backups/<UTC-stamp>/` with mode 600 (git-
 ```
 # start of session
 ./scripts/aws/rds-lifecycle.sh start                 # RDS up, endpoint -> .aws-session/rds.env
-terraform -chdir=terraform/session apply -var-file=../environments/<env>.tfvars
-kubectl apply -k deploy/k8s/overlays/eks-<env>       # app + datastores (empty)
+terraform -chdir=terraform/session apply -var-file=../environments/<env>.tfvars   # EKS + Jenkins
+./scripts/aws/install-cluster-addons.sh <env>        # ALB controller, monitoring
+# Jenkins' first build deploys the app (reusing the ECR images of the current commit when they exist)
 RESTORE_CONFIRM=yes ./scripts/aws/restore.sh s3://<bucket>/backups/<last-stamp>
 # end of session
 CLEANUP_CONFIRM=yes S3_BUCKET=<bucket> TERRAFORM_DESTROY=1 RDS_ACTION=stop AWS_VERIFY=1 ./scripts/aws/cleanup.sh

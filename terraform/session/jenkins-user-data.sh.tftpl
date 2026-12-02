@@ -6,17 +6,37 @@ dnf install -y docker git
 systemctl enable --now docker
 fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 
-mkdir -p /opt/aulara-jenkins && cd /opt/aulara-jenkins
+mkdir -p /opt/aulara-jenkins/casc /opt/aulara-jenkins/secrets && cd /opt/aulara-jenkins
 cat > plugins.txt <<'PLUGINS'
 ${plugins}
 PLUGINS
+cat > casc/aulara.yaml <<'CASC'
+${casc}
+CASC
+
+# ---- secrets from SSM Parameter Store (persistent, free standard tier); never echoed (xtrace off)
+{ set +x; } 2>/dev/null
+ssm_get() { aws ssm get-parameter --region ${region} --name "$1" --with-decryption --query Parameter.Value --output text 2>/dev/null; }
+if ! ADMIN_PASSWORD=$(ssm_get /aulara/jenkins/admin-password); then
+  # First boot ever: generate the admin password once and keep it in SSM for every later session.
+  ADMIN_PASSWORD=$(openssl rand -base64 24 | tr -d '/+=' | cut -c1-24)
+  aws ssm put-parameter --region ${region} --name /aulara/jenkins/admin-password --type SecureString \
+    --value "$ADMIN_PASSWORD" >/dev/null
+fi
+GITHUB_TOKEN=$(ssm_get /aulara/jenkins/github-token || true)
+[ -n "$GITHUB_TOKEN" ] || echo "WARNING: SSM /aulara/jenkins/github-token is missing: Jenkins cannot clone the private repository"
+printf '%s' "$ADMIN_PASSWORD" > secrets/ADMIN_PASSWORD
+printf '%s' "$GITHUB_TOKEN" > secrets/GITHUB_TOKEN
+unset ADMIN_PASSWORD GITHUB_TOKEN
+chown -R 1000:1000 secrets && chmod 700 secrets && chmod 600 secrets/*
+set -x
 
 # Same base as the repository's jenkins/Dockerfile, plus the agent toolchain the Jenkinsfile needs
-# (JDK 25, Node 22, Trivy, gitleaks, kubectl, AWS CLI). The setup wizard is NOT disabled.
+# (JDK 25, Node 22, Trivy, gitleaks, kubectl, AWS CLI, jq). Configured as code: no setup wizard.
 cat > Dockerfile <<'DOCKERFILE'
 FROM jenkins/jenkins:lts-jdk21
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends docker.io curl ca-certificates gnupg unzip wget \
+RUN apt-get update && apt-get install -y --no-install-recommends docker.io curl ca-certificates gnupg unzip wget jq dnsutils \
  && wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/adoptium.gpg \
  && echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main" > /etc/apt/sources.list.d/adoptium.list \
  && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
@@ -40,7 +60,13 @@ docker volume create jenkins_home
 docker run -d --name jenkins --restart unless-stopped \
   -p 127.0.0.1:8080:8080 \
   -v jenkins_home:/var/jenkins_home \
+  -v /opt/aulara-jenkins/casc:/var/jenkins_casc:ro \
+  -v /opt/aulara-jenkins/secrets:/run/secrets:ro \
   -v /var/run/docker.sock:/var/run/docker.sock \
   --group-add "$(getent group docker | cut -d: -f3)" \
+  -e JAVA_OPTS=-Djenkins.install.runSetupWizard=false \
+  -e CASC_JENKINS_CONFIG=/var/jenkins_casc/aulara.yaml \
   -e AWS_REGION=${region} -e EKS_CLUSTER=${cluster_name} \
+  -e AULARA_ENV=${environment} -e ECR_REGISTRY=${ecr_registry} -e STATE_BUCKET=${state_bucket} \
+  -e REPO_URL=${repo_url} -e REPO_BRANCH=${repo_branch} \
   aulara-jenkins:ec2

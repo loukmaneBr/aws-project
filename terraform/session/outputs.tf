@@ -11,3 +11,6 @@ output "jenkins_instance_id" { value = var.enable_jenkins ? aws_instance.jenkins
 output "jenkins_ui_command" {
   value = var.enable_jenkins ? "aws ssm start-session --target ${aws_instance.jenkins[0].id} --document-name AWS-StartPortForwardingSession --parameters '{\"portNumber\":[\"8080\"],\"localPortNumber\":[\"8080\"]}'" : "Jenkins disabled (enable_jenkins = false)"
 }
+output "jenkins_admin_password_command" {
+  value = "aws ssm get-parameter --name /aulara/jenkins/admin-password --with-decryption --query Parameter.Value --output text   # user: admin"
+}

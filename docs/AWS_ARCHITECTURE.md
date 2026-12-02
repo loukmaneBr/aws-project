@@ -1,4 +1,4 @@
-# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 4)
+# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 5)
 
 > Target: **Amazon EKS** on **AWS Academy Learner Lab**, region `us-east-1`, total credit **$50**, sessions of
 > ~4 hours. Revision 2 replaced the first design (public worker nodes, NLB, two Terraform roots). **Revision 3
@@ -6,7 +6,9 @@
 > RabbitMQ quorum cluster, revocation-state persistence, safe teardown, RDS procedures) — see **§21**.
 >
 > **Revision 4 adds the Terraform (4 layers) and the EKS overlays with HTTPS through ACM and Namecheap DNS** —
-> see **§22**. Nothing has been applied: no AWS resource has been created and nothing has run on AWS.
+> see **§22**. **Revision 5 makes Jenkins the only CI/CD path in DEV and DEMO** (build, test, scan, push of the
+> nine images to ECR, deployment to EKS, with image reuse and a self-starting first deployment) — see **§23**.
+> Nothing has been applied: no AWS resource has been created and nothing has run on AWS.
 > Every figure marked *estimate* must be confirmed during the first lab sessions.
 
 ## Status legend
@@ -59,14 +61,14 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 
 | | LOCAL | DEV (training) | DEMO (final presentation) |
 |---|---|---|---|
-| Cost | $0 | **target ≤ $2.50 / 4 h** (estimate ≈ $1.80) | **target ≤ $5.00 / 4 h** (estimate ≈ $3.10) |
+| Cost | $0 | **target ≤ $2.50 / 4 h** (estimate ≈ $2.10 with Jenkins) | **target ≤ $5.00 / 4 h** (estimate ≈ $3.15) |
 | Runtime | Docker Compose ✅ and kind ✅ | EKS 1.37 | EKS 1.37 |
 | Worker nodes | 1 kind node (Docker Desktop 7.6 GB) | 2 × t3.large, 2 AZs | 3 × t3.large, 2 AZs (2 + 1) |
 | PostgreSQL | pod (`postgres-0`) / compose container | RDS **Single-AZ** | RDS **Multi-AZ** ⚠️ if permitted |
 | Ingress | `kubectl port-forward` / nginx | ALB (HTTP; HTTPS optional) | ALB with **HTTPS** (ACM + own domain) ⚠️ |
 | Replicas | 1 each | 1 each; gateway HPA 1–5 | frontend 2, gateway 2 (HPA 2–5), user-service 2, others 1 |
 | Monitoring | Prometheus + Grafana ✅ | Prometheus + Grafana, basic CloudWatch | + Container Insights, alarms, SNS → Lambda → DynamoDB + S3 |
-| Jenkins | local container (`jenkins/`) ✅ lint | only in sessions that test CI | running for the whole presentation |
+| Jenkins | local container (`jenkins/`) ✅ lint | **every session** — the only path to ECR and EKS (§23) | **every session** — the only path to ECR and EKS |
 | Cluster Autoscaler | – | off | optional, **max 4 nodes** ⚠️ |
 
 Single Terraform code base; the environment is selected by `environments/dev.tfvars` or `environments/demo.tfvars`
@@ -642,11 +644,11 @@ kube-proxy). **No zero-downtime or HA claim is made for AWS until these tests ru
 | Instance | **t3.medium** (4 GiB; $0.042/h). t3.small (2 GiB) cannot run Maven + Testcontainers + Docker builds of 9 images. Add 4 GiB swap; 40 GB gp3 root. Measure: if `mvn verify` + image builds exceed ~25 min, use t3.large for build-heavy sessions |
 | Placement | **Private app subnet A**, no public IP, SG with **no inbound rule** |
 | Admin UI | **SSM Session Manager port forwarding** (`AWS-StartPortForwardingSession` → localhost:8080) ⚠️ needs SSM permissions on `LabRole`; fallback: public IP with 8080 open to the operator's /32 only |
-| Image | Built from the existing `jenkins/` folder (🟦 Dockerfile, plugins.txt) — **without** `init.groovy.d/00-local-unsecured.groovy`, which disables authentication and is for local use only. Security realm + admin password from a session secret |
+| Image | Built on the instance from `jenkins/plugins.txt` + the agent toolchain — **without** `init.groovy.d/00-local-unsecured.groovy` (local only). Configured as code from `jenkins/casc/aulara.yaml`: local user `admin` (password in SSM `/aulara/jenkins/admin-password`, generated at the first boot), GitHub token credential (SSM `/aulara/jenkins/github-token`), job `aulara` — no setup wizard, nothing to recreate by hand each session (§23) |
 | GitHub trigger | A private Jenkins cannot receive webhooks. **Chosen: SCM polling `H/2 * * * *`** (outbound only, ≤ 2 min latency). Alternatives rejected: public webhook endpoint (exposes Jenkins), third-party relays such as smee.io (sends repository events through a third party), ALB rule restricted to GitHub hook IP ranges (possible but couples Jenkins to the app ALB) |
 | AWS access | `LabInstanceProfile` → ECR push, EKS deploy through the **private** endpoint (access entry for `LabRole`). No keys stored |
-| Lifecycle | session layer, `enable_jenkins` flag: DEV only when testing CI; DEMO for the whole session. Optional persistent 30 GB cache volume (Maven repository, Docker layers, Trivy DB) in foundation, pinned to AZ a: +$2.40/month, saves ~10 min per session |
-| Deploy behaviour | 📝 change the `Deploy to EKS` stage to roll out **one deployment at a time** (current loop sets all images first — see §8.1) |
+| Lifecycle | session layer, `enable_jenkins = true` in **both** DEV and DEMO: created by every `apply`, destroyed by every `destroy`. Its first SCM poll starts the build that deploys the session. Optional persistent 30 GB cache volume (Maven repository, Docker layers, Trivy DB) in foundation, pinned to AZ a: +$2.40/month, saves ~10 min per session (not implemented) |
+| Deploy behaviour | ✅ images tagged with the git commit and **reused** from ECR when all nine exist; empty cluster → full deployment (`deploy-eks.sh`, secrets from SSM `/aulara/<env>/`); running cluster → **one deployment at a time** (§8.1); `FULL_DEPLOY` re-applies the overlay |
 
 ---
 
@@ -765,9 +767,12 @@ EKS it records "RDS" and, with `RDS_SNAPSHOT=1`, takes a manual snapshot.
 
 ### 15.1 Start (target ≈ 30–35 min)
 1. Check RDS status; start it if stopped (5–10 min, runs in parallel).
-2. `terraform apply -var-file=environments/<env>.tfvars` in `session/` (EKS ≈ 12–15 min + nodes ≈ 3–5 min).
-3. Helm: ALB controller, kube-prometheus-stack (+ CA in DEMO).
-4. Secrets from Parameter Store / CloudShell input → `kubectl apply -k deploy/k8s/overlays/eks` (📝 overlay).
+2. `terraform apply -var-file=environments/<env>.tfvars` in `session/` (EKS ≈ 12–15 min + nodes ≈ 3–5 min);
+   Jenkins boots in parallel (image build ≈ 8–10 min) and its first poll starts a build: it reuses the ECR images
+   of the current commit or builds/tests/pushes them (≈ 20–25 min on t3.medium), then waits for step 3.
+3. `install-cluster-addons.sh`: ALB controller, kube-prometheus-stack (+ CA in DEMO).
+4. **Jenkins** deploys: secrets from SSM Parameter Store `/aulara/<env>/`, RDS init, overlay, rollouts, ALB name
+   (update the Namecheap CNAME).
 5. Restore MongoDB; smoke test through the ALB.
 
 ### 15.2 Shutdown sequence — `scripts/aws/cleanup.sh` (✅ rev. 3; phases A–B validated on kind)
@@ -812,17 +817,17 @@ $0.01/GB each way · interface endpoint $0.01/h per AZ.
 | EKS control plane | 0.40 | 0.40 |
 | Worker nodes (2 / 3 × t3.large) | 0.67 | 1.00 |
 | NAT Gateway hours | 0.18 | 0.18 |
-| NAT data (~3 / ~4 GB; ECR layers bypass via S3 endpoint) | 0.14 | 0.18 |
+| NAT data (~6 / ~7 GB incl. Jenkins: Maven/npm dependencies, base images, Trivy DB; ECR layers bypass via S3 endpoint) | 0.27 | 0.32 |
 | Public IPv4 (NAT EIP + 2 ALB IPs) | 0.06 | 0.06 |
 | ALB (+ ~1 LCU) | 0.12 | 0.14 |
 | EBS (node roots + PVCs, prorated) | 0.02 | 0.03 |
 | RDS (4.5 h incl. start/stop) | 0.15 | 0.29 (Multi-AZ) |
-| Jenkins t3.medium + 40 GB (2 h / 4 h) | 0.09 | 0.18 |
+| Jenkins t3.medium + 40 GB (4 h, every session) | 0.18 | 0.18 |
 | Container Insights + logs | – | 0.30 |
 | CPU credits surplus, cross-AZ traffic, Lambda/SNS/DynamoDB, alarms | 0.05 | 0.15 |
 | Cluster Autoscaler extra node (1 h, if triggered) | – | 0.08 |
-| **Total** | **≈ $1.88** | **≈ $2.99** |
-| Overrun to 5 h | ≈ $2.30 | ≈ $3.70 |
+| **Total** | **≈ $2.10** | **≈ $3.13** |
+| Overrun to 5 h | ≈ $2.55 | ≈ $3.85 |
 | One-off: Route 53 hosted zone (if used) | – | +$0.50 / month |
 
 Both stay below target with margin. A DEMO session at $5 is **not** a goal — the extra $2 buys nothing visible.
@@ -852,7 +857,7 @@ Both stay below target with margin. A DEMO session at $5 is **not** a goal — t
 | Orphaned 20 GB EBS volume | – | $0.05 | $0.37 | $1.60 |
 | RDS db.t4g.small running, Single / Multi-AZ | $0.032 / $0.065 | $0.77 / $1.56 | $5.38 / $10.92 | $23.36 / $47.45 |
 | Jenkins t3.medium | $0.042 | $1.00 | $6.99 | $30.37 |
-| **Whole DEV stack** | ≈ $0.39 | ≈ $9.30 | ≈ $65 | – |
+| **Whole DEV stack** (with Jenkins) | ≈ $0.43 | ≈ $10.30 | ≈ $72 | – |
 | **Whole DEMO stack** | ≈ $0.60 | ≈ $14.40 | ≈ $100 | – |
 
 **A forgotten DEMO stack consumes the entire remaining credit in 2–3 days** — even with the nodes stopped by the
@@ -861,7 +866,7 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 5 hours (alert only, no deletion); AWS Budgets alert ⚠️ if available in the lab.
 
 ### 16.5 Lifecycle policies (📝 foundation)
-- **ECR:** keep the **5** most recent tagged images per repository (Jenkins build numbers), expire untagged images
+- **ECR:** keep the **5** most recent tagged images per repository (git-commit tags pushed by Jenkins), expire untagged images
   after **1 day**, scan on push (basic, free).
 - **S3 backups bucket:** `backups/` expire after **30 days**; `incidents/` after **90 days**; non-current versions
   after **7 days**; abort incomplete multipart uploads after 1 day.
@@ -871,11 +876,11 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 
 | Use | Count | Cost |
 |---|---|---|
-| DEV sessions | 8 × ~$1.90 | ~$15.20 |
-| DEMO rehearsals + defence | 3 × ~$3.00 | ~$9.00 |
+| DEV sessions | 8 × ~$2.10 | ~$16.80 |
+| DEMO rehearsals + defence | 3 × ~$3.15 | ~$9.45 |
 | Idle (2 months, RDS stopped) | | ~$5.60 |
 | Contingency (failed/longer sessions, data transfer, one forgotten night) | | ~$10.00 |
-| **Planned total** | | **≈ $40** — leaves ~$10 |
+| **Planned total** | | **≈ $42** — leaves ~$8 |
 
 ---
 
@@ -911,7 +916,7 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 | `cleanup.sh` phases A–B (quiesce, drain, verified backup, abort + rollback) | ✅ (kind) — phase C AWS steps 🟦 |
 | `rds-lifecycle.sh` | 🟦 (guards tested; AWS calls never executed) |
 | `rabbitmq-queue-migration.sh` (in-place classic → quorum) | ✅ (kind, after two fixes found by the run — §21) |
-| Jenkinsfile (deploy freeze, one-at-a-time rollout) | 🟦 (lint ✅; freeze template tested against kind; never run against ECR/EKS) |
+| Jenkinsfile (image reuse, initial + rolling deploy, deploy freeze) and Jenkins configuration as code | ✅ lint + JCasC controller + stubbed pipeline runs (§23); 🟦 never run against ECR/EKS |
 | `cleanup.sh` → fresh deploy → `restore.sh` session loop | ✅ (kind, including the destructive namespace phase) |
 | EKS overlays `eks-dev`, `eks-demo`, `eks-demo-mq` (ECR images, gp3, ALB Ingress + HTTPS, spreads, PDBs, DEMO replicas, RDS host) | ✅ rendered + server dry-run accepted on kind (§22); 🟦 never applied to EKS |
 | Terraform (bootstrap, foundation, database, session) | ✅ `fmt` + `validate` (§22); 🟦 never applied |
@@ -930,7 +935,7 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 | # | Deliverable | Where it is covered |
 |---|---|---|
 | 1 | Infrastructure as Code | Terraform bootstrap + foundation + database + session, DEV/DEMO tfvars, feature flags (§4) — 📝 |
-| 2 | CI/CD with Jenkins | Private Jenkins EC2, SCM polling, `Jenkinsfile` (build, tests, Trivy, gitleaks, ECR push, rolling deploy, rollback) (§10) — 🟦/📝 |
+| 2 | CI/CD with Jenkins | Private Jenkins EC2 in every session, configured as code, SCM polling, `Jenkinsfile` (build, tests, Trivy, gitleaks, ECR push with reuse, initial + rolling deploy, rollback) — the only CI/CD path (§10, §23) — 🟦 |
 | 3 | Kubernetes orchestration | EKS, 12 ClusterIP Services + ALB Ingress, probes, rolling updates, HPA, topology spread, PDBs, failure tests (§6–9, §11) — ✅ locally / 📝 on EKS |
 | 4 | Observability and alerts | Prometheus + Grafana, PrometheusRule, Container Insights, log retention (§12) |
 | 5 | Managed and serverless services | RDS, DynamoDB, S3, ECR, CloudWatch → SNS → Lambda (record + bounded remediation) (§12.3, §13) |
@@ -1104,3 +1109,38 @@ ACM certificate creation and issuance after the Namecheap CNAMEs; ALB controller
 `aws_eks_access_entry` for `LabRole` (remove it from `additional_admin_role_names` if the cluster is created *as*
 `LabRole`); the `metrics-server` and `amazon-cloudwatch-observability` managed add-ons on 1.37; Lambda creation
 with `LabRole`; NAT Gateway permission (else `network_mode = "public-nodes"`).
+
+---
+
+## 23. Revision 5 — Jenkins is the only CI/CD path (DEV and DEMO)
+
+### 23.1 Design
+| Concern | Decision |
+|---|---|
+| Where | `enable_jenkins = true` in `dev.tfvars` and `demo.tfvars` (and the variable default); session-scoped: created by every `terraform apply`, destroyed by every `destroy` |
+| No manual push | No local image-push workflow exists: the nine images reach ECR only through the Jenkinsfile |
+| Configuration that survives a destroyed controller | `jenkins/casc/aulara.yaml` (configuration as code) rebuilds the admin user, the GitHub credential, the global variables (`AULARA_ENV`, `ECR_REGISTRY`, `STATE_BUCKET`, `JAVA_HOME` = JDK 25) and the `aulara` job at every boot. Secrets stay in **SSM Parameter Store** (SecureString, free standard tier, kept between sessions): `/aulara/jenkins/admin-password` (generated at the first boot), `/aulara/jenkins/github-token` (created once by the operator; the repository is private), `/aulara/<env>/AULARA_*` (application secrets). Never in git, user data or Terraform state |
+| Tags and reuse | Tag = git commit (12 chars). *Resolve images* runs `ecr describe-images` for the nine repositories; only missing images are built and pushed. All present (typical new session on the same commit) → build, test, scan and push stages are skipped. `FORCE_REBUILD` overrides. Tests always gate a push: an image exists in ECR only if its commit passed the pipeline |
+| Empty ECR | First session: nothing found → full test/scan/build/push of the nine images, then deployment |
+| Empty cluster | Every session starts with one. The Deploy stage waits for the cluster (`aws eks wait cluster-active`) and the AWS Load Balancer Controller, then runs `deploy-eks.sh` with Terraform outputs read from the **S3 state objects** (no Terraform on the agent) and secrets from SSM: RDS init Job, overlay, rollouts, ALB name. Running app → image rolling update, one deployment at a time; `FULL_DEPLOY` re-applies the overlay |
+| Self-start | The first SCM poll of the freshly created job finds no previous build and starts one, so a session deploys itself once `install-cluster-addons.sh` has run |
+| HTTPS | `HTTPS=auto`: the 443 listener is added only if ACM reports the certificate `ISSUED` (an ALB cannot use a pending one); after issuance, one `FULL_DEPLOY` build (or the next session) adds it |
+
+### 23.2 Cost
+Jenkins (t3.medium + 40 GB gp3) now runs 4 h in DEV too (+$0.09 vs rev. 4) and its downloads go through the NAT
+(+~3 GB, +$0.13). DEV ≈ **$2.10** / 4 h (target $2.50), DEMO ≈ **$3.13** / 4 h (target $5); budget plan ≈ $42 of $50
+(§16). Reusing images saves ≈ 20 min of t3.medium + NAT traffic in every session that does not change code.
+
+### 23.3 Local validation (no AWS call)
+| Check | Result |
+|---|---|
+| `terraform fmt` + `validate` (session, database) | valid |
+| Jenkins user data rendered with `templatefile()` | `bash -n` OK, 7 KB (limit 16 KB), JCasC `${…}` placeholders preserved for Jenkins |
+| Throwaway controller with the same plugins + `casc/aulara.yaml` + file secrets | anonymous → 403, wrong password → 401, admin → 200; job `aulara` with `H/2` polling, private-repo URL, credential `github`, `Jenkinsfile`, lightweight checkout; credential = token file; global variables set; **first poll started build #1** (clone refused with the dummy token, as expected) |
+| Jenkinsfile on that controller, stub `aws`/`kubectl` | declarative linter OK; ECR empty → nine images to build, Maven stage reached; ECR full → *reusing them*, every build stage skipped, nine one-at-a-time `set image` + rollouts, ALB name printed; empty cluster → `deploy-eks.sh dev` with `TF_STATE_BUCKET`, `SECRETS_SSM_PATH=/aulara/dev`, `HTTPS=auto` |
+| `deploy-eks.sh RENDER_ONLY=1` with stub S3 state / SSM / ACM | outputs from the state JSON; SSM value with `'` and `$` round-trips exactly; a parameter name outside `AULARA_*` ignored (no injection); certificate pending → HTTP only, forced `HTTPS=1` → 443 + certificate; missing secret → clear failure |
+
+### 23.4 To verify in the lab
+`LabRole` permissions for `ssm:GetParameter(s)ByPath`/`PutParameter` (else create the admin password parameter by
+hand), `s3:GetObject` on the state bucket and ECR push from the instance profile; build time of the full pipeline
+on t3.medium (use t3.large if > 25 min); Testcontainers inside the Jenkins container through the host Docker socket.

@@ -1,0 +1,71 @@
+# Jenkins Configuration as Code for the EKS-session controller (terraform/session/jenkins.tf).
+# Jenkins is destroyed with every lab session, so its whole configuration is rebuilt from this file at boot:
+# no setup wizard, no manual job creation. Values in ${...} are resolved by the configuration-as-code plugin:
+#   - environment variables set on the container by the user-data script (AULARA_ENV, REPO_URL, ...);
+#   - files in /run/secrets/ (ADMIN_PASSWORD, GITHUB_TOKEN) fetched from SSM Parameter Store at boot.
+# The local Jenkins (jenkins/docker-compose.yml) does not load this file.
+jenkins:
+  systemMessage: "Aulara CI/CD (${AULARA_ENV}) - configured as code, recreated every lab session"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  globalNodeProperties:
+    - envVars:
+        env:
+          - { key: AULARA_ENV, value: "${AULARA_ENV}" }
+          - { key: ECR_REGISTRY, value: "${ECR_REGISTRY}" }
+          - { key: STATE_BUCKET, value: "${STATE_BUCKET}" }
+          # Builds use JDK 25 (the project's release); the controller itself keeps running on its JDK 21.
+          - { key: JAVA_HOME, value: /usr/lib/jvm/temurin-25-jdk-amd64 }
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: github
+              username: x-access-token
+              password: "${GITHUB_TOKEN:-}"
+              description: "GitHub read-only token (SSM /aulara/jenkins/github-token)"
+
+jobs:
+  - script: |
+      pipelineJob('aulara') {
+        description('Build, test, scan, push the nine images to ECR and deploy to EKS (Jenkinsfile).')
+        properties {
+          pipelineTriggers {
+            triggers {
+              // A private Jenkins cannot receive GitHub webhooks: poll (outbound only). The first poll of a
+              // new job finds no previous build and starts one: the initial deployment of the session.
+              pollSCM { scmpoll_spec('H/2 * * * *') }
+            }
+          }
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('${REPO_URL}')
+                  credentials('github')
+                }
+                branch('${REPO_BRANCH}')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }

@@ -1,8 +1,8 @@
-# DEV / training — target <= $2.50 per 4-hour session (estimate ~ $1.90)
+# DEV / training — target <= $2.50 per 4-hour session (estimate ~ $2.10 with Jenkins)
 environment               = "dev"
 node_count                = 2
 node_max                  = 2
-enable_jenkins            = false # true only in sessions that test the pipeline
+enable_jenkins            = true # Jenkins builds, pushes and deploys in every session (the only CI/CD path)
 enable_container_insights = false
 enable_alarms             = false
 enable_cluster_autoscaler = false

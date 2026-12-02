@@ -10,10 +10,14 @@
 #                       AULARA_PLATFORM_ADMIN_EMAIL, AULARA_PLATFORM_ADMIN_PASSWORD
 #                       optional: AULARA_EMAIL_API_KEY, AULARA_BOOTSTRAP_ADMIN_EMAIL/_PASSWORD/_NAME
 #                       demo:     AULARA_REDIS_PASSWORD, AULARA_RABBITMQ_ERLANG_COOKIE (if RABBITMQ_CLUSTER=1)
-#   Required            IMAGE_TAG (the Jenkins build number pushed to ECR)
+#   Required            IMAGE_TAG (the git-commit tag Jenkins pushed to ECR)
 #   Options             RABBITMQ_CLUSTER=1 (demo),
 #                       HTTPS=0 (HTTP only, e.g. while the certificate is still PENDING_VALIDATION),
-#                       STATE_BUCKET (default aulara-tfstate-<account>), TF_DIR (default terraform),
+#                       HTTPS=auto (HTTPS only if ACM reports the certificate ISSUED, else HTTP — Jenkins),
+#                       TF_DIR (default terraform: `terraform output` in an initialised checkout),
+#                       TF_STATE_BUCKET (read the outputs from the S3 state objects with aws + jq — Jenkins),
+#                       SECRETS_SSM_PATH (e.g. /aulara/dev: load the AULARA_* variables above from SSM
+#                         Parameter Store, SecureString — Jenkins),
 #                       RENDER_ONLY=1 (write the final manifest to stdout and exit — no cluster needed)
 #
 # Order: namespace -> Secret rds-master -> db-init Job (RDS role + databases) -> application -> rollouts ->
@@ -31,9 +35,20 @@ TF_DIR="${TF_DIR:-terraform}"
 # ---------------------------------------------------------------- inputs
 tfout() {  # $1 = layer, $2 = output name
   if [ -n "${TFOUT_STUB:-}" ]; then py -c "import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]][sys.argv[3]])" "$TFOUT_STUB" "$1" "$2"; return; fi
+  if [ -n "${TF_STATE_BUCKET:-}" ]; then   # no Terraform needed: the outputs are stored in the state object
+    aws s3 cp --only-show-errors "s3://$TF_STATE_BUCKET/$1/terraform.tfstate" - | jq -er --arg k "$2" '.outputs[$k].value'
+    return
+  fi
   terraform -chdir="$TF_DIR/$1" output -raw "$2"
 }
 need() { [ -n "${!1:-}" ] || die "environment variable $1 is required"; }
+
+if [ -n "${SECRETS_SSM_PATH:-}" ]; then   # /aulara/<env>/AULARA_JWT_SECRET ... -> exported, never printed
+  ssm=$(aws ssm get-parameters-by-path --path "$SECRETS_SSM_PATH" --with-decryption --output json \
+        | jq -r '.Parameters[] | (.Name | split("/") | last) as $k | select($k | test("^AULARA_[A-Z0-9_]+$"))
+                 | "export \($k)=\(.Value | @sh)"') || die "cannot read SSM parameters under $SECRETS_SSM_PATH"
+  eval "$ssm"; unset ssm
+fi
 
 for v in AULARA_POSTGRES_PASSWORD AULARA_RABBITMQ_PASSWORD AULARA_JWT_SECRET AULARA_PLATFORM_ADMIN_EMAIL AULARA_PLATFORM_ADMIN_PASSWORD; do need "$v"; done
 if [ "$env_name" = demo ]; then need AULARA_REDIS_PASSWORD; fi
@@ -43,8 +58,15 @@ ECR_REGISTRY=$(tfout foundation ecr_registry)
 APP_DOMAIN=$(tfout foundation app_domain)
 ACM_CERT_ARN=$(tfout foundation acm_certificate_arn)
 POSTGRES_HOST=$(tfout database db_host)
-need IMAGE_TAG   # the Jenkins build number pushed to ECR (Jenkins never pushes "latest")
+need IMAGE_TAG   # the git-commit tag Jenkins pushed to ECR (Jenkins never pushes "latest")
 HTTPS="${HTTPS:-1}"
+if [ "$HTTPS" = auto ]; then   # an ALB listener cannot use a certificate that is still PENDING_VALIDATION
+  cert_status=NONE
+  [ -z "$ACM_CERT_ARN" ] || cert_status=$(aws acm describe-certificate --certificate-arn "$ACM_CERT_ARN" \
+      --query Certificate.Status --output text 2>/dev/null || echo UNKNOWN)
+  if [ "$cert_status" = ISSUED ]; then HTTPS=1; else HTTPS=0; log "ACM certificate $cert_status - deploying HTTP only"; fi
+fi
+export APP_DOMAIN   # read by show-endpoint.sh
 [ "$HTTPS" = 0 ] || [ -n "$ACM_CERT_ARN" ] || die "no ACM certificate in the foundation outputs (enable_https=false?) — use HTTPS=0"
 
 # ---------------------------------------------------------------- render

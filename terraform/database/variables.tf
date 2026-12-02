@@ -59,7 +59,7 @@ variable "node_max" {
 }
 variable "enable_jenkins" {
   type    = bool
-  default = false
+  default = true
 }
 variable "enable_container_insights" {
   type    = bool

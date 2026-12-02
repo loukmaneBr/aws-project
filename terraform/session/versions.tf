@@ -1,5 +1,5 @@
 # Session layer: created at the start of every Learner Lab session, destroyed at the end.
-# EKS cluster + node group + add-ons, NAT Gateway + EIP + private default routes, Jenkins (optional),
+# EKS cluster + node group + add-ons, NAT Gateway + EIP + private default routes, Jenkins (the CI/CD),
 # CloudWatch alarms. The ALB is created by the AWS Load Balancer Controller from the Ingress (deploy step)
 # and removed by scripts/aws/cleanup.sh before `terraform destroy` — it is session-scoped but not owned
 # by Terraform (no competing ownership).

@@ -1,10 +1,14 @@
-# Optional Jenkins controller (enable_jenkins): t3.medium in private app subnet A, NO inbound rule.
+# Jenkins controller — the only CI/CD path (build, test, scan, push to ECR, deploy to EKS) in DEV and DEMO.
+# Session-scoped like the cluster: created by every `apply`, destroyed by every `destroy`.
+#   - t3.medium in private app subnet A, NO inbound rule
 #   - UI:     aws ssm start-session --target <id> --document-name AWS-StartPortForwardingSession \
 #               --parameters '{"portNumber":["8080"],"localPortNumber":["8080"]}'   then http://localhost:8080
-#   - GitHub: SCM polling (outbound only) — no public webhook endpoint
-#   - AWS:    LabInstanceProfile (no keys); EKS access through the private endpoint (LabRole access entry)
-# The image is built on the instance from the repository's jenkins/Dockerfile + plugins.txt, WITHOUT the
-# local-only unsecured init script: the setup wizard stays on (initial password: see terraform/README.md).
+#   - Login:  user admin, password in SSM /aulara/jenkins/admin-password (generated at the first boot ever)
+#   - GitHub: SCM polling (outbound only) with the token in SSM /aulara/jenkins/github-token (private repo)
+#   - AWS:    LabInstanceProfile (no keys): ECR push, S3 state read, SSM secrets, EKS through the private
+#             endpoint (LabRole access entry)
+# Fully configured at boot from jenkins/casc/aulara.yaml (configuration as code): admin user, credentials and
+# the `aulara` pipeline job. Its first poll starts a build that deploys the session (see the Jenkinsfile).
 
 data "aws_ami" "al2023" {
   count       = var.enable_jenkins ? 1 : 0
@@ -41,8 +45,14 @@ resource "aws_instance" "jenkins" {
   user_data_replace_on_change = true
   user_data = templatefile("${path.module}/jenkins-user-data.sh.tftpl", {
     plugins      = file("${path.module}/../../jenkins/plugins.txt")
+    casc         = file("${path.module}/../../jenkins/casc/aulara.yaml")
     cluster_name = local.f.cluster_name
     region       = var.region
+    environment  = var.environment
+    ecr_registry = local.f.ecr_registry
+    state_bucket = var.state_bucket
+    repo_url     = var.jenkins_repo_url
+    repo_branch  = var.jenkins_repo_branch
   })
 
   tags       = { Name = "aulara-jenkins" }

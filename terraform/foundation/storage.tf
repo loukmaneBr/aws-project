@@ -26,7 +26,7 @@ resource "aws_ecr_lifecycle_policy" "app" {
       },
       {
         rulePriority = 2
-        description  = "Keep the most recent tagged images (Jenkins build numbers)"
+        description  = "Keep the most recent tagged images (git-commit tags pushed by Jenkins)"
         selection    = { tagStatus = "tagged", tagPatternList = ["*"], countType = "imageCountMoreThan", countNumber = var.ecr_keep_tagged_images }
         action       = { type = "expire" }
       }

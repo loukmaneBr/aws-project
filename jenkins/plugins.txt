@@ -4,3 +4,5 @@ git
 junit
 docker-workflow
 timestamper
+configuration-as-code
+job-dsl
