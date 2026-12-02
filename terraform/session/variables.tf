@@ -1,0 +1,126 @@
+variable "region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "state_bucket" {
+  type        = string
+  description = "Remote state bucket (bootstrap output)."
+}
+
+variable "environment" {
+  type = string
+  validation {
+    condition     = contains(["dev", "demo"], var.environment)
+    error_message = "environment is dev or demo."
+  }
+}
+
+variable "lab_role_name" {
+  type    = string
+  default = "LabRole"
+}
+
+variable "lab_instance_profile_name" {
+  type    = string
+  default = "LabInstanceProfile"
+}
+
+variable "network_mode" {
+  type        = string
+  default     = "private-nat"
+  description = "private-nat (nodes private, one temporary NAT Gateway) | public-nodes (fallback: no NAT, nodes with public IPs, no inbound rule)."
+  validation {
+    condition     = contains(["private-nat", "public-nodes"], var.network_mode)
+    error_message = "network_mode is private-nat or public-nodes."
+  }
+}
+
+# ---------------------------------------------------------------- EKS
+variable "eks_version" {
+  type    = string
+  default = "1.37" # confirmed in standard support in the lab account
+}
+
+variable "endpoint_public_access_cidrs" {
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+  description = "Who may reach the public EKS API endpoint (still IAM-authenticated). CloudShell IPs change, hence the default."
+}
+
+variable "additional_admin_role_names" {
+  type        = list(string)
+  default     = ["LabRole"]
+  description = "IAM roles granted cluster-admin besides the creator (Jenkins, Lambda use LabRole). Remove LabRole if you create the cluster AS LabRole."
+}
+
+variable "control_plane_log_types" {
+  type    = list(string)
+  default = []
+}
+
+variable "node_instance_type" {
+  type    = string
+  default = "t3.large"
+}
+
+variable "node_count" {
+  type = number
+}
+
+variable "node_max" {
+  type        = number
+  description = "Upper bound for the Cluster Autoscaler / remediation Lambda."
+}
+
+variable "node_disk_gb" {
+  type    = number
+  default = 20
+}
+
+variable "vpc_cni_network_policy" {
+  type        = bool
+  default     = false
+  description = "Enable Kubernetes NetworkPolicy enforcement in the VPC CNI (adds a node agent)."
+}
+
+# ---------------------------------------------------------------- optional components
+variable "enable_jenkins" {
+  type    = bool
+  default = false
+}
+
+variable "jenkins_instance_type" {
+  type    = string
+  default = "t3.medium"
+}
+
+variable "enable_container_insights" {
+  type    = bool
+  default = false
+}
+
+variable "enable_alarms" {
+  type    = bool
+  default = false
+}
+
+variable "enable_cluster_autoscaler" {
+  type    = bool
+  default = false
+}
+
+variable "log_retention_days" {
+  type    = number
+  default = 1
+}
+
+# Shared environment file keys used only by the database layer.
+variable "rds_instance_class" {
+  type    = string
+  default = ""
+}
+variable "rds_multi_az" {
+  type    = bool
+  default = false
+}

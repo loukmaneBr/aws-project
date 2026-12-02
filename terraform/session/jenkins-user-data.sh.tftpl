@@ -1,0 +1,46 @@
+#!/bin/bash
+# Jenkins controller bootstrap (Amazon Linux 2023). Rendered by Terraform templatefile(): a doubled dollar
+# sign produces a literal shell variable; a single one is a Terraform template value.
+set -euxo pipefail
+dnf install -y docker git
+systemctl enable --now docker
+fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+
+mkdir -p /opt/aulara-jenkins && cd /opt/aulara-jenkins
+cat > plugins.txt <<'PLUGINS'
+${plugins}
+PLUGINS
+
+# Same base as the repository's jenkins/Dockerfile, plus the agent toolchain the Jenkinsfile needs
+# (JDK 25, Node 22, Trivy, gitleaks, kubectl, AWS CLI). The setup wizard is NOT disabled.
+cat > Dockerfile <<'DOCKERFILE'
+FROM jenkins/jenkins:lts-jdk21
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends docker.io curl ca-certificates gnupg unzip wget \
+ && wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/adoptium.gpg \
+ && echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main" > /etc/apt/sources.list.d/adoptium.list \
+ && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+ && apt-get install -y --no-install-recommends temurin-25-jdk nodejs \
+ && curl -fsSL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin \
+ && GL=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest | grep -o '"tag_name": *"v[^"]*"' | grep -o 'v[0-9.]*') \
+ && curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/$${GL}/gitleaks_$${GL#v}_linux_x64.tar.gz" | tar -xz -C /usr/local/bin gitleaks \
+ && KV=$(curl -fsSL https://dl.k8s.io/release/stable.txt) \
+ && curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/$${KV}/bin/linux/amd64/kubectl" && chmod +x /usr/local/bin/kubectl \
+ && curl -fsSLo /tmp/awscli.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip && unzip -q /tmp/awscli.zip -d /tmp && /tmp/aws/install \
+ && rm -rf /var/lib/apt/lists/* /tmp/aws /tmp/awscli.zip
+ENV JAVA_HOME_25=/usr/lib/jvm/temurin-25-jdk-amd64
+USER jenkins
+COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
+RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
+DOCKERFILE
+
+docker build -t aulara-jenkins:ec2 .
+docker volume create jenkins_home
+# Bound to 127.0.0.1: reachable only through SSM port forwarding, never from the network.
+docker run -d --name jenkins --restart unless-stopped \
+  -p 127.0.0.1:8080:8080 \
+  -v jenkins_home:/var/jenkins_home \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  --group-add "$(getent group docker | cut -d: -f3)" \
+  -e AWS_REGION=${region} -e EKS_CLUSTER=${cluster_name} \
+  aulara-jenkins:ec2

@@ -57,3 +57,14 @@ desktop.ini
 
 # ---- Local datastore backups (scripts/aws/backup.sh) — contain real data, never commit ----
 backups/
+
+# ---- Terraform (state and plans can contain passwords/endpoints — never commit) ----
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform/**/.build/
+# ---- Per-session generated files (RDS endpoint, rendered secrets) ----
+.aws-session/
+deploy/k8s/overlays/eks-*/generated/

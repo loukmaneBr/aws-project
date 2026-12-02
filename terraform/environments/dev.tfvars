@@ -1,0 +1,12 @@
+# DEV / training — target <= $2.50 per 4-hour session (estimate ~ $1.90)
+environment               = "dev"
+node_count                = 2
+node_max                  = 2
+enable_jenkins            = false # true only in sessions that test the pipeline
+enable_container_insights = false
+enable_alarms             = false
+enable_cluster_autoscaler = false
+control_plane_log_types   = []
+network_mode              = "private-nat" # fallback: "public-nodes" if the lab refuses NAT Gateways
+rds_instance_class        = "db.t4g.small"
+rds_multi_az              = false
