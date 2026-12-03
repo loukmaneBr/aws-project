@@ -187,9 +187,14 @@ case "${RDS_ACTION:-none}" in
 esac
 
 log "C11 verify nothing billable remains"
-lbs=$(kk get svc -A --no-headers 2>/dev/null | awk '$3=="LoadBalancer"' | wc -l | tr -d ' ')
-pvcs=$(kk get pvc -A --no-headers 2>/dev/null | wc -l | tr -d ' ')
-log "  cluster: LoadBalancer services=$lbs  PVCs=$pvcs"
+# After the session destroy the cluster is gone: kubectl fails, which must not end the script (pipefail).
+if kk get ns >/dev/null 2>&1; then
+  lbs=$( { kk get svc -A --no-headers 2>/dev/null || true; } | awk '$3=="LoadBalancer"' | wc -l | tr -d ' ')
+  pvcs=$( { kk get pvc -A --no-headers 2>/dev/null || true; } | wc -l | tr -d ' ')
+  log "  cluster: LoadBalancer services=$lbs  PVCs=$pvcs"
+else
+  log "  cluster: unreachable (destroyed) — checking AWS only"
+fi
 if [ "${AWS_VERIFY:-}" = "1" ]; then
   aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=aulara \
     --query 'ResourceTagMappingList[].ResourceARN' --output text | tr '\t' '\n' \
