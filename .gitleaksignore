@@ -1,0 +1,8 @@
+# Known gitleaks findings, accepted one by one by the repository owner (fingerprint = commit:file:rule:line).
+# Any other finding still fails the "Secret scan (gitleaks)" stage of the Jenkinsfile.
+# .env.prod is tracked by the owner's decision (JWT_SECRET, EMAIL_API_KEY, POSTGRES_APP_PASSWORD).
+d58f1c418eb0b172a26f2165726366d7ebe2d28f:.env.prod:generic-api-key:20
+d58f1c418eb0b172a26f2165726366d7ebe2d28f:.env.prod:generic-api-key:44
+d58f1c418eb0b172a26f2165726366d7ebe2d28f:.env.prod:generic-api-key:66
+# Truncated sample JWT in an API response example: not a secret.
+d58f1c418eb0b172a26f2165726366d7ebe2d28f:docs/FRONTEND_GUIDE.md:generic-api-key:149
