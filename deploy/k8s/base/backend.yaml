@@ -63,6 +63,12 @@ spec:
           ports: [{ containerPort: 8087 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8087 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8087 }
             initialDelaySeconds: 40
@@ -116,6 +122,12 @@ spec:
           ports: [{ containerPort: 8081 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8081 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8081 }
             initialDelaySeconds: 40
@@ -169,6 +181,12 @@ spec:
           ports: [{ containerPort: 8082 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8082 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8082 }
             initialDelaySeconds: 40
@@ -222,6 +240,12 @@ spec:
           ports: [{ containerPort: 8083 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8083 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8083 }
             initialDelaySeconds: 40
@@ -275,6 +299,12 @@ spec:
           ports: [{ containerPort: 8084 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8084 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8084 }
             initialDelaySeconds: 40
@@ -328,6 +358,12 @@ spec:
           ports: [{ containerPort: 8085 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8085 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8085 }
             initialDelaySeconds: 40
@@ -381,6 +417,12 @@ spec:
           ports: [{ containerPort: 8086 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes (~2 min when all services start together): liveness
+          # and readiness only begin once this succeeds (up to 5 min), so a slow start is not killed.
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8086 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8086 }
             initialDelaySeconds: 40

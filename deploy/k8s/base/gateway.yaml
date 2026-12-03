@@ -38,6 +38,11 @@ spec:
           ports: [{ containerPort: 8080 }]
           volumeMounts:
             - { name: config, mountPath: /config, readOnly: true }
+          # Slow JVM start on small shared nodes: liveness only begins once this succeeds (up to 5 min).
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            periodSeconds: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet: { path: /actuator/health/liveness, port: 8080 }
             initialDelaySeconds: 30
