@@ -24,6 +24,18 @@ resource "aws_eks_cluster" "main" {
   depends_on = [aws_route.app_default, aws_cloudwatch_log_group.eks]
 }
 
+# The cluster security group created by EKS only admits itself (control plane + nodes): Jenkins, in its own
+# security group, needs HTTPS to the private API endpoint (kubectl in the Deploy stage), or it times out.
+resource "aws_vpc_security_group_ingress_rule" "api_from_jenkins" {
+  count                        = var.enable_jenkins ? 1 : 0
+  security_group_id            = aws_eks_cluster.main.vpc_config[0].cluster_security_group_id
+  referenced_security_group_id = local.f.jenkins_security_group_id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+  description                  = "aulara-jenkins-to-eks-api"
+}
+
 resource "aws_cloudwatch_log_group" "eks" {
   name              = "/aws/eks/${local.f.cluster_name}/cluster"
   retention_in_days = var.log_retention_days
