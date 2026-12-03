@@ -50,8 +50,8 @@ variable "endpoint_public_access_cidrs" {
 
 variable "additional_admin_role_names" {
   type        = list(string)
-  default     = ["LabRole"]
-  description = "IAM roles granted cluster-admin besides the creator (Jenkins, Lambda use LabRole). Remove LabRole if you create the cluster AS LabRole."
+  default     = []
+  description = "IAM roles granted cluster-admin besides the creator. Never the lab role: it is the nodes' EC2_LINUX entry (ignored if listed); Jenkins uses a ServiceAccount token."
 }
 
 variable "control_plane_log_types" {

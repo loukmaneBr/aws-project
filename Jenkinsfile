@@ -49,7 +49,7 @@ pipeline {
         echo "Rollback requested: redeploying tag ${params.ROLLBACK_TAG}"
         sh '''
           set -euo pipefail
-          aws eks update-kubeconfig --name "${EKS_CLUSTER}" --region "${AWS_REGION}"
+          ./scripts/aws/jenkins-kubeconfig.sh   # ServiceAccount token from SSM (LabRole is the nodes' identity)
           # Session shutdown in progress (scripts/aws/cleanup.sh sets this annotation): never deploy into a
           # namespace that is being drained and backed up.
           freeze=$(kubectl get namespace aulara -o go-template='{{range $k, $v := .metadata.annotations}}{{if eq $k "aulara.io/deploy-freeze"}}{{$v}}{{end}}{{end}}' 2>/dev/null || true)
@@ -175,8 +175,8 @@ pipeline {
           set -euo pipefail
           test -n "${REG}" || { echo "IMAGE_REGISTRY is required to deploy"; exit 1; }
           # The first build of a session starts while Terraform and the add-ons are still being installed.
-          aws eks wait cluster-active --name "${EKS_CLUSTER}" --region "${AWS_REGION}"
-          aws eks update-kubeconfig --name "${EKS_CLUSTER}" --region "${AWS_REGION}"
+          # Waits for the cluster, then for its Jenkins token (written by install-cluster-addons.sh).
+          ./scripts/aws/jenkins-kubeconfig.sh
           # Session shutdown in progress (scripts/aws/cleanup.sh sets this annotation): never deploy into a
           # namespace that is being drained and backed up.
           freeze=$(kubectl get namespace aulara -o go-template='{{range $k, $v := .metadata.annotations}}{{if eq $k "aulara.io/deploy-freeze"}}{{$v}}{{end}}{{end}}' 2>/dev/null || true)

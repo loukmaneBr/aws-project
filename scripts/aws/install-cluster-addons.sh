@@ -26,9 +26,46 @@ REGION="${AWS_REGION:-us-east-1}"
 replicas=$([ "$env_name" = demo ] && echo 2 || echo 1)
 ver() { [ -n "${1:-}" ] && echo "--version $1" || true; }
 
-# Kubelet serving certificates first: the EKS approver ignores them in the lab (nodes share LabRole's admin
-# access entry), and without them kubectl logs/exec and metrics-server fail with "tls: internal error".
-"$(dirname "$0")/approve-kubelet-csrs.sh" || log "WARN: kubelet certificates incomplete - re-run scripts/aws/approve-kubelet-csrs.sh"
+# Jenkins' Kubernetes identity. Jenkins runs as LabRole, which is the nodes' EC2_LINUX access entry
+# (terraform/session/eks.tf), so it deploys with this ServiceAccount's token, read from SSM by
+# scripts/aws/jenkins-kubeconfig.sh. A new cluster every session -> a new token, overwritten here.
+log "Jenkins ServiceAccount kube-system/jenkins-deployer (token -> SSM /aulara/jenkins/kube-token)"
+kubectl -n kube-system create serviceaccount jenkins-deployer --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+kubectl create clusterrolebinding jenkins-deployer --clusterrole=cluster-admin \
+  --serviceaccount=kube-system:jenkins-deployer --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+kubectl apply -f - >/dev/null <<'EOF'
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jenkins-deployer-token
+  namespace: kube-system
+  annotations: {kubernetes.io/service-account.name: jenkins-deployer}
+type: kubernetes.io/service-account-token
+EOF
+for _ in $(seq 1 30); do
+  tok=$(kubectl -n kube-system get secret jenkins-deployer-token -o jsonpath='{.data.token}' 2>/dev/null || true)
+  [ -n "$tok" ] && break; sleep 2
+done
+[ -n "$tok" ] || die "the token of jenkins-deployer was not generated"
+tokfile=$(mktemp); chmod 600 "$tokfile"
+base64 -d <<<"$tok" > "$tokfile"; unset tok
+aws ssm put-parameter --region "$REGION" --name /aulara/jenkins/kube-token --type SecureString \
+  --value "file://$tokfile" --overwrite >/dev/null
+rm -f "$tokfile"
+
+# Kubelet serving certificates (kubectl logs/exec, metrics-server): issued by EKS once the nodes authenticate
+# as system:node (EC2_LINUX entry). Check that every kubelet answers over TLS.
+log "kubelet serving certificates"
+for _ in $(seq 1 40); do
+  missing=""
+  for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do
+    kubectl get --raw "/api/v1/nodes/$n/proxy/healthz" >/dev/null 2>&1 || missing="$missing $n"
+  done
+  [ -z "$missing" ] && break
+  sleep 15
+done
+[ -z "$missing" ] && log "  every kubelet serves TLS" \
+  || log "WARN: no serving certificate yet on:$missing (kubectl get csr; nodes must authenticate as system:node)"
 
 helm repo add eks https://aws.github.io/eks-charts >/dev/null
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null

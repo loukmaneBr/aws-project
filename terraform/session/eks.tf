@@ -29,8 +29,25 @@ resource "aws_cloudwatch_log_group" "eks" {
   retention_in_days = var.log_retention_days
 }
 
-data "aws_iam_role" "admins" {
-  for_each = toset(var.additional_admin_role_names)
+# The worker nodes run as LabRole (no role creation in the lab), and EKS allows ONE access entry per role:
+# it must be EC2_LINUX, so that the kubelets authenticate as system:node:<name>. Otherwise (the former
+# cluster-admin STANDARD entry for LabRole) EKS neither approves nor signs their serving certificates:
+# kubectl logs/exec -> "tls: internal error", no Metrics API, no HPA. Jenkins, which also runs as LabRole,
+# therefore talks to Kubernetes with its own ServiceAccount token (install-cluster-addons.sh -> SSM).
+resource "aws_eks_access_entry" "nodes" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = data.aws_iam_role.lab.arn
+  type          = "EC2_LINUX"
+}
+
+# Sessions created before this change had LabRole as a STANDARD admin entry: replaced in place.
+moved {
+  from = aws_eks_access_entry.admins["LabRole"]
+  to   = aws_eks_access_entry.nodes
+}
+
+data "aws_iam_role" "admins" { # never the lab role (it is the nodes' EC2_LINUX entry above)
+  for_each = toset([for r in var.additional_admin_role_names : r if r != var.lab_role_name])
   name     = each.key
 }
 
@@ -121,7 +138,8 @@ resource "aws_eks_node_group" "main" {
   # The Cluster Autoscaler or the remediation Lambda may change the desired size during a session.
   lifecycle { ignore_changes = [scaling_config[0].desired_size] }
 
-  depends_on = [aws_route.app_default, aws_eks_access_policy_association.admins]
+  # Our EC2_LINUX entry must exist first, or EKS creates its own for the node role and ours conflicts.
+  depends_on = [aws_route.app_default, aws_eks_access_entry.nodes, aws_eks_access_policy_association.admins]
 }
 
 # ---------------------------------------------------------------- managed add-ons (default versions for the cluster)
