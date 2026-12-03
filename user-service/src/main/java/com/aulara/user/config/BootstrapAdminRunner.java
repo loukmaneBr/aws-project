@@ -4,7 +4,6 @@ import com.aulara.common.observability.LogSanitizer;
 import com.aulara.common.security.Role;
 import com.aulara.user.domain.entity.User;
 import com.aulara.user.repository.UserRepository;
-import com.aulara.user.service.TenantResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,18 +24,19 @@ public class BootstrapAdminRunner implements ApplicationRunner {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
-    private final TenantResolver tenant;
+    private final long defaultOrgId;
     private final String email;
     private final String password;
     private final String name;
 
-    public BootstrapAdminRunner(UserRepository users, PasswordEncoder passwordEncoder, TenantResolver tenant,
+    public BootstrapAdminRunner(UserRepository users, PasswordEncoder passwordEncoder,
+                                @Value("${aulara.default-org-id:1}") long defaultOrgId,
                                 @Value("${aulara.bootstrap.admin.email:}") String email,
                                 @Value("${aulara.bootstrap.admin.password:}") String password,
                                 @Value("${aulara.bootstrap.admin.name:Administrator}") String name) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
-        this.tenant = tenant;
+        this.defaultOrgId = defaultOrgId;
         this.email = email;
         this.password = password;
         this.name = name;
@@ -45,8 +45,10 @@ public class BootstrapAdminRunner implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        // Runs at startup (no request context), so the resolver yields the default organization (#1).
-        long orgId = tenant.orgId();
+        // Runs at startup, with no tenant in scope: the first admin belongs to the default organization,
+        // named explicitly (as DefaultOrgRegistryBootstrap does). The TenantResolver fallback to it is
+        // dev/test only (M1, TenantFallbackPolicy) and would fail the startup in prod.
+        long orgId = defaultOrgId;
         if (users.existsByOrganizationIdAndRole(orgId, Role.OWNER)) {
             return;
         }
