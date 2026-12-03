@@ -85,16 +85,6 @@ variable "ecr_keep_tagged_images" {
   default = 5
 }
 
-variable "backup_retention_days" {
-  type    = number
-  default = 30
-}
-
-variable "incident_retention_days" {
-  type    = number
-  default = 90
-}
-
 variable "alert_email" {
   type        = string
   default     = ""

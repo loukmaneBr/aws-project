@@ -12,7 +12,7 @@ table of contents as a reference.
 1. [Terraform in five minutes](#1-terraform-in-five-minutes)
 2. [Why four layers](#2-why-four-layers)
 3. [Directory map](#3-directory-map)
-4. [Layer 0 — `bootstrap/`](#4-layer-0--bootstrap)
+4. [Layer 0 — the S3 buckets](#4-layer-0--the-s3-buckets-scriptsawsbootstrap-bucketssh-aws-cli)
 5. [Layer 1 — `foundation/`](#5-layer-1--foundation)
 6. [Layer 2 — `database/`](#6-layer-2--database)
 7. [Layer 3 — `session/`](#7-layer-3--session)
@@ -29,7 +29,7 @@ table of contents as a reference.
 
 | Concept | Meaning in this project |
 |---|---|
-| **Root module** | A directory you run `terraform` in. We have four: `bootstrap`, `foundation`, `database`, `session`. Every `.tf` file in a directory is read together — the split into `network.tf`, `security.tf`… is only for humans. |
+| **Root module** | A directory you run `terraform` in. We have three: `foundation`, `database`, `session` (the S3 buckets come from a CLI script, §4). Every `.tf` file in a directory is read together — the split into `network.tf`, `security.tf`… is only for humans. |
 | **Provider** | Plugin that talks to an API. `hashicorp/aws` (AWS), `hashicorp/random` (generates the RDS password), `hashicorp/archive` (zips the Lambda code). |
 | **Resource** (`resource "type" "name"`) | Something Terraform creates, updates and destroys. Address: `type.name`, e.g. `aws_vpc.main`. |
 | **Data source** (`data "type" "name"`) | Something Terraform only *reads* (an existing IAM role, the account ID, another layer's outputs). Never created or destroyed. |
@@ -58,7 +58,7 @@ wrong thing:
 
 | Layer | Created | Destroyed | Idle cost | Why separate |
 |---|---|---|---|---|
-| `bootstrap` | once | never (`prevent_destroy`) | ~$0 | The state bucket cannot hold its own creation state (chicken and egg) — so it uses **local** state. |
+| bootstrap (`scripts/aws/bootstrap-buckets.sh`) | once | never | ~$0 | The state bucket cannot hold its own creation state (chicken and egg), and the lab forbids managing S3 buckets with Terraform (§4) — so an AWS CLI script creates the state **and** backups buckets. |
 | `foundation` | once | only when abandoning the project | ~$0.30–0.50/month | Network, security groups, ECR, backups, DynamoDB, SNS, Lambda, ACM certificate. A `session` destroy must never touch these. |
 | `database` | once | rarely (snapshot + delete for long gaps) | ~$2.30/month stopped | RDS has its own lifecycle (stopped between sessions by `rds-lifecycle.sh`), independent of the cluster. |
 | `session` | every session | every session | $0 after destroy | EKS, nodes, NAT, Jenkins, alarms — the expensive part. |
@@ -73,9 +73,6 @@ Layers communicate **only through outputs**: `database` and `session` read `foun
 ```
 terraform/
 ├── README.md                       procedure (commands to run, Namecheap steps)
-├── bootstrap/
-│   ├── main.tf                     state bucket (local state)
-│   └── .terraform.lock.hcl
 ├── foundation/
 │   ├── versions.tf                 terraform{} block, S3 backend, provider, lab role lookup
 │   ├── variables.tf                inputs (network CIDRs, domain, retention, alerting)
@@ -113,31 +110,38 @@ secrets), `*.tfplan`, `terraform/**/.build/` (the Lambda zip). Lock files **are*
 
 ---
 
-## 4. Layer 0 — `bootstrap/`
+## 4. Layer 0 — the S3 buckets (`scripts/aws/bootstrap-buckets.sh`, AWS CLI)
 
-### `bootstrap/main.tf`
+The state bucket cannot be created by a layer whose state it stores (chicken and egg), and **no S3 bucket can
+be managed by Terraform in the Learner Lab**: the AWS provider's `aws_s3_bucket` resource always reads the
+bucket's Object Lock configuration after creating it, and the AWS Academy service control policy explicitly
+denies `s3:GetBucketObjectLockConfiguration` (the first lab run failed exactly there). Both persistent buckets
+are therefore created by a short AWS CLI script, which never makes that call. The S3 *backend* of Terraform is
+not affected: it only reads and writes objects.
+
+### `scripts/aws/bootstrap-buckets.sh`
 
 | Lines | Code | Explanation |
 |---|---|---|
-| 1–6 | comments | Purpose and how to run it. This root has **no `backend` block**, so its state is a local file `terraform/bootstrap/terraform.tfstate` (git-ignored). Losing it is not dramatic: the bucket still exists, it just would have to be imported. |
-| 7 | `terraform {` | Settings block for Terraform itself. |
-| 8 | `required_version = ">= 1.11.0"` | Refuse older CLIs. 1.11 is the first version where the S3 backend's native locking (`use_lockfile`) is GA, used by the other layers. |
-| 9–11 | `required_providers { aws = { source = "hashicorp/aws", version = "6.72.0" } }` | Which provider, from which registry namespace, pinned to an **exact** version so every layer and every machine behaves the same. |
-| 14 | `provider "aws" {` | Configures the AWS provider. Credentials are not here — the provider reads the environment (CloudShell provides them automatically; locally `~/.aws/credentials` or `AWS_*` variables). |
-| 15 | `region = var.region` | Region from the variable below (us-east-1, the only region the Learner Lab allows for most services). |
-| 16 | `default_tags { tags = {...} }` | Tags added to **every** resource this provider creates: `Project=aulara`, `Layer=bootstrap`, `ManagedBy=terraform`. Lets you find/cost everything in the console and proves which layer owns what. |
-| 19–22 | `variable "region"` | String input with default `us-east-1`. |
-| 24 | `data "aws_caller_identity" "current" {}` | Reads who is calling AWS — gives `account_id`. |
-| 26–28 | `locals { bucket = "aulara-tfstate-${…account_id}" }` | S3 bucket names are **global across all AWS accounts**; suffixing the account ID makes the name unique and predictable. |
-| 30–33 | `resource "aws_s3_bucket" "state"` | Creates the bucket. `lifecycle { prevent_destroy = true }` makes any plan that would delete it fail — losing this bucket means losing the state of all other layers. |
-| 35–38 | `aws_s3_bucket_versioning` | Every write of a state file keeps the previous version: a corrupted or wrongly applied state can be rolled back. In AWS provider ≥4 each bucket feature is a separate resource attached by `bucket = aws_s3_bucket.state.id`. |
-| 40–45 | `aws_s3_bucket_server_side_encryption_configuration` | Objects are encrypted at rest with S3-managed keys (`AES256` = SSE-S3, free). |
-| 47–53 | `aws_s3_bucket_public_access_block` | The four switches that make public access impossible, whatever ACL or policy someone adds later. |
-| 55–70 | `aws_s3_bucket_policy` | A bucket policy (JSON built with `jsonencode`) with one **Deny** statement: any request where `aws:SecureTransport` is `false` (plain HTTP) is refused, for every principal and every action, on the bucket and on all objects (`arn` and `arn/*`). State files contain the RDS master password, so they must never travel unencrypted. `depends_on` the public-access block: S3 rejects some policy writes while that block is being created, so the order is forced. |
-| 72–84 | `aws_s3_bucket_lifecycle_configuration` | Housekeeping rule `keep-recent-state-versions`: `filter {}` = whole bucket; old (non-current) versions are deleted after 30 days **but** the 10 most recent are always kept; failed multipart uploads are cleaned after 1 day. Keeps cost ~0 forever. |
-| 86–89 | `output "state_bucket"` | Prints the bucket name; you pass it to every other layer with `terraform init -backend-config="bucket=<this>"` and `-var state_bucket=<this>`. |
+| 1–15 | header | What the script creates, why not Terraform, idempotency, and the rule "creating the bucket is mandatory, a refused hardening setting is only a warning". |
+| 16 | `set -euo pipefail` | Stop on any unhandled error, undefined variable or failed pipe. |
+| 18–21 | `REGION`, retention days, `AWS_PAGER=""` | Region (us-east-1), retention of `backups/` (30 days) and `incidents/` (90 days) — overridable by environment variables; no pager so output is not paused. |
+| 23–26 | `ACCOUNT=…`, bucket names, `warnings=0` | Account ID from STS; S3 names are global across all AWS accounts, so the account ID makes them unique and predictable: `aulara-tfstate-<account>`, `aulara-backups-<account>`. |
+| 28 | `log()` | Timestamped messages on stderr. |
+| 29–33 | `try()` | Runs one AWS command; success → `ok`, refusal → `WARN` with the first 200 characters of the error, and counts it. Used for every setting, so a lab restriction on one setting never leaves the script half-way. |
+| 35–44 | `ensure_bucket()` — existence | `head-bucket` succeeds → the bucket exists (e.g. created by the failed Terraform run) and is kept. Otherwise `create-bucket` (in us-east-1 without `LocationConstraint`, which that region rejects) and `wait bucket-exists`. Creation is **not** wrapped in `try`: without the bucket nothing else can work, so a failure stops the script. |
+| 45–46 | public access block | The four switches that make public access impossible, whatever ACL or policy someone adds later. |
+| 47 | versioning | Every overwrite keeps the previous version: a corrupted state file or an overwritten backup can be recovered. |
+| 48–49 | encryption | SSE-S3 (`AES256`, free) at rest. |
+| 50–51 | TLS-only policy | One **Deny** statement for any request with `aws:SecureTransport = false`, on the bucket and all objects. State files contain the RDS master password; backups contain user data. |
+| 52 | lifecycle | The rules passed as the third argument (below). |
+| 53–54 | tags | `Project=aulara`, `Layer`, `ManagedBy=bootstrap-buckets.sh` — find and attribute the buckets. |
+| 57–61 | state bucket | Lifecycle `keep-recent-state-versions`: old versions deleted after 30 days, but the 10 most recent always kept; failed multipart uploads cleaned after 1 day. |
+| 63–70 | backups bucket | Rule `backups`: `backups/` objects expire after 30 days; `incidents`: after 90 days; old versions of both after 7 days; `multipart`: clean failed uploads. |
+| 72–77 | summary | Removes the temporary error file, prints both names, the number of refused settings, and the next command (`terraform init` of foundation with the state bucket). |
 
----
+Deleting the buckets is deliberately not scripted: losing the state bucket means losing track of every
+resource the three layers created.
 
 ## 5. Layer 1 — `foundation/`
 
@@ -147,7 +151,7 @@ Everything here is created once and kept. Backend key: `foundation/terraform.tfs
 
 | Lines | Code | Explanation |
 |---|---|---|
-| 1–2 | `terraform { required_version = ">= 1.11.0"` | As in bootstrap. |
+| 1–2 | `terraform { required_version = ">= 1.11.0"` | Refuse older CLIs: 1.11 is the first version where the S3 backend's native locking (`use_lockfile`) is GA. |
 | 3–6 | `required_providers` | `aws` pinned at 6.72.0; `archive ~> 2.8` (any 2.x ≥ 2.8, below 3.0) to zip the Lambda. |
 | 7–8 | comment | Explains the **partial backend configuration**: the bucket name is not hard-coded (it contains the account ID) and is supplied at `init` time. |
 | 9 | `backend "s3" {` | State is stored in S3. |
@@ -180,11 +184,9 @@ Everything here is created once and kept. Backend key: `foundation/terraform.tfs
 | 76–80 | `wait_for_certificate_validation` | `false` on the first apply (you have not added the CNAMEs yet, waiting would block); set `true` on a second apply to block until ACM reports `ISSUED`. |
 | 82 | comment | Section: data / lifecycle. |
 | 83–86 | `ecr_keep_tagged_images` | How many tagged images each ECR repo keeps (5). |
-| 88–91 | `backup_retention_days` | S3 `backups/` objects expire after 30 days. |
-| 93–96 | `incident_retention_days` | S3 `incidents/` reports expire after 90 days. |
-| 98–102 | `alert_email` | Optional e-mail subscribed to the alerts topic; empty = no subscription. AWS sends a confirmation mail once; the subscription persists across sessions because the topic is persistent. |
-| 104–108 | `remediation_enabled` | Lets the Lambda add a node on a CPU alarm. Off by default; must stay off if the Cluster Autoscaler runs (two controllers fighting over the node count). |
-| 110–113 | `remediation_max_nodes` | Hard ceiling for the Lambda (4). |
+| 88–92 | `alert_email` | Optional e-mail subscribed to the alerts topic; empty = no subscription. AWS sends a confirmation mail once; the subscription persists across sessions because the topic is persistent. |
+| 94–98 | `remediation_enabled` | Lets the Lambda add a node on a CPU alarm. Off by default; must stay off if the Cluster Autoscaler runs (two controllers fighting over the node count). |
+| 100–103 | `remediation_max_nodes` | Hard ceiling for the Lambda (4). |
 
 ### `foundation/network.tf`
 
@@ -237,16 +239,11 @@ Security groups (SGs) are stateful firewalls attached to network interfaces.
 | 3–6 | `locals { images = [...] }` | The 9 images the pipeline builds: 8 Spring services + the frontend. One list drives repository creation. |
 | 8–14 | `aws_ecr_repository.app` | `for_each = toset(local.images)` creates one repository per name (`for_each` needs a set/map; addresses become `aws_ecr_repository.app["user-service"]`, stable even if the list order changes — unlike `count`). Name `aulara-<image>`. `MUTABLE` tags: a tag can be re-pushed (Jenkins rebuilds). `scan_on_push = true`: free basic vulnerability scan. `AES256` encryption at rest. |
 | 16–35 | `aws_ecr_lifecycle_policy.app` | `for_each = aws_ecr_repository.app` iterates over the repositories just created (`each.value.name`). Policy JSON: rule 1 deletes **untagged** images (orphan layers from re-pushes) 1 day after push; rule 2 keeps only the newest `ecr_keep_tagged_images` (5) tagged images — ECR charges $0.10/GB-month, a few Spring images are ~300 MB each. |
-| 37 | comment | Backups bucket purpose. |
-| 38–40 | `aws_s3_bucket.backups` | `aulara-backups-<account-id>`. Target of `scripts/aws/backup.sh` and Lambda incident reports. |
-| 42–45 | versioning | An overwritten or deleted backup can be recovered. |
-| 47–52 | encryption | SSE-S3 at rest. |
-| 54–60 | public access block | Same four switches as the state bucket. |
-| 62–76 | bucket policy | Same TLS-only deny statement, same `depends_on`. Backups contain user data. |
-| 78–100 | lifecycle | Rule `backups`: objects under `backups/` expire after 30 days, older versions after 7. Rule `incidents`: `incidents/` expire after 90 days. Rule `multipart`: clean failed uploads. Retention without manual cleanup. |
-| 102 | comment | On-demand billing = pay per request ≈ $0 at this volume (no provisioned capacity). |
-| 103–118 | `aws_dynamodb_table.audit` | `aulara-audit`, the audit mirror written by organization-service when DynamoDB audit is enabled in the EKS overlay. Partition key `pk` (`ORG#<id>`) and sort key `sk` (`<instant>#<uuid>`) — only key attributes are declared in DynamoDB; others are schemaless. PITR off (cost; the source of truth is PostgreSQL). Encryption on. |
-| 120–134 | `aws_dynamodb_table.incidents` | `aulara-incidents`, written by the Lambda (`pk = INCIDENT#<date>`, plus the cooldown item `pk = REMEDIATION`). |
+| 37–40 | comments | The backups bucket is **not** created here: `scripts/aws/bootstrap-buckets.sh` creates and configures it (versioning, encryption, TLS-only, lifecycle), because the lab forbids managing S3 buckets with Terraform (§4). |
+| 41–43 | `locals { backups_bucket = "aulara-backups-<account-id>" }` | Its name, computed the same way as in the script; used by the Lambda (`REPORT_BUCKET`) and the `backups_bucket` output (backup/restore/cleanup scripts). |
+| 45 | comment | On-demand billing = pay per request ≈ $0 at this volume (no provisioned capacity). |
+| 46–61 | `aws_dynamodb_table.audit` | `aulara-audit`, the audit mirror written by organization-service when DynamoDB audit is enabled in the EKS overlay. Partition key `pk` (`ORG#<id>`) and sort key `sk` (`<instant>#<uuid>`) — only key attributes are declared in DynamoDB; others are schemaless. PITR off (cost; the source of truth is PostgreSQL). Encryption on. |
+| 63–77 | `aws_dynamodb_table.incidents` | `aulara-incidents`, written by the Lambda (`pk = INCIDENT#<date>`, plus the cooldown item `pk = REMEDIATION`). |
 
 ### `foundation/certificate.tf`
 
@@ -325,7 +322,7 @@ Every output is consumed by another layer, a script, or you.
 | 12 | `lab_role_arn` | informational. |
 | 14–16 | `ecr_registry` | `<account>.dkr.ecr.us-east-1.amazonaws.com` — `deploy-eks.sh` image prefix, Jenkins `IMAGE_REGISTRY`. |
 | 17 | `ecr_repositories` | map name → URL, built with a `for` expression over the repositories. |
-| 18 | `backups_bucket` | backup/restore/cleanup scripts (`S3_BUCKET`). |
+| 18 | `backups_bucket` | the name of the bucket created by `bootstrap-buckets.sh`; backup/restore/cleanup scripts (`S3_BUCKET`). |
 | 19–20 | `audit_table`, `incidents_table` | informational / overlay config. |
 | 21 | `alerts_topic_arn` | session: alarm actions. |
 | 24–27 | `app_domain` | `deploy-eks.sh` (CORS origin, messages). |
@@ -704,7 +701,7 @@ hand; to upgrade, change the version in `required_providers` and run `terraform 
 ## 11. Order of operations and dependency graph
 
 ```
-bootstrap (local state) ──► S3 state bucket
+bootstrap-buckets.sh (AWS CLI) ──► S3 state + backups buckets
         │
         ▼
 foundation ──outputs──► database ──outputs──┐
@@ -713,7 +710,7 @@ foundation ──outputs──► database ──outputs──┐
 ```
 
 Destroy order at the end of a session: Ingress/ALB (cleanup.sh) → namespaces (EBS volumes) →
-`terraform destroy` on `session` → RDS stop. `foundation`, `database`, `bootstrap` stay.
+`terraform destroy` on `session` → RDS stop. `foundation`, `database` and the two buckets stay.
 
 Inside `session`, Terraform's own order: NAT EIP → NAT → routes → log group → EKS cluster → access entries →
 vpc-cni/kube-proxy add-ons + launch template → node group → coredns/ebs-csi/metrics-server/cloudwatch add-ons
@@ -749,7 +746,6 @@ controller (installed by `install-cluster-addons.sh`) before deploying.
 | `path.module` | | Directory of the current module. |
 | `${…}` interpolation | `"aulara-${var.x}"` | Insert a value in a string. |
 | `depends_on` | | Explicit ordering. |
-| `lifecycle.prevent_destroy` | bootstrap bucket | Refuse plans that delete it. |
 | `lifecycle.ignore_changes` | node desired size, RDS snapshot id | Do not revert drift on these attributes. |
 | `lifecycle.create_before_destroy` | ACM certificate | Replace without downtime. |
 | `sensitive = true` | master password | Hide in CLI output (still in state). |

@@ -256,7 +256,7 @@ nginx proxies `/api` to the gateway. Same application, no controller needed, no 
 
 ```text
 terraform/
-├── bootstrap/      local state → creates the state bucket, then nothing else
+├── (scripts/aws/bootstrap-buckets.sh — AWS CLI: state + backups buckets; see §24)
 ├── foundation/     created once, kept
 ├── database/       RDS lifecycle, independent
 ├── session/        created at session start, destroyed at session end
@@ -268,7 +268,7 @@ terraform/
 
 | Layer | Resources | Lifecycle | Idle cost |
 |---|---|---|---|
-| **bootstrap** | S3 state bucket (`aulara-tfstate-<account>`): versioning, SSE-S3, Block Public Access, bucket policy denying non-TLS access, `prevent_destroy` | Once; local state migrated into the bucket with `terraform init -migrate-state` | ~$0 |
+| **bootstrap** (AWS CLI script, §24) | S3 state bucket (`aulara-tfstate-<account>`) and backups bucket (`aulara-backups-<account>`): versioning, SSE-S3, Block Public Access, bucket policy denying non-TLS access, lifecycle | Once (idempotent) | ~$0 |
 | **foundation** | VPC, 6 subnets, IGW, 3 route-table families (**no inline routes**), S3 + DynamoDB gateway endpoints, persistent SGs (`aulara-nodes`, `aulara-rds`, `aulara-jenkins`), 9 ECR repos + lifecycle policies, S3 backups bucket + lifecycle, DynamoDB `aulara-audit` / `aulara-incidents`, SNS topic `aulara-alerts` + e-mail subscription, remediation Lambda | Once, rarely changed | ≈ $0.30–0.50/month (ECR) |
 | **database** | DB subnet group, RDS `aulara-db` (PostgreSQL 17), parameter group, backup settings, `deletion_protection = true`, final-snapshot on delete | Create once; stop/start between sessions; snapshot + delete for long gaps | $2.30/month stopped (Single-AZ, 20 GB) |
 | **session** | EKS cluster, managed node group, managed add-ons, NAT Gateway + EIP + `aws_route 0.0.0.0/0`, Jenkins EC2, CloudWatch alarms, Container Insights add-on, log groups with retention | `apply` at start, `destroy` at end | $0 after destroy |
@@ -919,7 +919,7 @@ optional free "janitor" Lambda on a schedule that e-mails via SNS when an `aular
 | Jenkinsfile (image reuse, initial + rolling deploy, deploy freeze) and Jenkins configuration as code | ✅ lint + JCasC controller + stubbed pipeline runs (§23); 🟦 never run against ECR/EKS |
 | `cleanup.sh` → fresh deploy → `restore.sh` session loop | ✅ (kind, including the destructive namespace phase) |
 | EKS overlays `eks-dev`, `eks-demo`, `eks-demo-mq` (ECR images, gp3, ALB Ingress + HTTPS, spreads, PDBs, DEMO replicas, RDS host) | ✅ rendered + server dry-run accepted on kind (§22); 🟦 never applied to EKS |
-| Terraform (bootstrap, foundation, database, session) | ✅ `fmt` + `validate` (§22); 🟦 never applied |
+| Terraform (foundation, database, session) + `bootstrap-buckets.sh` | ✅ `fmt` + `validate` (§22, §24); bootstrap run in the lab hit the SCP → replaced by the CLI script (§24) |
 | RDS init Job (`db-init`) | ✅ tested twice on kind against PostgreSQL 17 with a non-superuser master |
 | VPC with 6 subnets, NAT, gateway endpoints | 📝 ⚠️ NAT permission |
 | ALB controller + Ingress | 📝 ⚠️ IAM through `LabRole` |
@@ -1144,3 +1144,27 @@ Jenkins (t3.medium + 40 GB gp3) now runs 4 h in DEV too (+$0.09 vs rev. 4) and i
 `LabRole` permissions for `ssm:GetParameter(s)ByPath`/`PutParameter` (else create the admin password parameter by
 hand), `s3:GetObject` on the state bucket and ECR push from the instance profile; build time of the full pipeline
 on t3.medium (use t3.large if > 25 min); Testcontainers inside the Jenkins container through the host Docker socket.
+
+---
+
+## 24. First lab run — S3 buckets cannot be managed by Terraform
+
+**Observed** (first `terraform apply` of `bootstrap` in the lab): the bucket `aulara-tfstate-<account>` was
+created, then the apply failed with *AccessDenied … s3:GetBucketObjectLockConfiguration … explicit deny in a
+service control policy*. The AWS provider's `aws_s3_bucket` resource always reads the Object Lock configuration
+after creating (and on every refresh of) a bucket, and the AWS Academy SCP denies that action — so no S3 bucket
+can be managed by Terraform in the lab. The same would have failed for the backups bucket in `foundation`.
+
+**Change:** the Terraform `bootstrap` root is removed. `scripts/aws/bootstrap-buckets.sh` creates — or, when
+they exist, re-configures — the state and backups buckets with the AWS CLI (public access block, versioning,
+SSE-S3, TLS-only policy, lifecycle, tags); a setting refused by the lab is a warning, not a failure.
+`foundation` no longer creates the backups bucket: it computes its name (`local.backups_bucket`) for the Lambda
+and the `backups_bucket` output. The Terraform S3 *backend* is unaffected (object reads/writes only).
+
+**Validated locally:** `terraform fmt` + `validate` (foundation); the script against a stub AWS CLI — existing
+state bucket kept and re-configured, missing buckets created, a refused setting reported as `WARN` with exit 0,
+the 6 JSON documents (policies, encryption, lifecycle) valid.
+
+**In the lab, after `git pull`:** remove the failed run's local files
+(`rm -rf terraform/bootstrap`), run `./scripts/aws/bootstrap-buckets.sh`, continue with `foundation`.
+

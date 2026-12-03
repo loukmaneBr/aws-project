@@ -1,0 +1,435 @@
+# Lab runbook — running Aulara on EKS yourself, step by step
+
+Follow this document from top to bottom the first time. It tells you, for every step: **what to do**, **what
+it does**, **what you should see**, **how long it takes**, and **what to do if it fails**.
+
+- **Part A** — before the lab (on your PC, once)
+- **Part B** — start the lab and open CloudShell (every session)
+- **Part C** — tools and code in CloudShell (first session; re-check every session)
+- **Part D** — one-time AWS setup (first session only)
+- **Part E** — every session: start the platform (Jenkins deploys for you)
+- **Part F** — during the session: changing code, re-deploying, looking at Jenkins
+- **Part G** — end of session: safe teardown (never skip)
+- **Part H** — troubleshooting
+- **Appendix** — checklists
+
+> Where commands run: everything in Parts C–G runs in **AWS CloudShell** (a Linux terminal in the browser),
+> not in PowerShell on your PC — except the optional Jenkins UI access in Part F.3.
+
+> Time: first session ≈ 1 h 15 min before the app is online (one-time setup + first full build).
+> Following sessions ≈ 35–40 min.
+
+---
+
+## Part A — Before the lab (on your PC, once)
+
+### A.1 Confirm your domain
+Open `terraform/environments/foundation.tfvars` and check:
+
+```hcl
+domain_name   = "aulara.study" # <-- your Namecheap domain
+app_subdomain = "app"          # application URL: https://app.aulara.study
+```
+
+`domain_name` must be **exactly** the domain you bought at Namecheap. If it differs, change it, commit and
+push (CloudShell clones the repository from GitHub, so the change must be on GitHub).
+
+### A.2 Create a GitHub token for Jenkins (read-only)
+The repository is private, so Jenkins (and CloudShell's `git clone`) need a token.
+
+1. GitHub → your avatar → **Settings** → **Developer settings** → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**.
+2. Name: `aulara-jenkins`. Expiration: until after your defence.
+3. **Repository access** → *Only select repositories* → `aws-project`.
+4. **Permissions** → *Repository permissions* → **Contents: Read-only** (Metadata: Read-only is added
+   automatically). Nothing else.
+5. **Generate** → copy the token (starts with `github_pat_`) into your password manager. GitHub shows it once.
+
+It can only read this one repository; it cannot push or change anything.
+
+### A.3 Have Namecheap open
+Namecheap → **Domain List** → your domain → **Manage** → **Advanced DNS**. You will add records there in D.3
+(once) and E.6 (every session).
+
+---
+
+## Part B — Start the lab and open CloudShell (every session)
+
+1. AWS Academy → your course → **Modules** → **Learner Lab** → **Start Lab**.
+2. Wait until the dot next to **AWS** is **green** (1–3 min).
+3. Click **AWS** → the AWS console opens. Check the region (top right) is **N. Virginia (us-east-1)**.
+4. Open **CloudShell**: the `>_` icon in the top bar. A terminal opens at the bottom (first time: ~1 min).
+
+**Important about CloudShell**
+- Its home directory (`~`, 1 GB) **persists between sessions**; everything else (e.g. `/tmp`) is wiped.
+- It disconnects after ~20–30 min **without keyboard activity**. Long commands (`terraform apply` ≈ 20 min)
+  should run inside **tmux** so a disconnection does not kill them:
+  ```bash
+  tmux new -A -s aulara        # start or re-attach the "aulara" tmux session
+  ```
+  If CloudShell reconnects, run the same command to get your terminal back. (If `tmux` is not installed:
+  `sudo dnf install -y tmux`.)
+- The lab timer (top of the Learner Lab page, ~4 h) is your session. When it ends, AWS **stops EC2
+  instances but does NOT delete EKS, the NAT Gateway or the load balancer** — they keep costing money. That is
+  why Part G exists.
+
+---
+
+## Part C — Tools and code in CloudShell
+
+### C.1 Install Terraform, Helm and kubectl (first session; skip what is already there)
+```bash
+mkdir -p ~/bin && cd ~/bin
+[ -x ~/bin/terraform ] || { curl -fsSLo tf.zip https://releases.hashicorp.com/terraform/1.17.1/terraform_1.17.1_linux_amd64.zip && unzip -o tf.zip terraform && rm tf.zip; }
+[ -x ~/bin/helm ] || curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | HELM_INSTALL_DIR=~/bin USE_SUDO=false bash
+command -v kubectl >/dev/null || { curl -fsSLo ~/bin/kubectl "https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && chmod +x ~/bin/kubectl; }
+```
+**What it does:** downloads the three binaries into `~/bin` (persistent). Terraform is pinned to 1.17.1, the
+version the code was validated with.
+
+### C.2 Environment of the shell (EVERY session — copy this block first)
+```bash
+export PATH=~/bin:$PATH
+export TF_PLUGIN_CACHE_DIR=/tmp/tf-plugins && mkdir -p $TF_PLUGIN_CACHE_DIR
+export ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+export BUCKET=aulara-tfstate-$ACCOUNT
+echo "account $ACCOUNT, state bucket $BUCKET"; terraform version | head -1; helm version --short; kubectl version --client | head -1
+```
+**What it does:** puts the tools on the `PATH`; keeps Terraform's provider downloads (~700 MB) in `/tmp`
+because the 1 GB home is too small; computes your account ID and the name of the Terraform state bucket.
+
+**You should see:** your 12-digit account ID, `Terraform v1.17.1`, a Helm v3 version, a kubectl version.
+
+### C.3 Get the code (first session), update it (every session)
+First session:
+```bash
+cd ~ && git clone https://github.com/loukmaneBr/aws-project.git
+```
+Git asks **Username** → your GitHub username; **Password** → paste the token from A.2 (nothing is shown
+while pasting — that is normal).
+
+Every session:
+```bash
+cd ~/aws-project && git pull
+```
+
+---
+
+## Part D — One-time AWS setup (first session only)
+
+Order matters: each layer reads the outputs of the previous one.
+
+### D.1 Bootstrap — the two S3 buckets (≈ 1 min)
+```bash
+cd ~/aws-project
+./scripts/aws/bootstrap-buckets.sh
+```
+**What it does:** with the AWS CLI, creates (or, if they already exist, re-configures) `aulara-tfstate-<account>`
+— it will store the state of the three Terraform layers — and `aulara-backups-<account>` — backups and incident
+reports. Both: private, versioned, encrypted, HTTPS-only, with lifecycle rules.
+
+Why not Terraform: the lab's service control policy denies `s3:GetBucketObjectLockConfiguration`, a call
+Terraform's S3 bucket resource always makes (the error *"…not authorized to perform:
+s3:GetBucketObjectLockConfiguration … explicit deny in a service control policy"*).
+
+**You should see:** `ok` lines for each setting, then `state bucket: aulara-tfstate-…` (the same name as
+`$BUCKET`) and `backups bucket: aulara-backups-…`. A `WARN` line means the lab refused one optional setting;
+the buckets are still usable — send me the line if unsure. Safe to run again at any time.
+
+### D.2 Foundation — network, ECR, backups, certificate, alerting (≈ 3 min)
+```bash
+terraform -chdir=terraform/foundation init -backend-config="bucket=$BUCKET"
+terraform -chdir=terraform/foundation apply -var-file=../environments/foundation.tfvars
+```
+**What it does:** creates the VPC with its 6 subnets and route tables, the security groups, the 9 ECR
+repositories, the backups bucket, the DynamoDB tables, the SNS topic, the remediation Lambda and the **ACM
+certificate** request for `app.<your domain>`. All of this is (nearly) free and is **kept** between sessions.
+
+**You should see:** `Plan: ~50 to add`; type `yes`; `Apply complete!` and a list of outputs.
+
+If it fails with *AccessDenied* on one resource, copy the error (see Part H).
+
+### D.3 Validate the certificate at Namecheap (5 min of work + 5–30 min of waiting)
+```bash
+terraform -chdir=terraform/foundation output -raw namecheap_instructions
+```
+**You should see** something like:
+```
+Namecheap > aulara.study > Advanced DNS > ADD NEW RECORD (type CNAME Record), once:
+  Host: _3f1c9a….app   Value: _8d2e….xxxx.acm-validations.aws   TTL: Automatic   (validates app.aulara.study)
+```
+At Namecheap → **Advanced DNS** → **ADD NEW RECORD** → type **CNAME Record**:
+- **Host**: exactly the `Host` value (e.g. `_3f1c9a….app`) — Namecheap adds the domain itself.
+- **Value**: exactly the `Value`.
+- **TTL**: Automatic → ✓ (save).
+
+**Keep this record forever**: ACM uses it to renew the certificate every year.
+
+Then wait until AWS sees it (this command blocks until the certificate is issued, up to 60 min):
+```bash
+terraform -chdir=terraform/foundation apply -var-file=../environments/foundation.tfvars -var wait_for_certificate_validation=true
+terraform -chdir=terraform/foundation output acm_certificate_status       # expect "ISSUED"
+```
+You do **not** have to wait for it to continue: carry on with D.4 and D.5 in the meantime (in another tmux
+window: `Ctrl-b c`; switch with `Ctrl-b n`). Until the certificate is `ISSUED`, the application is deployed in
+HTTP only, automatically.
+
+### D.4 Database — RDS PostgreSQL 17 (≈ 10–15 min)
+```bash
+terraform -chdir=terraform/database init -backend-config="bucket=$BUCKET"
+terraform -chdir=terraform/database apply -var-file=../environments/dev.tfvars -var state_bucket=$BUCKET
+```
+**What it does:** creates `aulara-db` (db.t4g.small, encrypted, TLS required, reachable only from the EKS
+nodes) with a random master password stored in the (encrypted) Terraform state. The application databases and
+user are created later by the deployment, automatically.
+
+**You should see:** `Plan: 4 to add` → `yes` → about 10 minutes of `Still creating...` → `Apply complete!`.
+
+### D.5 Secrets in SSM Parameter Store (≈ 5 min)
+Jenkins reads every secret from SSM Parameter Store (encrypted, free, persistent). You create them once.
+
+```bash
+# helper: type a value (hidden) and store it encrypted
+put() { read -rsp "$1: " v; echo; aws ssm put-parameter --name "$1" --type SecureString --value "$v" --overwrite >/dev/null && echo "  stored $1"; }
+# helper: generate a random value and store it (refuses to overwrite an existing one)
+gen() { aws ssm put-parameter --name "$1" --type SecureString --value "$(openssl rand -base64 48 | tr -d '/+=\n' | cut -c1-48)" >/dev/null && echo "  generated $1"; }
+
+put /aulara/jenkins/github-token                 # paste the github_pat_… token from A.2
+
+gen /aulara/dev/AULARA_POSTGRES_PASSWORD          # password of the application's database user
+gen /aulara/dev/AULARA_RABBITMQ_PASSWORD
+gen /aulara/dev/AULARA_JWT_SECRET                 # signs the login tokens
+put /aulara/dev/AULARA_PLATFORM_ADMIN_EMAIL       # YOUR login e-mail for the platform admin account
+put /aulara/dev/AULARA_PLATFORM_ADMIN_PASSWORD    # YOUR password for it (12+ chars, letters, digits, symbol)
+```
+For DEMO later, the same with `/aulara/demo/…` plus `gen /aulara/demo/AULARA_REDIS_PASSWORD`.
+
+**Check** (names only, no values):
+```bash
+aws ssm get-parameters-by-path --path /aulara --recursive --query 'Parameters[].Name' --output table
+```
+You should see the 6 names. (`/aulara/jenkins/admin-password` appears later: the first Jenkins boot generates
+it.)
+
+The first session's one-time part is done. Continue with Part E (skip E.1: the database was just created and
+is running).
+
+---
+
+## Part E — Every session: start the platform
+
+Start every session with **B** (lab + CloudShell + tmux), **C.2** (environment) and **C.3** (`git pull`).
+
+### E.1 Start the database (≈ 5–10 min; skip it in the first session)
+```bash
+cd ~/aws-project
+./scripts/aws/rds-lifecycle.sh start
+```
+**What it does:** RDS was stopped at the end of the last session (storage-only billing); this starts it and
+waits until it is `available`. You can run E.2 in another tmux window at the same time.
+
+### E.2 Create the session infrastructure (≈ 20 min)
+```bash
+terraform -chdir=terraform/session init -backend-config="bucket=$BUCKET"
+terraform -chdir=terraform/session apply -var-file=../environments/dev.tfvars -var state_bucket=$BUCKET
+```
+**What it does:** creates what bills by the hour — the NAT Gateway (internet access for the private
+subnets), the **EKS cluster** (≈ 12–15 min), **2 worker nodes** (t3.large), the managed add-ons (network, DNS,
+storage, metrics) and the **Jenkins** instance.
+
+**You should see:** `Plan: ~25 to add` → `yes` → many `Still creating...` → `Apply complete!` and outputs
+(`cluster_name`, `jenkins_instance_id`, `kubeconfig_command`, …).
+
+**Meanwhile, Jenkins starts by itself** (≈ 10 min after its instance is created): it installs its tools,
+configures itself from `jenkins/casc/aulara.yaml` and, about 2 minutes later, starts its first build. You do
+not need to log in.
+
+### E.3 Connect kubectl to the cluster (instant)
+```bash
+$(terraform -chdir=terraform/session output -raw kubeconfig_command)
+kubectl get nodes
+```
+**What it does:** writes the cluster's address and authentication into `~/.kube/config`.
+
+**You should see:** `Updated context arn:aws:eks:…:cluster/aulara`, then 2 nodes `Ready`.
+
+### E.4 Install the cluster add-ons (≈ 5 min)
+```bash
+./scripts/aws/install-cluster-addons.sh dev
+```
+**What it does:** installs with Helm the **AWS Load Balancer Controller** (it turns the application's Ingress
+into an internet-facing load balancer, the ALB) and **Prometheus + Grafana** (monitoring).
+
+**You should see:** Helm `STATUS: deployed` lines, no `FATAL`. Check:
+```bash
+kubectl -n kube-system get deployment aws-load-balancer-controller     # READY 1/1
+```
+
+### E.5 Let Jenkins deploy — and watch it (first session ≈ 25–35 min; later ≈ 5–10 min)
+**Nothing to type to start it.** Jenkins' build does, in order:
+1. *Resolve images*: asks ECR whether the 9 images of the current commit already exist.
+   - first session (ECR empty): builds, tests (`mvnw verify`), scans and pushes all 9 — ≈ 20–25 min;
+   - later sessions on the same commit: skips all that — seconds.
+2. *Deploy*: waits for the cluster and the Load Balancer Controller (E.4), then, since the cluster is empty:
+   creates the database user and the 6 databases on RDS, applies all the Kubernetes objects, waits until the
+   9 services are ready, and prints the ALB name.
+
+**Watch it from CloudShell:**
+```bash
+# images arriving in ECR (first session):
+aws ecr describe-images --repository-name aulara-frontend --query 'imageDetails[].imageTags' --output text
+# the application starting:
+kubectl -n aulara get pods -w          # Ctrl-C to stop watching
+```
+**You should see** first the datastores (`mongodb-0`, `redis-0`, `rabbitmq-0`), then the 9 services going to
+`1/1 Running`. A few restarts at the beginning are normal while dependencies start.
+
+If no pod appears after ~40 min, look at the Jenkins build (Part F.3) or Part H.
+
+### E.6 Point your domain at this session's load balancer (2 min + 1–5 min DNS)
+```bash
+kubectl -n aulara get ingress aulara
+# or, with the Namecheap instructions and a DNS check:
+./scripts/aws/show-endpoint.sh
+```
+**You should see** `ADDRESS` = `k8s-aulara-…us-east-1.elb.amazonaws.com` — the **ALB DNS name**. It is new
+every session (the ALB is re-created), so this step is done every session.
+
+Namecheap → **Advanced DNS**:
+- first time: **ADD NEW RECORD** → **CNAME Record**, Host `app`, Value = the ALB DNS name, TTL **1 min**;
+- next sessions: **edit** the existing `app` record and replace the Value.
+
+Do **not** touch the `_…acm-validations…` record from D.3.
+
+### E.7 Check the application
+```bash
+ALB=$(kubectl -n aulara get ingress aulara -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+curl -sI "http://$ALB/" | head -1                     # works immediately, without DNS
+nslookup app.aulara.study                             # (your domain) must show the ALB name
+```
+Then in your browser: **https://app.\<your domain\>** (or `http://` if the certificate was not yet issued at
+deployment time). Log in with the platform admin e-mail/password from D.5.
+
+### E.8 Restore the previous session's data (from the second session on)
+In-cluster data (MongoDB, Redis revocations, failed-message queue) is lost with the cluster; PostgreSQL is
+on RDS and survives. Restore the last backup taken by `cleanup.sh`:
+```bash
+aws s3 ls s3://aulara-backups-$ACCOUNT/backups/          # pick the latest stamp
+RESTORE_CONFIRM=yes ./scripts/aws/restore.sh s3://aulara-backups-$ACCOUNT/backups/<stamp>
+```
+
+---
+
+## Part F — During the session
+
+### F.1 Changing code
+Commit and push to `main` (from your PC as usual). Within ~2 minutes Jenkins notices the new commit, builds
+and tests it, pushes the new images and updates the running services **one at a time** (no downtime).
+
+### F.2 When a plain image update is not enough
+The automatic update only changes images. Use a **full deployment** (`FULL_DEPLOY`) when:
+- you changed Kubernetes manifests or configuration (`deploy/k8s/…`);
+- the certificate became `ISSUED` during the session and you want HTTPS now.
+In the Jenkins UI (F.3): job **aulara** → **Build with Parameters** → tick **FULL_DEPLOY** → **Build**.
+
+### F.3 Opening the Jenkins UI (optional)
+Jenkins has **no public address** (by design). You reach it through an encrypted tunnel from **your PC**:
+
+1. On your PC, once: install the **AWS CLI v2** and the **Session Manager plugin** for Windows (AWS
+   documentation: "Install the Session Manager plugin for the AWS CLI").
+2. Every session: Learner Lab → **AWS Details** → **AWS CLI: Show** → copy the three lines into
+   `%USERPROFILE%\.aws\credentials` (replace the old ones; they change every session). Do this yourself; never
+   paste them in a chat or a repository.
+3. In CloudShell, get the instance ID and the admin password:
+   ```bash
+   terraform -chdir=terraform/session output -raw jenkins_instance_id; echo
+   aws ssm get-parameter --name /aulara/jenkins/admin-password --with-decryption --query Parameter.Value --output text
+   ```
+4. In PowerShell on your PC (keep the window open while you use Jenkins):
+   ```powershell
+   aws ssm start-session --region us-east-1 --target <jenkins_instance_id> --document-name AWS-StartPortForwardingSession --parameters portNumber=8080,localPortNumber=8080
+   ```
+5. Browser → **http://localhost:8080** → user `admin`, the password from step 3.
+
+You will see the job **aulara**, its builds, the console log of each stage, and **Build with Parameters**.
+
+---
+
+## Part G — End of session (never skip — a forgotten stack costs ≈ $10 per day)
+
+Start it **at least 30 minutes before the lab timer ends**.
+
+### G.1 Teardown (≈ 15–25 min)
+```bash
+cd ~/aws-project
+export TF_VAR_state_bucket=$BUCKET
+CLEANUP_CONFIRM=yes S3_BUCKET=aulara-backups-$ACCOUNT TERRAFORM_DESTROY=1 TF_SESSION_DIR=terraform/session \
+  TF_VAR_FILE=../environments/dev.tfvars RDS_ACTION=stop AWS_VERIFY=1 ./scripts/aws/cleanup.sh
+```
+**What it does, in order:**
+1. **Freezes deployments** (Jenkins refuses to deploy from now on), pins autoscaling, **stops incoming
+   traffic**, **holds the scheduled jobs**, then **waits until every pending event is processed** (nothing in
+   flight is lost).
+2. **Backs up** MongoDB, the Redis revocations and the failed-message queue to S3 and **verifies** the backup
+   (checksums + a test restore).
+3. Only with a verified backup: deletes the Ingress (→ the ALB), the namespaces (→ the EBS volumes), runs
+   `terraform destroy` on the **session** layer (EKS, nodes, NAT, Jenkins), **stops RDS**, and checks that no
+   billable `aulara` resource remains.
+
+If anything fails in 1 or 2, it **aborts and puts the application back** as it was — nothing is deleted. Fix
+the problem (Part H) and run it again.
+
+**You should see** at the end: `Destroy complete!`, RDS `stopped`, and the final check with nothing billable.
+
+### G.2 Double-check (1 min)
+```bash
+aws eks list-clusters --query clusters                                                   # []
+aws ec2 describe-nat-gateways --filter Name=state,Values=available --query 'NatGateways[].NatGatewayId'   # []
+aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'              # [] (no k8s-aulara-…)
+./scripts/aws/rds-lifecycle.sh status                                                    # stopped
+```
+Then **End Lab** in Learner Lab.
+
+**Kept until next session** (≈ $0.09/day): VPC, ECR images, S3 backups, the stopped RDS, the certificate, the
+SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next session is further away, run
+`./scripts/aws/rds-lifecycle.sh ensure-stopped` in a short session, or see `rds-lifecycle.sh` for
+`delete-with-snapshot`.
+
+---
+
+## Part H — Troubleshooting
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| `terraform …` : `Error acquiring the state lock` | a previous run was interrupted (CloudShell disconnected) | make sure no other terraform runs, then `terraform -chdir=terraform/<layer> force-unlock <LOCK_ID>` (ID in the message) |
+| `AccessDenied` / `not authorized to perform` in a Terraform apply | the lab's `LabRole` does not allow that action | copy the full error and send it to me; NAT refused → set `network_mode = "public-nodes"` in `dev.tfvars` |
+| D.3 apply waits more than 30 min | wrong Host/Value at Namecheap | compare with `namecheap_instructions`: Host without the domain, no trailing dot; `nslookup -type=CNAME <full record name>` |
+| No pod in `aulara` after 40 min | Jenkins build failed or still running | F.3 → job **aulara** → last build → *Console Output*; most common: missing `/aulara/jenkins/github-token` (add it, then **Build Now**) or a missing `/aulara/dev/…` secret (the log says which) |
+| Jenkins UI not reachable | tunnel not running / old credentials | re-copy the credentials (F.3 step 2), restart the `start-session` command |
+| Pods `ImagePullBackOff` | images not in ECR for that tag | wait for the build's *Push to ECR* stage; check with `aws ecr describe-images` (E.5) |
+| Pods `CrashLoopBackOff` for > 5 min | a dependency or a secret | `kubectl -n aulara logs deploy/<service> --tail=50` and send me the output |
+| `ADDRESS` of the Ingress stays empty | Load Balancer Controller missing or refused | `kubectl -n kube-system logs deploy/aws-load-balancer-controller --tail=50`; re-run E.4 |
+| Browser: certificate error on https | DNS still points to an old ALB, or HTTPS not enabled yet | redo E.6; if the certificate became `ISSUED` mid-session, run a `FULL_DEPLOY` build (F.2) |
+| `cleanup.sh` aborts on the drain | an event cannot be processed | the app is restored automatically; look at the message, then re-run; `DRY_RUN=1` shows the plan |
+| CloudShell disconnected during a command | inactivity timeout | `tmux new -A -s aulara` to re-attach; if you were not in tmux, re-run the command (Terraform continues where it stopped) |
+
+---
+
+## Appendix — checklists
+
+**First session**
+- [ ] A.1 domain confirmed and pushed · A.2 GitHub token created
+- [ ] B lab started, CloudShell, tmux
+- [ ] C.1 tools · C.2 environment · C.3 clone
+- [ ] D.1 `bootstrap-buckets.sh` · D.2 foundation · D.3 Namecheap validation CNAME (+ wait apply)
+- [ ] D.4 database · D.5 SSM secrets
+- [ ] E.2 session apply · E.3 kubeconfig · E.4 add-ons
+- [ ] E.5 Jenkins deployed (pods Running) · E.6 Namecheap `app` CNAME · E.7 app opens
+- [ ] G.1 cleanup · G.2 double-check · End Lab
+
+**Every following session**
+- [ ] B · C.2 · C.3 `git pull`
+- [ ] E.1 RDS start · E.2 session apply · E.3 kubeconfig · E.4 add-ons
+- [ ] E.5 wait for Jenkins · E.6 update the `app` CNAME · E.7 check · E.8 restore
+- [ ] … work …
+- [ ] G.1 cleanup · G.2 double-check · End Lab

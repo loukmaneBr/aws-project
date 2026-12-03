@@ -1,10 +1,11 @@
 # Terraform — Aulara on AWS Academy (EKS)
 
-Four independent roots with their own state (S3 `aulara-tfstate-<account>`, native S3 locking):
+Three Terraform roots with their own state (S3 `aulara-tfstate-<account>`, native S3 locking), after a
+one-time AWS CLI bootstrap of the two S3 buckets:
 
 | Root | Lifecycle | Contents | Idle cost |
 |---|---|---|---|
-| `bootstrap/` | once (local state) | state bucket: versioned, encrypted, TLS-only, public access blocked | ~$0 |
+| `scripts/aws/bootstrap-buckets.sh` (AWS CLI, not Terraform) | once | state bucket + backups bucket: versioned, encrypted, TLS-only, public access blocked, lifecycle | ~$0 |
 | `foundation/` | once, kept | VPC + 6 subnets + IGW + route tables, S3/DynamoDB gateway endpoints, security groups, 9 ECR repos (lifecycle), backups bucket (lifecycle), DynamoDB `aulara-audit` / `aulara-incidents`, SNS `aulara-alerts`, Lambda `aulara-remediation`, **ACM certificate** | ~$0.30–0.50/month |
 | `database/` | create once, stop between sessions | RDS PostgreSQL 17 (`aulara-db`), subnet group, `rds.force_ssl=1` | ~$2.30/month stopped |
 | `session/` | every session: apply → destroy | NAT Gateway + EIP + routes, EKS 1.37 + node group + add-ons, **Jenkins** (the CI/CD, DEV and DEMO), CloudWatch alarms | $0 after destroy |
@@ -19,8 +20,9 @@ keep `TF_PLUGIN_CACHE_DIR=/tmp/tf-plugins` — the AWS provider is too large for
 ## 1. Once — state bucket, foundation, certificate, database
 
 ```bash
-terraform -chdir=terraform/bootstrap init && terraform -chdir=terraform/bootstrap apply
-BUCKET=$(terraform -chdir=terraform/bootstrap output -raw state_bucket)
+./scripts/aws/bootstrap-buckets.sh     # AWS CLI: the lab's SCP denies s3:GetBucketObjectLockConfiguration,
+                                       # which Terraform's aws_s3_bucket always reads — so no bucket in Terraform
+BUCKET=aulara-tfstate-$(aws sts get-caller-identity --query Account --output text)
 
 # set domain_name / app_subdomain in terraform/environments/foundation.tfvars first
 terraform -chdir=terraform/foundation init -backend-config="bucket=$BUCKET"

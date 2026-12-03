@@ -35,7 +35,7 @@ resource "aws_lambda_function" "remediation" {
   environment {
     variables = {
       INCIDENTS_TABLE     = aws_dynamodb_table.incidents.name
-      REPORT_BUCKET       = aws_s3_bucket.backups.id
+      REPORT_BUCKET       = local.backups_bucket
       CLUSTER_NAME        = var.cluster_name
       REMEDIATION_ENABLED = tostring(var.remediation_enabled)
       MAX_NODES           = tostring(var.remediation_max_nodes)

@@ -15,7 +15,7 @@ output "ecr_registry" {
   value = "${data.aws_caller_identity.current.account_id}.dkr.ecr.${var.region}.amazonaws.com"
 }
 output "ecr_repositories" { value = { for k, r in aws_ecr_repository.app : k => r.repository_url } }
-output "backups_bucket" { value = aws_s3_bucket.backups.id }
+output "backups_bucket" { value = local.backups_bucket } # created by scripts/aws/bootstrap-buckets.sh
 output "audit_table" { value = aws_dynamodb_table.audit.name }
 output "incidents_table" { value = aws_dynamodb_table.incidents.name }
 output "alerts_topic_arn" { value = aws_sns_topic.alerts.arn }
