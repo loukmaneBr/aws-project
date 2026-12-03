@@ -67,6 +67,14 @@ for i in 1 2 3 4 5; do   # whole build retried (cached layers are kept), 5 attem
   sleep 30
 done
 docker volume create jenkins_home
+# Build at every Jenkins start (jenkins/init.groovy.d). A pre-populated volume is not seeded by Docker from
+# the image, hence the ownership of the whole volume for the jenkins user (uid 1000).
+vol=$(docker volume inspect -f '{{.Mountpoint}}' jenkins_home)
+mkdir -p "$vol/init.groovy.d"
+cat > "$vol/init.groovy.d/build-on-start.groovy" <<'GROOVY'
+${build_on_start}
+GROOVY
+chown -R 1000:1000 "$vol"
 docker rm -f jenkins 2>/dev/null || true   # re-runnable
 # Bound to 127.0.0.1: reachable only through SSM port forwarding, never from the network.
 docker run -d --name jenkins --restart unless-stopped \

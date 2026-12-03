@@ -44,15 +44,16 @@ resource "aws_instance" "jenkins" {
 
   user_data_replace_on_change = true
   user_data = templatefile("${path.module}/jenkins-user-data.sh.tftpl", {
-    plugins      = file("${path.module}/../../jenkins/plugins.txt")
-    casc         = file("${path.module}/../../jenkins/casc/aulara.yaml")
-    cluster_name = local.f.cluster_name
-    region       = var.region
-    environment  = var.environment
-    ecr_registry = local.f.ecr_registry
-    state_bucket = var.state_bucket
-    repo_url     = var.jenkins_repo_url
-    repo_branch  = var.jenkins_repo_branch
+    plugins        = file("${path.module}/../../jenkins/plugins.txt")
+    casc           = file("${path.module}/../../jenkins/casc/aulara.yaml")
+    build_on_start = file("${path.module}/../../jenkins/init.groovy.d/build-on-start.groovy")
+    cluster_name   = local.f.cluster_name
+    region         = var.region
+    environment    = var.environment
+    ecr_registry   = local.f.ecr_registry
+    state_bucket   = var.state_bucket
+    repo_url       = var.jenkins_repo_url
+    repo_branch    = var.jenkins_repo_branch
   })
 
   tags       = { Name = "aulara-jenkins" }

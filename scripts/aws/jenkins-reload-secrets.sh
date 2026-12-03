@@ -1,19 +1,28 @@
 #!/usr/bin/env bash
-# Re-reads the Jenkins secrets from SSM on the running Jenkins instance and restarts the container, so that
+# Re-reads the Jenkins secrets from SSM on the running Jenkins instance, installs the repository's current
+# jenkins/casc/aulara.yaml and jenkins/init.groovy.d/build-on-start.groovy, and restarts the container so that
 # JCasC applies them (e.g. after replacing /aulara/jenkins/github-token). Runs through SSM Run Command: the
-# values go from SSM to the instance directly; they never pass through this shell and are never printed.
+# secret values go from SSM to the instance directly; they never pass through this shell, never printed.
 #
 #   ./scripts/aws/jenkins-reload-secrets.sh
-# Then the job `aulara` starts at the next SCM poll (<= 2 min) or with Build Now.
+# After the restart, build-on-start.groovy builds the job `aulara` (≈ 15 s after Jenkins is up).
 set -euo pipefail
 export AWS_PAGER=""
 TF_DIR="${TF_DIR:-terraform}"
 REGION="${AWS_REGION:-us-east-1}"
 JID=$(terraform -chdir="$TF_DIR/session" output -raw jenkins_instance_id)
 [ -n "$JID" ] || { echo "no Jenkins instance in this session" >&2; exit 1; }
+ROOT="$(dirname "$0")/../.."
+CASC_B64=$(base64 -w0 "$ROOT/jenkins/casc/aulara.yaml")
+INIT_B64=$(base64 -w0 "$ROOT/jenkins/init.groovy.d/build-on-start.groovy")
 
 remote='set -eu
 cd /opt/aulara-jenkins
+echo '"$CASC_B64"' | base64 -d > casc/aulara.yaml
+vol=$(docker volume inspect -f "{{.Mountpoint}}" jenkins_home)
+mkdir -p "$vol/init.groovy.d"
+echo '"$INIT_B64"' | base64 -d > "$vol/init.groovy.d/build-on-start.groovy"
+chown -R 1000:1000 "$vol/init.groovy.d"
 t=$(aws ssm get-parameter --region '"$REGION"' --name /aulara/jenkins/github-token --with-decryption --query Parameter.Value --output text)
 printf "%s" "$t" > secrets/GITHUB_TOKEN; unset t
 chown 1000:1000 secrets/GITHUB_TOKEN; chmod 600 secrets/GITHUB_TOKEN
