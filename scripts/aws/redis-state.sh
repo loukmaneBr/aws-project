@@ -102,13 +102,15 @@ case "$cmd" in
     pod=$(primary_pod)
     now=$(redis_now_ms "$pod")
     # Build SET commands; quote key and value for redis-cli's stdin parser.
-    cmds=$(grep -v '^#' "$file" | awk -F'\t' -v now="$now" '
+    # awk alone skips the header: with zero keys `grep -v '^#'` exits 1 and pipefail aborts silently.
+    cmds=$(awk -F'\t' -v now="$now" '
       function q(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return "\"" s "\"" }
+      /^#/ { next }
       NF < 3 { next }
       $2 == -1 { print "SET " q($1) " " q($3) " NX"; kept++; next }
       $2 > now { print "SET " q($1) " " q($3) " NX PXAT " $2; kept++; next }
       { expired++ }
-      END { printf "%d %d\n", kept, expired > "/dev/stderr" }' 2>"${TMPDIR:-/tmp}/redis-restore-counts.$$")
+      END { printf "%d %d\n", kept, expired > "/dev/stderr" }' "$file" 2>"${TMPDIR:-/tmp}/redis-restore-counts.$$")
     read -r kept expired < "${TMPDIR:-/tmp}/redis-restore-counts.$$"; rm -f "${TMPDIR:-/tmp}/redis-restore-counts.$$"
     if [ "${kept:-0}" -gt 0 ]; then
       out=$(printf '%s\n' "$cmds" | rcli "$pod" | tr -d '\r')
@@ -118,7 +120,7 @@ case "$cmd" in
     fi
     # Verify: every still-valid key from the backup is now present with the same absolute expiry.
     missing=$(LC_ALL=C comm -23 \
-      <(grep -v '^#' "$file" | awk -F'\t' -v now="$now" '$2 == -1 || $2 > now {print $1 "\t" $2}' | LC_ALL=C sort) \
+      <(awk -F'\t' -v now="$now" '!/^#/ && ($2 == -1 || $2 > now) {print $1 "\t" $2}' "$file" | LC_ALL=C sort) \
       <(dump_from "$pod" | awk -F'\t' '{print $1 "\t" $2}' | LC_ALL=C sort) | wc -l)
     log "redis revocations: $kept valid in backup, $expired expired (skipped), $created created on $pod, $((kept - created)) already present"
     [ "$missing" -eq 0 ] || die "$missing revocation keys missing or with a different expiry after restore"

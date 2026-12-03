@@ -48,7 +48,8 @@ fi
 
 if [ -f "$dir/redis-revocations.tsv" ]; then
   head -1 "$dir/redis-revocations.tsv" | grep -q '^# aulara redis revocation state' || fail "redis file has no header"
-  bad=$(grep -v '^#' "$dir/redis-revocations.tsv" | awk -F'\t' 'NF != 3 || $2 !~ /^-?[0-9]+$/' | wc -l)
+  # awk alone (no `grep -v '^#'`): with zero keys grep exits 1, which pipefail turns into a silent exit.
+  bad=$(awk -F'\t' '!/^#/ && (NF != 3 || $2 !~ /^-?[0-9]+$/)' "$dir/redis-revocations.tsv" | wc -l)
   [ "$bad" -eq 0 ] || fail "$bad malformed lines in redis-revocations.tsv"
 elif has_pod "$REDIS_POD"; then
   fail "Redis runs but the backup has no redis-revocations.tsv"
