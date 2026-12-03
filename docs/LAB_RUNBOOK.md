@@ -189,20 +189,19 @@ user are created later by the deployment, automatically.
 Jenkins reads every secret from SSM Parameter Store (encrypted, free, persistent). You create them once.
 
 ```bash
-# helper: type a value (hidden) and store it encrypted
-put() { read -rsp "$1: " v; echo; aws ssm put-parameter --name "$1" --type SecureString --value "$v" --overwrite >/dev/null && echo "  stored $1"; }
-# helper: generate a random value and store it (refuses to overwrite an existing one)
-gen() { aws ssm put-parameter --name "$1" --type SecureString --value "$(openssl rand -base64 48 | tr -d '/+=\n' | cut -c1-48)" >/dev/null && echo "  generated $1"; }
+# the GitHub token is typed (hidden), never stored in a file
+read -rsp "GitHub token: " v; echo
+aws ssm put-parameter --name /aulara/jenkins/github-token --type SecureString --value "$v" --overwrite >/dev/null && echo stored; unset v
 
-put /aulara/jenkins/github-token                 # paste the github_pat_… token from A.2
-
-gen /aulara/dev/AULARA_POSTGRES_PASSWORD          # password of the application's database user
-gen /aulara/dev/AULARA_RABBITMQ_PASSWORD
-gen /aulara/dev/AULARA_JWT_SECRET                 # signs the login tokens
-put /aulara/dev/AULARA_PLATFORM_ADMIN_EMAIL       # YOUR login e-mail for the platform admin account
-put /aulara/dev/AULARA_PLATFORM_ADMIN_PASSWORD    # YOUR password for it (12+ chars, letters, digits, symbol)
+# the application secrets: copied from the project's .env.prod (same admin account/e-mail, JWT secret,
+# passwords, e-mail API key as the existing deployment); a missing one is generated. Values are never printed.
+DRY_RUN=1 ./scripts/aws/ssm-secrets-from-env.sh dev     # preview: names + lengths only
+./scripts/aws/ssm-secrets-from-env.sh dev
+./scripts/aws/ssm-secrets-from-env.sh demo              # DEMO: same values + a generated Redis password
 ```
-For DEMO later, the same with `/aulara/demo/…` plus `gen /aulara/demo/AULARA_REDIS_PASSWORD`.
+Existing parameters are kept; `OVERWRITE=1` replaces them (after you change `.env.prod`). Another file:
+`./scripts/aws/ssm-secrets-from-env.sh dev path/to/file.env`. A value that looks like a placeholder
+(`change-me`, `${…}`) is ignored, and the admin e-mail/password are then reported `MISSING`.
 
 **Check** (names only, no values):
 ```bash
