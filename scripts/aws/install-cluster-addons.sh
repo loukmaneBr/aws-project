@@ -26,6 +26,10 @@ REGION="${AWS_REGION:-us-east-1}"
 replicas=$([ "$env_name" = demo ] && echo 2 || echo 1)
 ver() { [ -n "${1:-}" ] && echo "--version $1" || true; }
 
+# Kubelet serving certificates first: the EKS approver ignores them in the lab (nodes share LabRole's admin
+# access entry), and without them kubectl logs/exec and metrics-server fail with "tls: internal error".
+"$(dirname "$0")/approve-kubelet-csrs.sh" || log "WARN: kubelet certificates incomplete - re-run scripts/aws/approve-kubelet-csrs.sh"
+
 helm repo add eks https://aws.github.io/eks-charts >/dev/null
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null
 helm repo update >/dev/null
