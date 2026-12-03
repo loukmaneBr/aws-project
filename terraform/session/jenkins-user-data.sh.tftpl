@@ -4,7 +4,11 @@
 set -euxo pipefail
 dnf install -y docker git
 systemctl enable --now docker
-fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+[ -f /swapfile ] || { fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile; }   # re-runnable
+swapon --show | grep -q /swapfile || swapon /swapfile
+
+# A fresh NAT path can drop connections for a few minutes: wait until the Debian mirror answers (max ~5 min).
+for i in $(seq 1 30); do curl -fsS -o /dev/null --max-time 10 http://deb.debian.org/debian/dists/stable/Release && break; sleep 10; done
 
 mkdir -p /opt/aulara-jenkins/casc /opt/aulara-jenkins/secrets && cd /opt/aulara-jenkins
 cat > plugins.txt <<'PLUGINS'
@@ -36,6 +40,9 @@ set -x
 cat > Dockerfile <<'DOCKERFILE'
 FROM jenkins/jenkins:lts-jdk21
 USER root
+# Transient network errors: apt and curl retry instead of failing the whole build.
+RUN printf 'Acquire::Retries "10";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nAcquire::ForceIPv4 "true";\n' > /etc/apt/apt.conf.d/80-retries \
+ && printf 'retry = 6\nretry-delay = 5\nretry-connrefused\nconnect-timeout = 20\n' > /root/.curlrc
 RUN apt-get update && apt-get install -y --no-install-recommends docker.io curl ca-certificates gnupg unzip wget jq dnsutils \
  && wget -qO- https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /usr/share/keyrings/adoptium.gpg \
  && echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main" > /etc/apt/sources.list.d/adoptium.list \
@@ -54,8 +61,13 @@ COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
 DOCKERFILE
 
-docker build -t aulara-jenkins:ec2 .
+for i in 1 2 3 4 5; do   # whole build retried (cached layers are kept), 5 attempts
+  docker build -t aulara-jenkins:ec2 . && break
+  [ "$i" -lt 5 ] || { echo "Jenkins image build failed 5 times" >&2; exit 1; }
+  sleep 30
+done
 docker volume create jenkins_home
+docker rm -f jenkins 2>/dev/null || true   # re-runnable
 # Bound to 127.0.0.1: reachable only through SSM port forwarding, never from the network.
 docker run -d --name jenkins --restart unless-stopped \
   -p 127.0.0.1:8080:8080 \
