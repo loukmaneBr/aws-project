@@ -195,10 +195,14 @@ wait_app() {
 }
 
 restore_once() {
-  local prev latest
+  local prev latest listing
   prev=$(kk get ns "$NS" -o jsonpath='{.metadata.annotations.aulara\.io/restored-from}' 2>/dev/null || true)
   if [ -n "$prev" ]; then log "data already restored in this cluster (from: $prev) — skipped"; return 0; fi
-  latest=$(aws s3 ls "s3://$BACKUP_BUCKET/backups/" 2>/dev/null | awk '$1 == "PRE" {print $2}' | tr -d / | sort | tail -n 1)
+  # The latest VERIFIED backup (backup.sh writes backups/<stamp>.verified after its verification passed);
+  # backups made before those markers existed: the latest one.
+  listing=$(aws s3 ls "s3://$BACKUP_BUCKET/backups/" 2>/dev/null || true)
+  latest=$(printf '%s\n' "$listing" | awk '$NF ~ /\.verified$/ {sub(/\.verified$/, "", $NF); print $NF}' | sort | tail -n 1)
+  [ -n "$latest" ] || latest=$(printf '%s\n' "$listing" | awk '$1 == "PRE" {print $2}' | tr -d / | sort | tail -n 1)
   if [ -z "$latest" ]; then
     log "no backup in s3://$BACKUP_BUCKET/backups/ yet — the in-cluster stores start empty"
     kk annotate ns "$NS" --overwrite aulara.io/restored-from=none >/dev/null

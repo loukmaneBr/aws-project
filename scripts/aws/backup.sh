@@ -77,6 +77,12 @@ fi
 
 "$(dirname "$0")/verify-backup.sh" "$out"
 
+# Written only now, after the verification: a backup whose verification failed was already uploaded above,
+# and lab.sh up restores the latest backup that has this marker, never an unverified one.
+if [ -n "${S3_BUCKET:-}" ]; then
+  date -u +%Y-%m-%dT%H:%M:%SZ | aws s3 cp --only-show-errors --sse AES256 - "s3://${S3_BUCKET}/backups/${stamp}.verified"
+fi
+
 log "backup OK ($(du -sh "$out" | cut -f1)) — counts:"
 sed 's/^/    /' "$out/counts.txt" >&2
 echo "$out"
