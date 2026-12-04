@@ -29,7 +29,8 @@
 # down cleanup.sh: freeze, drain, backup + verify (S3), delete the ALB and volumes, destroy the session
 #      layer, stop RDS — then verifies that nothing billable by the hour remains. If the backup cannot be
 #      verified it aborts and puts the application back (nothing is deleted).
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo "FATAL: unexpected failure (exit $?) at lab.sh line $LINENO: $BASH_COMMAND" >&2' ERR   # never a silent exit
 SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"   # absolute: the detached re-run starts from the repo root
 cd "$(dirname "$SELF")/../.."
 source scripts/aws/lib.sh
@@ -176,7 +177,7 @@ jenkins_run() {  # $1 = shell command run as root on the Jenkins instance; print
 jenkins_status() {  # "build #N: running|SUCCESS|FAILURE|ABORTED", "no build yet", "booting"
   local out
   out=$(jenkins_run "cd $JB 2>/dev/null || { echo 'no build yet'; exit 0; }; b=\$(ls | grep -E '^[0-9]+\$' | sort -n | tail -n 1); [ -n \"\$b\" ] || { echo 'no build yet'; exit 0; }; r=\$(tail -c 400 \$b/log 2>/dev/null | grep -ao 'Finished: [A-Z]*' | tail -n 1 | cut -d' ' -f2); echo \"build #\$b: \${r:-running}\"" 2>/dev/null || true)
-  echo "${out:-booting}" | head -n 1
+  printf '%s\n' "${out:-booting}" | sed -n 1p
 }
 # The deploy freeze lives on the aulara namespace, which the teardown deletes: from then on a push would let
 # Jenkins re-deploy into the dying cluster (and leave an orphaned ALB). So `down` stops the Jenkins container
@@ -321,7 +322,7 @@ final_checks() {
   v=$(aws ec2 describe-volumes --filters Name=status,Values=available Name=tag-key,Values=kubernetes.io/created-for/pvc/name \
       --query 'Volumes[].VolumeId' --output text)
   [ -z "$v" ] || log "  WARN orphaned PVC volumes (data is in the backup; ~\$0.08/GB-month): $v — aws ec2 delete-volume --volume-id <id>"
-  v=$(./scripts/aws/rds-lifecycle.sh status 2>/dev/null | head -n 1)
+  v=$(./scripts/aws/rds-lifecycle.sh status 2>/dev/null | sed -n 1p)   # sed reads to the end: no SIGPIPE under pipefail
   log "  RDS: $v"
   case "$v" in *"(stopped)"*|*"(absent)"*) ;; *) log "  RDS is not stopped"; bad=1 ;; esac
   [ "$bad" -eq 0 ] || die "billable resources remain (above) — run './scripts/aws/lab.sh down' again"
