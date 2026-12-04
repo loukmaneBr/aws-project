@@ -78,6 +78,10 @@ helm_unstick() {  # $1 release, $2 namespace
   s=$(helm status "$1" -n "$2" -o json 2>/dev/null | jq -r '.info.status // empty' || true)
   case "$s" in
     pending-install) log "  $1: interrupted first install — removing it to start again"; helm uninstall "$1" -n "$2" --wait >/dev/null ;;
+    failed)   # a first install that failed has nothing to upgrade from: start it again cleanly
+      if [ "$(helm history "$1" -n "$2" -o json 2>/dev/null | jq '[.[] | select(.status == "deployed" or .status == "superseded")] | length')" = 0 ]; then
+        log "  $1: its only install failed — removing it to start again"; helm uninstall "$1" -n "$2" --wait >/dev/null
+      fi ;;
     pending-upgrade|pending-rollback) log "  $1: interrupted $s — rolling back"; helm rollback "$1" -n "$2" --wait >/dev/null ;;
   esac
 }
@@ -95,6 +99,14 @@ helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-contro
 
 log "kube-prometheus-stack"
 kk create namespace monitoring --dry-run=client -o yaml | kk apply -f - >/dev/null
+# The controller's admission webhook intercepts every Service. Right after a chart upgrade it can serve a
+# certificate the webhook configuration does not trust yet (x509 "unknown authority", seen in a real run):
+# wait until it accepts a Service (server-side dry run: goes through the webhook, creates nothing).
+for i in $(seq 1 36); do
+  kk -n monitoring create service clusterip aulara-webhook-probe --tcp=80 --dry-run=server -o name >/dev/null 2>&1 && break
+  [ "$i" -lt 36 ] || die "the AWS Load Balancer Controller webhook still rejects Services after 3 min — kubectl -n kube-system logs deploy/aws-load-balancer-controller"
+  sleep 5
+done
 # Prometheus' volume uses the gp3 StorageClass, otherwise created only by the application deployment (Jenkins,
 # later): without it the operator never creates the Prometheus StatefulSet ("storage class gp3 does not exist").
 kk apply -f deploy/k8s/components/eks/storageclass.yaml >/dev/null
