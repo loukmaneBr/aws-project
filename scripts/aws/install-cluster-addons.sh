@@ -82,6 +82,9 @@ helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-contro
 
 log "kube-prometheus-stack"
 kk create namespace monitoring --dry-run=client -o yaml | kk apply -f - >/dev/null
+# Prometheus' volume uses the gp3 StorageClass, otherwise created only by the application deployment (Jenkins,
+# later): without it the operator never creates the Prometheus StatefulSet ("storage class gp3 does not exist").
+kk apply -f deploy/k8s/components/eks/storageclass.yaml >/dev/null
 # shellcheck disable=SC2046
 helm upgrade --install kube-prometheus-stack prometheus-community/kube-prometheus-stack -n monitoring \
   $(ver "${KPS_CHART_VERSION:-}") -f deploy/k8s/monitoring/eks-values.yaml --wait --timeout 10m

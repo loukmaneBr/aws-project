@@ -25,7 +25,7 @@ alertmanager:
 grafana:
   resources:
     requests: { cpu: 50m, memory: 128Mi }
-    limits: { memory: 256Mi }
+    limits: { memory: 512Mi }   # 256Mi: OOMKilled at startup (exit 137) with the current Grafana image
   persistence: { enabled: false }   # dashboards are provisioned from git (ConfigMap sidecar)
   sidecar:
     dashboards: { enabled: true, label: grafana_dashboard, searchNamespace: ALL }
