@@ -23,7 +23,13 @@ done
 
 host="${APP_DOMAIN%%.*}"            # app.aulara.study -> app
 zone="${APP_DOMAIN#*.}"             # app.aulara.study -> aulara.study
-current=$(nslookup -type=CNAME "$APP_DOMAIN" 2>/dev/null | awk -F'= ' '/canonical name/{print $2}' | sed 's/\.$//' | head -1 || true)
+current=""
+if [ -z "$APP_DOMAIN" ]; then :
+elif command -v nslookup >/dev/null 2>&1; then
+  current=$(nslookup -type=CNAME "$APP_DOMAIN" 2>/dev/null | awk -F'= ' '/canonical name/{print $2}' | sed 's/\.$//' | head -1 || true)
+else   # CloudShell has no nslookup/dig: the resolver's canonical name is the CNAME target (the ALB resolves to A records)
+  current=$(py -c 'import socket,sys; n=socket.gethostbyname_ex(sys.argv[1])[0]; print("" if n == sys.argv[1] else n)' "$APP_DOMAIN" 2>/dev/null || true)
+fi
 
 cat <<EOF
 

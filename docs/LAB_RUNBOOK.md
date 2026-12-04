@@ -13,6 +13,46 @@ it does**, **what you should see**, **how long it takes**, and **what to do if i
 - **Part H** — troubleshooting
 - **Appendix** — checklists
 
+## Quick start — one command each (every session after the first)
+
+Once Parts A, C.1 and D are done (first session), a whole session is three commands in CloudShell:
+
+```bash
+cd ~/aws-project && git pull
+./scripts/aws/lab.sh up dev          # or: up demo   (≈ 25–40 min, unattended)
+# … work, present …
+./scripts/aws/lab.sh down            # ≥ 30 min before the lab timer ends (≈ 20–25 min)
+```
+Then **End Lab**. Other commands:
+
+| Command | What it does |
+|---|---|
+| `./scripts/aws/lab.sh up dev` / `up demo` | RDS start ‖ session infrastructure (Terraform), database layer (Multi-AZ on for demo, off for dev), cluster add-ons, waits for Jenkins to deploy the 9 services, restores the latest S3 backup **once per cluster**, smoke test, prints the Namecheap CNAME to set (E.6). |
+| `./scripts/aws/lab.sh down` | Freeze, drain, **verified backup to S3**, delete the ALB/volumes, destroy the session layer, stop RDS, then checks that nothing billable by the hour remains. Aborts and puts the app back if the backup cannot be verified. |
+| `./scripts/aws/lab.sh status` | What runs now: cluster, nodes, application, ALB, last Jenkins build, RDS. |
+| `./scripts/aws/lab.sh check` | Read-only health audit (nodes, pods, restarts, ERROR logs, Redis Sentinel on demo, DLQ, Prometheus targets and alerts, RDS settings, CloudWatch alarms, Jenkins, smoke test). Exit 1 on a problem. |
+| `./scripts/aws/lab.sh logs` | Watch the running (or last) `up`/`down`. |
+
+**Good to know**
+- `up` and `down` run **detached**: a CloudShell disconnect or Ctrl-C does not stop them (no tmux needed);
+  `logs` shows them again. The full log and each Terraform/restore log are in `~/aulara-lab-logs/`.
+- Both are **idempotent**: after any failure, fix the cause and run the **same command again** — it resumes;
+  nothing existing is re-created, the backup is not restored twice.
+- `up` refuses to start `demo` while `dev` runs (they share the session state): `down` first. It also refuses
+  a Terraform plan that would delete or replace the EKS cluster, its nodes or anything in the database layer.
+- Jenkins stays the only CI/CD: `up` never deploys the application itself, it waits for Jenkins' build (and
+  shows its log if it fails). Images are tagged by a hash of their sources (`src-…`), so a commit that only
+  changes infrastructure or docs re-uses the images already in ECR (deploy in ≈ 5 min, no rebuild).
+- Grafana/Prometheus have no public address (by design). From **your PC**, with the lab credentials in
+  `%USERPROFILE%\.aws\credentials` (F.3 step 2) and kubectl installed:
+  `aws eks update-kubeconfig --name aulara --region us-east-1`, then
+  `kubectl -n monitoring port-forward svc/kube-prometheus-stack-grafana 3000:80` → **http://localhost:3000**
+  (user `admin`, password: `kubectl -n monitoring get secret kube-prometheus-stack-grafana -o jsonpath='{.data.admin-password}'`,
+  base64-decoded). Prometheus: `port-forward svc/kube-prometheus-stack-prometheus 9090:9090`. Without any
+  tunnel: AWS console → CloudWatch → **Container Insights** (cluster `aulara`).
+
+Parts E and G below are what `lab.sh` does, step by step — use them to understand it or to run a step by hand.
+
 > Where commands run: everything in Parts C–G runs in **AWS CloudShell** (a Linux terminal in the browser),
 > not in PowerShell on your PC — except the optional Jenkins UI access in Part F.3.
 
@@ -219,6 +259,8 @@ is running).
 
 Start every session with **B** (lab + CloudShell + tmux), **C.2** (environment) and **C.3** (`git pull`).
 
+> Shortcut: `./scripts/aws/lab.sh up dev` (or `demo`) does E.1–E.8 in one command (see **Quick start**).
+
 ### E.1 Start the database (≈ 5–10 min; skip it in the first session)
 ```bash
 cd ~/aws-project
@@ -266,9 +308,12 @@ kubectl -n kube-system get deployment aws-load-balancer-controller     # READY 1
 
 ### E.5 Let Jenkins deploy — and watch it (first session ≈ 25–35 min; later ≈ 5–10 min)
 **Nothing to type to start it.** Jenkins' build does, in order:
-1. *Resolve images*: asks ECR whether the 9 images of the current commit already exist.
-   - first session (ECR empty): builds, tests (`mvnw verify`), scans and pushes all 9 — ≈ 20–25 min;
-   - later sessions on the same commit: skips all that — seconds.
+1. *Resolve images*: computes the image tag `src-<hash>` from the image sources (Dockerfile, pom.xml,
+   aulara-common, aulara-frontend, the 8 services) and asks ECR whether those 9 images already exist.
+   - first session (ECR empty), or the application code changed: builds, tests (`mvnw verify`), scans and
+     pushes all 9 — ≈ 20–25 min;
+   - otherwise (same sources — including commits that only change Terraform, scripts or docs): skips all
+     that — seconds.
 2. *Deploy*: waits for the cluster and the Load Balancer Controller (E.4), then, since the cluster is empty:
    creates the database user and the 6 databases on RDS, applies all the Kubernetes objects, waits until the
    9 services are ready, and prints the ALB name.
@@ -358,6 +403,8 @@ You will see the job **aulara**, its builds, the console log of each stage, and 
 
 Start it **at least 30 minutes before the lab timer ends**.
 
+> Shortcut: `./scripts/aws/lab.sh down` does G.1 and G.2 in one command (see **Quick start**).
+
 ### G.1 Teardown (≈ 15–25 min)
 ```bash
 cd ~/aws-project
@@ -430,7 +477,13 @@ SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next
 - [ ] E.5 Jenkins deployed (pods Running) · E.6 Namecheap `app` CNAME · E.7 app opens
 - [ ] G.1 cleanup · G.2 double-check · End Lab
 
-**Every following session**
+**Every following session — with `lab.sh`**
+- [ ] B (Start Lab, CloudShell) · `cd ~/aws-project && git pull`
+- [ ] `./scripts/aws/lab.sh up dev` (or `demo`) · update the `app` CNAME it prints · `./scripts/aws/lab.sh check`
+- [ ] … work …
+- [ ] `./scripts/aws/lab.sh down` · End Lab
+
+**Every following session — by hand**
 - [ ] B · C.2 · C.3 `git pull`
 - [ ] E.1 RDS start · E.2 session apply · E.3 kubeconfig · E.4 add-ons
 - [ ] E.5 wait for Jenkins · E.6 update the `app` CNAME · E.7 check · E.8 restore

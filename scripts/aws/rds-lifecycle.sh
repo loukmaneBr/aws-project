@@ -75,12 +75,24 @@ case "$cmd" in
       fi
     fi
     ;;
-  start)
-    s=$(state); [ "$s" = "available" ] || { aws_ rds start-db-instance --db-instance-identifier "$DB_ID" >/dev/null; wait_state available; }
+  start)   # idempotent: also when it is already starting, modifying (Multi-AZ change) or still stopping
+    s=$(state)
+    case "$s" in
+      available) ;;
+      stopped) aws_ rds start-db-instance --db-instance-identifier "$DB_ID" >/dev/null; wait_state available ;;
+      stopping) wait_state stopped; aws_ rds start-db-instance --db-instance-identifier "$DB_ID" >/dev/null; wait_state available ;;
+      absent) die "$DB_ID does not exist — create it with the database layer (runbook D.4) or rds-lifecycle.sh restore" ;;
+      *) wait_state available ;;   # starting, modifying, backing-up, rebooting, configuring-*, ...
+    esac
     write_endpoint
     ;;
   stop|ensure-stopped)
     s=$(state)
+    case "$s" in   # transitional states: wait for a stable one first (a re-run must not fail)
+      stopping) wait_state stopped; s=stopped ;;
+      starting|modifying|backing-up|rebooting|configuring-*|upgrading)
+        wait_state available; s=available ;;
+    esac
     case "$s" in
       stopped) log "$DB_ID already stopped" ;;
       available)
