@@ -19,7 +19,7 @@ pipeline {
 
   parameters {
     string(name: 'IMAGE_REGISTRY', defaultValue: '', description: 'Image registry prefix. Empty = ECR_REGISTRY of the EKS session controller, or local images only.')
-    string(name: 'IMAGE_TAG', defaultValue: '', description: 'Image tag. Empty = git commit (12 chars).')
+    string(name: 'IMAGE_TAG', defaultValue: '', description: 'Image tag. Empty = content tag src-<hash of the image sources> (unchanged by infra/docs commits).')
     booleanParam(name: 'FORCE_REBUILD', defaultValue: false, description: 'Rebuild and push even if ECR already has the images for this tag.')
     booleanParam(name: 'FULL_DEPLOY', defaultValue: false, description: 'Re-apply the whole overlay with deploy-eks.sh even if the app runs (manifest/config changes, HTTPS once the certificate is ISSUED).')
     booleanParam(name: 'PUSH_IMAGES', defaultValue: false, description: 'LOCAL mode only: push to IMAGE_REGISTRY. Always on in an EKS session.')
@@ -69,7 +69,13 @@ pipeline {
       when { expression { !params.ROLLBACK_TAG?.trim() } }
       steps {
         script {
-          env.TAG = params.IMAGE_TAG?.trim() ?: sh(script: 'git rev-parse --short=12 HEAD 2>/dev/null || echo "build-$BUILD_NUMBER"', returnStdout: true).trim()
+          // Content tag: a hash of everything that goes into the nine images (sources, build files). A commit
+          // that only touches terraform/, scripts/, deploy/, jenkins/ or docs keeps the tag, so the images
+          // already in ECR are reused (deploy in minutes) instead of rebuilding and re-testing all nine.
+          env.TAG = params.IMAGE_TAG?.trim() ?: sh(returnStdout: true, script: '''
+            l=$(git ls-tree -r HEAD -- Dockerfile pom.xml .mvn mvnw aulara-common aulara-frontend ${SERVICES} 2>/dev/null)
+            if [ -n "$l" ]; then printf '%s' "$l" | sha1sum | cut -c1-12 | sed 's/^/src-/'; else echo "build-$BUILD_NUMBER"; fi
+          ''').trim()
           def images = (env.SERVICES + ' frontend').split(' ')
           def missing = []
           for (img in images) {
