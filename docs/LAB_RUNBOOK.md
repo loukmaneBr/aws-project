@@ -19,9 +19,9 @@ Once Parts A, C.1 and D are done (first session), a whole session is three comma
 
 ```bash
 cd ~/aws-project && git pull
-./scripts/aws/lab.sh up dev          # or: up demo   (≈ 25–40 min, unattended)
+./scripts/aws/lab.sh up dev          # or: up demo   (≈ 25–40 min, unattended; demo measured: 24 min)
 # … work, present …
-./scripts/aws/lab.sh down            # ≥ 30 min before the lab timer ends (≈ 20–25 min)
+./scripts/aws/lab.sh down            # ≥ 30 min before the lab timer ends (≈ 20–25 min; measured: 20 min)
 ```
 Then **End Lab**. Other commands:
 

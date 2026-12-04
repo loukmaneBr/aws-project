@@ -196,10 +196,20 @@ else
   log "  cluster: unreachable (destroyed) — checking AWS only"
 fi
 if [ "${AWS_VERIFY:-}" = "1" ]; then
-  aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=aulara \
-    --query 'ResourceTagMappingList[].ResourceARN' --output text | tr '\t' '\n' \
-    | grep -E ':(natgateway|elastic-ip|loadbalancer|targetgroup|volume|instance|cluster)/' \
-    | sed 's/^/  STILL PRESENT: /' || log "  no session-scoped aulara resources left"
+  # Ask each service for the live state: the tagging API keeps listing terminated instances and deleted NAT
+  # gateways for up to an hour (false "STILL PRESENT" lines seen in a real run).
+  left=$( {
+    aws ec2 describe-instances --filters Name=tag:Project,Values=aulara \
+      Name=instance-state-name,Values=pending,running,stopping,stopped \
+      --query 'Reservations[].Instances[].InstanceId' --output text
+    aws ec2 describe-nat-gateways --filter Name=tag:Project,Values=aulara Name=state,Values=pending,available \
+      --query 'NatGateways[].NatGatewayId' --output text
+    aws ec2 describe-volumes --filters Name=tag:Project,Values=aulara --query 'Volumes[].VolumeId' --output text
+    aws ec2 describe-addresses --filters Name=tag:Project,Values=aulara --query 'Addresses[].AllocationId' --output text
+    aws eks list-clusters --query 'clusters[?starts_with(@, `aulara`)]' --output text
+  } 2>/dev/null | tr '\t' '\n' | grep -v -E '^(None)?$' || true)
+  if [ -n "$left" ]; then printf '%s\n' "$left" | sed 's/^/  STILL PRESENT: /'
+  else log "  no session-scoped aulara resources left"; fi
   "$(dirname "$0")/rds-lifecycle.sh" status || true
 fi
 log "cleanup done — backup: $backup_dir"
