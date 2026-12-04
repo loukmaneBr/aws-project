@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1400" viewBox="0 0 2000 1400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+<defs>
+<marker id="ah-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F6FEB"/></marker>
+<marker id="ah-cicd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ED7100"/></marker>
+<marker id="ah-egress" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#879196"/></marker>
+<marker id="ah-db" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A020B0"/></marker>
+</defs>
+<rect x="0" y="0" width="2000" height="1400" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="30" y="50" font-size="30" font-weight="700" fill="#232F3E" text-anchor="start">Aulara — AWS infrastructure</text>
+<text x="30" y="78" font-size="14" font-weight="400" fill="#545B64" text-anchor="start">AWS Academy Learner Lab · Region us-east-1 · environment dev · Terraform layers bootstrap → foundation → database → session · Jenkins CI/CD → Amazon EKS</text>
+<text x="1970" y="50" font-size="16" font-weight="600" fill="#1F6FEB" text-anchor="end">https://app.aulara.study</text>
+<text x="1970" y="74" font-size="12" font-weight="400" fill="#545B64" text-anchor="end">Source: aws-project (terraform/, deploy/k8s/, Jenkinsfile)</text>
+<rect x="30" y="120" width="270" height="100" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(40,130) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#545B64"/>
+<circle cx="18" cy="13" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 29c1-6 5-9 10-9s9 3 10 9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="145" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Users</text>
+<text x="86" y="168" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Web browser</text>
+<text x="86" y="183" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">HTTPS → app.aulara.study</text>
+<rect x="30" y="250" width="270" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(40,260) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#545B64"/>
+<circle cx="18" cy="18" r="11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="18" rx="5" ry="11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 18h22M9 12h18M9 24h18" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="275" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Namecheap DNS</text>
+<text x="86" y="298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Zone aulara.study (no Route 53)</text>
+<text x="86" y="313" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">CNAME app → ALB DNS name</text>
+<text x="86" y="328" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">CNAMEs for ACM validation</text>
+<rect x="30" y="410" width="270" height="115" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(40,420) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#24292F"/>
+<circle cx="12" cy="9" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="27" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="14" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12v12M25 17c0 6-13 4-13 7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="435" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">GitHub</text>
+<text x="86" y="458" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Private repository aws-project</text>
+<text x="86" y="473" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Jenkinsfile · Terraform · k8s</text>
+<text x="86" y="488" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Read-only token in SSM</text>
+<rect x="30" y="555" width="270" height="150" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(40,565) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#545B64"/>
+<rect x="8" y="9" width="20" height="13" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 27h26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="580" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Developer / operator</text>
+<text x="86" y="603" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">git push to main</text>
+<text x="86" y="618" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AWS CloudShell: terraform apply</text>
+<text x="86" y="633" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">per layer, install-cluster-addons.sh,</text>
+<text x="86" y="648" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">SSM port-forward → Jenkins UI</text>
+<rect x="330" y="100" width="1640" height="1095" rx="4" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.6"/>
+<rect x="330" y="100" width="34" height="30" fill="#232F3E"/>
+<text x="347" y="120" font-size="12" font-weight="700" fill="#FF9900" text-anchor="middle">aws</text>
+<text x="374" y="121" font-size="14" font-weight="700" fill="#232F3E" text-anchor="start">AWS Cloud — Learner Lab account</text>
+<rect x="350" y="140" width="1605" height="1045" rx="4" fill="none" stroke="#00A4A6" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="366" y="160" font-size="13" font-weight="700" fill="#00777A" text-anchor="start">Region us-east-1 (N. Virginia)</text>
+<rect x="375" y="172" width="1115" height="1003" rx="4" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.8"/>
+<g transform="translate(380,177) scale(0.6111111111111112)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<rect x="7" y="7" width="22" height="22" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h22M15 15v14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="408" y="193" font-size="13" font-weight="700" fill="#6A2FD8" text-anchor="start">VPC aulara · 10.0.0.0/16</text>
+<text x="664" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">Availability Zone us-east-1a</text>
+<text x="1211" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">Availability Zone us-east-1b</text>
+<g><rect x="1459" y="163" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1470" y="176" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="390" y="205" width="543" height="125" rx="4" fill="#F2F8E9" stroke="#7AA116" stroke-width="1.2"/>
+<rect x="945" y="205" width="533" height="125" rx="4" fill="#F2F8E9" stroke="#7AA116" stroke-width="1.2"/>
+<rect x="390" y="350" width="543" height="545" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.2"/>
+<rect x="945" y="350" width="533" height="545" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.2"/>
+<rect x="390" y="915" width="543" height="145" rx="4" fill="#FBF0FC" stroke="#C925D1" stroke-width="1.2"/>
+<rect x="945" y="915" width="533" height="145" rx="4" fill="#FBF0FC" stroke="#C925D1" stroke-width="1.2"/>
+<text x="400" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet A · 10.0.1.0/24</text>
+<text x="955" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet B · 10.0.2.0/24</text>
+<text x="927" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="end">Private app subnet A · 10.0.11.0/24</text>
+<text x="955" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="start">Private app subnet B · 10.0.12.0/24</text>
+<text x="400" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet A · 10.0.21.0/24</text>
+<text x="955" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet B · 10.0.22.0/24</text>
+<g transform="translate(358,223) scale(0.9444444444444444)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<path d="M18 6v24M10 14l8-8 8 8M10 22l8 8 8-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="375" y="275" font-size="10.5" font-weight="700" fill="#6A2FD8" text-anchor="middle">IGW</text>
+<rect x="400" y="254" width="285" height="68" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(410,264) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<path d="M7 13h18l-4-4M29 23H11l4 4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="456" y="279" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">NAT gateway + Elastic IP</text>
+<text x="456" y="302" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Egress of nodes and Jenkins (AZ a)</text>
+<g><rect x="658" y="245" width="22" height="18" rx="9" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="669" y="258" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text></g>
+<rect x="700" y="228" width="480" height="94" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(710,238) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<circle cx="10" cy="18" r="4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18h6M20 18l7-8M20 18h7M20 18l7 8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="10" r="1.6" fill="#fff"/><circle cx="28" cy="18" r="1.6" fill="#fff"/><circle cx="28" cy="26" r="1.6" fill="#fff"/>
+</g>
+<text x="756" y="253" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Application Load Balancer · aulara-alb</text>
+<text x="756" y="276" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Internet-facing, both AZs · created by the AWS LB Controller</text>
+<text x="756" y="291" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">HTTPS 443 (ACM, TLS 1.3 policy) · HTTP 80 → 301 HTTPS</text>
+<g><rect x="1153" y="219" width="22" height="18" rx="9" fill="#326CE5" stroke="#FFFFFF" stroke-width="1.5"/><text x="1164" y="232" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">K</text></g>
+<rect x="400" y="385" width="225" height="360" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(410,395) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#ED7100"/>
+<rect x="10" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v4M18 6v4M22 6v4M14 26v4M18 26v4M22 26v4M6 14h4M6 18h4M6 22h4M26 14h4M26 18h4M26 22h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="456" y="407" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Jenkins controller</text>
+<text x="456" y="423" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">EC2 t3.medium · AL2023</text>
+<text x="412" y="447" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Docker · Jenkins LTS</text>
+<text x="412" y="464" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Configuration as code</text>
+<text x="412" y="481" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">(JCasC + Job DSL), no wizard</text>
+<text x="412" y="498" font-size="11" font-weight="400" fill="#545B64" text-anchor="start"></text>
+<text x="412" y="515" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">JDK 25 · Node 22 · Maven</text>
+<text x="412" y="532" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Trivy · gitleaks · Docker CLI</text>
+<text x="412" y="549" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">kubectl · AWS CLI · jq</text>
+<text x="412" y="566" font-size="11" font-weight="400" fill="#545B64" text-anchor="start"></text>
+<text x="412" y="583" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Polls GitHub every 2 min,</text>
+<text x="412" y="600" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">builds at every start</text>
+<text x="412" y="617" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Secrets from SSM at boot</text>
+<text x="412" y="634" font-size="11" font-weight="400" fill="#545B64" text-anchor="start"></text>
+<text x="412" y="651" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">No inbound rule: UI only</text>
+<text x="412" y="668" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">through SSM port forwarding</text>
+<text x="412" y="685" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Instance profile LabRole</text>
+<g><rect x="598" y="376" width="22" height="18" rx="9" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="609" y="389" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text></g>
+<rect x="650" y="380" width="825" height="510" rx="6" fill="#FFFFFF" stroke="#ED7100" stroke-width="2"/>
+<g transform="translate(660,388) scale(0.7222222222222222)">
+<rect width="36" height="36" rx="6" fill="#ED7100"/>
+<path d="M18 5l11 6v14l-11 6-11-6V11z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12v12M14 18l7-6M15 18l6 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="694" y="406" font-size="14" font-weight="700" fill="#232F3E" text-anchor="start">Amazon EKS · cluster aulara</text>
+<text x="1463" y="405" font-size="11" font-weight="400" fill="#545B64" text-anchor="end">Control plane managed by AWS · API endpoint private + public · access entries</text>
+<g><rect x="1448" y="371" width="22" height="18" rx="9" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1459" y="384" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text></g>
+<rect x="665" y="418" width="520" height="324" rx="6" fill="#FEF6EC" stroke="#ED7100" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="677" y="436" font-size="12" font-weight="700" fill="#B35400" text-anchor="start">namespace aulara</text>
+<g><rect x="1158" y="409" width="22" height="18" rx="9" fill="#326CE5" stroke="#FFFFFF" stroke-width="1.5"/><text x="1169" y="422" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">K</text></g>
+<rect x="905" y="444" width="110" height="30" rx="15.0" fill="#FFFFFF" stroke="#326CE5" stroke-width="1.2"/>
+<text x="960.0" y="463.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">Ingress (alb)</text>
+<rect x="678" y="498" width="172" height="64" rx="8" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="690" y="518" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">frontend</text>
+<text x="690" y="535" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">nginx · React SPA (Vite)</text>
+<text x="690" y="551" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">route /</text>
+<rect x="868" y="498" width="304" height="64" rx="8" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="880" y="518" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">api-gateway</text>
+<text x="880" y="535" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Spring Cloud Gateway · JWT validation</text>
+<text x="880" y="551" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">route /api · HPA on CPU</text>
+<text x="678" y="580" font-size="11" font-weight="600" fill="#B35400" text-anchor="start">Microservices behind the gateway — Spring Boot, Java 25, 1 replica each in dev</text>
+<rect x="678" y="588" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="737.5" y="606.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">organization</text>
+<rect x="803" y="588" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="862.5" y="606.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">user</text>
+<rect x="928" y="588" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="987.5" y="606.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">course</text>
+<rect x="1053" y="588" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="1112.5" y="606.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">session</text>
+<rect x="678" y="624" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="737.5" y="642.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">subscription</text>
+<rect x="803" y="624" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="862.5" y="642.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">payment</text>
+<rect x="928" y="624" width="119" height="28" rx="14.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.2"/>
+<text x="987.5" y="642.0" font-size="11" font-weight="600" fill="#232F3E" text-anchor="middle">notification</text>
+<text x="678" y="674" font-size="11" font-weight="600" fill="#B35400" text-anchor="start">Stateful services — StatefulSets on EBS gp3 volumes, images from ECR Public</text>
+<rect x="678" y="682" width="158" height="50" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2"/>
+<text x="688" y="702" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">MongoDB 7</text>
+<text x="688" y="719" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">document store</text>
+<rect x="844" y="682" width="158" height="50" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2"/>
+<text x="854" y="702" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Redis 7</text>
+<text x="854" y="719" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">cache</text>
+<rect x="1010" y="682" width="158" height="50" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2"/>
+<text x="1020" y="702" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">RabbitMQ 3</text>
+<text x="1020" y="719" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">domain events (AMQP)</text>
+<rect x="1197" y="418" width="265" height="196" rx="6" fill="#F4F6F6" stroke="#D5DBDB" stroke-width="1.2"/>
+<text x="1209" y="437" font-size="12" font-weight="700" fill="#232F3E" text-anchor="start">kube-system · add-ons</text>
+<text x="1209" y="459" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• AWS Load Balancer Controller</text>
+<text x="1209" y="483" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• VPC CNI · CoreDNS · kube-proxy</text>
+<text x="1209" y="507" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• EBS CSI driver (gp3)</text>
+<text x="1209" y="531" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• metrics-server (top, HPA)</text>
+<text x="1209" y="555" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• Cluster Autoscaler (optional)</text>
+<text x="1209" y="579" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• SA jenkins-deployer (cluster-admin)</text>
+<rect x="1197" y="626" width="265" height="116" rx="6" fill="#F4F6F6" stroke="#D5DBDB" stroke-width="1.2"/>
+<text x="1209" y="645" font-size="12" font-weight="700" fill="#232F3E" text-anchor="start">namespace monitoring</text>
+<text x="1209" y="667" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• kube-prometheus-stack (Helm)</text>
+<text x="1209" y="691" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• Prometheus · Alertmanager</text>
+<text x="1209" y="715" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• Grafana dashboards</text>
+<rect x="665" y="756" width="797" height="122" rx="6" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="677" y="774" font-size="11.5" font-weight="700" fill="#B35400" text-anchor="start">Managed node group · 2 × t3.large On-Demand · AL2023 · gp3 · LabRole (EC2_LINUX access entry)</text>
+<rect x="700" y="786" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(710,796) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#ED7100"/>
+<rect x="10" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v4M18 6v4M22 6v4M14 26v4M18 26v4M22 26v4M6 14h4M6 18h4M6 22h4M26 14h4M26 18h4M26 22h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="756" y="811" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Worker node</text>
+<text x="756" y="834" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AZ a · 10.0.11.0/24</text>
+<text x="756" y="849" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">pods + kubelet TLS</text>
+<rect x="1000" y="786" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1010,796) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#ED7100"/>
+<rect x="10" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v4M18 6v4M22 6v4M14 26v4M18 26v4M22 26v4M6 14h4M6 18h4M6 22h4M26 14h4M26 18h4M26 22h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1056" y="811" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Worker node</text>
+<text x="1056" y="834" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AZ b · 10.0.12.0/24</text>
+<text x="1056" y="849" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">pods + kubelet TLS</text>
+<rect x="560" y="942" width="340" height="106" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(570,952) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#C925D1"/>
+<ellipse cx="18" cy="10" rx="10" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10v16c0 2.2 4.5 4 10 4s10-1.8 10-4V10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="616" y="967" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Amazon RDS for PostgreSQL 17</text>
+<text x="616" y="990" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">db.t4g.small · Single-AZ in dev · 20 GB gp3</text>
+<text x="616" y="1005" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Encrypted · TLS · daily backups 03:00 UTC</text>
+<text x="616" y="1020" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">One database per service, role aulara_app</text>
+<g><rect x="873" y="933" width="22" height="18" rx="9" fill="#C925D1" stroke="#FFFFFF" stroke-width="1.5"/><text x="884" y="946" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text></g>
+<rect x="960" y="942" width="340" height="106" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="975" y="968" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">DB subnet group spans both AZs</text>
+<text x="975" y="988" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Multi-AZ standby possible (off in dev)</text>
+<text x="975" y="1006" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Reachable only from the nodes (5432)</text>
+<rect x="400" y="1075" width="245" height="88" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(410,1085) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<path d="M8 18h8M20 18h8M16 12v12M20 12v12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="456" y="1100" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">S3 gateway endpoint</text>
+<text x="456" y="1123" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">ECR image layers, backups</text>
+<text x="456" y="1138" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">no NAT data charge</text>
+<g><rect x="618" y="1066" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="629" y="1079" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="655" y="1075" width="245" height="88" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(665,1085) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#8C4FFF"/>
+<path d="M8 18h8M20 18h8M16 12v12M20 12v12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="711" y="1100" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">DynamoDB endpoint</text>
+<text x="711" y="1123" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">audit mirror, incidents</text>
+<text x="711" y="1138" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">gateway type, free</text>
+<g><rect x="873" y="1066" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="884" y="1079" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="910" y="1075" width="568" height="88" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(920,1085) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#DD344C"/>
+<path d="M18 6l10 4v8c0 7-5 11-10 12-5-1-10-5-10-12v-8z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 18l4 4 6-7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="966" y="1100" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Security groups</text>
+<text x="966" y="1123" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">nodes: node ↔ node, all egress · rds: 5432 from the nodes only</text>
+<text x="966" y="1138" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">jenkins: no inbound · EKS cluster SG: + 443 from Jenkins (private API)</text>
+<g><rect x="1451" y="1066" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1462" y="1079" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="1525" y="172" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,182) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#ED7100"/>
+<path d="M7 14l11-6 11 6v12l-11 6-11-6z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14l11 6 11-6M18 20v12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="197" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Amazon ECR</text>
+<text x="1581" y="220" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">9 repositories: api-gateway, frontend</text>
+<text x="1581" y="237" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">and the 7 services · tag = commit SHA</text>
+<text x="1581" y="254" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Scan on push · lifecycle policy</text>
+<g><rect x="1913" y="163" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1924" y="176" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="1525" y="315" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,325) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#7AA116"/>
+<path d="M7 10h22l-3 18c-.4 2-4 3-8 3s-7.6-1-8-3z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="10" rx="11" ry="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="340" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Amazon S3</text>
+<text x="1581" y="363" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">aulara-tfstate-&lt;account&gt;: Terraform</text>
+<text x="1581" y="380" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">state (S3 native locking)</text>
+<text x="1581" y="397" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">aulara-backups-&lt;account&gt;: backups</text>
+<g><rect x="1913" y="306" width="22" height="18" rx="9" fill="#545B64" stroke="#FFFFFF" stroke-width="1.5"/><text x="1924" y="319" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text></g>
+<rect x="1525" y="458" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,468) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#C925D1"/>
+<ellipse cx="18" cy="10" rx="10" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10v16c0 2.2 4.5 4 10 4s10-1.8 10-4V10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 15l-4 6h5l-3 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="483" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Amazon DynamoDB</text>
+<text x="1581" y="506" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">aulara-audit: audit-log mirror (app)</text>
+<text x="1581" y="523" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">aulara-incidents: remediation records</text>
+<text x="1581" y="540" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">On-demand capacity</text>
+<g><rect x="1913" y="449" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1924" y="462" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="1525" y="601" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,611) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#E7157B"/>
+<circle cx="13" cy="18" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18h12M26 18v5M30 18v4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="626" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">SSM Parameter Store</text>
+<text x="1581" y="649" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">/aulara/dev/*: app secrets (DB, JWT,</text>
+<text x="1581" y="666" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">RabbitMQ, admin) → Kubernetes Secret</text>
+<text x="1581" y="683" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">/aulara/jenkins/*: admin, GitHub, k8s token</text>
+<rect x="1525" y="744" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,754) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#DD344C"/>
+<rect x="10" y="16" width="16" height="13" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 16v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 21v3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="769" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">AWS Certificate Manager</text>
+<text x="1581" y="792" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Certificate app.aulara.study (RSA 2048)</text>
+<text x="1581" y="809" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">DNS-validated at Namecheap</text>
+<text x="1581" y="826" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Attached to the ALB HTTPS listener</text>
+<g><rect x="1913" y="735" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1924" y="748" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="1525" y="887" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,897) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#E7157B"/>
+<path d="M6 28h24M8 24l6-7 5 4 9-11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="912" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">CloudWatch · SNS · Lambda</text>
+<text x="1581" y="935" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Alarms: node CPU, RDS CPU/connections</text>
+<text x="1581" y="952" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">→ SNS aulara-alerts → e-mail + Lambda</text>
+<text x="1581" y="969" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">aulara-remediation: records, scales</text>
+<g><rect x="1913" y="878" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1924" y="891" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<rect x="1525" y="1030" width="415" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<g transform="translate(1535,1040) scale(1.0)">
+<rect width="36" height="36" rx="6" fill="#DD344C"/>
+<circle cx="14" cy="13" r="4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 27c1-5 4-7 7-7s4 1 5 2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 24h4M30 24v3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1581" y="1055" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">AWS IAM (lab constraints)</text>
+<text x="1581" y="1078" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">LabRole / LabInstanceProfile only:</text>
+<text x="1581" y="1095" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">cluster, nodes, Jenkins, Lambda</text>
+<text x="1581" y="1112" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Lab-owned resources left untouched</text>
+<polyline points="300,170 336,170 336,240 356,240" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-user)"/>
+<polyline points="393,240 698,240" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-user)"/>
+<polyline points="960,322 960,442" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-user)"/>
+<polyline points="930,474 930,486 764,486 764,496" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah-user)"/>
+<polyline points="990,474 990,486 1020,486 1020,496" fill="none" stroke="#1F6FEB" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah-user)"/>
+<polyline points="165,220 165,248" fill="none" stroke="#879196" stroke-width="1.6" stroke-dasharray="3 3" stroke-linejoin="round" marker-end="url(#ah-egress)"/>
+<text x="173" y="239" font-size="10.5" font-weight="400" fill="#545B64" text-anchor="start">DNS lookup</text>
+<text x="968" y="433" font-size="10.5" fill="#1F6FEB" font-weight="600">IP targets</text>
+<polyline points="165,555 165,527" fill="none" stroke="#ED7100" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<g><circle cx="188" cy="541" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="188" y="545" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text></g>
+<polyline points="300,652 398,652" fill="none" stroke="#879196" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah-egress)"/>
+<text x="306" y="644" font-size="10" font-weight="600" fill="#545B64" text-anchor="start">SSM tunnel</text>
+<polyline points="470,385 470,324" fill="none" stroke="#ED7100" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<g><circle cx="470" cy="352" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="470" y="356" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text></g>
+<polyline points="400,300 375,300 375,259" fill="none" stroke="#879196" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah-egress)"/>
+<polyline points="358,252 318,252 318,468 302,468" fill="none" stroke="#879196" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah-egress)"/>
+<g><circle cx="418" cy="728" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="418" y="732" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polyline points="540,385 540,340 1512,340 1512,250 1523,250" fill="none" stroke="#ED7100" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<g><circle cx="1100" cy="340" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1100" y="344" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text></g>
+<polyline points="625,600 648,600" fill="none" stroke="#ED7100" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<g><circle cx="637" cy="582" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="637" y="586" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text></g>
+<polyline points="1525,292 1500,292 1500,826 1202,826" fill="none" stroke="#ED7100" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<g><circle cx="1350" cy="826" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1350" y="830" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text></g>
+<polyline points="800,866 800,940" fill="none" stroke="#A020B0" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-db)"/>
+<text x="808" y="909" font-size="10.5" font-weight="600" fill="#A020B0" text-anchor="start">PostgreSQL 5432 · TLS</text>
+<rect x="30" y="735" width="270" height="450" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
+<text x="46" y="760" font-size="15" font-weight="700" fill="#232F3E" text-anchor="start">Legend</text>
+<line x1="46" y1="784" x2="92" y2="784" stroke="#1F6FEB" stroke-width="2.2" marker-end="url(#ah-user)"/>
+<text x="102" y="788" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">User traffic (HTTPS)</text>
+<line x1="46" y1="808" x2="92" y2="808" stroke="#ED7100" stroke-width="2.2" marker-end="url(#ah-cicd)"/>
+<text x="102" y="812" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">CI/CD flow (numbered steps)</text>
+<line x1="46" y1="832" x2="92" y2="832" stroke="#879196" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah-egress)"/>
+<text x="102" y="836" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">Outbound internet, tunnels</text>
+<line x1="46" y1="856" x2="92" y2="856" stroke="#A020B0" stroke-width="2.2" marker-end="url(#ah-db)"/>
+<text x="102" y="860" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">Database connection</text>
+<text x="46" y="892" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Lifecycle (who creates it)</text>
+<g><rect x="46" y="903" width="22" height="18" rx="9" fill="#545B64" stroke="#FFFFFF" stroke-width="1.5"/><text x="57" y="916" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text></g>
+<text x="76" y="916" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">bootstrap script, kept</text>
+<g><rect x="46" y="926" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="57" y="939" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
+<text x="76" y="939" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">Terraform foundation, kept</text>
+<g><rect x="46" y="949" width="22" height="18" rx="9" fill="#C925D1" stroke="#FFFFFF" stroke-width="1.5"/><text x="57" y="962" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text></g>
+<text x="76" y="962" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">Terraform database, kept</text>
+<g><rect x="46" y="972" width="22" height="18" rx="9" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="57" y="985" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text></g>
+<text x="76" y="985" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">Terraform session: created and</text>
+<text x="76" y="1008" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">destroyed every lab session</text>
+<g><rect x="46" y="1018" width="22" height="18" rx="9" fill="#326CE5" stroke="#FFFFFF" stroke-width="1.5"/><text x="57" y="1031" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">K</text></g>
+<text x="76" y="1031" font-size="11.5" font-weight="400" fill="#232F3E" text-anchor="start">created from Kubernetes</text>
+<text x="46" y="1062" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Principles</text>
+<text x="46" y="1084" font-size="11.5" font-weight="400" fill="#545B64" text-anchor="start">Only the ALB is reachable from</text>
+<text x="46" y="1102" font-size="11.5" font-weight="400" fill="#545B64" text-anchor="start">the internet; nodes, Jenkins and</text>
+<text x="46" y="1120" font-size="11.5" font-weight="400" fill="#545B64" text-anchor="start">RDS sit in private subnets.</text>
+<text x="46" y="1138" font-size="11.5" font-weight="400" fill="#545B64" text-anchor="start">Secrets live in SSM, never in Git.</text>
+<text x="46" y="1156" font-size="11.5" font-weight="400" fill="#545B64" text-anchor="start">LabRole only: no IAM role creation.</text>
+<rect x="30" y="1210" width="1940" height="172" rx="8" fill="#F8F9FA" stroke="#D5DBDB" stroke-width="1.2"/>
+<text x="48" y="1238" font-size="16" font-weight="700" fill="#232F3E" text-anchor="start">CI/CD pipeline — Jenkinsfile</text>
+<text x="1952" y="1238" font-size="12" font-weight="400" fill="#545B64" text-anchor="end">Each run builds the commit polled from GitHub; images already in ECR for that commit are reused</text>
+<polygon points="48,1256 264,1256 280,1292.0 264,1328 48,1328 48,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="64" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Checkout</text>
+<text x="64" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">private repository</text>
+<text x="64" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">GitHub token from SSM</text>
+<g><circle cx="246" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="246" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text></g>
+<polygon points="286,1256 502,1256 518,1292.0 502,1328 286,1328 302,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="316" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Build &amp; test backend</text>
+<text x="316" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Maven wrapper · JDK 25</text>
+<text x="316" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">unit + integration tests</text>
+<g><circle cx="484" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="484" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polygon points="524,1256 740,1256 756,1292.0 740,1328 524,1328 540,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="554" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Build frontend</text>
+<text x="554" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">npm ci · Vite build</text>
+<text x="554" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Node 22</text>
+<g><circle cx="722" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="722" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polygon points="762,1256 978,1256 994,1292.0 978,1328 762,1328 778,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="792" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Security scans</text>
+<text x="792" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Trivy (dependencies)</text>
+<text x="792" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">gitleaks (secrets)</text>
+<g><circle cx="960" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="960" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polygon points="1000,1256 1216,1256 1232,1292.0 1216,1328 1000,1328 1016,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="1030" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Build images</text>
+<text x="1030" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Docker · 9 images</text>
+<text x="1030" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">tag = commit SHA</text>
+<g><circle cx="1198" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1198" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polygon points="1238,1256 1454,1256 1470,1292.0 1454,1328 1238,1328 1254,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="1268" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Scan images</text>
+<text x="1268" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Trivy image scan</text>
+<text x="1268" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">before any push</text>
+<g><circle cx="1436" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1436" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text></g>
+<polygon points="1476,1256 1692,1256 1708,1292.0 1692,1328 1476,1328 1492,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="1506" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Push to ECR</text>
+<text x="1506" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">9 repositories</text>
+<text x="1506" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">scan on push</text>
+<g><circle cx="1674" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1674" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text></g>
+<polygon points="1714,1256 1930,1256 1946,1292.0 1930,1328 1714,1328 1730,1292.0" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.4"/>
+<text x="1744" y="1280" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">Deploy to EKS</text>
+<text x="1744" y="1298" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">kustomize overlay eks-dev</text>
+<text x="1744" y="1314" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">RDS init · rollout status</text>
+<g><circle cx="1912" cy="1274" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1912" y="1278" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text></g>
+<text x="48" y="1356" font-size="12" font-weight="400" fill="#232F3E" text-anchor="start">① git push → GitHub   ② Jenkins polls GitHub through the NAT gateway   ③ build, test and scan on the Jenkins host   ④ docker push to ECR   ⑤ kubectl via the private EKS API endpoint (ServiceAccount token from SSM)   ⑥ worker nodes pull the images</text>
+</svg>
