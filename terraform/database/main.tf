@@ -21,6 +21,8 @@ terraform {
 provider "aws" {
   region = var.region
   default_tags { tags = { Project = "aulara", Layer = "database", ManagedBy = "terraform" } }
+  # Written by rds-lifecycle.sh stop (when AWS will auto-start the instance): not Terraform's to remove.
+  ignore_tags { keys = ["aulara:stopped-at"] }
 }
 
 data "terraform_remote_state" "foundation" {

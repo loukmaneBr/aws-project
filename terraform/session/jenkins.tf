@@ -58,4 +58,9 @@ resource "aws_instance" "jenkins" {
 
   tags       = { Name = "aulara-jenkins" }
   depends_on = [aws_route.app_default]
+
+  # The AMI lookup is "most recent": when Amazon publishes a new AL2023 image during a session, a re-run of
+  # `lab.sh up` must not replace the running Jenkins (seen in a real re-run). Every session creates a new
+  # instance anyway, so it still gets the latest image at the next `up` after a `down`.
+  lifecycle { ignore_changes = [ami] }
 }
