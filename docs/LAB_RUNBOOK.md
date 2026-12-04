@@ -462,6 +462,9 @@ SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next
 | `ADDRESS` of the Ingress stays empty | Load Balancer Controller missing or refused | `kubectl -n kube-system logs deploy/aws-load-balancer-controller --tail=50`; re-run E.4 |
 | Browser: certificate error on https | DNS still points to an old ALB, or HTTPS not enabled yet | redo E.6; if the certificate became `ISSUED` mid-session, run a `FULL_DEPLOY` build (F.2) |
 | `cleanup.sh` aborts on the drain | an event cannot be processed | the app is restored automatically; look at the message, then re-run; `DRY_RUN=1` shows the plan |
+| `lab.sh down` / `cleanup.sh`: `backup failed` after `mongosh … Assertion failed: shutdown_wrap_template_` | pods created while the CloudWatch add-on auto-instrumented everything (clusters from before the add-on fix) carry OpenTelemetry agents; its `NODE_OPTIONS` crashes `mongosh` | nothing was deleted (the app is restored). `./scripts/aws/lab.sh check` lists the pods; `kubectl -n aulara rollout restart statefulset mongodb rabbitmq redis`, wait for `rollout status`, run `lab.sh down` again |
+| `lab.sh up` stops with `the Jenkins build failed` | compile/test/scan error, or a push made during a teardown | `./scripts/aws/lab.sh jenkins 120` shows the build log; fix, push (Jenkins builds within 2 min), run `lab.sh up` again — it resumes at the waiting step |
+| `lab.sh up`/`down` printed `LAB-RESULT: FAILED` | the step named just above | fix the cause, run the same command again (it resumes); per-step logs in `~/aulara-lab-logs/` |
 | CloudShell disconnected during a command | inactivity timeout | `tmux new -A -s aulara` to re-attach; if you were not in tmux, re-run the command (Terraform continues where it stopped) |
 
 ---
