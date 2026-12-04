@@ -32,6 +32,7 @@ Then **End Lab**. Other commands:
 | `./scripts/aws/lab.sh status` | What runs now: cluster, nodes, application, ALB, last Jenkins build, RDS. |
 | `./scripts/aws/lab.sh check` | Read-only health audit (nodes, pods, restarts, ERROR logs, Redis Sentinel on demo, DLQ, Prometheus targets and alerts, RDS settings, CloudWatch alarms, Jenkins, smoke test). Exit 1 on a problem. |
 | `./scripts/aws/lab.sh logs` | Watch the running (or last) `up`/`down`. |
+| `./scripts/aws/lab.sh jenkins [N]` | Result of every Jenkins build and the last N lines (default 60) of the latest one — no tunnel or UI needed. |
 
 **Good to know**
 - `up` and `down` run **detached**: a CloudShell disconnect or Ctrl-C does not stop them (no tmux needed);

@@ -6,6 +6,7 @@
 #   ./scripts/aws/lab.sh status        what runs now (cluster, application, RDS, ALB, Jenkins)
 #   ./scripts/aws/lab.sh check         health audit of the running environment (read-only, exit 1 on a problem)
 #   ./scripts/aws/lab.sh logs          watch the running (or last) up/down
+#   ./scripts/aws/lab.sh jenkins [N]   Jenkins build results + the last N lines of the latest build (no UI needed)
 #
 # Run `git pull` first: Terraform and these scripts come from this checkout (Jenkins builds GitHub main).
 # `up` and `down` run detached from the terminal: a CloudShell disconnect or Ctrl-C does not stop them
@@ -151,6 +152,20 @@ jenkins_status() {  # "build #N: running|SUCCESS|FAILURE|ABORTED", "no build yet
   out=$(jenkins_run "cd $JB 2>/dev/null || { echo 'no build yet'; exit 0; }; b=\$(ls | grep -E '^[0-9]+\$' | sort -n | tail -n 1); [ -n \"\$b\" ] || { echo 'no build yet'; exit 0; }; r=\$(tail -c 400 \$b/log 2>/dev/null | grep -ao 'Finished: [A-Z]*' | tail -n 1 | cut -d' ' -f2); echo \"build #\$b: \${r:-running}\"" 2>/dev/null || true)
   echo "${out:-booting}" | head -n 1
 }
+# The deploy freeze lives on the aulara namespace, which the teardown deletes: from then on a push would let
+# Jenkins re-deploy into the dying cluster (and leave an orphaned ALB). So `down` stops the Jenkins container
+# first, and starts it again if the teardown aborts.
+jenkins_pause() {
+  [ -n "$(jenkins_id)" ] || return 0
+  if jenkins_run 'docker stop -t 30 jenkins >/dev/null && echo paused' | grep -q paused; then
+    log "Jenkins paused for the teardown (no deployment can race it)"
+  else log "WARN  could not pause Jenkins — do not push to GitHub until the teardown is done"; fi
+}
+jenkins_resume() {
+  [ -n "$(jenkins_id)" ] || return 0
+  if jenkins_run 'docker start jenkins >/dev/null && echo resumed' | grep -q resumed; then log "Jenkins resumed"
+  else log "WARN  could not restart Jenkins: aws ssm start-session --target $(jenkins_id), then: sudo docker start jenkins"; fi
+}
 jenkins_tail() {
   jenkins_run "cd $JB && b=\$(ls | grep -E '^[0-9]+\$' | sort -n | tail -n 1) && echo \"--- Jenkins build #\$b (last ${1:-40} lines)\" && tail -n ${1:-40} \$b/log | sed -E 's/\x1b\[8mha:[^\x1b]*\x1b\[0m//g; s/\x1b\[[0-9;]*m//g' | cut -c1-220" || true
 }
@@ -293,9 +308,13 @@ down() {
   else
     env=${env:-dev}
     step "2/4 teardown of the $env session — backup first"
+    jenkins_pause
     if cluster_exists && kubeconfig && k get deploy api-gateway >/dev/null 2>&1; then
-      CLEANUP_CONFIRM=yes S3_BUCKET="$BACKUP_BUCKET" TERRAFORM_DESTROY=1 TF_SESSION_DIR=terraform/session \
-        TF_VAR_FILE="../environments/$env.tfvars" RDS_ACTION=stop AWS_VERIFY=1 ./scripts/aws/cleanup.sh
+      if ! CLEANUP_CONFIRM=yes S3_BUCKET="$BACKUP_BUCKET" TERRAFORM_DESTROY=1 TF_SESSION_DIR=terraform/session \
+          TF_VAR_FILE="../environments/$env.tfvars" RDS_ACTION=stop AWS_VERIFY=1 ./scripts/aws/cleanup.sh; then
+        kk get ns "$NS" >/dev/null 2>&1 && jenkins_resume   # aborted before deleting anything: back to normal
+        die "teardown stopped (reason above) — when it aborted before the destructive phase, the application runs again"
+      fi
     else
       log "no application in the cluster (nothing to back up) — destroying the session layer directly"
       if cluster_exists && kubeconfig; then   # Ingress/volumes first: the ALB controller must delete what it made
@@ -361,12 +380,16 @@ check() {  # read-only health audit; exit 1 if anything is wrong
         | paste - - | awk '$1=="num-slaves" || $1=="num-other-sentinels" {printf "%s=%s ", $1, $2}')
     case "$v" in *"num-slaves=2"*"num-other-sentinels=2"*) ok "Redis Sentinel: primary + 2 replicas, 3 Sentinels" ;; *) ko "Redis Sentinel: $v" ;; esac
   fi
-  v=$(k exec "$RABBIT_POD" -- rabbitmqctl list_queues -q name messages 2>/dev/null | awk -v d="$DLQ_NAME" 'NR > 1 && $1 == d {print $2}')
-  [ "${v:-0}" -eq 0 ] && ok "RabbitMQ dead-letter queue empty" || log "  WARN  $DLQ_NAME holds $v message(s) (replay: docs/runbooks)"
+  # Pods created while the CloudWatch add-on auto-instrumented everything (before 7175c45) carry its agents:
+  # NODE_OPTIONS breaks mongosh in mongodb-0, so the teardown backup fails. Fix: rollout restart the owner.
+  v=$(kk get pods -A -o json | jq -r '.items[] | select([.spec.initContainers[]?.name] | any(startswith("opentelemetry-auto"))) | "\(.metadata.namespace)/\(.metadata.name)"' | tr '\n' ' ')
+  [ -z "$v" ] && ok "no pod with injected OpenTelemetry agents" || ko "injected OpenTelemetry agents (kubectl rollout restart their StatefulSet/Deployment): $v"
+  v=$(rabbit_dlq_depth 2>/dev/null || echo "?")
+  [ "$v" = 0 ] && ok "RabbitMQ dead-letter queue empty" || log "  WARN  $DLQ_NAME holds $v message(s) (replay: docs/runbooks)"
   px=/api/v1/namespaces/monitoring/services/kube-prometheus-stack-prometheus:http-web/proxy/api/v1
   v=$(kk get --raw "$px/targets?state=active" 2>/dev/null | jq -r '[.data.activeTargets[] | select(.health != "up") | .labels.job] | unique | join(" ")' || echo "?")
   [ -z "$v" ] && ok "Prometheus: every scrape target up" || ko "Prometheus targets down: $v"
-  v=$(kk get --raw "$px/alerts" 2>/dev/null | jq -r '[.data.alerts[] | select(.state == "firing" and .labels.alertname != "Watchdog") | .labels.alertname] | unique | join(" ")' || echo "?")
+  v=$(kk get --raw "$px/alerts" 2>/dev/null | jq -r '[.data.alerts[] | select(.state == "firing" and (.labels.alertname | IN("Watchdog", "InfoInhibitor") | not)) | .labels.alertname] | unique | join(" ")' || echo "?")
   [ -z "$v" ] && ok "no alert firing" || log "  WARN  alerts firing: $v"
   v=$(aws rds describe-db-instances --db-instance-identifier aulara-db --query 'DBInstances[0].[DBInstanceStatus,MultiAZ,StorageEncrypted,PubliclyAccessible]' --output text)
   case "$env:$v" in
@@ -375,7 +398,14 @@ check() {  # read-only health audit; exit 1 if anything is wrong
   esac
   v=$(aws cloudwatch describe-alarms --alarm-name-prefix aulara --state-value ALARM --query 'MetricAlarms[].AlarmName' --output text)
   [ -z "$v" ] && ok "no CloudWatch alarm in ALARM" || log "  WARN  CloudWatch alarms in ALARM: $v"
-  v=$(jenkins_status); case "$v" in *FAILURE*|*ABORTED*) ko "Jenkins $v" ;; *) ok "Jenkins $v" ;; esac
+  v=$(jenkins_status)
+  case "$v" in
+    *FAILURE*|*ABORTED*)
+      if jenkins_run "cd $JB && b=\$(ls | grep -E '^[0-9]+\$' | sort -n | tail -n 1) && grep -aq 'freeze=' \$b/log && echo frozen" 2>/dev/null | grep -q frozen; then
+        log "  WARN  Jenkins $v — refused by a deploy freeze (normal after a teardown/restore); the next push deploys"
+      else ko "Jenkins $v — ./scripts/aws/lab.sh jenkins"; fi ;;
+    *) ok "Jenkins $v" ;;
+  esac
   ( smoke ) && true || fail=1
   [ "$fail" -eq 0 ] || die "health check found problems (FAIL above)"
   log "health check passed"
@@ -396,6 +426,11 @@ case "$cmd" in
     [ -e "$LOGDIR/lab-last.log" ] || die "no up/down has run yet"
     watch_log "$LOGDIR/lab-last.log" "$(running_pid || true)" ;;
   status) status ;;
+  jenkins)
+    prereqs >/dev/null 2>&1
+    [ -n "$(jenkins_id)" ] || die "no running Jenkins instance"
+    jenkins_run "cd $JB 2>/dev/null || exit 0; for b in \$(ls | grep -E '^[0-9]+\$' | sort -n); do echo \"build #\$b: \$(grep -ao 'Finished: [A-Z]*' \$b/log | tail -n 1 | cut -d' ' -f2)\"; done"
+    jenkins_tail "${arg:-60}" ;;
   check) check ;;
-  *) sed -n '2,10p' "$SELF" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  *) sed -n '2,11p' "$SELF" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
