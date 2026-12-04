@@ -194,7 +194,9 @@ resource "aws_eks_addon" "cloudwatch" {
   cluster_name                = aws_eks_cluster.main.name
   addon_name                  = "amazon-cloudwatch-observability"
   resolve_conflicts_on_create = "OVERWRITE"
-  depends_on                  = [aws_eks_node_group.main]
+  # The log groups exist before Fluent Bit starts and are deleted only after the add-on is gone: otherwise
+  # Fluent Bit re-creates a log group during destroy and the next session's apply fails "already exists".
+  depends_on = [aws_eks_node_group.main, aws_cloudwatch_log_group.container_insights]
 }
 
 resource "aws_cloudwatch_log_group" "container_insights" {
