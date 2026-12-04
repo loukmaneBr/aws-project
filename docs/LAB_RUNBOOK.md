@@ -43,7 +43,9 @@ Then **End Lab**. Other commands:
   anyway: **Reconnect**, then run the same command again.
 - Both are **idempotent**: after any failure — or after CloudShell closed the session — reconnect and run the
   **same command again**: it resumes; nothing existing is re-created, the backup is not restored twice, and a
-  Terraform state lock left by the closed session is removed automatically.
+  Terraform state lock left by the closed session is removed automatically. `up` on an environment that is
+  already up changes nothing (both Terraform layers "up to date", add-ons left as they are) and ends with the
+  smoke test in ≈ 2 min — a safe way to re-check it.
 - `up` refuses to start `demo` while `dev` runs (they share the session state): `down` first. It also refuses
   a Terraform plan that would delete or replace the EKS cluster, its nodes or anything in the database layer.
 - Jenkins stays the only CI/CD: `up` never deploys the application itself, it waits for Jenkins' build (and
@@ -465,6 +467,7 @@ SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next
 | Pods `ImagePullBackOff` | images not in ECR for that tag | wait for the build's *Push to ECR* stage; check with `aws ecr describe-images` (E.5) |
 | Pods `CrashLoopBackOff` for > 5 min | a dependency or a secret | `kubectl -n aulara logs deploy/<service> --tail=50` and send me the output |
 | `ADDRESS` of the Ingress stays empty | Load Balancer Controller missing or refused | `kubectl -n kube-system logs deploy/aws-load-balancer-controller --tail=50`; re-run E.4 |
+| creating any Service fails `failed calling webhook "mservice.elbv2.k8s.aws" … x509: certificate signed by unknown authority` | the controller chart was upgraded with `keepTLSSecret=false` (its 3.x default): a new webhook CA, while the pods still serve the old certificate for 1-2 min | wait 2 min and re-run; `install-cluster-addons.sh` now sets `keepTLSSecret=true`, skips an upgrade that changes nothing, waits for 3 webhook successes in a row and retries the Prometheus install |
 | Browser: certificate error on https | DNS still points to an old ALB, or HTTPS not enabled yet | redo E.6; if the certificate became `ISSUED` mid-session, run a `FULL_DEPLOY` build (F.2) |
 | `cleanup.sh` aborts on the drain | an event cannot be processed | the app is restored automatically; look at the message, then re-run; `DRY_RUN=1` shows the plan |
 | `lab.sh down` / `cleanup.sh`: `backup failed` after `mongosh … Assertion failed: shutdown_wrap_template_` | pods created while the CloudWatch add-on auto-instrumented everything (clusters from before the add-on fix) carry OpenTelemetry agents; its `NODE_OPTIONS` crashes `mongosh` | nothing was deleted (the app is restored). `./scripts/aws/lab.sh check` lists the pods; `kubectl -n aulara rollout restart statefulset mongodb rabbitmq redis`, wait for `rollout status`, run `lab.sh down` again |
