@@ -35,10 +35,14 @@ Then **End Lab**. Other commands:
 | `./scripts/aws/lab.sh jenkins [N]` | Result of every Jenkins build and the last N lines (default 60) of the latest one — no tunnel or UI needed. |
 
 **Good to know**
-- `up` and `down` run **detached**: a CloudShell disconnect or Ctrl-C does not stop them (no tmux needed);
+- `up` and `down` run **detached**: Ctrl-C or closing the browser tab does not stop them (no tmux needed);
   `logs` shows them again. The full log and each Terraform/restore log are in `~/aulara-lab-logs/`.
-- Both are **idempotent**: after any failure, fix the cause and run the **same command again** — it resumes;
-  nothing existing is re-created, the backup is not restored twice.
+- **Keep CloudShell awake.** After 20–30 min without a key press or click, CloudShell closes the session and
+  stops *everything* running in it (screen output does not count as activity). While `up`/`down` runs, click
+  in the terminal every ~10 min — the watcher prints a reminder.
+- Both are **idempotent**: after any failure — or after CloudShell closed the session — reconnect and run the
+  **same command again**: it resumes; nothing existing is re-created, the backup is not restored twice, and a
+  Terraform state lock left by the closed session is removed automatically.
 - `up` refuses to start `demo` while `dev` runs (they share the session state): `down` first. It also refuses
   a Terraform plan that would delete or replace the EKS cluster, its nodes or anything in the database layer.
 - Jenkins stays the only CI/CD: `up` never deploys the application itself, it waits for Jenkins' build (and
@@ -465,7 +469,8 @@ SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next
 | `lab.sh down` / `cleanup.sh`: `backup failed` after `mongosh … Assertion failed: shutdown_wrap_template_` | pods created while the CloudWatch add-on auto-instrumented everything (clusters from before the add-on fix) carry OpenTelemetry agents; its `NODE_OPTIONS` crashes `mongosh` | nothing was deleted (the app is restored). `./scripts/aws/lab.sh check` lists the pods; `kubectl -n aulara rollout restart statefulset mongodb rabbitmq redis`, wait for `rollout status`, run `lab.sh down` again |
 | `lab.sh up` stops with `the Jenkins build failed` | compile/test/scan error, or a push made during a teardown | `./scripts/aws/lab.sh jenkins 120` shows the build log; fix, push (Jenkins builds within 2 min), run `lab.sh up` again — it resumes at the waiting step |
 | `lab.sh up`/`down` printed `LAB-RESULT: FAILED` | the step named just above | fix the cause, run the same command again (it resumes); per-step logs in `~/aulara-lab-logs/` |
-| CloudShell disconnected during a command | inactivity timeout | `tmux new -A -s aulara` to re-attach; if you were not in tmux, re-run the command (Terraform continues where it stopped) |
+| after CloudShell closed an idle session during `lab.sh up`: `ResourceInUseException` / `already exists` for the EKS cluster or node group | Terraform was stopped while AWS was still creating it, so it is not in the Terraform state | `terraform -chdir=terraform/session import -var-file=../environments/<env>.tfvars -var state_bucket=$BUCKET aws_eks_cluster.main aulara` (node group: `aws_eks_node_group.main aulara:aulara-<env>`), then `lab.sh up <env>` again |
+| CloudShell disconnected during a command | inactivity timeout (20–30 min without a key press or click) — CloudShell then stops every process, tmux included | reconnect; `lab.sh up/down`: run the same command again (it resumes); a manual command: re-run it (Terraform continues where it stopped; a stale lock: `force-unlock`, see the first row) |
 
 ---
 

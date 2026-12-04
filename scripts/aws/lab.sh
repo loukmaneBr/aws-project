@@ -9,9 +9,12 @@
 #   ./scripts/aws/lab.sh jenkins [N]   Jenkins build results + the last N lines of the latest build (no UI needed)
 #
 # Run `git pull` first: Terraform and these scripts come from this checkout (Jenkins builds GitHub main).
-# `up` and `down` run detached from the terminal: a CloudShell disconnect or Ctrl-C does not stop them
-# (`logs` to watch again). Both are idempotent — after any failure, fix the cause and run the same command
-# again: nothing that exists is re-created, a backup is restored only once per cluster.
+# `up` and `down` run detached from the terminal: Ctrl-C or closing the browser tab does not stop them
+# (`logs` to watch again). CloudShell itself stops EVERYTHING after 20-30 min without a key press or click
+# (output does not count): touch the terminal now and then — the watcher reminds you every 10 min.
+# Both are idempotent — after any failure or a closed CloudShell, run the same command again: it resumes,
+# nothing that exists is re-created, a backup is restored only once per cluster, and a Terraform state lock
+# left by a closed CloudShell session is removed.
 #
 # up   1 Terraform backends (init every time: CloudShell wipes /tmp)
 #      2 guards: foundation applied once (runbook D), no OTHER environment running
@@ -46,11 +49,17 @@ cmd="${1:-}"; arg="${2:-}"
 tf() { local l=$1; shift; terraform -chdir="terraform/$l" "$@"; }
 step() { log "== $*"; }
 
-# ------------------------------------------------------------------ detached run (survives disconnects)
+# ------------------------------------------------------------------ detached run (survives Ctrl-C / tab close)
 running_pid() { [ -s "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null && cat "$PIDFILE"; }
 
 watch_log() {  # $1 = log, $2 = pid of the run (empty: just print the end)
-  if [ -n "${2:-}" ]; then tail -n +1 --pid="$2" -f "$1"; else tail -n 60 "$1"; fi
+  if [ -n "${2:-}" ]; then
+    # CloudShell ends idle sessions — and every process in them — after 20-30 min without keyboard/mouse input.
+    ( while sleep 600; do printf '\n>>> keep CloudShell open: click in this terminal (or press Enter) <<<\n\n'; done ) & NAG=$!
+    trap 'kill "$NAG" 2>/dev/null; echo; log "stopped watching — it continues in the background: ./scripts/aws/lab.sh logs"; exit 0' INT
+    tail -n +1 --pid="$2" -f "$1" || true
+    kill "$NAG" 2>/dev/null || true
+  else tail -n 60 "$1"; fi
   tail -n 2 "$1" | grep -q '^LAB-RESULT: OK'
 }
 
@@ -64,7 +73,6 @@ detach() {
   echo $! > "$PIDFILE"
   log "running in the background (pid $!) — Ctrl-C only stops watching; './scripts/aws/lab.sh logs' to watch again"
   log "log: $f"
-  trap 'echo; log "stopped watching — it continues in the background: ./scripts/aws/lab.sh logs"; exit 0' INT
   watch_log "$f" "$(cat "$PIDFILE")"
 }
 
@@ -93,6 +101,24 @@ init_layers() {
   for l in foundation database session; do
     tf "$l" init -input=false -no-color -backend-config="bucket=$BUCKET" >"$LOGDIR/init-$l.log" 2>&1 \
       || { tail -n 20 "$LOGDIR/init-$l.log" >&2; die "terraform init $l failed (log $LOGDIR/init-$l.log)"; }
+  done
+}
+
+# A CloudShell session closed in the middle of a Terraform run (idle timeout) leaves its S3 lock file behind,
+# and every later plan fails "Error acquiring the state lock". Called before lab.sh starts any Terraform run.
+clear_stale_locks() {
+  local l lock id who
+  for l in "$@"; do
+    lock=$(aws s3 cp "s3://$BUCKET/$l/terraform.tfstate.tflock" - 2>/dev/null) || continue
+    [ -n "$lock" ] || continue
+    id=$(jq -r '.ID // empty' <<<"$lock"); who=$(jq -r '.Who // "?"' <<<"$lock")
+    pgrep -x terraform >/dev/null 2>&1 && die "terraform already runs in this CloudShell (another tab?) and holds the $l lock — let it finish"
+    case "$who" in
+      cloudshell-user@*)
+        log "removing a stale $l state lock (left by a closed CloudShell session: $who, $(jq -r '.Created // "?"' <<<"$lock"))"
+        tf "$l" force-unlock -force "$id" >/dev/null ;;
+      *) die "the $l state is locked by $who ($(jq -r '.Operation // "?"' <<<"$lock")) — if nothing runs there: terraform -chdir=terraform/$l force-unlock $id" ;;
+    esac
   done
 }
 
@@ -243,7 +269,7 @@ smoke() {  # through the ALB with the real Host header: no DNS needed
 up() {
   local env=$1 cur rds ses dbrc=0
   prereqs
-  step "1/9 Terraform backends"; init_layers
+  step "1/9 Terraform backends"; init_layers; clear_stale_locks database session
   step "2/9 guards"
   [ -n "$(tf foundation output -raw ecr_registry 2>/dev/null || true)" ] \
     || die "the foundation layer is not applied — one-time setup: docs/LAB_RUNBOOK.md Part D"
@@ -305,7 +331,7 @@ final_checks() {
 down() {
   local env
   prereqs
-  step "1/4 Terraform backends"; init_layers
+  step "1/4 Terraform backends"; init_layers; clear_stale_locks session
   env=$(running_env)
   if [ -z "$env" ] && [ -z "$(tf session state list 2>/dev/null || true)" ]; then
     step "2/4 no session infrastructure in the Terraform state — nothing to destroy"
