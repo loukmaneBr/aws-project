@@ -194,6 +194,13 @@ resource "aws_eks_addon" "cloudwatch" {
   cluster_name                = aws_eks_cluster.main.name
   addon_name                  = "amazon-cloudwatch-observability"
   resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
+  # Container Insights only. The add-on's Application Signals "auto-monitor" is on by default (v8) and injects
+  # 4 OpenTelemetry agents into EVERY pod (Java agent via JAVA_TOOL_OPTIONS, even in mongodb/redis/nginx):
+  # slower JVM starts, more memory, extra CloudWatch cost, and duplicate tracing next to Micrometer.
+  configuration_values = jsonencode({
+    manager = { applicationSignals = { autoMonitor = { monitorAllServices = false } } }
+  })
   # The log groups exist before Fluent Bit starts and are deleted only after the add-on is gone: otherwise
   # Fluent Bit re-creates a log group during destroy and the next session's apply fails "already exists".
   depends_on = [aws_eks_node_group.main, aws_cloudwatch_log_group.container_insights]
