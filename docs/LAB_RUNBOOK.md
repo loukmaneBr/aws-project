@@ -37,9 +37,10 @@ Then **End Lab**. Other commands:
 **Good to know**
 - `up` and `down` run **detached**: Ctrl-C or closing the browser tab does not stop them (no tmux needed);
   `logs` shows them again. The full log and each Terraform/restore log are in `~/aulara-lab-logs/`.
-- **Keep CloudShell awake.** After 20–30 min without a key press or click, CloudShell closes the session and
-  stops *everything* running in it (screen output does not count as activity). While `up`/`down` runs, click
-  in the terminal every ~10 min — the watcher prints a reminder.
+- **Keep CloudShell awake.** After ~20 min without a key press, CloudShell closes the session and stops
+  *everything* running in it — screen output and mouse clicks do not count as activity (tested). While
+  `up`/`down` runs, press **Enter** in the terminal every ~10 min — the watcher prints a reminder. If it closed
+  anyway: **Reconnect**, then run the same command again.
 - Both are **idempotent**: after any failure — or after CloudShell closed the session — reconnect and run the
   **same command again**: it resumes; nothing existing is re-created, the backup is not restored twice, and a
   Terraform state lock left by the closed session is removed automatically.
@@ -470,7 +471,7 @@ SSM secrets. AWS restarts a stopped RDS automatically after 7 days: if your next
 | `lab.sh up` stops with `the Jenkins build failed` | compile/test/scan error, or a push made during a teardown | `./scripts/aws/lab.sh jenkins 120` shows the build log; fix, push (Jenkins builds within 2 min), run `lab.sh up` again — it resumes at the waiting step |
 | `lab.sh up`/`down` printed `LAB-RESULT: FAILED` | the step named just above | fix the cause, run the same command again (it resumes); per-step logs in `~/aulara-lab-logs/` |
 | after CloudShell closed an idle session during `lab.sh up`: `ResourceInUseException` / `already exists` for the EKS cluster or node group | Terraform was stopped while AWS was still creating it, so it is not in the Terraform state | `terraform -chdir=terraform/session import -var-file=../environments/<env>.tfvars -var state_bucket=$BUCKET aws_eks_cluster.main aulara` (node group: `aws_eks_node_group.main aulara:aulara-<env>`), then `lab.sh up <env>` again |
-| CloudShell disconnected during a command | inactivity timeout (20–30 min without a key press or click) — CloudShell then stops every process, tmux included | reconnect; `lab.sh up/down`: run the same command again (it resumes); a manual command: re-run it (Terraform continues where it stopped; a stale lock: `force-unlock`, see the first row) |
+| CloudShell disconnected during a command | inactivity timeout (~20 min without a key press; clicks do not count) — CloudShell then stops every process, tmux included | reconnect; `lab.sh up/down`: run the same command again (it resumes); a manual command: re-run it (Terraform continues where it stopped; a stale lock: `force-unlock`, see the first row) |
 
 ---
 

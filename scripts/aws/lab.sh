@@ -10,8 +10,8 @@
 #
 # Run `git pull` first: Terraform and these scripts come from this checkout (Jenkins builds GitHub main).
 # `up` and `down` run detached from the terminal: Ctrl-C or closing the browser tab does not stop them
-# (`logs` to watch again). CloudShell itself stops EVERYTHING after 20-30 min without a key press or click
-# (output does not count): touch the terminal now and then — the watcher reminds you every 10 min.
+# (`logs` to watch again). CloudShell itself stops EVERYTHING after ~20 min without a key press (clicks do not count)
+# (output does not count either): press Enter now and then — the watcher reminds you every 10 min.
 # Both are idempotent — after any failure or a closed CloudShell, run the same command again: it resumes,
 # nothing that exists is re-created, a backup is restored only once per cluster, and a Terraform state lock
 # left by a closed CloudShell session is removed.
@@ -55,8 +55,8 @@ running_pid() { [ -s "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null && 
 
 watch_log() {  # $1 = log, $2 = pid of the run (empty: just print the end)
   if [ -n "${2:-}" ]; then
-    # CloudShell ends idle sessions — and every process in them — after 20-30 min without keyboard/mouse input.
-    ( while sleep 600; do printf '\n>>> keep CloudShell open: click in this terminal (or press Enter) <<<\n\n'; done ) & NAG=$!
+    # CloudShell ends idle sessions — and every process in them — after 20-30 min without keyboard input.
+    ( while sleep 600; do printf '\n>>> keep CloudShell open: press Enter in this terminal (only typing counts, not clicks) <<<\n\n'; done ) & NAG=$!
     trap 'kill "$NAG" 2>/dev/null; echo; log "stopped watching — it continues in the background: ./scripts/aws/lab.sh logs"; exit 0' INT
     tail -n +1 --pid="$2" -f "$1" || true
     kill "$NAG" 2>/dev/null || true
@@ -90,8 +90,13 @@ prereqs() {
   for t in aws terraform kubectl helm jq curl setsid; do
     command -v "$t" >/dev/null || die "$t not found — one-time tool install: docs/LAB_RUNBOOK.md C.1"
   done
-  ACCOUNT=$(aws sts get-caller-identity --query Account --output text 2>/dev/null) \
-    || die "no AWS credentials — run this in the CloudShell of the lab account (is the lab started?)"
+  ACCOUNT=""
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do   # right after a CloudShell (re)connect the credentials take a moment
+    ACCOUNT=$(aws sts get-caller-identity --query Account --output text 2>/dev/null || true)
+    [ -n "$ACCOUNT" ] && break
+    sleep 5
+  done
+  [ -n "$ACCOUNT" ] || die "no AWS credentials after 1 min — run this in the CloudShell of the lab account (is the lab started?)"
   BUCKET="aulara-tfstate-$ACCOUNT"; BACKUP_BUCKET="aulara-backups-$ACCOUNT"
   export TF_VAR_state_bucket="$BUCKET"
   log "account $ACCOUNT — code $(git log -1 --format='%h (%cd)' --date=format:'%Y-%m-%d %H:%M' 2>/dev/null || echo '?') — 'git pull' first if it changed"
@@ -446,16 +451,16 @@ check() {  # read-only health audit; exit 1 if anything is wrong
 case "$cmd" in
   up)
     case "$arg" in dev|demo) ;; *) die "usage: $0 up dev|demo" ;; esac
-    if [ -z "${LAB_DETACHED:-}" ]; then detach "$@"; exit $?; fi
+    if [ -z "${LAB_DETACHED:-}" ]; then detach "$@" || exit 1; exit 0; fi   # || : no ERR trap for a failed run
     trap finish EXIT
     up "$arg" ;;
   down)
-    if [ -z "${LAB_DETACHED:-}" ]; then detach "$@"; exit $?; fi
+    if [ -z "${LAB_DETACHED:-}" ]; then detach "$@" || exit 1; exit 0; fi   # || : no ERR trap for a failed run
     trap finish EXIT
     down ;;
   logs)
     [ -e "$LOGDIR/lab-last.log" ] || die "no up/down has run yet"
-    watch_log "$LOGDIR/lab-last.log" "$(running_pid || true)" ;;
+    watch_log "$LOGDIR/lab-last.log" "$(running_pid || true)" || exit 1 ;;
   status) status ;;
   jenkins)
     prereqs >/dev/null 2>&1

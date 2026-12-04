@@ -71,6 +71,19 @@ helm repo add eks https://aws.github.io/eks-charts >/dev/null
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null
 helm repo update >/dev/null
 
+# A run stopped mid-install (CloudShell closes idle sessions and kills everything) leaves the release
+# "pending-*", and every later `helm upgrade --install` fails "another operation is in progress".
+helm_unstick() {  # $1 release, $2 namespace
+  local s
+  s=$(helm status "$1" -n "$2" -o json 2>/dev/null | jq -r '.info.status // empty' || true)
+  case "$s" in
+    pending-install) log "  $1: interrupted first install — removing it to start again"; helm uninstall "$1" -n "$2" --wait >/dev/null ;;
+    pending-upgrade|pending-rollback) log "  $1: interrupted $s — rolling back"; helm rollback "$1" -n "$2" --wait >/dev/null ;;
+  esac
+}
+helm_unstick aws-load-balancer-controller kube-system
+helm_unstick kube-prometheus-stack monitoring
+
 log "AWS Load Balancer Controller ($replicas replica(s))"
 # shellcheck disable=SC2046
 helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system \
