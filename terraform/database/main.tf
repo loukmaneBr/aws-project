@@ -41,8 +41,9 @@ resource "aws_db_parameter_group" "pg17" {
   name   = "aulara-postgres17"
   family = "postgres17"
   parameter {
-    name  = "rds.force_ssl"
-    value = "1" # every connection is TLS
+    name         = "rds.force_ssl"
+    value        = "1"              # every connection is TLS
+    apply_method = "pending-reboot" # what RDS reports for it; "immediate" gave a diff on every plan
   }
   parameter {
     name  = "log_min_duration_statement"
