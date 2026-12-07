@@ -8,7 +8,7 @@ A multi-tenant school management platform built with **React 19, Vite, React Rou
 |---|---|
 | The public site: hero, the schools directory and cards, each school's public page, and the branded login's school name / colour / **photo** — including all school photos, which come only from the backend. **Authentication**: sign-in (school + email + password, or the Super Admin's platform login), session restore on reload, silent token refresh, logout that revokes the session, forgot-password | The dashboards, Super Admin, students / teachers / classes / timetable / attendance / grades / fees / messages, and Settings → Branding. After sign-in these screens still show mock data: the signed-in API user is matched to a mock account by email until each screen is migrated |
 
-Run it against the backend: start the stack (`docker compose up -d --build` in `aulara-backend`, then `./scripts/reset-and-seed.sh --keep` or the two seed scripts), copy `.env.example` to `.env.local` if the API is not at `http://localhost:8080` (`VITE_API_BASE_URL`), then `npm run dev`. The public site shows a loading skeleton, then the API's data; if the server is unreachable it shows an error with **Try again**.
+Run it against a running backend (for example the gateway of the AWS session through `kubectl port-forward`), copy `.env.example` to `.env.local` if the API is not at `http://localhost:8080` (`VITE_API_BASE_URL`), then `npm run dev`. The public site shows a loading skeleton, then the API's data; if the server is unreachable it shows an error with **Try again**.
 
 ```bash
 npm install

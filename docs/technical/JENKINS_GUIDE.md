@@ -515,8 +515,8 @@ les N dernières lignes du dernier log, via **SSM Run Command**. Pas besoin de p
 
 ## 12. Mode local
 
-- `jenkins/Dockerfile` + `jenkins/docker-compose.yml` : un contrôleur local (`jenkins/jenkins:lts-jdk21` +
-  docker CLI), **sécurité désactivée** (usage local uniquement), socket Docker monté.
+- Le contrôleur local (`jenkins/Dockerfile` + `jenkins/docker-compose.yml`, sécurité désactivée) a servi à la
+  validation avant AWS ; il a été retiré du dépôt. Seul le contrôleur EC2 de la session est utilisé.
 - Sans `AULARA_ENV`, le Jenkinsfile build, teste, scanne et construit les images **sans AWS** ; push et
   déploiement uniquement si `PUSH_IMAGES` / `DEPLOY` sont cochés.
 - 🧪 Validé localement (`jenkins/README.md`) avec un contrôleur jetable, les mêmes plugins et le même
@@ -561,7 +561,7 @@ les N dernières lignes du dernier log, via **SSM Run Command**. Pas besoin de p
 | J12 | **Commentaires obsolètes** : l'en-tête du `Jenkinsfile` et `jenkins/README.md` disent que les images sont taguées « git commit (12 chars) » | Confusion ; le code utilise `src-<hash>` (paramètre `IMAGE_TAG` correctement documenté) | Mettre à jour les deux commentaires |
 | J13 | Aucun retry dans le Jenkinsfile (Maven, npm, push) | Échec sur une erreur réseau transitoire | `retry(3)` sur les étapes réseau |
 | J14 | Pas de tests de bout en bout après le déploiement (seul `lab.sh` fait un smoke test) | Régression fonctionnelle non détectée par la CI | Étape de smoke test post-déploiement dans le Jenkinsfile |
-| J15 | gitleaks passe alors que `.env` et `.env.prod` sont suivis dans git | Faux sentiment de sécurité : les règles détectent des formats connus et des heuristiques, pas n'importe quel mot de passe | Retirer ces fichiers du dépôt, règle gitleaks dédiée aux fichiers `.env*` |
+| J15 | gitleaks passe alors que `.env.prod` est suivi dans git (et `.env` reste dans l'historique) | Faux sentiment de sécurité : les règles détectent des formats connus et des heuristiques, pas n'importe quel mot de passe | Retirer ces fichiers du dépôt, règle gitleaks dédiée aux fichiers `.env*` |
 
 ---
 

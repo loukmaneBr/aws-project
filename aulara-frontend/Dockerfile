@@ -1,7 +1,7 @@
 # Aulara frontend (Vite + React) — multi-stage: build the static bundle, serve with nginx.
 # The SPA talks to the backend only through the gateway. By default VITE_API_BASE_URL is EMPTY, so the
 # app calls /api/** on its own origin and nginx proxies that to the api-gateway Service (no CORS, and the
-# same image works in docker-compose, kind and EKS). Override the build-arg to bake an absolute URL instead.
+# image works behind any gateway, e.g. on EKS). Override the build-arg to bake an absolute URL instead.
 
 # ---- Stage 1: build ----
 FROM node:22-alpine AS build

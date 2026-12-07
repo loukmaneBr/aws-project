@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Seeds a demo dataset through the API gateway — run after `docker compose up` is healthy.
+# Seeds a demo dataset through the API gateway — on EKS, run it via ./scripts/aws/reseed.sh.
 #   BASE=http://localhost:8080 ADMIN_EMAIL=admin@aulara.local ADMIN_PASSWORD=admin-change-me ./scripts/seed-demo.sh
 # Idempotence: safe-ish to re-run (duplicate emails are rejected with 409 and skipped).
 #

@@ -516,9 +516,9 @@ by requests, ~45 % of memory; real CPU use is far lower — see the measurements
 **node failure**: with both clusters the survivors are 93 % reserved, leaving almost no room for HPA scale-out.
 Therefore:
 1. **Redis Sentinel is ON in DEMO** — it removes the hard SPOF of the whole API (fail-closed token checks).
-2. **The RabbitMQ cluster is OPTIONAL** (`components/rabbitmq-cluster`): enable it for the rehearsal, run the
-   node-loss test (§9.5), and keep it for the defence only if every pod reschedules. Without it, a broker
-   outage only **delays** events — the outbox retains them and nothing is lost.
+2. **No RabbitMQ cluster**: the optional `components/rabbitmq-cluster` / `eks-demo-mq` variant was never
+   deployed on AWS and has been removed from the repository. A broker outage only **delays** events — the
+   outbox retains them and nothing is lost.
 3. If CPU requests block scheduling, the first lever is the CloudWatch agent requests (≈ 500 m in total), not
    the application.
 
@@ -1053,7 +1053,7 @@ single Redis and single broker (no cost or capacity change). Hourly cost is unch
 |---|---|
 | Terraform roots | `terraform/bootstrap`, `foundation`, `database`, `session` (S3 remote state, `use_lockfile = true`, AWS provider 6.72.0, Terraform ≥ 1.11) |
 | Environment files | `terraform/environments/foundation.tfvars` (domain), `dev.tfvars`, `demo.tfvars` (feature flags) |
-| EKS overlays | `deploy/k8s/overlays/eks-dev`, `eks-demo` (+ Redis Sentinel), `eks-demo-mq` (+ RabbitMQ quorum cluster) built from `components/eks` and `components/eks-demo-ha` |
+| EKS overlays | `deploy/k8s/overlays/eks-dev`, `eks-demo` (+ Redis Sentinel) built from `components/eks` and `components/eks-demo-ha` |
 | RDS init | `deploy/k8s/eks/db-init-job.yaml` (role `aulara_app` + 6 databases, idempotent, no hard-coded password) |
 | Scripts | `install-cluster-addons.sh` (ALB controller, kube-prometheus-stack, optional Cluster Autoscaler), `deploy-eks.sh`, `show-endpoint.sh` |
 | Procedure | `terraform/README.md` |

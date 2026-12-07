@@ -35,22 +35,11 @@ login, job/trigger/credential/global variables as configured, first build starte
 runs with stub `aws`/`kubectl` for: empty ECR (all nine built), full ECR (build stages skipped, rolling
 update), empty cluster (initial deployment path).
 
-## Run Jenkins locally
+## Validate the Jenkinsfile (declarative linter)
 
-```
-cd jenkins && docker compose up -d --build
-# http://localhost:8080  (security disabled — LOCAL ONLY)
-```
-
-Create a Pipeline job → "Pipeline script from SCM" → this repo → `Jenkinsfile`, and Build.
-
-### Validate the Jenkinsfile (declarative linter)
+Against the session's Jenkins, reached through the SSM port forward (`docs/LAB_RUNBOOK.md` F.3), logged in
+as `admin` (add `-u admin:<password>` to both calls):
 ```
 CRUMB=$(curl -s 'http://localhost:8080/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)')
 curl -s -X POST -H "$CRUMB" -F "jenkinsfile=<../Jenkinsfile" http://localhost:8080/pipeline-model-converter/validate
 ```
-
-### Agent tools for a real end-to-end run
-The controller image includes the Docker CLI (uses the mounted host socket). A full build also needs on
-the agent: **JDK 25**, **Node 22**, **Trivy**, **gitleaks** (and for cloud stages: **aws-cli**, **kubectl**).
-Install these in a custom agent image or on a connected node; linting needs none of them.

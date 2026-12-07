@@ -1,6 +1,6 @@
 # gitleaks config (BUILD_PLAN_V3 Phase 29). Extends the default ruleset and allowlists the documented
 # dev-only defaults and placeholders that live in the repo by design — they are not real secrets. Real
-# deployed-environment secrets are SOPS-encrypted (secrets/*.sops) and never appear in plaintext here.
+# deployed-environment secrets live in SSM Parameter Store and never appear in plaintext here.
 title = "Aulara gitleaks config"
 
 [extend]

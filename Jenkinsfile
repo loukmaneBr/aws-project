@@ -36,8 +36,8 @@ pipeline {
   }
 
   environment {
-    // The services that are deployed on Kubernetes (config-server/discovery-server are replaced by
-    // K8s DNS + ConfigMaps and are not built here).
+    // The services that are deployed on Kubernetes (Spring Cloud Config and Eureka are replaced by
+    // K8s DNS + ConfigMaps).
     SERVICES = 'api-gateway organization-service user-service course-service session-service subscription-service payment-service notification-service'
     REG = "${params.IMAGE_REGISTRY ?: (env.ECR_REGISTRY ?: '')}"
   }

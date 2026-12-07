@@ -1,6 +1,5 @@
 # ============================================================================
 # Kubernetes-only overrides (loaded from the mounted ConfigMap when the `k8s` profile is active).
-# Not part of config-repo: docker-compose keeps Eureka + Config-Server and never sees this file.
 # ============================================================================
 # Inter-service discovery without Eureka. Every @LoadBalanced RestClient resolves its target through
 # Spring Cloud LoadBalancer; with the Eureka client disabled, the SimpleDiscoveryClient serves these

@@ -148,12 +148,12 @@ d'en démarrer un second (garde « a dev session is running »).
 | Réplicas frontend / gateway / user-service | 1 | 2 (+ PDB, spreading) | Chemin critique de la requête redondé en DEMO. |
 | HPA gateway (min / max) | 1 / 5 | 2 / 5 | — |
 | Redis | 1 instance | Sentinel : 1 primaire, 2 réplicas, 3 sentinelles | Révocations JWT : fail-closed, donc Redis est critique. |
-| RabbitMQ | 1 broker | 1 broker ; cluster de 3 membres optionnel (`eks-demo-mq`) | Le cluster RabbitMQ coûte de la RAM (§10). |
+| RabbitMQ | 1 broker | 1 broker | Un cluster RabbitMQ coûterait de la RAM (§10). |
 | RDS Multi-AZ | non | oui | Démonstration du failover RDS. |
 | Container Insights (add-on CloudWatch) | non | oui (`monitorAllServices=false`) | Coût d'ingestion ; utile pour la soutenance. |
 | Alarmes CloudWatch → SNS → Lambda | non | oui | — |
 | Logs du control plane EKS | aucun | `api`, `audit` | 0,50 $/Go ingéré. |
-| Overlay Kustomize | `eks-dev` | `eks-demo` (ou `eks-demo-mq`) | — |
+| Overlay Kustomize | `eks-dev` | `eks-demo` | — |
 | Coût cible pour 4 h (commentaire tfvars) | ≤ 2,50 $ (≈ 2,10 $) | ≤ 5 $ (≈ 3,15 $) | — |
 
 **Statut** :
@@ -409,7 +409,8 @@ propagation, c'est un risque le jour de la soutenance. 🔭 Futur.
   pour **geler** les jobs pendant l'arrêt (verrous tenus par `aulara-maintenance-freeze`).
 - **Pas de Config Server ni d'Eureka sur Kubernetes** : la configuration est un ConfigMap
   (`configMapGenerator aulara-config`) monté dans `/config/`, et la découverte passe par le DNS des Services
-  (`SPRING_CLOUD_CONFIG_ENABLED=false`, `EUREKA_CLIENT_ENABLED=false`, profil `k8s`).
+  (`SPRING_CLOUD_CONFIG_ENABLED=false`, `EUREKA_CLIENT_ENABLED=false`, profil `k8s`). Les modules
+  `config-server` et `discovery-server`, qui ne servaient qu'à docker-compose, ont été retirés du dépôt.
 
 ### 8.3 Kustomize : base, components, overlays
 
@@ -419,18 +420,12 @@ flowchart TB
   eks[component eks<br/>RDS au lieu de postgres · images ECR · Ingress ALB · gp3 · rollouts sans erreur]
   ha[component eks-demo-ha<br/>2 réplicas · PDB · spreading · tolérance 30 s]
   rs[component redis-sentinel]
-  rmq[component rabbitmq-cluster<br/>quorum queues]
   base --> dev[overlay eks-dev]
   eks --> dev
   base --> demo[overlay eks-demo]
   eks --> demo
   ha --> demo
   rs --> demo
-  base --> demomq[overlay eks-demo-mq]
-  eks --> demomq
-  ha --> demomq
-  rs --> demomq
-  rmq --> demomq
 ```
 
 - Le component `eks` **supprime** le StatefulSet et le Service `postgres`, ainsi que le ConfigMap
@@ -444,7 +439,7 @@ flowchart TB
   **remplacées** (`behavior: replace`).
 
 **Pourquoi Kustomize plutôt que Helm pour l'application** : la configuration est surtout une question de
-variantes (local, dev, demo, HA) à appliquer sur des manifests existants, et Kustomize est intégré à
+variantes (dev, demo) à appliquer sur des manifests existants, et Kustomize est intégré à
 `kubectl`. Helm est utilisé là où il apporte de la valeur : les charts tiers (ALB controller,
 kube-prometheus-stack). En contrepartie, il n'y a ni historique de releases ni `helm rollback` pour
 l'application ; le rollback passe par le tag d'image ([JENKINS_GUIDE.md](JENKINS_GUIDE.md)).
@@ -509,11 +504,10 @@ mais il coûte au minimum une instance `db.t3.medium` en continu.
 - StatefulSet `rabbitmq` (`3-management-alpine`), exchange `tutoring.events`, DLX `tutoring.events.dlx` et
   DLQ `tutoring.events.dlq`.
 - DEV et DEMO : **un seul broker**, avec des queues classiques durables.
-- `eks-demo-mq` (🟨 jamais déployé sur AWS) : cluster de 3 membres, découverte `classic_config`,
-  **quorum queues** (`AULARA_MESSAGING_QUEUE_TYPE=quorum`), `pause_minority`, cookie Erlang dans le Secret.
-  Il coûte deux pods de plus (256 Mi requests chacun). `rabbitmq-queue-migration.sh` documente la conversion
-  d'un broker existant, car une queue classique ne peut pas être redéclarée en quorum
-  (`PRECONDITION_FAILED`).
+- Pas de cluster RabbitMQ : la variante `eks-demo-mq` (3 membres, quorum queues), jamais déployée sur AWS,
+  a été retirée du dépôt avec son script de migration. Le code applicatif garde l'interrupteur
+  `AULARA_MESSAGING_QUEUE_TYPE` (`classic` par défaut). Une queue classique ne pouvant pas être redéclarée en
+  quorum (`PRECONDITION_FAILED`), un futur cluster demanderait une migration des queues.
 - Si le broker tombe, les outbox s'accumulent dans PostgreSQL (alerte `OutboxBacklogGrowing`) et sont publiées
   au retour du broker : **aucune perte**, seulement de la latence.
 
@@ -584,8 +578,8 @@ flowchart LR
 | Supply chain | `trivy fs` (CRITICAL corrigeables, bloquant), `gitleaks` (bloquant), `trivy image` (non bloquant), scan ECR on push | ✅ |
 | Traçabilité | Logs `api`/`audit` du control plane (DEMO), audit applicatif miroir DynamoDB | ✅ DEMO |
 
-**Ce qui manque**, sans le masquer : voir §20. En particulier : pas de NetworkPolicy, `.env` et `.env.prod`
-suivis dans git, conteneurs applicatifs en root, endpoint EKS public ouvert à `0.0.0.0/0`, Jenkins
+**Ce qui manque**, sans le masquer : voir §20. En particulier : pas de NetworkPolicy, `.env.prod`
+suivi dans git (et `.env` dans l'historique), conteneurs applicatifs en root, endpoint EKS public ouvert à `0.0.0.0/0`, Jenkins
 `cluster-admin`, pas de WAF.
 
 ---
@@ -657,7 +651,7 @@ sequenceDiagram
 **Ce qui reste un SPOF même en DEMO** :
 - NAT Gateway (sortie Internet) ;
 - MongoDB (1 pod) ;
-- RabbitMQ (1 broker, sauf `eks-demo-mq`) ;
+- RabbitMQ (1 broker) ;
 - les services à 1 réplica (organization, course, session, subscription, payment, notification) ;
 - Jenkins (une instance) ;
 - le CNAME manuel chez Namecheap.
@@ -877,7 +871,7 @@ explicitement exclu les changements de sécurité de cette itération) ou faute 
 
 | # | Faiblesse | Risque | Pourquoi c'est ainsi | Correction proposée 🔭 |
 |---|---|---|---|---|
-| W1 | **`.env` et `.env.prod` suivis dans git** | Fuite de secrets si le dépôt devient public ou est cloné ailleurs | Héritage du projet ; changement de sécurité refusé pour cette itération | Retirer du suivi, réécrire l'historique, faire tourner **tous** les secrets |
+| W1 | **`.env.prod` suivi dans git (et `.env` dans l'historique)** | Fuite de secrets si le dépôt devient public ou est cloné ailleurs | Héritage du projet ; changement de sécurité refusé pour cette itération | Retirer du suivi, réécrire l'historique, faire tourner **tous** les secrets |
 | W2 | **Pas de NetworkPolicy** | Mouvement latéral libre dans le cluster | Agent supplémentaire, risque de casser la démo | `vpc_cni_network_policy = true` + politiques default-deny par namespace |
 | W3 | **Conteneurs applicatifs en root** (`Dockerfile` racine sans `USER`) | Impact accru en cas d'exécution de code à distance | Non traité | `USER 10001`, `readOnlyRootFilesystem`, `runAsNonRoot` |
 | W4 | **Endpoint EKS public `0.0.0.0/0`** | Surface d'attaque (toujours authentifiée par IAM) | CloudShell n'a pas d'IP fixe | Restreindre aux plages CloudShell, ou endpoint privé + accès via SSM |
@@ -886,7 +880,7 @@ explicitement exclu les changements de sécurité de cette itération) ou faute 
 | W7 | **Plugins Jenkins non épinglés**, outils installés par `curl \| sh` au boot | Supply chain, builds non reproductibles | Rapidité de mise en place | Versions épinglées, image Jenkins pré-construite dans ECR |
 | W8 | **Rétention des sauvegardes RDS d'un jour** | PITR très court | Coût et contexte de lab | 7 jours minimum + copie des snapshots |
 | W9 | **Un seul NAT** | SPOF de la sortie Internet | Coût | Un NAT par AZ |
-| W10 | **MongoDB et RabbitMQ à une instance** (même en DEMO) | SPOF | RAM disponible sur 3 × t3.large | Replica set Mongo, `eks-demo-mq` |
+| W10 | **MongoDB et RabbitMQ à une instance** (même en DEMO) | SPOF | RAM disponible sur 3 × t3.large | Replica set Mongo, cluster RabbitMQ (quorum queues) |
 | W11 | **CNAME Namecheap manuel à chaque session** | Démo inaccessible par le nom de domaine si l'étape est oubliée | Pas de Route 53 | Route 53 + external-dns |
 | W12 | **Keep-alive CloudShell manuel** | `up`/`down` tués si personne n'appuie sur Entrée | Limitation de CloudShell | Exécuter depuis une instance EC2 « opérateur » via SSM |
 | W13 | **Alertmanager sans récepteur** | Les alertes Prometheus ne notifient personne | Hors périmètre | Récepteur SNS ou e-mail |
@@ -903,11 +897,11 @@ explicitement exclu les changements de sécurité de cette itération) ou faute 
 | Domaine | ✅ Implémenté et testé sur AWS | 🟨 Implémenté, non testé sur AWS | 🔭 Futur |
 |---|---|---|---|
 | Infra | VPC, NAT, EKS 1.37, 3 nœuds DEMO, RDS Multi-AZ chiffré privé, ECR, S3, DynamoDB, ACM | Mode `public-nodes`, Cluster Autoscaler, DEV complet | Route 53, NAT par AZ, endpoint EKS privé |
-| Application | 9 Deployments disponibles, ALB HTTPS, smoke test (200 / 401) | `eks-demo-mq` (cluster RabbitMQ) | HPA sur les services métier |
+| Application | 9 Deployments disponibles, ALB HTTPS, smoke test (200 / 401) | — | Cluster RabbitMQ, HPA sur les services métier |
 | Données | RDS persistant entre sessions, sauvegarde vérifiée + restauration Mongo, Redis et DLQ (données retrouvées après `down`/`up`) | `rds-lifecycle.sh restore`, `delete-with-snapshot`, `failover-test` | Copie inter-région |
 | CI/CD | Jenkins JCasC, build #1 SUCCESS, réutilisation des images ECR, déploiement automatique | `ROLLBACK_TAG` sur AWS | Webhooks via un relais, image Jenkins figée |
 | Observabilité | Prometheus (cibles up, aucune alerte), Grafana privé, Container Insights | Déclenchement réel de la Lambda | Alertmanager → SNS |
-| Sécurité | TLS partout aux bords, chiffrement au repos, IMDSv2, secrets SSM | — | NetworkPolicy, non-root, retrait des `.env` du dépôt |
+| Sécurité | TLS partout aux bords, chiffrement au repos, IMDSv2, secrets SSM | — | NetworkPolicy, non-root, retrait de `.env.prod` du dépôt et de l'historique |
 
 Résultats chiffrés mesurés :
 - `up demo` depuis zéro : **24 min** (apply session 13,5 min, démarrage RDS 6 min, add-ons 3,5 min,
@@ -925,7 +919,7 @@ Résultats chiffrés mesurés :
 **Q1. Pourquoi Kubernetes (EKS) plutôt que de simples EC2 ou ECS ?**
 > Neuf composants applicatifs et quatre data stores, avec des besoins de rollouts sans interruption, d'HPA, de
 > PDB, de StatefulSets et de Prometheus Operator. EKS fournit un control plane managé et multi-AZ ; Kustomize
-> permet d'avoir le même code en local (kind) et sur AWS. ECS imposerait de réécrire les manifests et de
+> a permis de valider les mêmes manifests en local (kind) avant AWS. ECS imposerait de réécrire les manifests et de
 > perdre l'écosystème Kubernetes (Operator, Helm charts). Des EC2 nues imposeraient de réinventer
 > l'orchestration.
 >
@@ -1052,7 +1046,7 @@ Résultats chiffrés mesurés :
 > configurée).
 
 **Q18. Si vous deviez passer en production demain, quelles sont vos trois priorités ?**
-> 1. Hygiène des secrets : sortir les `.env` de git et faire tourner tous les secrets ; IRSA ou Pod Identity
+> 1. Hygiène des secrets : sortir `.env.prod` de git (et `.env` de l'historique) et faire tourner tous les secrets ; IRSA ou Pod Identity
 >    (impossible dans le lab).
 > 2. Isolation : NetworkPolicy default-deny, conteneurs non-root, endpoint EKS restreint, Jenkins au moindre
 >    privilège.

@@ -13,19 +13,17 @@ subscriptions, manual payments, and automated parent notifications.
 |---|---|
 | Language | Java 25 (LTS) |
 | Framework | Spring Boot 4.1.0 / Spring Framework 7 |
-| Cloud | Spring Cloud 2025.1.2 (Config, Eureka, Gateway, LoadBalancer) |
+| Cloud | Spring Cloud 2025.1.2 (Gateway, LoadBalancer; Config and Eureka clients disabled on Kubernetes) |
 | Build | Maven (multi-module) + Maven Wrapper |
 | Datastores | PostgreSQL (relational services), MongoDB (notifications) |
 | Messaging | RabbitMQ (event bus) |
 | Cache | Redis (JWT blacklist) |
-| Containers | Docker + Docker Compose |
+| Deployment | Docker images on Amazon EKS (Terraform, Jenkins, Kustomize) |
 
-## Architecture (10 services)
+## Architecture (8 services)
 
 | Service | Type | Port | Datastore |
 |---|---|---|---|
-| `config-server` | Infra | 8888 | — |
-| `discovery-server` (Eureka) | Infra | 8761 | — |
 | `api-gateway` | Infra | 8080 | — |
 | `organization-service` | Domain (control plane) | 8087 | PostgreSQL |
 | `user-service` | Domain | 8081 | PostgreSQL |
@@ -42,7 +40,7 @@ See **[BUILD_PLAN_V2.md](BUILD_PLAN_V2.md)** for the full 20-step delivery plan 
 ## Prerequisites
 
 - **JDK 25** (`java -version` → 25.x)
-- **Docker Desktop** (for datastores/broker and full-system run; added in Step 14)
+- **Docker** only to build images; the AWS environment is run from AWS CloudShell
 - Maven is **not required globally** — use the bundled wrapper (`./mvnw`)
 
 ## Build
@@ -55,22 +53,17 @@ See **[BUILD_PLAN_V2.md](BUILD_PLAN_V2.md)** for the full 20-step delivery plan 
 .\mvnw.cmd -B verify
 ```
 
-## Run the whole system (Docker Compose)
+## Deploy on AWS (Learner Lab)
+
+The whole environment is started and stopped from AWS CloudShell:
 
 ```bash
-cp .env.example .env          # then edit the secrets
-./mvnw -B package -DskipTests # build the 9 service jars
-docker compose up -d --build  # stores/broker -> config -> discovery -> gateway -> services
+./scripts/aws/lab.sh up dev|demo   # Terraform + cluster add-ons; Jenkins then builds and deploys the app
+./scripts/aws/lab.sh down          # verified backup to S3, then delete everything billed by the hour
 ```
 
-When everything is healthy: Eureka dashboard http://localhost:8761 · gateway http://localhost:8080 ·
-Swagger UIs per service (see [docs/API.md](docs/API.md)) · RabbitMQ UI http://localhost:15672 (guest/guest).
-
-Log in through the gateway with the bootstrap admin from your `.env`, or load a demo dataset:
-
-```bash
-ADMIN_EMAIL=admin@aulara.local ADMIN_PASSWORD=admin-change-me ./scripts/seed-demo.sh
-```
+Step by step: [docs/LAB_RUNBOOK.md](docs/LAB_RUNBOOK.md). How it works: [docs/technical/](docs/technical/).
+No backup to restore? `./scripts/aws/reseed.sh` loads the demo dataset through the API.
 
 Screen-by-screen API usage is documented in [docs/DASHBOARDS.md](docs/DASHBOARDS.md).
 
@@ -84,10 +77,9 @@ curl http://localhost:8081/actuator/health
 
 ## Project status
 
-**v1.0.0 — complete.** All 20 build steps delivered and verified: 9 services, 4 roles with
+**v1.0.0 — complete.** All 20 build steps delivered and verified: 8 services, 4 roles with
 row-level security, the full event fabric (10 event types, DLQ-protected), 130+ integration tests
-against real PostgreSQL/MongoDB/RabbitMQ/Redis, and a one-command Docker Compose bring-up with
-seed data.
+against real PostgreSQL/MongoDB/RabbitMQ/Redis, deployed on Amazon EKS by `scripts/aws/lab.sh` and Jenkins.
 
 **Building a UI? Start here → [docs/FRONTEND_GUIDE.md](docs/FRONTEND_GUIDE.md)** — the single
 source of truth for frontend developers: auth model, every endpoint with request/response shapes,

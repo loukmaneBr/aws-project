@@ -24,7 +24,7 @@ MONGO_POD="${MONGO_POD:-mongodb-0}"
 REDIS_POD="${REDIS_POD:-redis-0}"
 RABBIT_POD="${RABBIT_POD:-rabbitmq-0}"
 
-# One database per service (database-per-service) — same list as scripts/backup-stopgap.sh.
+# One database per service (database-per-service).
 DBS=(organization_db user_db course_db session_db subscription_db payment_db)
 
 # Databases that hold a transactional outbox (outbox_events) — drained before a teardown.

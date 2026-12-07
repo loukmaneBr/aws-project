@@ -9,10 +9,9 @@
 #   Environment         AULARA_POSTGRES_PASSWORD, AULARA_RABBITMQ_PASSWORD, AULARA_JWT_SECRET,
 #                       AULARA_PLATFORM_ADMIN_EMAIL, AULARA_PLATFORM_ADMIN_PASSWORD
 #                       optional: AULARA_EMAIL_API_KEY, AULARA_BOOTSTRAP_ADMIN_EMAIL/_PASSWORD/_NAME
-#                       demo:     AULARA_REDIS_PASSWORD, AULARA_RABBITMQ_ERLANG_COOKIE (if RABBITMQ_CLUSTER=1)
+#                       demo:     AULARA_REDIS_PASSWORD
 #   Required            IMAGE_TAG (the git-commit tag Jenkins pushed to ECR)
-#   Options             RABBITMQ_CLUSTER=1 (demo),
-#                       HTTPS=0 (HTTP only, e.g. while the certificate is still PENDING_VALIDATION),
+#   Options             HTTPS=0 (HTTP only, e.g. while the certificate is still PENDING_VALIDATION),
 #                       HTTPS=auto (HTTPS only if ACM reports the certificate ISSUED, else HTTP — Jenkins),
 #                       TF_DIR (default terraform: `terraform output` in an initialised checkout),
 #                       TF_STATE_BUCKET (read the outputs from the S3 state objects with aws + jq — Jenkins),
@@ -28,7 +27,6 @@ source "$(dirname "$0")/lib.sh"
 env_name="${1:-}"
 case "$env_name" in dev|demo) ;; *) die "usage: $0 dev|demo" ;; esac
 overlay="deploy/k8s/overlays/eks-$env_name"
-[ "$env_name" = demo ] && [ "${RABBITMQ_CLUSTER:-0}" = 1 ] && overlay="deploy/k8s/overlays/eks-demo-mq"
 [ -d "$overlay" ] || die "run from the repository root ($overlay not found)"
 TF_DIR="${TF_DIR:-terraform}"
 
@@ -52,7 +50,6 @@ fi
 
 for v in AULARA_POSTGRES_PASSWORD AULARA_RABBITMQ_PASSWORD AULARA_JWT_SECRET AULARA_PLATFORM_ADMIN_EMAIL AULARA_PLATFORM_ADMIN_PASSWORD; do need "$v"; done
 if [ "$env_name" = demo ]; then need AULARA_REDIS_PASSWORD; fi
-if [ "${RABBITMQ_CLUSTER:-0}" = 1 ]; then need AULARA_RABBITMQ_ERLANG_COOKIE; fi
 
 ECR_REGISTRY=$(tfout foundation ecr_registry)
 APP_DOMAIN=$(tfout foundation app_domain)
@@ -90,7 +87,6 @@ mkdir -p "$gen"
       echo "SPRING_DATA_REDIS_PASSWORD=$AULARA_REDIS_PASSWORD"
       echo "SPRING_DATA_REDIS_SENTINEL_PASSWORD=$AULARA_REDIS_PASSWORD"
     fi
-    [ -z "${AULARA_RABBITMQ_ERLANG_COOKIE:-}" ] || echo "RABBITMQ_ERLANG_COOKIE=$AULARA_RABBITMQ_ERLANG_COOKIE"
   } > "$gen/secrets.env"
 )
 

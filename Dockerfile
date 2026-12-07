@@ -1,6 +1,6 @@
 # One parameterized image for every Aulara service. Jars are built on the host first
 # (fast, cache-friendly):   ./mvnw -B package -DskipTests
-# then:                     docker compose build   (passes SERVICE per compose service)
+# then, per service:        docker build --build-arg SERVICE=<service> .   (what the Jenkinsfile does)
 FROM eclipse-temurin:25-jre
 ARG SERVICE
 WORKDIR /app

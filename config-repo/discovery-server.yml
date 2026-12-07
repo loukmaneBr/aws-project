@@ -1,8 +1,0 @@
-# Eureka service registry (Step 4). A registry does not register with itself.
-server:
-  port: 8761
-
-eureka:
-  client:
-    register-with-eureka: false
-    fetch-registry: false

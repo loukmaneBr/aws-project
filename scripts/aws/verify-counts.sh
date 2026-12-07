@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Exact row-count sweep across every store, read inside the cluster. Run before a backup (it is stored
-# with the backup as counts.txt) and after a restore, then compare — the Kubernetes counterpart of
-# scripts/restore-verify.sh (same SQL). Counts as the Postgres superuser so RLS does not hide rows.
+# with the backup as counts.txt) and after a restore, then compare. Counts as the Postgres superuser so RLS does not hide rows.
 #   ./scripts/aws/verify-counts.sh
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"

@@ -10,7 +10,7 @@ resources:
   - frontend.yaml
   - hpa.yaml
 
-# The Config-Server replacement: the config-repo snapshot is served to pods as a mounted ConfigMap.
+# Replaces Spring Cloud Config: the shared config/*.yml files are served to pods as a mounted ConfigMap.
 configMapGenerator:
   - name: aulara-config
     files:

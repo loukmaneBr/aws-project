@@ -34,11 +34,10 @@
 11. [`cleanup.sh` — arrêt sûr de la session](#11-cleanupsh--arrêt-sûr-de-la-session)
 12. [Sauvegarde : `backup.sh`, `verify-backup.sh`, `verify-counts.sh`, `redis-state.sh`, `rabbit_dlq.py`](#12-sauvegarde)
 13. [Restauration : `restore.sh`, `reseed.sh`](#13-restauration)
-14. [`rabbitmq-queue-migration.sh`](#14-rabbitmq-queue-migrationsh)
-15. [Tableau récapitulatif : idempotence, confirmation, retries](#15-tableau-récapitulatif)
-16. [Problèmes réels et leçons](#16-problèmes-réels-et-leçons)
-17. [Faiblesses et améliorations](#17-faiblesses-et-améliorations)
-18. [Questions probables du jury](#18-questions-probables-du-jury)
+14. [Tableau récapitulatif : idempotence, confirmation, retries](#14-tableau-récapitulatif)
+15. [Problèmes réels et leçons](#15-problèmes-réels-et-leçons)
+16. [Faiblesses et améliorations](#16-faiblesses-et-améliorations)
+17. [Questions probables du jury](#17-questions-probables-du-jury)
 
 ---
 
@@ -64,7 +63,6 @@
 | `rabbit_dlq.py` | Export et republication de la DLQ | `backup.sh`, `restore.sh` | non |
 | `restore.sh` | Restaure une sauvegarde dans le cluster | `lab.sh up` (étape 8) | **oui** (`--drop`) |
 | `reseed.sh` | Jeu de données de démo via l'API | l'opérateur | non |
-| `rabbitmq-queue-migration.sh` | Bascule broker unique → cluster quorum | l'opérateur | **oui** |
 
 ```mermaid
 flowchart TB
@@ -108,7 +106,7 @@ flowchart TB
 | **Secrets jamais affichés** | `{ set +x; }`, fichiers temporaires en `umask 077` ou `chmod 600`, `--value file://…`, credentials RabbitMQ passés par l'environnement et jamais en ligne de commande, `--redact` pour gitleaks | Les logs CloudShell et Jenkins sont lisibles. |
 | **Ne jamais toucher aux ressources du lab** | Filtres `Project=aulara`, noms `aulara-*` ; aucun appel sur `MainMonitoringFunction`, `ModLabRole`… | Règle du Learner Lab. |
 | **Une sortie lisible par machine** | `lab.sh` termine par `LAB-RESULT: OK` / `FAILED` ; `backup.sh` imprime en dernière ligne le dossier de sauvegarde | Enchaînements et supervision simples. |
-| **Pas de `head` sous `pipefail`** | `sed -n 1p` (lit tout le flux) | SIGPIPE → code 141 (§16). |
+| **Pas de `head` sous `pipefail`** | `sed -n 1p` (lit tout le flux) | SIGPIPE → code 141 (§15). |
 
 ---
 
@@ -248,7 +246,7 @@ flowchart TB
 - **`jenkins_pause` d'abord** (`docker stop -t 30 jenkins` via SSM Run Command) : le gel des déploiements est
   une annotation **du namespace `aulara`**, que l'étape C8 supprime. Après C8, un push laisserait Jenkins
   redéployer dans le cluster mourant, et recréer un Ingress, donc un ALB orphelin facturé. Le conteneur est
-  redémarré (`jenkins_resume`) si le teardown abandonne avant la phase destructive (problème réel, §16).
+  redémarré (`jenkins_resume`) si le teardown abandonne avant la phase destructive (problème réel, §15).
 - **Branche « pas d'application »** (`up` interrompu avant le déploiement) : rien à sauvegarder. On supprime
   quand même les Ingress et les namespaces **avant** `terraform destroy`, sinon l'ALB et les volumes EBS créés
   par les controllers bloquent la destruction du VPC ou restent facturés.
@@ -387,7 +385,7 @@ Le script rappelle de lancer `terraform plan` pour vérifier l'absence de dériv
 
 **Pourquoi le tag `aulara:stopped-at`** : AWS ne publie pas la date de redémarrage automatique (7 jours après
 l'arrêt). Le tag permet à `status` de la calculer. Il a créé un diff Terraform permanent, corrigé par
-`ignore_tags` (§16).
+`ignore_tags` (§15).
 
 **Statut** :
 - ✅ `start`, `stop`, `status` (à chaque `up`/`down`) ;
@@ -431,7 +429,7 @@ sont pas (ou pas entièrement) disponibles en add-on géré. Helm est leur canal
 9. **Cluster Autoscaler** seulement si `CLUSTER_AUTOSCALER=1` (🟨).
 
 **Pourquoi tant de précautions sur le webhook** : c'est la correction du problème réel le plus subtil de la
-série (§16, « x509 sur le webhook ALB à la relance » ; [ARCHITECTURE_AND_INFRASTRUCTURE.md](ARCHITECTURE_AND_INFRASTRUCTURE.md) §19, problème 2). Un seul succès précoce ne prouvait rien, car l'API server prend en compte la nouvelle
+série (§15, « x509 sur le webhook ALB à la relance » ; [ARCHITECTURE_AND_INFRASTRUCTURE.md](ARCHITECTURE_AND_INFRASTRUCTURE.md) §19, problème 2). Un seul succès précoce ne prouvait rien, car l'API server prend en compte la nouvelle
 configuration du webhook avec un léger retard.
 
 **Faiblesses** :
@@ -460,7 +458,7 @@ configuration du webhook avec un léger retard.
 d'écriture sur le state. **Conséquence** : Jenkins (LabRole) peut lire le mot de passe maître RDS dans le
 state, ce qui est cohérent avec son rôle mais à noter.
 
-**Choix de l'overlay** : `eks-<env>` ; `eks-demo-mq` si `RABBITMQ_CLUSTER=1`.
+**Choix de l'overlay** : `deploy/k8s/overlays/eks-<env>`.
 
 **HTTPS** :
 - `HTTPS=1` : défaut ;
@@ -576,7 +574,7 @@ flowchart TB
   supprime l'ALB ; ses ENI empêchent alors la suppression des sous-réseaux, et il reste facturé.
 - **C8 avant C9** : les PVC dynamiques créent des volumes EBS hors Terraform ; supprimer le namespace les
   libère (`reclaimPolicy: Delete`).
-- **C11 en direct** : l'API de tagging renvoyait des ressources déjà supprimées (§16).
+- **C11 en direct** : l'API de tagging renvoyait des ressources déjà supprimées (§15).
 
 **Rollback** : `trap rollback EXIT`. Tant que la phase C n'a pas commencé, toute sortie non nulle (ou
 `QUIESCE_ONLY`) restaure les réplicas mémorisés, le HPA, l'autoscaler, les verrous ShedLock et le gel.
@@ -685,23 +683,7 @@ brut.
 
 ---
 
-## 14. `rabbitmq-queue-migration.sh`
-
-Convertit un namespace **en cours d'exécution** d'un broker unique et d'un Redis unique vers le cluster
-RabbitMQ (quorum) et Redis Sentinel, sans perte.
-
-- **Pourquoi une procédure** :
-  - RabbitMQ refuse de redéclarer une queue classique en quorum (`PRECONDITION_FAILED`) ;
-  - le `serviceName` d'un StatefulSet est immuable.
-- **Étapes** : gel, drain, export (DLQ et Redis), apps à 0, suppression des queues classiques **vides**
-  (refus s'il reste un message), suppression des StatefulSets (les PVC sont gardés), apply de l'overlay
-  cible, attente du cluster, republication, restauration, levée des gels.
-- `MIGRATION_CONFIRM=yes`. 🧪 kind uniquement. Sur EKS, ce n'est **pas nécessaire** : chaque session part
-  d'un cluster neuf, déjà dans le bon mode.
-
----
-
-## 15. Tableau récapitulatif
+## 14. Tableau récapitulatif
 
 | Script | Idempotent | Confirmation | Retries / attentes | Testé |
 |---|---|---|---|---|
@@ -717,11 +699,10 @@ RabbitMQ (quorum) et Redis Sentinel, sans perte.
 | `cleanup.sh` | ✅ (relançable) | `CLEANUP_CONFIRM=yes` | drain 600 s | ✅ |
 | `backup.sh` / `verify-backup.sh` | nouveau stamp à chaque fois | — | — | ✅ |
 | `restore.sh` | ✅ (`restored-from`, DLQ non dupliquée) | `RESTORE_CONFIRM=yes` | pods 180 s ; rollouts 300 s | ✅ |
-| `rabbitmq-queue-migration.sh` | partiel | `MIGRATION_CONFIRM=yes` | — | 🧪 |
 
 ---
 
-## 16. Problèmes réels et leçons
+## 15. Problèmes réels et leçons
 
 | Problème | Script | Correction | Leçon |
 |---|---|---|---|
@@ -740,7 +721,7 @@ RabbitMQ (quorum) et Redis Sentinel, sans perte.
 
 ---
 
-## 17. Faiblesses et améliorations
+## 16. Faiblesses et améliorations
 
 | Faiblesse | Impact | 🔭 Amélioration |
 |---|---|---|
@@ -754,7 +735,7 @@ RabbitMQ (quorum) et Redis Sentinel, sans perte.
 
 ---
 
-## 18. Questions probables du jury
+## 17. Questions probables du jury
 
 **Q1. Pourquoi un script Bash plutôt qu'un outil comme Ansible ou un pipeline CI pour orchestrer la
 session ?**

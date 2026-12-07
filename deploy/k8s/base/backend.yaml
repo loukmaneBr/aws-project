@@ -1,5 +1,5 @@
 # Backend domain services. Each pulls shared values/toggles from the aulara-values ConfigMap and
-# aulara-secrets Secret (envFrom), mounts the config-repo snapshot at /config, and imports its own
+# aulara-secrets Secret (envFrom), mounts the shared config (base/config) at /config, and imports its own
 # service file via SPRING_CONFIG_IMPORT. No Eureka, no Config-Server (disabled by env).
 # Images are built locally and loaded into the cluster (imagePullPolicy: IfNotPresent).
 ---

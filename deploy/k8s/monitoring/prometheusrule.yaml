@@ -1,5 +1,5 @@
 # Aulara alert rules as a PrometheusRule CRD (picked up by kube-prometheus-stack's ruleSelector via the
-# release label). Groups are copied verbatim from monitoring/alerts.yml — keep the two in sync.
+# release label).
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:

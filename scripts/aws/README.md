@@ -2,8 +2,7 @@
 
 On EKS **the compute stack is destroyed every Learner Lab session**; PostgreSQL lives on RDS, everything
 else (MongoDB, Redis, RabbitMQ) on volumes that go away with the cluster. These scripts are how state
-survives that, and how the teardown is made safe. (The compose-era `scripts/backup*.sh` /
-`restore-verify.sh` are unchanged and still serve the docker-compose deployment.)
+survives that, and how the teardown is made safe.
 
 | Script | What it does | Guard |
 |---|---|---|
@@ -19,7 +18,6 @@ survives that, and how the teardown is made safe. (The compose-era `scripts/back
 | `verify-backup.sh <dir>` | Checksums; full read of every dump; **test restore** of the Mongo archive into a scratch DB + document count; Redis file format; DLQ completeness; S3 copy identical | — |
 | `restore.sh <dir\|s3://…>` | Verifies the backup first; scales the backends to 0; Postgres (kind), Mongo, **Redis revocations before the gateway returns**, DLQ republished; verifies counts; scales back up (also on failure) | `RESTORE_CONFIRM=yes` |
 | `redis-state.sh backup\|restore\|count` | JWT revocation keys (`aulara:jwt:blacklist:*`, `aulara:user:deactivated:*`) with their **absolute** expiry (PEXPIRETIME → SET … NX PXAT); expired entries skipped; writes to the current primary under Sentinel; verifies key set + expiries | — |
-| `rabbitmq-queue-migration.sh <overlay>` | In-place switch of a running namespace to the HA datastores: drain, export DLQ + revocations, delete the (empty) classic queues, re-create the StatefulSets, wait for 3 members + Sentinel, apps re-declare **quorum** queues, republish DLQ | `MIGRATION_CONFIRM=yes` |
 | `rds-lifecycle.sh` | `status`, `start`, `stop`, `ensure-stopped` (7-day auto-start), `snapshot`, `delete-with-snapshot`, `restore` (same identifier → same endpoint), `endpoint` (writes `.aws-session/rds.env`), `multi-az on\|off`, `failover-test` | delete / failover need confirmation; Multi-AZ + failover refused when `PRESENTATION_DAY=1` |
 | `verify-counts.sh` | Row counts per in-cluster store (Postgres only when it runs in the cluster) | — |
 | `reseed.sh` | No backup? Port-forwards the gateway and runs `scripts/seed-demo.sh` through the real API | — |
@@ -50,7 +48,6 @@ CLEANUP_CONFIRM=yes S3_BUCKET=<bucket> TERRAFORM_DESTROY=1 RDS_ACTION=stop AWS_V
 - `cleanup.sh QUIESCE_ONLY=1`: 9 job locks held, drained, verified backup, service restored. Abort paths: an
   unconsumed message (drain timeout) and a failing S3 upload both abort with nothing deleted and service back.
 - SQL helpers in RDS mode (`PG_POD=none`): outbox count and job freeze/unfreeze through a throwaway psql pod.
-- `rabbitmq-queue-migration.sh` local-full → local-ha (see `docs/AWS_ARCHITECTURE.md` §21).
 
 ## Known limits
 - Counts are a sanity check, not a checksum: a same-size change keeps the count equal.
