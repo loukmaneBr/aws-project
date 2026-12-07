@@ -11,8 +11,8 @@ The root `Jenkinsfile` consolidates the five old GitHub Actions workflows and ad
 | `deploy.yml` (deploy) | **Deploy to EKS** |
 | `rollback.yml` (redeploy a tag) | **Rollback** |
 
-Locally, push/deploy are **off by default** and parameterized, so the pipeline runs fully with **no AWS**:
-`PUSH_IMAGES`, `DEPLOY`, `IMAGE_REGISTRY` (ECR), `ROLLBACK_TAG`, `AWS_REGION`, `EKS_CLUSTER`.
+Build parameters: `IMAGE_TAG`, `FORCE_REBUILD`, `FULL_DEPLOY`, `ROLLBACK_TAG`, `AWS_REGION`, `EKS_CLUSTER`.
+Without `AULARA_ENV` (not a session controller) the pipeline stops after the image scan: no push, no deploy.
 
 ## Jenkins on AWS — the only CI/CD path (DEV and DEMO)
 
@@ -20,10 +20,11 @@ Locally, push/deploy are **off by default** and parameterized, so the pipeline r
 environments) and destroys it with the session. It boots fully configured from `casc/aulara.yaml`
 (configuration as code — no setup wizard): user `admin` (password in SSM `/aulara/jenkins/admin-password`),
 GitHub credential (SSM `/aulara/jenkins/github-token`), job `aulara` polling `main` every 2 minutes. The
-controller sets `AULARA_ENV`, `ECR_REGISTRY`, `STATE_BUCKET`, which switch the Jenkinsfile to session mode:
+controller sets `AULARA_ENV`, `ECR_REGISTRY`, `STATE_BUCKET`, which turn on push and deploy:
 
-- **tag = git commit** (12 chars); **Resolve images** asks ECR which of the nine images exist for that tag and
-  builds only the missing ones — when all exist (new session, same commit) build/test/scan/push are skipped;
+- **tag = content hash** (`src-<hash of the image sources>`); **Resolve images** asks ECR which of the nine
+  images exist for that tag and builds only the missing ones — when all exist (new session, or an infra/docs-only
+  commit) build/test/scan/push are skipped;
 - push to ECR is always on; **deploy** is always on: an empty cluster gets the initial deployment
   (`scripts/aws/deploy-eks.sh` with Terraform outputs from the S3 state and secrets from SSM
   `/aulara/<env>/`), a running one a one-deployment-at-a-time rolling update (`FULL_DEPLOY` re-applies all);

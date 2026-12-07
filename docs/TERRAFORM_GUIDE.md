@@ -320,7 +320,7 @@ Every output is consumed by another layer, a script, or you.
 | 10 | `jenkins_security_group_id` | session: Jenkins instance. |
 | 11 | `cluster_name` | session: cluster name, log-group names, autoscaler tags. |
 | 12 | `lab_role_arn` | informational. |
-| 14–16 | `ecr_registry` | `<account>.dkr.ecr.us-east-1.amazonaws.com` — `deploy-eks.sh` image prefix, Jenkins `IMAGE_REGISTRY`. |
+| 14–16 | `ecr_registry` | `<account>.dkr.ecr.us-east-1.amazonaws.com` — `deploy-eks.sh` image prefix, Jenkins `ECR_REGISTRY`. |
 | 17 | `ecr_repositories` | map name → URL, built with a `for` expression over the repositories. |
 | 18 | `backups_bucket` | the name of the bucket created by `bootstrap-buckets.sh`; backup/restore/cleanup scripts (`S3_BUCKET`). |
 | 19–20 | `audit_table`, `incidents_table` | informational / overlay config. |

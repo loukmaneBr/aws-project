@@ -1,29 +1,24 @@
 // Aulara CI/CD — the single pipeline that replaces the GitHub Actions workflows
 // (ci, security, release, deploy, rollback) and adds the frontend (npm) build.
 //
-// Two modes:
-//  - LOCAL (default): build, test, scan and image build with NO AWS connection; push/deploy only when the
-//    PUSH_IMAGES / DEPLOY parameters are ticked.
-//  - EKS session: the Jenkins controller created by terraform/session sets AULARA_ENV (dev|demo), ECR_REGISTRY
-//    and STATE_BUCKET. Then push and deploy are always on, and Jenkins is the only path to ECR and EKS:
-//      * images are tagged with the git commit (12 chars) and REUSED when ECR already holds that tag for all
-//        nine images (a new session on the same commit skips build/test/scan/push and only deploys);
-//      * an empty cluster gets the full initial deployment (scripts/aws/deploy-eks.sh: RDS init, overlay,
-//        rollouts, ALB name); a running one gets a one-deployment-at-a-time rolling update.
+// Runs on the Jenkins controller that terraform/session creates in every Learner Lab session. That controller
+// sets AULARA_ENV (dev|demo), ECR_REGISTRY and STATE_BUCKET, and Jenkins is the only path to ECR and EKS:
+//   * images get a content tag (src-<hash of the image sources>) and are REUSED when ECR already holds that tag
+//     for all nine images (a new session, or an infra/docs-only commit, skips build/test/scan/push and deploys);
+//   * an empty cluster gets the full initial deployment (scripts/aws/deploy-eks.sh: RDS init, overlay,
+//     rollouts, ALB name); a running one gets a one-deployment-at-a-time rolling update.
+// Without AULARA_ENV (not a session controller) the pipeline stops after the image scan: no push, no deploy.
 //
-// Agent requirements (see jenkins/): JDK 25, the Maven wrapper, Node 22, Docker, Trivy, gitleaks, and for the
-// cloud stages aws-cli, kubectl, jq.
+// Agent toolchain (installed by terraform/session/jenkins-user-data.sh.tftpl): JDK 25, the Maven wrapper,
+// Node 22, Docker, Trivy, gitleaks, aws-cli, kubectl, jq.
 
 pipeline {
   agent any
 
   parameters {
-    string(name: 'IMAGE_REGISTRY', defaultValue: '', description: 'Image registry prefix. Empty = ECR_REGISTRY of the EKS session controller, or local images only.')
     string(name: 'IMAGE_TAG', defaultValue: '', description: 'Image tag. Empty = content tag src-<hash of the image sources> (unchanged by infra/docs commits).')
     booleanParam(name: 'FORCE_REBUILD', defaultValue: false, description: 'Rebuild and push even if ECR already has the images for this tag.')
     booleanParam(name: 'FULL_DEPLOY', defaultValue: false, description: 'Re-apply the whole overlay with deploy-eks.sh even if the app runs (manifest/config changes, HTTPS once the certificate is ISSUED).')
-    booleanParam(name: 'PUSH_IMAGES', defaultValue: false, description: 'LOCAL mode only: push to IMAGE_REGISTRY. Always on in an EKS session.')
-    booleanParam(name: 'DEPLOY', defaultValue: false, description: 'LOCAL mode only: deploy to EKS. Always on in an EKS session.')
     string(name: 'ROLLBACK_TAG', defaultValue: '', description: 'If set, redeploy this previously-good image tag instead of building.')
     string(name: 'AWS_REGION', defaultValue: 'us-east-1', description: 'AWS region for ECR/EKS.')
     string(name: 'EKS_CLUSTER', defaultValue: 'aulara', description: 'EKS cluster name for the deploy stage.')
@@ -39,7 +34,7 @@ pipeline {
     // The services that are deployed on Kubernetes (Spring Cloud Config and Eureka are replaced by
     // K8s DNS + ConfigMaps).
     SERVICES = 'api-gateway organization-service user-service course-service session-service subscription-service payment-service notification-service'
-    REG = "${params.IMAGE_REGISTRY ?: (env.ECR_REGISTRY ?: '')}"
+    REG = "${env.ECR_REGISTRY ?: ''}"
   }
 
   stages {
@@ -161,11 +156,11 @@ pipeline {
     }
 
     stage('Push to ECR') {
-      when { expression { !params.ROLLBACK_TAG?.trim() && env.BUILD_LIST?.trim() && (params.PUSH_IMAGES || env.AULARA_ENV?.trim()) } }
+      when { expression { !params.ROLLBACK_TAG?.trim() && env.BUILD_LIST?.trim() && env.AULARA_ENV?.trim() } }
       steps {
         sh '''
           set -euo pipefail
-          test -n "${REG}" || { echo "IMAGE_REGISTRY is required to push"; exit 1; }
+          test -n "${REG}" || { echo "ECR_REGISTRY is required to push"; exit 1; }
           aws ecr get-login-password --region "${AWS_REGION}" | docker login --username AWS --password-stdin "${REG}"
           for img in ${BUILD_LIST}; do
             docker push "${REG}/aulara-${img}:${TAG}"
@@ -175,11 +170,11 @@ pipeline {
     }
 
     stage('Deploy to EKS') {
-      when { expression { !params.ROLLBACK_TAG?.trim() && (params.DEPLOY || env.AULARA_ENV?.trim()) } }
+      when { expression { !params.ROLLBACK_TAG?.trim() && env.AULARA_ENV?.trim() } }
       steps {
         sh '''
           set -euo pipefail
-          test -n "${REG}" || { echo "IMAGE_REGISTRY is required to deploy"; exit 1; }
+          test -n "${REG}" || { echo "ECR_REGISTRY is required to deploy"; exit 1; }
           # The first build of a session starts while Terraform and the add-ons are still being installed.
           # Waits for the cluster, then for its Jenkins token (written by install-cluster-addons.sh).
           ./scripts/aws/jenkins-kubeconfig.sh

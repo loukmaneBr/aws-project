@@ -35,7 +35,7 @@
 9. [Gestion des credentials](#9-gestion-des-credentials)
 10. [Rollback](#10-rollback)
 11. [Gestion des échecs](#11-gestion-des-échecs)
-12. [Mode local](#12-mode-local)
+12. [Validation avant AWS](#12-validation-avant-aws)
 13. [Problèmes réels rencontrés](#13-problèmes-réels-rencontrés)
 14. [Faiblesses et incohérences connues](#14-faiblesses-et-incohérences-connues)
 15. [Implémenté / testé / futur](#15-implémenté--testé--futur)
@@ -286,11 +286,9 @@ l'isolation. `H` répartit la minute exacte pour éviter les pics.
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
-| `IMAGE_REGISTRY` | vide → `ECR_REGISTRY` du contrôleur | Préfixe de registry. |
 | `IMAGE_TAG` | vide → tag de contenu `src-<hash>` | Forcer un tag. |
 | `FORCE_REBUILD` | `false` | Reconstruire même si ECR a déjà le tag. |
 | `FULL_DEPLOY` | `false` | Ré-appliquer tout l'overlay (`deploy-eks.sh`) même si l'application tourne. |
-| `PUSH_IMAGES`, `DEPLOY` | `false` | **Mode local seulement** : toujours actifs en session EKS. |
 | `ROLLBACK_TAG` | vide | Redéployer un tag connu, sans build. |
 | `AWS_REGION`, `EKS_CLUSTER` | `us-east-1`, `aulara` | — |
 
@@ -299,11 +297,11 @@ l'isolation. `H` répartit la minute exacte pour éviter les pics.
 - `disableConcurrentBuilds()` : deux déploiements ne se chevauchent jamais ;
 - `buildDiscarder(logRotator(numToKeepStr: '20'))`.
 
-**Environnement** : `SERVICES` (8 services backend) ; `REG = IMAGE_REGISTRY ?: ECR_REGISTRY`.
+**Environnement** : `SERVICES` (8 services backend) ; `REG = ECR_REGISTRY` (posée par le contrôleur).
 
-**Deux modes**, choisis par la présence de `AULARA_ENV` (posée par le contrôleur de session) :
-- **local** : aucune connexion AWS, push et déploiement désactivés ;
-- **session EKS** : push et déploiement toujours actifs.
+**Push et déploiement** dépendent de `AULARA_ENV` (posée par le contrôleur de session) : toujours actifs en
+session EKS. Sans `AULARA_ENV`, le pipeline s'arrête après le scan des images. Les anciens paramètres du mode
+local (`IMAGE_REGISTRY`, `PUSH_IMAGES`, `DEPLOY`) ont été retirés avec le contrôleur local.
 
 ### 6.2 Étapes
 
@@ -333,8 +331,8 @@ flowchart LR
 | 5 | **Security scans** (parallèle) | idem | `trivy fs --scanners vuln --severity CRITICAL --ignore-unfixed --exit-code 1` ‖ `gitleaks detect --source . --redact --no-banner` (config `.gitleaks.toml`) | Bloquer les dépendances CRITICAL **corrigeables** et les secrets commités | Arrêt (les deux branches s'exécutent ; l'une ou l'autre en échec fait échouer l'étape) |
 | 6 | **Build images** | idem | Pour chaque image de `BUILD_LIST` : `docker build` (frontend : son Dockerfile multi-stage ; services : `Dockerfile` racine avec `--build-arg SERVICE`, qui copie le jar produit par `verify`) | Une seule image paramétrée pour 8 services | Arrêt |
 | 7 | **Scan images (Trivy)** | idem | `trivy image --severity HIGH,CRITICAL --exit-code 0` | Visibilité sur les CVE de l'image de base | **Jamais bloquant** (faiblesse, §14) |
-| 8 | **Push to ECR** | `BUILD_LIST` non vide et (session ou `PUSH_IMAGES`) | `aws ecr get-login-password \| docker login --password-stdin` ; `docker push` | Identité de l'instance : aucune clé | Arrêt ; les images déjà poussées restent (inoffensif : tag de contenu) |
-| 9 | **Deploy to EKS** | pas de rollback et (session ou `DEPLOY`) | Voir §8 | — | Arrêt ; l'application précédente continue de tourner |
+| 8 | **Push to ECR** | `BUILD_LIST` non vide et session (`AULARA_ENV`) | `aws ecr get-login-password \| docker login --password-stdin` ; `docker push` | Identité de l'instance : aucune clé | Arrêt ; les images déjà poussées restent (inoffensif : tag de contenu) |
+| 9 | **Deploy to EKS** | pas de rollback et session (`AULARA_ENV`) | Voir §8 | — | Arrêt ; l'application précédente continue de tourner |
 | post | `docker image prune -f` | toujours | Nettoie les images orphelines | Disque de 40 Go | Ignoré (`\|\| true`) |
 
 ### 6.3 Le tag de contenu (`Resolve images`)
@@ -513,12 +511,10 @@ les N dernières lignes du dernier log, via **SSM Run Command**. Pas besoin de p
 
 ---
 
-## 12. Mode local
+## 12. Validation avant AWS
 
 - Le contrôleur local (`jenkins/Dockerfile` + `jenkins/docker-compose.yml`, sécurité désactivée) a servi à la
   validation avant AWS ; il a été retiré du dépôt. Seul le contrôleur EC2 de la session est utilisé.
-- Sans `AULARA_ENV`, le Jenkinsfile build, teste, scanne et construit les images **sans AWS** ; push et
-  déploiement uniquement si `PUSH_IMAGES` / `DEPLOY` sont cochés.
 - 🧪 Validé localement (`jenkins/README.md`) avec un contrôleur jetable, les mêmes plugins et le même
   `casc/aulara.yaml` :
   - anonyme → 403, connexion admin ;
