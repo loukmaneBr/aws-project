@@ -71,7 +71,7 @@ flowchart TB
     subgraph VPC["VPC 10.0.0.0/16 (foundation, persistant)"]
       subgraph PUB["Sous-réseaux publics 10.0.1.0/24 · 10.0.2.0/24"]
         alb[ALB internet-facing<br/>créé par AWS LB Controller]
-        nat[NAT Gateway AZ a<br/>session]
+        nat[NAT Gateway AZ b<br/>session]
       end
       subgraph APP["Sous-réseaux app 10.0.11.0/24 · 10.0.12.0/24 (privés)"]
         subgraph EKS["EKS 'aulara' 1.37 — nœuds t3.large"]
@@ -130,7 +130,8 @@ comprendre que certaines « bonnes pratiques » standard ont été **impossibles
 | **Une SCP refuse `s3:GetBucketObjectLockConfiguration`.** | Le provider Terraform AWS lit toujours cette configuration lors de la gestion d'un `aws_s3_bucket` : les deux buckets S3 sont créés par le script CLI `scripts/aws/bootstrap-buckets.sh`. |
 | **Session de ~4 h**, crédit total limité (~50 $). | Couche « session » éphémère, couche « foundation » persistante et gratuite, RDS arrêté entre les sessions. |
 | **CloudShell** : une session inactive se ferme après ~20 min sans frappe clavier, tous les processus meurent et `/tmp` est vidé. | `lab.sh` se détache (`setsid nohup`), est idempotent, et supprime les verrous Terraform orphelins ; `terraform init` est relancé à chaque fois. |
-| **Zone `use1-az3` non supportée par le control plane EKS.** | Les AZ sont fixées à `us-east-1a` / `us-east-1b` (`terraform/foundation/variables.tf`). |
+| **Zone `use1-az3` non supportée par le control plane EKS.** | Les AZ du VPC sont fixées à `us-east-1a` / `us-east-1b` (`terraform/foundation/variables.tf`). |
+| **EKS, l'ALB et le DB subnet group exigent des sous-réseaux dans deux AZ.** | **Une seule AZ de travail** : nœuds, Jenkins, NAT et RDS tournent tous dans `us-east-1b` (`workload_az` dans `terraform/session`, `db_availability_zone` dans `terraform/database`), l'AZ où `aulara-db` existait déjà (choisir 1a aurait remplacé l'instance). `us-east-1a` ne contient que les sous-réseaux exigés par AWS ; rien des nôtres n'y tourne. |
 | **Pas de Route 53** : le domaine `aulara.study` est chez Namecheap. | Certificat ACM validé par des CNAME ajoutés à la main ; le CNAME `app` vers l'ALB doit être mis à jour à chaque session (le nom DNS de l'ALB change). |
 | **Ressources du lab à ne jamais toucher** : `MainMonitoringFunction`, `ModLabRole`, `RoleCreationFunction`, `Redshift*`. | Toutes les vérifications et suppressions filtrent sur le tag `Project=aulara` ou sur des noms `aulara-*`. |
 
@@ -180,7 +181,7 @@ seul cluster `aulara` peut exister, car le nom est fixe.
 | `aws_internet_gateway.main` | — | foundation | Sortie des sous-réseaux publics. |
 | `aws_route_table.public/app/db` | routes en ressources séparées | foundation | La route `0.0.0.0/0` de `app` est ajoutée par la couche session. |
 | `aws_vpc_endpoint.s3` et `.dynamodb` | type Gateway (gratuit) | foundation | ECR stocke ses couches dans S3 : les pulls d'images, les sauvegardes et l'audit DynamoDB ne passent pas par le NAT. |
-| `aws_eip.nat` + `aws_nat_gateway.main` | 1 NAT dans l'AZ a | **session** | Sortie Internet des sous-réseaux privés (GitHub, Docker Hub, Maven, npm…). |
+| `aws_eip.nat` + `aws_nat_gateway.main` | 1 NAT dans l'AZ b (`workload_az`) | **session** | Sortie Internet des sous-réseaux privés (GitHub, Docker Hub, Maven, npm…). |
 | `aws_route.app_default[0..1]` | `0.0.0.0/0 → NAT` | **session** | Détruite avec la session. |
 
 ### 4.2 Pourquoi un seul NAT Gateway
@@ -189,12 +190,13 @@ Comparatif tiré de `docs/AWS_ARCHITECTURE.md` §2.2 (prix us-east-1) :
 
 | Option | Coût pour 4 h | Avantage | Inconvénient |
 |---|---|---|---|
-| **A. 1 NAT (AZ a) — retenue** | ≈ 0,18 $ + données | Nœuds privés ; une seule ressource à créer et détruire | **SPOF de la sortie Internet** ; le trafic de l'AZ b traverse les AZ |
-| B. 1 NAT par AZ | ≈ 0,36 $ | Sortie indépendante par AZ | Coût doublé sans bénéfice visible en démo |
+| **A. 1 NAT (AZ b, l'AZ de travail) — retenue** | ≈ 0,18 $ + données | Nœuds privés ; une seule ressource à créer et détruire ; aucun trafic inter-AZ | **SPOF de la sortie Internet**, dans la même AZ que tout le reste |
+| B. 1 NAT par AZ | ≈ 0,36 $ | Sortie indépendante par AZ | Coût doublé, inutile quand tout tourne dans une seule AZ |
 | C. Nœuds publics (`network_mode = "public-nodes"`) | ≈ 3 × 0,02 $ | Pas de NAT | Nœuds avec IP publique ; isolation plus faible (conservé comme **repli** si le lab refusait le NAT) |
 | D. Interface endpoints uniquement | ≈ 0,48 $ + données | Aucune sortie Internet | Plus cher que le NAT, et GitHub, Docker Hub, npm restent injoignables |
 
-**Conséquence assumée** : si l'AZ a tombe, l'AZ b perd sa sortie Internet. Les pods déjà démarrés continuent
+**Conséquence assumée** : si le NAT tombe, plus aucune sortie Internet (une panne de l'AZ b, elle, arrête toute
+l'application, puisque tout y tourne). Les pods déjà démarrés continuent
 de servir (ALB → pods, pods → RDS, pods → S3/DynamoDB via les endpoints), mais **aucun nouveau pull d'image
 n'est possible** : l'API ECR (authentification, manifests) et ECR Public passent par Internet ; seules les
 couches, servies depuis S3, empruntent le gateway endpoint. Un pod replanifié sur un nœud qui n'a pas déjà
@@ -455,6 +457,7 @@ l'application ; le rollback passe par le tag d'image ([JENKINS_GUIDE.md](JENKINS
 | Classe | `db.t4g.small` (Graviton, 2 Gio) | Le moins cher qui supporte 6 bases et les pools Hikari de 6 services. |
 | Stockage | gp3 20 Go, **chiffré**, autoscaling désactivé (`max_allocated_storage = 0`) | Maîtrise des coûts. |
 | Réseau | sous-réseaux **db**, `publicly_accessible = false`, SG `aulara-rds` | — |
+| AZ | `availability_zone = var.db_availability_zone` = **`us-east-1b`** | La même AZ que les nœuds, Jenkins et le NAT : aucun trafic inter-AZ. Changer cette valeur **remplacerait** l'instance. |
 | Paramètres | `rds.force_ssl = 1` (`apply_method = "pending-reboot"`), `log_min_duration_statement = 1000` | TLS obligatoire ; requêtes lentes journalisées. |
 | Mot de passe maître | `random_password.master` (32 caractères, spéciaux autorisés par RDS) | Stocké dans le **state chiffré** ; utilisé uniquement par le Job `db-init`. |
 | Multi-AZ | `multi_az = false` dans les deux environnements | Une seule instance ; voir §14. |
@@ -637,11 +640,11 @@ sequenceDiagram
 
 | Composant | Mécanisme | Perte tolérée |
 |---|---|---|
-| Nœuds | 3 × t3.large sur 2 AZ, `max_unavailable = 1` | 1 nœud (capacité calculée dans `docs/AWS_ARCHITECTURE.md` §8.3) |
+| Nœuds | 3 × t3.large, tous dans `us-east-1b`, `max_unavailable = 1` | 1 nœud (capacité calculée dans `docs/AWS_ARCHITECTURE.md` §8.3) |
 | Pods stateless du chemin critique | 2 réplicas (frontend, gateway, user-service), PDB, `topologySpreadConstraints` **ScheduleAnyway** (zone puis hôte), tolérance `unreachable`/`not-ready` de **30 s** au lieu de 300 s | 1 pod / 1 nœud |
 | Redis | 1 pod, AOF sur PVC, redémarré par le StatefulSet | aucune (requêtes authentifiées refusées pendant le redémarrage) |
 | RDS | Single-AZ ; AWS redémarre l'instance, restauration possible depuis un snapshot | aucune (base indisponible pendant l'incident) |
-| ALB | Multi-AZ par nature | 1 AZ |
+| ALB | Sous-réseaux dans 2 AZ (exigence AWS), cibles dans l'AZ b | — (les cibles sont toutes dans l'AZ b) |
 | Control plane EKS | Géré par AWS, multi-AZ | — |
 
 **Ce qui reste un SPOF même en DEMO** :
@@ -652,9 +655,11 @@ sequenceDiagram
 - Jenkins (une instance) ;
 - le CNAME manuel chez Namecheap.
 
-**Pourquoi un spreading « soft » (ScheduleAnyway, preferred)** : avec trois nœuds sur deux AZ, une contrainte
-dure (`DoNotSchedule`) pourrait empêcher la replanification après la perte d'un nœud, ce qui est pire que
-d'avoir deux réplicas sur le même nœud.
+**Pourquoi un spreading « soft » (ScheduleAnyway, preferred)** : une contrainte dure (`DoNotSchedule`) pourrait
+empêcher la replanification après la perte d'un nœud, ce qui est pire que d'avoir deux réplicas sur le même
+nœud. Avec tous les nœuds dans une seule AZ, la contrainte de zone est toujours satisfaite ; c'est
+l'anti-affinité par hôte qui répartit les réplicas. Elle est conservée pour qu'une seconde AZ ne demande
+aucun changement de manifeste.
 
 ### 14.2 Scalabilité
 
@@ -784,7 +789,8 @@ build → ECR → `kubectl` (token SSM) → EKS (images tirées d'ECR via le gat
 |---|---|---|---|
 | Un pod applicatif crashe | Le Deployment le recrée ; en DEMO, l'autre réplica (pour les 3 services doublés) sert pendant ce temps | `ServiceDown`, `lab.sh check` (restarts > 3) | Automatique |
 | Un nœud disparaît (DEMO) | Pods évincés après 30 s, replanifiés sur les 2 nœuds restants ; le node group remplace l'instance | `kubectl get nodes`, Container Insights | Automatique (quelques minutes) |
-| Perte de l'AZ a | L'ALB bascule ; RDS est indisponible si l'instance y était ; **plus de sortie Internet** (NAT) ; pods de l'AZ a replanifiés si la capacité suffit | Alarmes, ALB unhealthy targets | Partielle : pulls d'images (API ECR via le NAT) et builds Jenkins impossibles jusqu'au retour de l'AZ ; les pods dont l'image n'est pas en cache et les StatefulSets dont le volume EBS est dans l'AZ a ne redémarrent pas |
+| Perte de l'AZ b | **Toute l'application est arrêtée** : nœuds, Jenkins, NAT et RDS sont dans l'AZ b (compromis de coût assumé) | Alarmes, ALB unhealthy targets | Manuelle : recréer la session dans une autre AZ (`workload_az`) et restaurer RDS depuis un snapshot dans cette AZ (`RDS_AZ`) |
+| Perte de l'AZ a | Aucun impact sur nos workloads (seulement des sous-réseaux) ; l'ALB n'utilise plus que son nœud de l'AZ b | — | Automatique (AWS) |
 | RDS tombe (Single-AZ) | Toute l'application en erreur sur les écritures et lectures | idem | Redémarrage par AWS, ou restauration |
 | Redis tombe | **Toutes les requêtes authentifiées sont refusées** (fail-closed) jusqu'au redémarrage du pod | `ServiceDown` | StatefulSet (AOF sur PVC) |
 | RabbitMQ tombe | Pas de perte : les outbox s'accumulent ; les notifications sont retardées | `OutboxBacklogGrowing` | Redémarrage du pod ; relais automatique |
@@ -949,8 +955,8 @@ Résultats chiffrés mesurés :
 > asynchrones : leur perte temporaire n'arrête pas le cœur métier.
 
 **Q6. Pourquoi un seul NAT Gateway ?**
-> Coût et simplicité, sur une ressource éphémère de démo. Conséquence : la perte de l'AZ a coupe la sortie
-> Internet des deux AZ. Le trafic critique en régime établi (ALB → pods → RDS, S3 et DynamoDB via les
+> Coût et simplicité, sur une ressource éphémère de démo. Il est dans l'AZ b, avec tout le reste : un NAT par
+> AZ ne protégerait rien, puisque nos workloads n'utilisent qu'une AZ. Le trafic critique en régime établi (ALB → pods → RDS, S3 et DynamoDB via les
 > gateway endpoints) n'utilise pas le NAT ; ce sont les nouveaux pulls d'images (API ECR, ECR Public) et les
 > builds qui sont affectés.
 
@@ -1006,18 +1012,18 @@ Résultats chiffrés mesurés :
 > `manage_master_user_password = true` (Secrets Manager, avec rotation), au prix de 0,40 $/mois et d'un
 > secret de plus à lire pour Jenkins.
 
-**Q14. Que se passe-t-il si l'AZ us-east-1a disparaît en pleine démo ?**
-> L'ALB n'envoie plus vers l'AZ a ; RDS (Single-AZ) est indisponible si l'instance y était ; les pods de l'AZ a sont
-> replanifiés dans l'AZ b, dans la limite de la capacité (spreading soft). Mais le NAT étant dans l'AZ a,
-> l'AZ b perd l'accès Internet. Les couches d'images passent par le gateway endpoint S3, mais l'API ECR
-> (authentification, manifests) passe par le NAT. Un pod replanifié ne démarre donc que si son image est
-> déjà en cache sur le nœud d'accueil ; sinon, il reste en `ImagePullBackOff`. Aucun build Jenkins n'est
-> possible. Les volumes EBS des StatefulSets sont liés à leur AZ : un data store de l'AZ a ne peut pas
-> redémarrer dans l'AZ b. La reprise est partielle ; c'est un compromis de coût documenté. Un endpoint
-> d'interface `ecr.api` / `ecr.dkr` ou un NAT par AZ lèverait la contrainte des images.
+**Q14. Pourquoi tout faire tourner dans une seule AZ ? Que se passe-t-il si elle disparaît ?**
+> Les nœuds, Jenkins, le NAT et RDS sont tous dans `us-east-1b` (`workload_az`, `db_availability_zone`).
+> C'est l'AZ où `aulara-db` existait déjà : choisir 1a aurait remplacé l'instance. Avantages : aucun trafic
+> inter-AZ (facturé 0,01 $/Go dans chaque sens), un seul NAT suffit, et les volumes EBS (zonaux) peuvent se
+> rattacher à n'importe quel nœud survivant. `us-east-1a` ne contient que les sous-réseaux qu'AWS exige pour
+> le control plane EKS, l'ALB et le DB subnet group. La perte de `us-east-1a` n'a donc aucun impact sur nos
+> workloads. La perte de `us-east-1b` arrête toute l'application : c'est un compromis de coût assumé pour
+> une démo de 4 h. La reprise consiste à recréer la session dans une autre AZ (`workload_az`) et à restaurer
+> RDS depuis un snapshot dans cette AZ (`RDS_AZ` de `rds-lifecycle.sh`).
 >
-> *Relance : « Et Jenkins ? »* → Il est dans `app[0]`, donc dans l'AZ a : il serait perdu, mais
-> l'application, elle, continue.
+> *Relance : « Et la perte d'un nœud ? »* → Les deux autres nœuds, dans la même AZ, reprennent les pods ;
+> les volumes EBS s'y rattachent, et le node group remplace l'instance.
 
 ### Niveau 4 — questions pièges
 

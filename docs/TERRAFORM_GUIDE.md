@@ -171,7 +171,7 @@ Everything here is created once and kept. Backend key: `foundation/terraform.tfs
 | 6–10 | `lab_role_name` | Name of the existing role, default `LabRole`. Variable so a different lab naming would not need code changes. |
 | 12 | comment | Section separator (network). |
 | 13–16 | `vpc_cidr` | `10.0.0.0/16` = 65 536 addresses, room for the 6 `/24` subnets and future ones. |
-| 18–26 | `azs` | Two Availability Zones. The `validation` block rejects anything other than exactly 2 — the subnets use `count = 2` and index this list. The description warns that the EKS control plane is not available in zone ID `use1-az3` (zone *names* like `us-east-1a` map to different physical zone IDs per account — check with `aws ec2 describe-availability-zones`). |
+| 18–26 | `azs` | Two Availability Zones. The `validation` block rejects anything other than exactly 2 — the subnets use `count = 2` and index this list. AWS requires two AZs for the EKS control plane, the ALB and the DB subnet group; since rev. 7 every workload runs in the session's `workload_az` (us-east-1b) and the other AZ only holds subnets. The description warns that the EKS control plane is not available in zone ID `use1-az3` (zone *names* like `us-east-1a` map to different physical zone IDs per account — check with `aws ec2 describe-availability-zones`). |
 | 28–31 | `public_subnet_cidrs` | `10.0.1.0/24`, `10.0.2.0/24` (251 usable IPs each). |
 | 33–36 | `app_subnet_cidrs` | `10.0.11.0/24`, `10.0.12.0/24`. With the VPC CNI every **pod** gets a VPC IP from these subnets, hence /24 rather than smaller. |
 | 38–41 | `db_subnet_cidrs` | `10.0.21.0/24`, `10.0.22.0/24`. RDS requires a subnet group spanning ≥ 2 AZs even for single-AZ instances. |
@@ -357,6 +357,7 @@ Backend key `database/terraform.tfstate`. Applied once; the instance is then sto
 | 63–64 | `engine = "postgres"`, `engine_version = "17"` | Major version only: RDS picks the latest 17.x minor. |
 | 65 | `instance_class` | `db.t4g.small` (2 GiB RAM → ~200 max connections; 9 Hikari pools × 10 + rolling-update surge need that). |
 | 66 | `multi_az` | `false`: Single-AZ in every environment (no standby). |
+| 71 | `availability_zone = var.db_availability_zone` | `us-east-1b`, the AZ where `aulara-db` already runs and where the session puts the nodes, Jenkins and the NAT (`workload_az`), so nothing crosses AZs. Changing it would **replace** the instance (`lab.sh` refuses a database plan that replaces anything). |
 | 68 | `allocated_storage` | 20 GiB (RDS gp3 minimum). |
 | 69 | `max_allocated_storage = 0` | Storage autoscaling off — cost cannot grow silently. |
 | 70–71 | `storage_type = "gp3"`, `storage_encrypted = true` | Current SSD type; encrypted at rest with the AWS-managed key. |
@@ -384,12 +385,13 @@ Backend key `database/terraform.tfstate`. Applied once; the instance is then sto
 | 1–4 | `region` | |
 | 6–9 | `state_bucket` | No default: passed with `-var state_bucket=…` (also needed for the remote-state read). |
 | 11–14 | `db_identifier` | `aulara-db`. |
-| 16–19 | `rds_instance_class` | `db.t4g.small` with the reason in a comment (`db.t4g.micro` ≈ 87 connections, too few). |
-| 26–29 | `rds_allocated_storage` | 20. |
-| 31–34 | `rds_backup_retention_days` | 1. |
-| 36–39 | `rds_deletion_protection` | true. |
-| 41–45 | `restore_snapshot_id` | Empty = no restore. |
-| 47–83 | `environment`, `node_count`, `node_max`, `enable_jenkins` (default true, as in session), `enable_container_insights`, `enable_alarms`, `enable_cluster_autoscaler`, `control_plane_log_types`, `network_mode` | **Declared but unused.** The same `environments/dev.tfvars` / `demo.tfvars` file is passed to `database` and `session`; Terraform errors if a tfvars file sets a variable that the root does not declare. Declaring them with defaults lets one environment file serve both layers. |
+| 16–20 | `db_availability_zone` | `us-east-1b`; must equal the session's `workload_az`. A different value replaces the RDS instance. |
+| 22–25 | `rds_instance_class` | `db.t4g.small` with the reason in a comment (`db.t4g.micro` ≈ 87 connections, too few). |
+| 27–30 | `rds_allocated_storage` | 20. |
+| 32–35 | `rds_backup_retention_days` | 1. |
+| 37–40 | `rds_deletion_protection` | true. |
+| 42–47 | `restore_snapshot_id` | Empty = no restore. |
+| 49–84 | `environment`, `node_count`, `node_max`, `enable_jenkins` (default true, as in session), `enable_container_insights`, `enable_alarms`, `enable_cluster_autoscaler`, `control_plane_log_types`, `network_mode` | **Declared but unused.** The same `environments/dev.tfvars` / `demo.tfvars` file is passed to `database` and `session`; Terraform errors if a tfvars file sets a variable that the root does not declare. Declaring them with defaults lets one environment file serve both layers. |
 
 ### `database/outputs.tf`
 
@@ -424,7 +426,8 @@ Applied at the start of every session (~20 min, mostly EKS), destroyed at the en
 | 42 | `locals {` | |
 | 43–44 | `f`, `db` | Aliases for the two remote states. |
 | 45 | `public_nodes = var.network_mode == "public-nodes"` | Boolean used everywhere to switch the fallback mode. |
-| 46–48 | `node_subnets = local.public_nodes ? public : app` | Normal: private app subnets behind the NAT. Fallback (lab refuses NAT): public subnets, nodes get public IPs for outbound access — still **no inbound rule** in their SG. |
+| 46–48 | `zi = index(local.f.azs, var.workload_az)` | Index of the single workload AZ (us-east-1b → 1) in the foundation AZ list; `index()` fails the plan if `workload_az` is not one of them. Used by the nodes, Jenkins and the NAT. |
+| 49–51 | `node_subnets = [public or app subnet [local.zi]]` | **One** subnet, in `workload_az`. Normal: the private app subnet behind the NAT. Fallback (lab refuses NAT): the public subnet, nodes get public IPs for outbound access — still **no inbound rule** in their SG. |
 
 ### `session/variables.tf`
 
@@ -436,35 +439,36 @@ Applied at the start of every session (~20 min, mostly EKS), destroyed at the en
 | 19–22 | `lab_role_name` | LabRole. |
 | 24–27 | `lab_instance_profile_name` | LabInstanceProfile. |
 | 29–37 | `network_mode` | `private-nat` (default) or `public-nodes`, validated. |
-| 39 | comment | EKS section. |
-| 40–43 | `eks_version` | `1.37`. The comment records that it is in **standard** support (cheap) in the lab account. |
-| 45–49 | `endpoint_public_access_cidrs` | Who may reach the public Kubernetes API endpoint. Default everyone, because CloudShell's outgoing IP changes; access still needs valid IAM credentials **and** an access entry. |
-| 51–55 | `additional_admin_role_names` | Roles given cluster-admin besides the creator: LabRole (Jenkins and the Lambda run as LabRole). Remove it if the cluster is created *as* LabRole, otherwise the access entry would duplicate the creator's and fail. |
-| 57–60 | `control_plane_log_types` | Which control-plane logs go to CloudWatch (`api`, `audit`, `authenticator`, …). Empty in dev (cost). |
-| 62–65 | `node_instance_type` | `t3.large` (2 vCPU, 8 GiB, 35 pods with the VPC CNI). |
-| 67–69 | `node_count` | required (from tfvars). |
-| 71–74 | `node_max` | required; ceiling for autoscaling. |
-| 76–79 | `node_disk_gb` | 20 GiB root volume per node (images + logs). |
-| 81–85 | `vpc_cni_network_policy` | Turns on NetworkPolicy enforcement in the VPC CNI (adds an eBPF agent). Off by default. |
-| 87 | comment | Jenkins section. |
-| 88–92 | `enable_jenkins` | Default **true**: Jenkins is the only CI/CD path (build, push to ECR, deploy) in DEV and DEMO. `false` only to debug a session without CI/CD. |
-| 94–97 | `jenkins_instance_type` | `t3.medium` (4 GiB + 4 GiB swap; Maven builds are memory-hungry). |
-| 99–103 | `jenkins_repo_url` | Repository the Jenkins job polls (private → token in SSM `/aulara/jenkins/github-token`). |
-| 105–108 | `jenkins_repo_branch` | `main`. |
-| 110 | comment | Optional components. |
-| 111–114 | `enable_container_insights` | CloudWatch observability add-on. |
-| 116–119 | `enable_alarms` | |
-| 121–124 | `enable_cluster_autoscaler` | Only adds the ASG discovery tags here; the autoscaler itself is installed by `install-cluster-addons.sh`. |
-| 126–129 | `log_retention_days` | 1 day for session log groups — the cluster is gone after the session anyway. |
-| 131–139 | `rds_instance_class` | Declared but unused here, for the same shared-tfvars reason as in `database`. |
+| 39–44 | `workload_az` | `us-east-1b`: the single AZ of the EKS nodes, Jenkins and the NAT Gateway — the AZ of RDS, so no traffic crosses AZs. The other AZ only holds the subnets AWS requires (EKS control plane, ALB, DB subnet group). |
+| 45 | comment | EKS section. |
+| 46–49 | `eks_version` | `1.37`. The comment records that it is in **standard** support (cheap) in the lab account. |
+| 51–55 | `endpoint_public_access_cidrs` | Who may reach the public Kubernetes API endpoint. Default everyone, because CloudShell's outgoing IP changes; access still needs valid IAM credentials **and** an access entry. |
+| 57–61 | `additional_admin_role_names` | Roles given cluster-admin besides the creator: LabRole (Jenkins and the Lambda run as LabRole). Remove it if the cluster is created *as* LabRole, otherwise the access entry would duplicate the creator's and fail. |
+| 63–66 | `control_plane_log_types` | Which control-plane logs go to CloudWatch (`api`, `audit`, `authenticator`, …). Empty in dev (cost). |
+| 68–71 | `node_instance_type` | `t3.large` (2 vCPU, 8 GiB, 35 pods with the VPC CNI). |
+| 73–75 | `node_count` | required (from tfvars). |
+| 77–80 | `node_max` | required; ceiling for autoscaling. |
+| 82–85 | `node_disk_gb` | 20 GiB root volume per node (images + logs). |
+| 87–91 | `vpc_cni_network_policy` | Turns on NetworkPolicy enforcement in the VPC CNI (adds an eBPF agent). Off by default. |
+| 93 | comment | Jenkins section. |
+| 94–98 | `enable_jenkins` | Default **true**: Jenkins is the only CI/CD path (build, push to ECR, deploy) in DEV and DEMO. `false` only to debug a session without CI/CD. |
+| 100–103 | `jenkins_instance_type` | `t3.medium` (4 GiB + 4 GiB swap; Maven builds are memory-hungry). |
+| 105–109 | `jenkins_repo_url` | Repository the Jenkins job polls (private → token in SSM `/aulara/jenkins/github-token`). |
+| 111–114 | `jenkins_repo_branch` | `main`. |
+| 116 | comment | Optional components. |
+| 117–120 | `enable_container_insights` | CloudWatch observability add-on. |
+| 122–125 | `enable_alarms` | |
+| 127–130 | `enable_cluster_autoscaler` | Only adds the ASG discovery tags here; the autoscaler itself is installed by `install-cluster-addons.sh`. |
+| 132–135 | `log_retention_days` | 1 day for session log groups — the cluster is gone after the session anyway. |
+| 137–145 | `rds_instance_class` | Declared but unused here, for the same shared-tfvars reason as in `database`. |
 
 ### `session/network.tf`
 
 | Lines | Code | Explanation |
 |---|---|---|
-| 1–4 | comments | One NAT Gateway (cost ~$0.045/h + $0.045/GB), its EIP ($0.005/h), and routes; all destroyed with the session. Documented trade-off: single NAT = single point of failure for outbound traffic and cross-AZ traffic from AZ b; gateway endpoints reduce what goes through it. |
+| 1–4 | comments | One NAT Gateway (cost ~$0.045/h + $0.045/GB), its EIP ($0.005/h), and routes; all destroyed with the session. It sits in `workload_az`, the AZ of the nodes, Jenkins and RDS, so no egress traffic crosses AZs. Documented trade-off: single NAT = single point of failure for outbound traffic, like the rest of the single-AZ workloads; gateway endpoints reduce what goes through it. |
 | 6–10 | `aws_eip.nat` | A fixed public IPv4 for the NAT. `count = public_nodes ? 0 : 1` — not needed in the fallback. `domain = "vpc"`. |
-| 12–17 | `aws_nat_gateway.main` | In public subnet A (`public_subnet_ids[0]`), using the EIP. Lets private instances start outbound connections; nothing can come in. |
+| 12–17 | `aws_nat_gateway.main` | In the public subnet of `workload_az` (`public_subnet_ids[local.zi]`, us-east-1b), using the EIP. Lets private instances start outbound connections; nothing can come in. |
 | 19–24 | `aws_route.app_default` | `count = 2` (or 0): adds `0.0.0.0/0 → NAT` to **each** private route table created by foundation. This is the separate-route pattern explained in `foundation/network.tf` lines 71–72: destroying the session removes just these two routes and leaves the tables. |
 
 ### `session/eks.tf`
@@ -476,7 +480,7 @@ Applied at the start of every session (~20 min, mostly EKS), destroyed at the en
 | 3 | `version = var.eks_version` | 1.37. |
 | 4 | `role_arn = LabRole` | The role EKS uses to manage AWS resources for the cluster. |
 | 6 | `vpc_config {` | |
-| 7–8 | `subnet_ids = local.f.app_subnet_ids` | Where EKS puts the control plane's network interfaces (always private, even in public-nodes mode). |
+| 7–8 | `subnet_ids = local.f.app_subnet_ids` | Where EKS puts the control plane's network interfaces (always private, even in public-nodes mode). Both app subnets: EKS requires two AZs here, even though the nodes use only one. |
 | 9 | `endpoint_private_access = true` | Nodes and Jenkins reach the API server through a private address inside the VPC — no NAT needed for that. |
 | 10–11 | `endpoint_public_access = true`, `public_access_cidrs` | You (CloudShell, laptop) reach it from outside; authentication still required. |
 | 14–17 | `access_config` | `authentication_mode = "API"`: cluster access is managed by **EKS access entries** (AWS API) instead of the old `aws-auth` ConfigMap — declarative and Terraform-friendly. `bootstrap_cluster_creator_admin_permissions = true`: the identity running `apply` becomes cluster admin automatically. |
@@ -495,7 +499,7 @@ Applied at the start of every session (~20 min, mostly EKS), destroyed at the en
 | 79–86 | `tag_specifications` | Tags applied to the instances (`Name = aulara-node`) and their volumes (provider `default_tags` do not propagate to instances launched by an Auto Scaling group, so they are repeated here). |
 | 89 | `resource "aws_eks_node_group" "main" {` | EKS **managed** node group: an Auto Scaling group whose nodes EKS joins, drains and updates for us. |
 | 90–92 | `cluster_name`, `node_group_name`, `node_role_arn` | `aulara-dev`/`aulara-demo`; nodes run as LabRole (needs the worker, CNI, ECR-read permissions — LabRole has them). |
-| 93 | `subnet_ids = local.node_subnets` | App subnets (or public in fallback). |
+| 93 | `subnet_ids = local.node_subnets` | The one app subnet of `workload_az` (or its public subnet in fallback): every node runs in us-east-1b. |
 | 94 | `ami_type = "AL2023_x86_64_STANDARD"` | Amazon Linux 2023 EKS-optimised AMI, chosen by EKS for the cluster version — no AMI ID to maintain. |
 | 95 | `capacity_type = "ON_DEMAND"` | Not Spot: a Spot reclaim during a demo would be bad. |
 | 96 | `instance_types` | `[t3.large]`. |
@@ -526,7 +530,7 @@ DEV and DEMO, and it is session-scoped: created by every `apply`, destroyed by e
 | 13–21 | `data "aws_ami" "al2023"` | Finds the newest Amazon-owned AMI matching `al2023-ami-2023.*-x86_64`. Only read when Jenkins is enabled (`count`). |
 | 23–24 | `aws_instance.jenkins`, `count` | One instance when `enable_jenkins` (true in both environments). |
 | 25–26 | `ami`, `instance_type` | |
-| 27 | `subnet_id` | Private app subnet A (or public A in fallback). |
+| 27 | `subnet_id` | Private app subnet of `workload_az` (`[local.zi]`, us-east-1b), or its public subnet in fallback. |
 | 28 | `vpc_security_group_ids` | The Jenkins SG — no ingress. |
 | 29 | `iam_instance_profile` | LabInstanceProfile → credentials for ECR push, reading the Terraform state objects in S3, reading/creating the SSM parameters, `aws eks update-kubeconfig`, and SSM agent registration. |
 | 31 | `associate_public_ip_address = local.public_nodes` | Public IP only in fallback (needed for outbound without NAT). |
@@ -761,7 +765,7 @@ controller (installed by `install-cluster-addons.sh`) before deploying.
 - **NAT Gateway** may be refused → `network_mode = "public-nodes"`.
 - **Add-on availability** for 1.37 (`metrics-server`, `amazon-cloudwatch-observability`) to confirm; if one
   is missing, set its flag off or install it with Helm.
-- **Single NAT**: egress depends on AZ a.
+- **Single AZ** (rev. 7): the nodes, Jenkins, the NAT and RDS all run in us-east-1b; an AZ-b outage stops the application (accepted for cost).
 - **State contains secrets** (RDS master password): protected by encryption, TLS-only policy and IAM; never
   copy state files elsewhere.
 - **Access entry duplicate**: if you run Terraform *as* LabRole, remove `LabRole` from

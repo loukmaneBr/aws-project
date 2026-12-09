@@ -18,7 +18,7 @@ variable "vpc_cidr" {
 variable "azs" {
   type        = list(string)
   default     = ["us-east-1a", "us-east-1b"]
-  description = "Two AZs. Check zone IDs first: the EKS control plane does not support use1-az3."
+  description = "Two AZs: AWS requires them for the EKS control plane, the ALB and the DB subnet group. Workloads run in one of them only (session workload_az). Check zone IDs first: the EKS control plane does not support use1-az3."
   validation {
     condition     = length(var.azs) == 2
     error_message = "Exactly two Availability Zones."

@@ -1,4 +1,4 @@
-# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 6)
+# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 7)
 
 > Target: **Amazon EKS** on **AWS Academy Learner Lab**, region `us-east-1`, total credit **$50**, sessions of
 > ~4 hours. Revision 2 replaced the first design (public worker nodes, NLB, two Terraform roots). **Revision 3
@@ -69,7 +69,7 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 |---|---|---|---|
 | Cost | $0 | **target ≤ $2.50 / 4 h** (estimate ≈ $2.10 with Jenkins) | **target ≤ $5.00 / 4 h** (estimate ≈ $3.15) |
 | Runtime | Docker Compose ✅ and kind ✅ | EKS 1.37 | EKS 1.37 |
-| Worker nodes | 1 kind node (Docker Desktop 7.6 GB) | 2 × t3.large, 2 AZs | 3 × t3.large, 2 AZs (2 + 1) |
+| Worker nodes | 1 kind node (Docker Desktop 7.6 GB) | 2 × t3.large, all in us-east-1b | 3 × t3.large, all in us-east-1b |
 | PostgreSQL | pod (`postgres-0`) / compose container | RDS **Single-AZ** | RDS **Single-AZ** |
 | Ingress | `kubectl port-forward` / nginx | ALB (HTTP; HTTPS optional) | ALB with **HTTPS** (ACM + own domain) ⚠️ |
 | Replicas | 1 each | 1 each; gateway HPA 1–5 | frontend 2, gateway 2 (HPA 2–5), user-service 2, others 1 |
@@ -101,38 +101,44 @@ flowchart TB
   internet((Internet))
   subgraph VPC["VPC 10.0.0.0/16 — persistent (foundation)"]
     igw[Internet Gateway]
-    subgraph AZa["us-east-1a"]
-      pubA["Public A 10.0.1.0/24<br/>ALB node · NAT Gateway (session)"]
-      appA["Private app A 10.0.11.0/24<br/>EKS nodes · pods · Jenkins"]
-      dbA["Isolated DB A 10.0.21.0/24<br/>RDS primary"]
+    subgraph AZb["us-east-1b — all workloads"]
+      pubB["Public B 10.0.2.0/24<br/>ALB node · NAT Gateway (session)"]
+      appB["Private app B 10.0.12.0/24<br/>EKS nodes · pods · Jenkins"]
+      dbB["Isolated DB B 10.0.22.0/24<br/>RDS instance (Single-AZ)"]
     end
-    subgraph AZb["us-east-1b"]
-      pubB["Public B 10.0.2.0/24<br/>ALB node"]
-      appB["Private app B 10.0.12.0/24<br/>EKS nodes · pods"]
-      dbB["Isolated DB B 10.0.22.0/24<br/>RDS standby (demo)"]
+    subgraph AZa["us-east-1a — subnets only (AWS requirement)"]
+      pubA["Public A 10.0.1.0/24<br/>ALB node"]
+      appA["Private app A 10.0.11.0/24<br/>EKS control-plane ENIs only"]
+      dbA["Isolated DB A 10.0.21.0/24<br/>DB subnet group member (unused)"]
     end
     s3ep["S3 gateway endpoint (free)"]
     ddbep["DynamoDB gateway endpoint (free)"]
   end
   internet --> igw --> pubA & pubB
-  appA & appB -- "0.0.0.0/0 via NAT (session only)" --> pubA
-  appA & appB --> s3ep & ddbep
-  appA & appB -- "5432" --> dbA
+  appB -- "0.0.0.0/0 via NAT (session only)" --> pubB
+  appB --> s3ep & ddbep
+  appB -- "5432" --> dbB
 ```
 
 | Subnet | CIDR | Usable IPs | Route table | Hosts |
 |---|---|---|---|---|
-| Public A / B | 10.0.1.0/24, 10.0.2.0/24 | 251 each | `0.0.0.0/0 → IGW` | ALB (≥ 8 free IPs required per subnet), NAT Gateway (A only) |
-| Private app A / B | 10.0.11.0/24, 10.0.12.0/24 | 251 each | `0.0.0.0/0 → NAT` **only during a session**; S3 + DynamoDB prefix lists → gateway endpoints | EKS nodes, all pods (VPC CNI), EKS control-plane ENIs, Jenkins |
-| Isolated DB A / B | 10.0.21.0/24, 10.0.22.0/24 | 251 each | **local only** — no IGW, no NAT | RDS instance (Single-AZ; the subnet group spans both AZs) |
+| Public A / B | 10.0.1.0/24, 10.0.2.0/24 | 251 each | `0.0.0.0/0 → IGW` | ALB (≥ 8 free IPs required per subnet), NAT Gateway (B only) |
+| Private app A / B | 10.0.11.0/24, 10.0.12.0/24 | 251 each | `0.0.0.0/0 → NAT` **only during a session**; S3 + DynamoDB prefix lists → gateway endpoints | B: EKS nodes, all pods (VPC CNI), Jenkins · A and B: EKS control-plane ENIs |
+| Isolated DB A / B | 10.0.21.0/24, 10.0.22.0/24 | 251 each | **local only** — no IGW, no NAT | RDS instance in B (Single-AZ; the subnet group must span both AZs) |
 
-**AZ choice:** `us-east-1a` + `us-east-1b` by name, but AZ *names* map to different physical zones per account.
-The EKS control plane does not support the zone ID `use1-az3`. ⚠️ Check `aws ec2 describe-availability-zones`
-(zone IDs) before fixing the two AZs in `dev.tfvars`.
+**AZ choice (rev. 7): one AZ for every workload.** The EKS nodes, Jenkins and the NAT Gateway all run in
+`workload_az = us-east-1b` (`terraform/session`), the AZ where `aulara-db` already runs; `db_availability_zone`
+(`terraform/database`) pins RDS there and `rds-lifecycle.sh restore` recreates it there (`RDS_AZ`). Nothing
+crosses AZs between the nodes, the NAT, Jenkins and RDS. Choosing us-east-1a instead would have replaced the
+RDS instance. The VPC still has subnets in `us-east-1a` + `us-east-1b` because AWS requires two AZs for the EKS
+control plane, the ALB and the DB subnet group; nothing of ours runs in us-east-1a. AZ *names* map to different
+physical zones per account and the EKS control plane does not support the zone ID `use1-az3` — check
+`aws ec2 describe-availability-zones` (zone IDs) before changing the AZs.
 
 **Subnet capacity check (VPC CNI):** every pod gets a VPC IP, except host-network pods (aws-node, kube-proxy,
 node-exporter). With the default `WARM_ENI_TARGET=1`, a t3.large reserves 24–36 IPs (2–3 ENIs × 12). Worst
-case DEMO: 2 nodes in one AZ + 1 replacement node = 3 × 36 = 108 IPs + ~4 control-plane ENIs ≈ 112 out of 251.
+case DEMO (rev. 7, every node in app subnet B): 3 nodes + 1 replacement node = 4 × 36 = 144 IPs + ~4
+control-plane ENIs ≈ 148 out of 251.
 **/24 is sufficient; prefix delegation is not needed** (it would raise max-pods to 110 but requires free
 contiguous /28 blocks and is pointless at ~16 pods per node). The DB subnets could be /26; /24 is kept for
 simplicity (no cost).
@@ -152,8 +158,8 @@ Resend API (notification e-mail), Helm chart repositories.
 
 | Option | Cost / 4 h session | Pros | Cons |
 |---|---|---|---|
-| **A. 1 NAT Gateway (AZ a)** — *chosen* | $0.18 + $0.045/GB processed + EIP $0.02 | Nodes private; one resource to create/destroy | Single point of failure for egress; AZ-b traffic crosses AZs ($0.01/GB each way); if AZ a fails, AZ b loses internet |
-| B. 1 NAT per AZ | $0.36 + data + 2 EIPs | AZ-independent egress | Doubles NAT cost for no visible demo benefit |
+| **A. 1 NAT Gateway (AZ b, the workload AZ)** — *chosen* | $0.18 + $0.045/GB processed + EIP $0.02 | Nodes private; one resource to create/destroy; no cross-AZ egress traffic | Single point of failure for egress; it shares AZ b with every workload, so an AZ-b loss is a full outage anyway |
+| B. 1 NAT per AZ | $0.36 + data + 2 EIPs | AZ-independent egress | Doubles NAT cost; useless while every workload runs in one AZ |
 | C. Public nodes + restrictive SGs | 2–3 × $0.02 (public IPv4) | Cheapest, no NAT | Nodes have public IPs (rev-1 design); weaker isolation story |
 | D. Interface endpoints only (ecr.api, ecr.dkr, sts, logs, ec2, elasticloadbalancing…) | ≈ 6 × 2 AZ × $0.01 × 4 h ≈ $0.48 + data | No internet path at all | **More expensive than NAT**, and still cannot reach Docker Hub, GitHub or Resend |
 | **E. Gateway endpoints S3 + DynamoDB** — *added to A* | **$0** | ECR **layer downloads** (served from S3), backups and DynamoDB audit writes bypass the NAT → lower NAT data charges | Only S3 and DynamoDB |
@@ -514,7 +520,7 @@ datastore with noticeable idle CPU (Erlang schedulers, ~110 m per member) — re
 | Scenario | DEV (2 nodes) | DEMO (3 nodes) |
 |---|---|---|
 | One node lost | Survivor: 7.0 GiB / 1.93 vCPU allocatable vs ~6.0 GiB / ~2.0 vCPU of non-DaemonSet requests → **CPU over-committed: some pods stay Pending** until the replacement node joins (~3–5 min) | Survivors: 14 GiB / 3.86 vCPU vs ~8.6 GiB / ~3.6 vCPU → fits at **93 % CPU** with both HA datastores, **88 %** with Redis HA only |
-| Lost node held a StatefulSet | Its pod **cannot move to the other AZ** (EBS is zonal) → Pending until a node returns in that AZ. **DEMO Redis/RabbitMQ:** the other members keep serving (Sentinel promotes a replica; quorum queues keep a majority) | same |
+| Lost node held a StatefulSet | Rev. 7: every node is in AZ b, so the pod moves to a surviving node and its EBS volume (zonal, AZ b) reattaches there (~1–2 min detach/attach). **DEMO Redis/RabbitMQ:** the other members keep serving (Sentinel promotes a replica; quorum queues keep a majority) | same |
 | Rolling update (one deployment at a time) + HPA at 5 | 7.8 GiB / 2.7 vCPU → fits | 10.9 GiB / 4.6 vCPU → fits |
 
 **Capacity decision (rev. 3).** Both HA datastores fit in 3 × t3.large at steady state (70 % of allocatable CPU
@@ -532,8 +538,8 @@ DEV is **not** fault-tolerant (accepted for training). Jenkins now rolls deploym
 `Jenkinsfile`); every Deployment should use `maxSurge: 1, maxUnavailable: 0` (📝 eks overlay).
 
 ### 8.4 IP consumption
-≈ 24–36 IPs per node (VPC CNI warm pool) → DEV ≈ 60, DEMO ≈ 90 IPs across the two private /24 subnets (≤ 50 %
-of one subnet even if all nodes land in one AZ).
+≈ 24–36 IPs per node (VPC CNI warm pool) → DEV ≈ 60, DEMO ≈ 90 IPs, all in private app subnet B since rev. 7
+(≈ 36 % of the /24).
 
 ---
 
@@ -563,7 +569,7 @@ topology.kubernetes.io/zone` after deployment and after a node drain.
 
 | Workload | Constraint | Hard or soft | Why |
 |---|---|---|---|
-| frontend, api-gateway, user-service (DEMO, 2 replicas) | `topologySpreadConstraints` on `topology.kubernetes.io/zone`, maxSkew 1 | **soft** (`ScheduleAnyway`) | Hard zone spread would leave a replica Pending after an AZ loss |
+| frontend, api-gateway, user-service (DEMO, 2 replicas) | `topologySpreadConstraints` on `topology.kubernetes.io/zone`, maxSkew 1 | **soft** (`ScheduleAnyway`) | Rev. 7: every node is in one zone, so this constraint is always met and the hostname anti-affinity below does the spreading; kept so a second AZ needs no manifest change |
 | same | `podAntiAffinity` on `kubernetes.io/hostname` | **soft** (preferred) | Replicas on different nodes when possible; never blocks recovery |
 | same | `PodDisruptionBudget minAvailable: 1` | – | Node drains / upgrades keep one copy serving |
 | single-replica Deployments | **no PDB** | – | A `minAvailable: 1` PDB on one replica blocks node drains forever |
@@ -615,14 +621,14 @@ flowchart LR
 
 | Component | DEMO replicas | Failure impact | Recovery | Remaining limitation |
 |---|---|---|---|---|
-| ALB | AWS-managed, 2 AZs | – | AWS | – |
+| ALB | AWS-managed; subnets in 2 AZs (AWS requirement), targets in AZ b | – | AWS | – |
 | frontend / gateway | 2 | none if one pod / node fails | Service routes to survivor; Deployment recreates | – |
 | **Redis** | 1 pod in DEV and DEMO (DEMO: AUTH) | Blacklist checks are **fail-closed** (`aulara.auth.revocation.fail-closed=true`, kept): while no primary is reachable every authenticated request is rejected | Pod restart by the StatefulSet ~10–30 s (AOF on PVC) | SPOF (accepted): fail-closed until the pod is back |
 | RabbitMQ | DEV 1 · DEMO 3 (optional) | Without the cluster: no event loss (outbox keeps rows `PENDING`), events **delayed**. With it: quorum queues keep serving with 2 of 3 members | Quorum leader election; clients reconnect through the `rabbitmq` Service | A majority (2) must survive; with the cluster disabled, unconsumed messages live on one zonal volume |
 | MongoDB | 1 | Notifications unavailable; core flows unaffected | Pod restart | zonal — still a SPOF for notifications only |
 | organization / session / subscription | 1 (replica-safe since rev. 3) | Their features unavailable for ~30–60 s (JVM start) | Deployment recreates the pod | Capacity, not correctness, limits replication |
 | RDS | Single-AZ (DEV and DEMO) | Outage until AWS restarts the instance (or a snapshot restore) | Hikari reconnects | SPOF (accepted, cost) |
-| NAT Gateway | 1 | No e-mail, no image pulls, no Jenkins → GitHub; running pods keep serving | Re-create (session Terraform) | AZ-a dependency |
+| NAT Gateway | 1 | No e-mail, no image pulls, no Jenkins → GitHub; running pods keep serving | Re-create (session Terraform) | In AZ b, like every workload |
 | EKS control plane | AWS HA | Running pods keep serving | AWS | – |
 
 ### 9.5 Failure types and the test plan (Redis, RabbitMQ and teardown scenarios executed on kind — §21; the rest on EKS)
@@ -632,7 +638,7 @@ flowchart LR
 | Container crash | `kubectl exec … kill 1` | restart time, failed requests (k6) |
 | Pod loss | `kubectl delete pod` (gateway, user-service) | 5xx count, p95 latency, recovery time |
 | Node loss | `kubectl drain` / terminate one EC2 | rescheduling time, Pending pods, error rate |
-| AZ loss (simulated) | cordon + drain all nodes of one AZ | which StatefulSets go Pending; API availability |
+| AZ loss | rev. 7: every workload is in AZ b — an AZ-b loss is a full outage (accepted, cost); recreate the session in another AZ (`workload_az`, RDS restore with `RDS_AZ`) | recovery time |
 | Database | `aws rds reboot-db-instance --force-failover` (Multi-AZ) | failover time, failed transactions |
 | Messaging | DEMO: delete the quorum leader pod; DEV: scale `rabbitmq` to 0 for 2 min | leader re-election, messages kept, outbox backlog, duplicates — **kind: leader re-elected in 3 s, 0 messages lost** |
 | Redis | DEMO: hang the primary (`CLIENT PAUSE`); DEV: scale `redis` to 0 | failover time, rejected requests — **kind: promotion + 4 rejected requests over ~25 s** |
@@ -648,12 +654,12 @@ kube-proxy). **No zero-downtime or HA claim is made for AWS until these tests ru
 | | Plan |
 |---|---|
 | Instance | **t3.medium** (4 GiB; $0.042/h). t3.small (2 GiB) cannot run Maven + Testcontainers + Docker builds of 9 images. Add 4 GiB swap; 40 GB gp3 root. Measure: if `mvn verify` + image builds exceed ~25 min, use t3.large for build-heavy sessions |
-| Placement | **Private app subnet A**, no public IP, SG with **no inbound rule** |
+| Placement | **Private app subnet B** (`workload_az`, us-east-1b, with the nodes and RDS), no public IP, SG with **no inbound rule** |
 | Admin UI | **SSM Session Manager port forwarding** (`AWS-StartPortForwardingSession` → localhost:8080) ⚠️ needs SSM permissions on `LabRole`; fallback: public IP with 8080 open to the operator's /32 only |
 | Image | Built on the instance from `jenkins/plugins.txt` + the agent toolchain — **without** `init.groovy.d/00-local-unsecured.groovy` (local only). Configured as code from `jenkins/casc/aulara.yaml`: local user `admin` (password in SSM `/aulara/jenkins/admin-password`, generated at the first boot), GitHub token credential (SSM `/aulara/jenkins/github-token`), job `aulara` — no setup wizard, nothing to recreate by hand each session (§23) |
 | GitHub trigger | A private Jenkins cannot receive webhooks. **Chosen: SCM polling `H/2 * * * *`** (outbound only, ≤ 2 min latency). Alternatives rejected: public webhook endpoint (exposes Jenkins), third-party relays such as smee.io (sends repository events through a third party), ALB rule restricted to GitHub hook IP ranges (possible but couples Jenkins to the app ALB) |
 | AWS access | `LabInstanceProfile` → ECR push, EKS deploy through the **private** endpoint (access entry for `LabRole`). No keys stored |
-| Lifecycle | session layer, `enable_jenkins = true` in **both** DEV and DEMO: created by every `apply`, destroyed by every `destroy`. Its first SCM poll starts the build that deploys the session. Optional persistent 30 GB cache volume (Maven repository, Docker layers, Trivy DB) in foundation, pinned to AZ a: +$2.40/month, saves ~10 min per session (not implemented) |
+| Lifecycle | session layer, `enable_jenkins = true` in **both** DEV and DEMO: created by every `apply`, destroyed by every `destroy`. Its first SCM poll starts the build that deploys the session. Optional persistent 30 GB cache volume (Maven repository, Docker layers, Trivy DB) in foundation, pinned to AZ b (`workload_az`): +$2.40/month, saves ~10 min per session (not implemented) |
 | Deploy behaviour | ✅ images tagged with the git commit and **reused** from ECR when all nine exist; empty cluster → full deployment (`deploy-eks.sh`, secrets from SSM `/aulara/<env>/`); running cluster → **one deployment at a time** (§8.1); `FULL_DEPLOY` re-applies the overlay |
 
 ---

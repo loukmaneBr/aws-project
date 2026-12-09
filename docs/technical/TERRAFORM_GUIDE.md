@@ -236,7 +236,7 @@ provider "aws" {
 | Ressource | Points clés |
 |---|---|
 | `data.terraform_remote_state.foundation` | `db_subnet_ids`, `rds_security_group_id`. |
-| `aws_db_subnet_group.main` (`aulara-db-subnets`) | Sous-réseaux **db** des deux AZ (RDS exige au moins deux AZ dans le groupe, même en Single-AZ). |
+| `aws_db_subnet_group.main` (`aulara-db-subnets`) | Sous-réseaux **db** des deux AZ (RDS exige au moins deux AZ dans le groupe, même en Single-AZ). L'instance elle-même est placée dans `us-east-1b` (`availability_zone = var.db_availability_zone`), l'AZ des nœuds et de Jenkins. |
 | `aws_db_parameter_group.pg17` (`aulara-postgres17`, famille `postgres17`) | `rds.force_ssl = 1` avec `apply_method = "pending-reboot"` ; `log_min_duration_statement = 1000`. |
 | `random_password.master` | 32 caractères, `override_special = "!#%*-_="` + (RDS interdit `/`, `@`, `"` et l'espace). Généré **une fois**, puis stable dans le state. |
 | `aws_db_instance.main` | Voir le tableau détaillé dans [ARCHITECTURE_AND_INFRASTRUCTURE.md](ARCHITECTURE_AND_INFRASTRUCTURE.md) §9.1 ; `apply_immediately = true`, `deletion_protection`, `skip_final_snapshot = false`, `final_snapshot_identifier = "aulara-db-final-terraform"`, `snapshot_identifier` conditionnel, `lifecycle { ignore_changes = [snapshot_identifier] }`. |
@@ -285,7 +285,9 @@ locals {
   f            = data.terraform_remote_state.foundation.outputs
   db           = data.terraform_remote_state.database.outputs
   public_nodes = var.network_mode == "public-nodes"
-  node_subnets = local.public_nodes ? local.f.public_subnet_ids : local.f.app_subnet_ids
+  # Une seule AZ de travail : nœuds, Jenkins et NAT dans var.workload_az (us-east-1b, l'AZ de RDS)
+  zi           = index(local.f.azs, var.workload_az)
+  node_subnets = [local.public_nodes ? local.f.public_subnet_ids[local.zi] : local.f.app_subnet_ids[local.zi]]
 }
 ```
 
@@ -296,7 +298,7 @@ Autres data sources : `aws_ami.al2023` (Jenkins), `aws_iam_role.admins` (`for_ea
 
 | Fichier | Ressource | Points clés |
 |---|---|---|
-| `network.tf` | `aws_eip.nat`, `aws_nat_gateway.main` (`count = public_nodes ? 0 : 1`) | Un seul NAT, dans `public[0]`. |
+| `network.tf` | `aws_eip.nat`, `aws_nat_gateway.main` (`count = public_nodes ? 0 : 1`) | Un seul NAT, dans `public[local.zi]` (l'AZ `workload_az`, us-east-1b). |
 | | `aws_route.app_default` (`count = public_nodes ? 0 : 2`) | `0.0.0.0/0 → NAT` dans les deux tables `app` de la foundation : **une couche ajoute une route à une table d'une autre couche**, ce que les routes séparées (non inline) permettent. |
 | `eks.tf` | `aws_cloudwatch_log_group.eks` | `/aws/eks/aulara/cluster`, rétention `log_retention_days` (1) ; créé **avant** le cluster (`depends_on`) pour que Terraform le possède et le détruise. |
 | | `aws_eks_cluster.main` | `role_arn = LabRole` ; `vpc_config` (subnets app, endpoints privé et public, `public_access_cidrs`) ; `access_config { authentication_mode = "API", bootstrap_cluster_creator_admin_permissions = true }` ; `upgrade_policy { support_type = "STANDARD" }` ; `depends_on = [aws_route.app_default, aws_cloudwatch_log_group.eks]`. |
@@ -354,6 +356,8 @@ remediation_enabled = false
 | `enable_cluster_autoscaler` | false | false | session |
 | `control_plane_log_types` | `[]` | `["api","audit"]` | session |
 | `network_mode` | `private-nat` | `private-nat` | session (repli `public-nodes`) |
+| `workload_az` (défaut) | `us-east-1b` | `us-east-1b` | session : AZ unique des nœuds, de Jenkins et du NAT |
+| `db_availability_zone` (défaut) | `us-east-1b` | `us-east-1b` | database : doit être égale à `workload_az` |
 | `rds_instance_class` | `db.t4g.small` | `db.t4g.small` | database |
 
 **Validation** : `network_mode` a un bloc `validation` (`private-nat` | `public-nodes`).
@@ -616,7 +620,7 @@ destroy de la session dans un `down` de ~20 min (24 ressources détruites).
 | T4 | Pas de `terraform fmt -check`, `validate`, tflint ni checkov en CI | Erreurs ou mauvaises pratiques détectées tard | Étape « IaC » dans le Jenkinsfile |
 | T5 | Pas de module ; valeurs répétées (`us-east-1` dans les backends) | Duplication | Modules internes, Terragrunt si plus d'environnements |
 | T6 | `rds_backup_retention_days = 1` | PITR très court | ≥ 7 jours |
-| T7 | Un seul NAT | SPOF sortie | `count` par AZ |
+| T7 | Un seul NAT, une seule AZ de travail (us-east-1b) | SPOF sortie ; la perte de l'AZ b arrête l'application | `workload_az` en liste et un NAT par AZ |
 | T8 | ECR `MUTABLE` | Écrasement de tag | `IMMUTABLE` |
 | T9 | DynamoDB audit sans PITR | Pas de restauration à un instant donné | `point_in_time_recovery { enabled = true }` |
 | T10 | `terraform_remote_state` expose tout le state lu | Couplage fort, accès large | Paramètres SSM par output |

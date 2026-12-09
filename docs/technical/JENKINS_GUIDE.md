@@ -88,7 +88,7 @@ anciens workflows GitHub Actions (ci, security, release, deploy, rollback) et y 
 |---|---|---|
 | AMI | Amazon Linux 2023 la plus récente (`data.aws_ami.al2023`), `lifecycle { ignore_changes = [ami] }` | Image à jour à chaque nouvelle session, sans remplacement en cours de session (§13). |
 | Type | `t3.medium` (4 Gio) + **swap de 4 Gio** | t3.small (2 Gio) ne supporte pas Maven + Testcontainers + Docker build de 9 images. |
-| Sous-réseau | `app[0]` privé (AZ a) ; public seulement en mode de repli `public-nodes` | Aucune exposition. |
+| Sous-réseau | sous-réseau `app` privé de `workload_az` (`us-east-1b`, la même AZ que les nœuds et RDS) ; public seulement en mode de repli `public-nodes` | Aucune exposition ; aucun trafic inter-AZ. |
 | Security group | `aulara-jenkins` : **aucune règle entrante**, sortie libre | — |
 | Profil IAM | `LabInstanceProfile` (LabRole) | Pas de clés : ECR, S3 (lecture du state), SSM, EKS. |
 | IMDS | v2 obligatoire, hop limit **2** | Le conteneur Jenkins (un saut réseau de plus) doit pouvoir obtenir les credentials de l'instance. |

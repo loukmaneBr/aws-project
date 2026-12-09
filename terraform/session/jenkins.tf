@@ -1,6 +1,6 @@
 # Jenkins controller — the only CI/CD path (build, test, scan, push to ECR, deploy to EKS) in DEV and DEMO.
 # Session-scoped like the cluster: created by every `apply`, destroyed by every `destroy`.
-#   - t3.medium in private app subnet A, NO inbound rule
+#   - t3.medium in the private app subnet of var.workload_az (us-east-1b), NO inbound rule
 #   - UI:     aws ssm start-session --target <id> --document-name AWS-StartPortForwardingSession \
 #               --parameters '{"portNumber":["8080"],"localPortNumber":["8080"]}'   then http://localhost:8080
 #   - Login:  user admin, password in SSM /aulara/jenkins/admin-password (generated at the first boot ever)
