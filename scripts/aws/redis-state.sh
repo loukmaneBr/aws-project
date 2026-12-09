@@ -14,8 +14,8 @@
 # overwrites a key that already exists in the live Redis. The gateway's fail-closed policy is untouched:
 # while Redis is unreachable every revocation check still fails closed.
 #
-# Works with the single Redis (DEV, kind, compose-like) and with Redis Sentinel (DEMO): in Sentinel mode the
-# writes go to the CURRENT primary, asked from the local Sentinel. Requires Redis >= 7.0 (PEXPIRETIME, PXAT).
+# Works with the single Redis of every environment (password-protected in DEMO). Requires Redis >= 7.0
+# (PEXPIRETIME, PXAT).
 # The file contains token ids (jti) and user ids — no tokens or secrets — and is written with mode 600.
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -30,17 +30,10 @@ rcli() {  # $1 = pod, rest = redis-cli args
     redis-cli "$@"
 }
 
-# The pod that currently holds the primary role.
+# The Redis pod (single instance in every environment).
 primary_pod() {
   has_pod "$REDIS_POD" || die "Redis pod $REDIS_POD not found in namespace $NS"
-  if k get svc redis-headless >/dev/null 2>&1; then
-    local addr
-    addr=$(rcli "$REDIS_POD" -p 26379 SENTINEL get-master-addr-by-name mymaster | head -1 | tr -d '\r')
-    [ -n "$addr" ] || die "Sentinel did not report a primary for 'mymaster'"
-    echo "${addr%%.*}"          # redis-1.redis-headless.aulara.svc.cluster.local -> redis-1
-  else
-    echo "$REDIS_POD"
-  fi
+  echo "$REDIS_POD"
 }
 
 # Lua (runs atomically inside Redis): SCAN each pattern, emit key, absolute expiry (ms), value.

@@ -133,7 +133,3 @@ variable "rds_instance_class" {
   type    = string
   default = ""
 }
-variable "rds_multi_az" {
-  type    = bool
-  default = false
-}

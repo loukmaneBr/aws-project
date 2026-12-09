@@ -9,4 +9,3 @@ enable_cluster_autoscaler = false
 control_plane_log_types   = []
 network_mode              = "private-nat" # fallback: "public-nodes" if the lab refuses NAT Gateways
 rds_instance_class        = "db.t4g.small"
-rds_multi_az              = false

@@ -9,4 +9,3 @@ enable_cluster_autoscaler = false # set true only if the lab allows it (then kee
 control_plane_log_types   = ["api", "audit"]
 network_mode              = "private-nat"
 rds_instance_class        = "db.t4g.small"
-rds_multi_az              = true # converted and failover-tested during a REHEARSAL, not on presentation day

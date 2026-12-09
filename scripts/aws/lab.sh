@@ -20,7 +20,7 @@
 #      2 guards: foundation applied once (runbook D), no OTHER environment running
 #      3 application secrets in SSM /aulara/<env> (existing values are kept)
 #      4 RDS start ‖ session layer (NAT, EKS, nodes, add-ons, Jenkins) — in parallel, ~20 min
-#      5 database layer: Multi-AZ on for demo, off for dev; refused if the plan deletes/replaces anything
+#      5 database layer (RDS Single-AZ in every environment); refused if the plan deletes/replaces anything
 #      6 kubeconfig + cluster add-ons (AWS Load Balancer Controller, Prometheus + Grafana)
 #      7 application: Jenkins deploys it by itself (images reused from ECR when the sources did not change);
 #        waits for the 9 Deployments and the ALB, shows the Jenkins log if the build fails
@@ -412,9 +412,9 @@ check() {  # read-only health audit; exit 1 if anything is wrong
     [ "$v" -eq 0 ] || log "  WARN  $d: $v ERROR log lines in the last 30 min"
   done
   if [ "$env" = demo ]; then
-    v=$(k exec redis-0 -c sentinel -- sh -c 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --no-auth-warning -p 26379 SENTINEL master mymaster' 2>/dev/null \
-        | paste - - | awk '$1=="num-slaves" || $1=="num-other-sentinels" {printf "%s=%s ", $1, $2}')
-    case "$v" in *"num-slaves=2"*"num-other-sentinels=2"*) ok "Redis Sentinel: primary + 2 replicas, 3 Sentinels" ;; *) ko "Redis Sentinel: $v" ;; esac
+    # Single Redis with AUTH: a client without the password is refused, the pod's own password works.
+    v=$(k exec redis-0 -c redis -- sh -c 'redis-cli ping 2>&1; REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --no-auth-warning ping' 2>/dev/null | tr '\n' ' ')
+    case "$v" in *NOAUTH*PONG*) ok "Redis: single instance, password required" ;; *) ko "Redis (expected NOAUTH then PONG): $v" ;; esac
   fi
   # Pods created while the CloudWatch add-on auto-instrumented everything (before 7175c45) carry its agents:
   # NODE_OPTIONS breaks mongosh in mongodb-0, so the teardown backup fails. Fix: rollout restart the owner.
@@ -428,8 +428,8 @@ check() {  # read-only health audit; exit 1 if anything is wrong
   v=$(kk get --raw "$px/alerts" 2>/dev/null | jq -r '[.data.alerts[] | select(.state == "firing" and (.labels.alertname | IN("Watchdog", "InfoInhibitor") | not)) | .labels.alertname] | unique | join(" ")' || echo "?")
   [ -z "$v" ] && ok "no alert firing" || log "  WARN  alerts firing: $v"
   v=$(aws rds describe-db-instances --db-instance-identifier aulara-db --query 'DBInstances[0].[DBInstanceStatus,MultiAZ,StorageEncrypted,PubliclyAccessible]' --output text)
-  case "$env:$v" in
-    demo:"available	True	True	False"|dev:"available	False	True	False") ok "RDS available, Multi-AZ as expected for $env, encrypted, private" ;;
+  case "$v" in
+    "available	False	True	False") ok "RDS available, Single-AZ, encrypted, private" ;;
     *) ko "RDS (status, Multi-AZ, encrypted, public): $v" ;;
   esac
   v=$(aws cloudwatch describe-alarms --alarm-name-prefix aulara --state-value ALARM --query 'MetricAlarms[].AlarmName' --output text)

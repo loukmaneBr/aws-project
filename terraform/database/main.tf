@@ -66,7 +66,7 @@ resource "aws_db_instance" "main" {
   engine         = "postgres"
   engine_version = "17"
   instance_class = var.rds_instance_class
-  multi_az       = var.rds_multi_az
+  multi_az       = false # Single-AZ in every environment
 
   allocated_storage     = var.rds_allocated_storage
   max_allocated_storage = 0 # storage autoscaling off (cost control)

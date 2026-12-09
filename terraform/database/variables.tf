@@ -18,11 +18,6 @@ variable "rds_instance_class" {
   default = "db.t4g.small" # ~200 connections: 9 pools x 10 + rolling surge fit (db.t4g.micro does not)
 }
 
-variable "rds_multi_az" {
-  type    = bool
-  default = false
-}
-
 variable "rds_allocated_storage" {
   type    = number
   default = 20

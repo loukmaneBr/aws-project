@@ -17,8 +17,8 @@ survives that, and how the teardown is made safe.
 | `backup.sh` | Postgres `pg_dump -Fc` as superuser (kind) or an RDS note (+ `RDS_SNAPSHOT=1`), `mongodump`, Redis revocation state, DLQ export, `counts.txt`, `SHA256SUMS`, optional SSE-encrypted `S3_BUCKET` upload, then `verify-backup.sh`. Non-zero exit on any failure | — |
 | `verify-backup.sh <dir>` | Checksums; full read of every dump; **test restore** of the Mongo archive into a scratch DB + document count; Redis file format; DLQ completeness; S3 copy identical | — |
 | `restore.sh <dir\|s3://…>` | Verifies the backup first; scales the backends to 0; Postgres (kind), Mongo, **Redis revocations before the gateway returns**, DLQ republished; verifies counts; scales back up (also on failure) | `RESTORE_CONFIRM=yes` |
-| `redis-state.sh backup\|restore\|count` | JWT revocation keys (`aulara:jwt:blacklist:*`, `aulara:user:deactivated:*`) with their **absolute** expiry (PEXPIRETIME → SET … NX PXAT); expired entries skipped; writes to the current primary under Sentinel; verifies key set + expiries | — |
-| `rds-lifecycle.sh` | `status`, `start`, `stop`, `ensure-stopped` (7-day auto-start), `snapshot`, `delete-with-snapshot`, `restore` (same identifier → same endpoint), `endpoint` (writes `.aws-session/rds.env`), `multi-az on\|off`, `failover-test` | delete / failover need confirmation; Multi-AZ + failover refused when `PRESENTATION_DAY=1` |
+| `redis-state.sh backup\|restore\|count` | JWT revocation keys (`aulara:jwt:blacklist:*`, `aulara:user:deactivated:*`) with their **absolute** expiry (PEXPIRETIME → SET … NX PXAT); expired entries skipped; verifies key set + expiries | — |
+| `rds-lifecycle.sh` | `status`, `start`, `stop`, `ensure-stopped` (7-day auto-start), `snapshot`, `delete-with-snapshot`, `restore` (same identifier → same endpoint), `endpoint` (writes `.aws-session/rds.env`) | delete needs confirmation (`RDS_DELETE_CONFIRM=yes`); the instance is Single-AZ |
 | `verify-counts.sh` | Row counts per in-cluster store (Postgres only when it runs in the cluster) | — |
 | `reseed.sh` | No backup? Port-forwards the gateway and runs `scripts/seed-demo.sh` through the real API | — |
 

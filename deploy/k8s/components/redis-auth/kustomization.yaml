@@ -1,0 +1,42 @@
+# Redis AUTH (DEMO): the base single-instance Redis StatefulSet, password-protected.
+#
+# DEMO runs one Redis pod, like DEV, but every client must authenticate. The apps (api-gateway, user-service)
+# read SPRING_DATA_REDIS_PASSWORD from the aulara-secrets Secret, written by deploy-eks.sh from
+# /aulara/demo in SSM; the pod reads the same key. The password goes into a config file, not onto the
+# command line (which `ps` would show). Data stays on the base PVC (AOF).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+patches:
+  - target: { kind: StatefulSet, name: redis }
+    patch: |
+      - op: add
+        path: /spec/template/spec/volumes
+        value:
+          - name: conf
+            emptyDir: {}
+      - op: replace
+        path: /spec/template/spec/containers/0/command
+        value:
+          - sh
+          - -c
+          - |
+            set -eu
+            umask 077
+            printf 'appendonly yes\ndir /data\nrequirepass %s\n' "$REDIS_PASSWORD" > /conf/redis.conf
+            exec redis-server /conf/redis.conf
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: REDIS_PASSWORD
+            valueFrom: { secretKeyRef: { name: aulara-secrets, key: SPRING_DATA_REDIS_PASSWORD } }
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts/-
+        value: { name: conf, mountPath: /conf }
+      - op: replace
+        path: /spec/template/spec/containers/0/readinessProbe
+        value:
+          exec:
+            command: ["sh", "-c", "REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli --no-auth-warning ping | grep -q PONG"]
+          initialDelaySeconds: 5
+          periodSeconds: 5

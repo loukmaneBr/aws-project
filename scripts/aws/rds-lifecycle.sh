@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # RDS PostgreSQL lifecycle between Learner Lab sessions (instance aulara-db by default).
 #
-#   status                 state, class, Multi-AZ, endpoint, and when AWS will auto-start a stopped instance
+#   status                 state, class, endpoint, and when AWS will auto-start a stopped instance
 #   start                  start and wait until available, then write the endpoint (see `endpoint`)
 #   stop                   stop (storage-only billing) and tag the stop time; AWS restarts it after 7 days
 #   ensure-stopped         stop it again if AWS auto-started it (or it was left running) — run at session end
@@ -12,14 +12,12 @@
 #                          SAME identifier, so the endpoint hostname is unchanged; then write the endpoint
 #   endpoint               write POSTGRES_HOST / POSTGRES_PORT of the CURRENT instance to $RDS_ENV_FILE
 #                          (consumed by the EKS overlay's ConfigMap generator) and print them
-#   multi-az on|off        convert online (apply-immediately). Run during a REHEARSAL session, not on
-#                          presentation day: the conversion takes 20-40 min and doubles the hourly price
-#   failover-test          reboot with forced failover (Multi-AZ only) and time it   [FAILOVER_CONFIRM=yes;
-#                          refused when PRESENTATION_DAY=1]
+#
+# The instance is Single-AZ in every environment (terraform/database).
 #
 # Env: DB_ID (aulara-db), AWS_REGION (us-east-1), RDS_ENV_FILE (.aws-session/rds.env), DRY_RUN=1 prints the
-# AWS commands instead of running them. For `restore`: RDS_SUBNET_GROUP, RDS_SG_ID, RDS_CLASS (db.t4g.small),
-# RDS_MULTI_AZ (false) — normally the Terraform database layer's outputs.
+# AWS commands instead of running them. For `restore`: RDS_SUBNET_GROUP, RDS_SG_ID, RDS_CLASS (db.t4g.small)
+# — normally the Terraform database layer's outputs.
 #
 # Uses only the RDS API on resources named $DB_ID / tagged Project=aulara; never touches lab-owned resources.
 set -euo pipefail
@@ -75,7 +73,7 @@ case "$cmd" in
       fi
     fi
     ;;
-  start)   # idempotent: also when it is already starting, modifying (Multi-AZ change) or still stopping
+  start)   # idempotent: also when it is already starting, modifying or still stopping
     s=$(state)
     case "$s" in
       available) ;;
@@ -129,10 +127,9 @@ case "$cmd" in
     [ -n "$snap" ] && [ "$snap" != "None" ] || die "no snapshot to restore from"
     : "${RDS_SUBNET_GROUP:?set RDS_SUBNET_GROUP (Terraform database output)}" "${RDS_SG_ID:?set RDS_SG_ID (Terraform database output)}"
     log "restoring $DB_ID from $snap (10-20 min)"
-    multi=$([ "${RDS_MULTI_AZ:-false}" = "true" ] && echo --multi-az || echo --no-multi-az)
     aws_ rds restore-db-instance-from-db-snapshot --db-instance-identifier "$DB_ID" --db-snapshot-identifier "$snap" \
       --db-instance-class "${RDS_CLASS:-db.t4g.small}" --db-subnet-group-name "$RDS_SUBNET_GROUP" \
-      --vpc-security-group-ids "$RDS_SG_ID" --no-publicly-accessible "$multi" --deletion-protection \
+      --vpc-security-group-ids "$RDS_SG_ID" --no-publicly-accessible --no-multi-az --deletion-protection \
       --copy-tags-to-snapshot --tags Key=Project,Value=aulara >/dev/null
     wait_state available
     write_endpoint
@@ -141,20 +138,5 @@ case "$cmd" in
   endpoint)
     write_endpoint
     ;;
-  multi-az)
-    case "${2:-}" in on) flag=--multi-az ;; off) flag=--no-multi-az ;; *) die "usage: $0 multi-az on|off" ;; esac
-    [ "${PRESENTATION_DAY:-}" = "1" ] && die "refusing a Multi-AZ conversion on presentation day — do it in a rehearsal"
-    aws_ rds modify-db-instance --db-instance-identifier "$DB_ID" "$flag" --apply-immediately >/dev/null
-    log "conversion requested ($2) — status 'modifying' for 20-40 min, the database stays available"
-    ;;
-  failover-test)
-    [ "${FAILOVER_CONFIRM:-}" = "yes" ] || die "refusing without FAILOVER_CONFIRM=yes"
-    [ "${PRESENTATION_DAY:-}" = "1" ] && die "refusing a failover test on presentation day — validate in a rehearsal"
-    [ "$(q MultiAZ)" = "True" ] || die "$DB_ID is not Multi-AZ"
-    az_before=$(q AvailabilityZone); t0=$(date +%s)
-    aws_ rds reboot-db-instance --db-instance-identifier "$DB_ID" --force-failover >/dev/null
-    sleep 10; wait_state available
-    log "failover done in $(( $(date +%s) - t0 ))s: primary AZ $az_before -> $(q AvailabilityZone)"
-    ;;
-  *) die "usage: $0 status|start|stop|ensure-stopped|snapshot [id]|delete-with-snapshot|restore [snap]|endpoint|multi-az on|off|failover-test" ;;
+  *) die "usage: $0 status|start|stop|ensure-stopped|snapshot [id]|delete-with-snapshot|restore [snap]|endpoint" ;;
 esac
