@@ -1,6 +1,6 @@
 // Step 17, stage F: docs/FRONTEND_API_COVERAGE.md
 import { readFileSync, writeFileSync } from 'node:fs';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const rows = JSON.parse(readFileSync(`${SP}/cov17-final.json`, 'utf8'));
 const names = readFileSync(`${SP}/namecheck17.txt`, 'utf8');
 

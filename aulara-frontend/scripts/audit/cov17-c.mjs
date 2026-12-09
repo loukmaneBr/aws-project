@@ -1,6 +1,6 @@
 // Step 17, stage C: join the 190 routes with the frontend functions; name check (function names and object names against the Java controllers).
 import { readFileSync, writeFileSync } from 'node:fs';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const norm = (p) => p.replace(/\?.*$/, '').replace(/\$\{[^}]*\}/g, '{}').replace(/\{[^}]*\}/g, '{}').replace(/\/+$/, '');
 
 const AUDIT = { '/api/users/audit': ['UserAuditController', 'user-service'], '/api/organization/audit': ['OrganizationAuditController', 'organization-service'], '/api/academic/audit': ['CourseAuditController', 'course-service'], '/api/sessions/audit': ['SessionAuditController', 'session-service'], '/api/finance/audit': ['FinanceAuditController', 'payment-service'] };

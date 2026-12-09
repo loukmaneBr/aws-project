@@ -5,6 +5,5 @@ dist
 *.local
 npm-debug.log*
 .DS_Store
-.claude
 Dockerfile
 .dockerignore

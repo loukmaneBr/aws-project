@@ -1,7 +1,7 @@
 // Step 17, stage A: the 190 backend routes (STEP0 map) joined with the Java extraction (routes7.json), and the frontend API functions with their method + path + file:line.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const norm = (p) => p.replace(/\?.*$/, '').replace(/\$\{[^}]*\}/g, '{}').replace(/\{[^}]*\}/g, '{}').replace(/\/+$/, '');
 
 // ---- the 190 from the Step 0 map

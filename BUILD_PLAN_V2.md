@@ -3,7 +3,7 @@
 **Product:** Aulara — management platform for tutoring / academic-support / language-learning centers
 **Scope:** Server & backend only. **Complete, production-usable system — not an MVP.**
 **Stack:** Java 25 · Spring Boot 4.1.0 · Spring Cloud 2025.1.2 · Maven multi-module · PostgreSQL · MongoDB · RabbitMQ · Redis · Docker
-**Owner (execution):** Claude. **You:** monitor progress, correct errors, approve merges.
+**Owner (execution):** the development team. **Reviewer:** monitor progress, correct errors, approve merges.
 **Plan version:** 2.0 (supersedes v1.0)
 
 ---

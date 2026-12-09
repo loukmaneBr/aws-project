@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 const B = 'http://localhost:8080';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const k of execSync('docker exec aulara7-redis-1 redis-cli --scan --pattern "aulara:login:rl:*"').toString().trim().split(/\s+/).filter(Boolean)) execSync(`docker exec aulara7-redis-1 redis-cli del ${k}`);
 const call = async (method, path, token) => {

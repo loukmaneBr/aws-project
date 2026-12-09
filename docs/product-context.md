@@ -1,6 +1,6 @@
 # Aulara — Product Context Document
 
-**Purpose.** A product-level briefing for a Product Designer (human or Claude Design) so they can make
+**Purpose.** A product-level briefing for a Product Designer so they can make
 strong UX/UI decisions without reading the engineering history. It documents the *product reality* —
 users, jobs, workflows, rules, states, constraints, and opportunities. It does **not** design the UI.
 

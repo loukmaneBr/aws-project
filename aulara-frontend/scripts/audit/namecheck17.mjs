@@ -2,7 +2,7 @@
 // (3) every literal request body in src/api and every object literal a screen hands to an API function against the request record of the controller method.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const BACK = `${SP}/backend7/aulara-main`;
 const FRONT = 'C:/Users/samsung/Aulara';
 const API = `${FRONT}/src/api`;

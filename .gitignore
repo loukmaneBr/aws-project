@@ -49,8 +49,6 @@ desktop.ini
 # ---- Docker volumes / local data ----
 /data/
 
-# ---- Claude Code (per-developer local settings) ----
-.claude/settings.local.json
 
 # ---- Local scratch copies (v1 plan history lives in git) ----
 /BUILD_PLAN1.md

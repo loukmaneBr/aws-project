@@ -1,7 +1,7 @@
 // Step 17, stage D: every JSDoc typedef of the API modules against the Java record of the same name, and every literal request body against the request record the controller method takes.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const BACK = `${SP}/backend7/aulara-main`;
 const API = 'C:/Users/samsung/Aulara/src/api';
 

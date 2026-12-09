@@ -1,7 +1,7 @@
 // Step 17, stage E: which screens use each function (import graph up to the page files), and which roles that makes (Step 16 menus) + the probes.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
-const SP = 'C:/Users/samsung/AppData/Local/Temp/claude/C--Users-samsung-Aulara/f531a200-b9ad-4e45-9e16-e845a0fefd01/scratchpad';
+const SP = process.env.AUDIT_DIR || '.audit-out';
 const FRONT = 'C:/Users/samsung/Aulara';
 const SRC = `${FRONT}/src`;
 const joined = JSON.parse(readFileSync(`${SP}/cov17-joined.json`, 'utf8'));
