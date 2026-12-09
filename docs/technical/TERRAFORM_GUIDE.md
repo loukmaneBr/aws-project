@@ -236,7 +236,7 @@ provider "aws" {
 | Ressource | Points clés |
 |---|---|
 | `data.terraform_remote_state.foundation` | `db_subnet_ids`, `rds_security_group_id`. |
-| `aws_db_subnet_group.main` (`aulara-db-subnets`) | Sous-réseaux **db** des deux AZ (obligatoire pour Multi-AZ). |
+| `aws_db_subnet_group.main` (`aulara-db-subnets`) | Sous-réseaux **db** des deux AZ (RDS exige au moins deux AZ dans le groupe, même en Single-AZ). |
 | `aws_db_parameter_group.pg17` (`aulara-postgres17`, famille `postgres17`) | `rds.force_ssl = 1` avec `apply_method = "pending-reboot"` ; `log_min_duration_statement = 1000`. |
 | `random_password.master` | 32 caractères, `override_special = "!#%*-_="` + (RDS interdit `/`, `@`, `"` et l'espace). Généré **une fois**, puis stable dans le state. |
 | `aws_db_instance.main` | Voir le tableau détaillé dans [ARCHITECTURE_AND_INFRASTRUCTURE.md](ARCHITECTURE_AND_INFRASTRUCTURE.md) §9.1 ; `apply_immediately = true`, `deletion_protection`, `skip_final_snapshot = false`, `final_snapshot_identifier = "aulara-db-final-terraform"`, `snapshot_identifier` conditionnel, `lifecycle { ignore_changes = [snapshot_identifier] }`. |
@@ -355,7 +355,6 @@ remediation_enabled = false
 | `control_plane_log_types` | `[]` | `["api","audit"]` | session |
 | `network_mode` | `private-nat` | `private-nat` | session (repli `public-nodes`) |
 | `rds_instance_class` | `db.t4g.small` | `db.t4g.small` | database |
-| `rds_multi_az` | false | **true** | database |
 
 **Validation** : `network_mode` a un bloc `validation` (`private-nat` | `public-nodes`).
 
@@ -421,7 +420,7 @@ aws s3 cp --only-show-errors "s3://$TF_STATE_BUCKET/$layer/terraform.tfstate" - 
 |---|---|---|---|
 | 0 | `bootstrap-buckets.sh` | une fois | opérateur |
 | 1 | `terraform apply` foundation + ajout des CNAME ACM chez Namecheap | une fois | opérateur (runbook D) |
-| 2 | `terraform apply` database (création de RDS) | une fois | opérateur (runbook D.4), puis `lab.sh` à chaque session (réconciliation, Multi-AZ) |
+| 2 | `terraform apply` database (création de RDS) | une fois | opérateur (runbook D.4), puis `lab.sh` à chaque session (réconciliation) |
 | 3 | `rds-lifecycle.sh start` ‖ `terraform apply` session | chaque session | `lab.sh up` étape 4 |
 | 4 | `terraform apply` database (après le démarrage de RDS) | chaque session | `lab.sh up` étape 5 |
 | 5 | add-ons, application, données | chaque session | `lab.sh`, Jenkins |
@@ -623,7 +622,7 @@ destroy de la session dans un `down` de ~20 min (24 ressources détruites).
 | T10 | `terraform_remote_state` expose tout le state lu | Couplage fort, accès large | Paramètres SSM par output |
 | T11 | Versions des add-ons EKS non épinglées (« par défaut pour le cluster ») | Changement entre sessions | `addon_version` explicites |
 | T12 | Pas de détection de dérive automatique | Changements manuels non vus | `plan` planifié et alerte |
-| T13 | DEV jamais appliqué de bout en bout dans la série de tests | Surprise (Multi-AZ off, 20–40 min) | Répétition |
+| T13 | DEV jamais appliqué de bout en bout dans la série de tests | Surprise possible | Répétition |
 
 ---
 
@@ -673,10 +672,10 @@ destroy de la session dans un `down` de ~20 min (24 ressources détruites).
 > éliminé les sources de diff permanent (tag RDS, `apply_method`, AMI). Mesuré : deux relances sans aucun
 > changement.
 
-**Q7. Que se passe-t-il si quelqu'un change `rds_multi_az` ?**
-> `modify-db-instance` en ligne (pas de remplacement), 20 à 40 min, la base reste disponible. `tf_apply`
-> l'accepte, car ce n'est pas un `delete`. C'est ce qui se passe au premier `up` d'un environnement différent
-> du précédent (DEMO → DEV).
+**Q7. Pourquoi RDS est-il en Single-AZ dans les deux environnements ?**
+> `multi_az = false` est fixé dans `terraform/database/main.tf` : une seule instance, deux fois moins chère
+> qu'en Multi-AZ et plus rapide à démarrer et à arrêter. Le passage de Multi-AZ à Single-AZ est un
+> `modify-db-instance` en ligne (pas de remplacement) que `tf_apply` accepte, car ce n'est pas un `delete`.
 
 **Q8. Comment évitez-vous de détruire la base par erreur ?**
 > Quatre barrières :

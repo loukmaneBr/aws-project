@@ -102,7 +102,7 @@ terraform/
 └── environments/
     ├── foundation.tfvars           domain, HTTPS, alerting
     ├── dev.tfvars                  2 nodes, nothing optional
-    └── demo.tfvars                 3 nodes, Jenkins, Container Insights, alarms, Multi-AZ
+    └── demo.tfvars                 3 nodes, Jenkins, Container Insights, alarms
 ```
 
 Git-ignored (see `.gitignore`): `**/.terraform/` (downloaded providers), `*.tfstate*` (state — contains
@@ -348,7 +348,7 @@ Backend key `database/terraform.tfstate`. Applied once; the instance is then sto
 | 21–24 | `provider "aws"` | Default tags `Layer = "database"`. |
 | 26–29 | `data "terraform_remote_state" "foundation"` | Reads the foundation state file from the same bucket (`var.state_bucket`, key `foundation/terraform.tfstate`). Gives access to its **outputs** only. |
 | 31–33 | `locals { f = …outputs }` | Short alias: `local.f.db_subnet_ids` instead of the long path. |
-| 35–38 | `aws_db_subnet_group.main` | `aulara-db-subnets`: tells RDS which subnets it may use (the two isolated DB subnets, 2 AZs — mandatory, and what makes Multi-AZ possible later). |
+| 35–38 | `aws_db_subnet_group.main` | `aulara-db-subnets`: tells RDS which subnets it may use (the two isolated DB subnets, 2 AZs — mandatory for RDS even with a Single-AZ instance). |
 | 40–51 | `aws_db_parameter_group.pg17` | Custom PostgreSQL settings (family `postgres17`). `rds.force_ssl = 1` → the server refuses unencrypted connections (the apps and db-init use `sslmode=require`). `log_min_duration_statement = 1000` → log queries slower than 1 s (cheap slow-query detection). |
 | 53–54 | comments | Who uses the master credentials: only the db-init Job. The value is stored in this layer's state — encrypted, TLS-only bucket. |
 | 55–59 | `random_password.master` | 32 random characters including specials; `override_special` limits specials to `!#%*-_=+` because RDS forbids `/`, `@`, `"` and space in master passwords. Generated once, stable across applies (stored in state). |
@@ -356,7 +356,7 @@ Backend key `database/terraform.tfstate`. Applied once; the instance is then sto
 | 62 | `identifier = var.db_identifier` | `aulara-db`. Keeping the same identifier after a snapshot-restore keeps the **same endpoint hostname**. |
 | 63–64 | `engine = "postgres"`, `engine_version = "17"` | Major version only: RDS picks the latest 17.x minor. |
 | 65 | `instance_class` | `db.t4g.small` (2 GiB RAM → ~200 max connections; 9 Hikari pools × 10 + rolling-update surge need that). |
-| 66 | `multi_az` | Standby in the second AZ (demo only, doubles the cost). |
+| 66 | `multi_az` | `false`: Single-AZ in every environment (no standby). |
 | 68 | `allocated_storage` | 20 GiB (RDS gp3 minimum). |
 | 69 | `max_allocated_storage = 0` | Storage autoscaling off — cost cannot grow silently. |
 | 70–71 | `storage_type = "gp3"`, `storage_encrypted = true` | Current SSD type; encrypted at rest with the AWS-managed key. |
@@ -385,7 +385,6 @@ Backend key `database/terraform.tfstate`. Applied once; the instance is then sto
 | 6–9 | `state_bucket` | No default: passed with `-var state_bucket=…` (also needed for the remote-state read). |
 | 11–14 | `db_identifier` | `aulara-db`. |
 | 16–19 | `rds_instance_class` | `db.t4g.small` with the reason in a comment (`db.t4g.micro` ≈ 87 connections, too few). |
-| 21–24 | `rds_multi_az` | Default false. |
 | 26–29 | `rds_allocated_storage` | 20. |
 | 31–34 | `rds_backup_retention_days` | 1. |
 | 36–39 | `rds_deletion_protection` | true. |
@@ -457,7 +456,7 @@ Applied at the start of every session (~20 min, mostly EKS), destroyed at the en
 | 116–119 | `enable_alarms` | |
 | 121–124 | `enable_cluster_autoscaler` | Only adds the ASG discovery tags here; the autoscaler itself is installed by `install-cluster-addons.sh`. |
 | 126–129 | `log_retention_days` | 1 day for session log groups — the cluster is gone after the session anyway. |
-| 131–139 | `rds_instance_class`, `rds_multi_az` | Declared but unused here, for the same shared-tfvars reason as in `database`. |
+| 131–139 | `rds_instance_class` | Declared but unused here, for the same shared-tfvars reason as in `database`. |
 
 ### `session/network.tf`
 
@@ -668,7 +667,6 @@ A `.tfvars` file is just `name = value` assignments, passed with `-var-file=…`
 | `control_plane_log_types` | `[]` | `["api","audit"]` | EKS control-plane logs |
 | `network_mode` | private-nat | private-nat | fallback switch |
 | `rds_instance_class` | db.t4g.small | db.t4g.small | used by `database` |
-| `rds_multi_az` | false | true | used by `database` (convert during a rehearsal, never on presentation day) |
 
 The header comments give the cost targets and estimates (dev ≤ $2.50, ≈ $2.10 with Jenkins; demo ≤ $5, ≈ $3.15 per 4-hour session).
 

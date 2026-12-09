@@ -1,4 +1,4 @@
-# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 5)
+# Aulara on AWS — Architecture, capacity, security and FinOps plan (revision 6)
 
 > Target: **Amazon EKS** on **AWS Academy Learner Lab**, region `us-east-1`, total credit **$50**, sessions of
 > ~4 hours. Revision 2 replaced the first design (public worker nodes, NLB, two Terraform roots). **Revision 3
@@ -8,6 +8,9 @@
 > **Revision 4 adds the Terraform (4 layers) and the EKS overlays with HTTPS through ACM and Namecheap DNS** —
 > see **§22**. **Revision 5 makes Jenkins the only CI/CD path in DEV and DEMO** (build, test, scan, push of the
 > nine images to ECR, deployment to EKS, with image reuse and a self-starting first deployment) — see **§23**.
+> **Revision 6 removes Redis Sentinel and RDS Multi-AZ**: DEMO now runs one password-protected Redis pod
+> (component `redis-auth`) and a Single-AZ RDS instance, like DEV. The Sentinel and Multi-AZ passages kept in
+> §21 (validation history) describe the previous design.
 > Nothing has been applied: no AWS resource has been created and nothing has run on AWS.
 > Every figure marked *estimate* must be confirmed during the first lab sessions.
 
@@ -49,11 +52,11 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 |---|---|---|
 | 9 | Outbox drained without row locking (duplicates with 2 pods) | `FOR UPDATE SKIP LOCKED` claim in one transaction — each event published once |
 | 10 | 9 `@Scheduled` business jobs unlocked | ShedLock on PostgreSQL — one pod runs each job |
-| 11 | Redis single instance in every environment — API-wide SPOF (fail-closed) | DEV single; **DEMO 1 primary + 2 replicas + 3 Sentinels**, AUTH, AOF on PVCs |
+| 11 | Redis single instance in every environment — API-wide SPOF (fail-closed) | Single instance in DEV and DEMO, AOF on PVC; DEMO requires a password (AUTH) — rev. 6 removed Sentinel |
 | 12 | RabbitMQ single broker, classic queues | DEV single; **DEMO optional 3-member cluster with quorum queues** (switch `AULARA_MESSAGING_QUEUE_TYPE`) |
 | 13 | Redis revocation state lost at every teardown | Backed up / restored with absolute expiries |
 | 14 | `cleanup.sh`: backup → delete | Freeze deploys → pin autoscaling → block traffic → freeze jobs → drain outbox + queues → **verified** backup → delete; abort restores service |
-| 15 | RDS lifecycle described only | `rds-lifecycle.sh` (start/stop/7-day guard/snapshot/restore/endpoint/Multi-AZ/failover test) |
+| 15 | RDS lifecycle described only | `rds-lifecycle.sh` (start/stop/7-day guard/snapshot/restore/endpoint) |
 
 ---
 
@@ -64,7 +67,7 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 | Cost | $0 | **target ≤ $2.50 / 4 h** (estimate ≈ $2.10 with Jenkins) | **target ≤ $5.00 / 4 h** (estimate ≈ $3.15) |
 | Runtime | Docker Compose ✅ and kind ✅ | EKS 1.37 | EKS 1.37 |
 | Worker nodes | 1 kind node (Docker Desktop 7.6 GB) | 2 × t3.large, 2 AZs | 3 × t3.large, 2 AZs (2 + 1) |
-| PostgreSQL | pod (`postgres-0`) / compose container | RDS **Single-AZ** | RDS **Multi-AZ** ⚠️ if permitted |
+| PostgreSQL | pod (`postgres-0`) / compose container | RDS **Single-AZ** | RDS **Single-AZ** |
 | Ingress | `kubectl port-forward` / nginx | ALB (HTTP; HTTPS optional) | ALB with **HTTPS** (ACM + own domain) ⚠️ |
 | Replicas | 1 each | 1 each; gateway HPA 1–5 | frontend 2, gateway 2 (HPA 2–5), user-service 2, others 1 |
 | Monitoring | Prometheus + Grafana ✅ | Prometheus + Grafana, basic CloudWatch | + Container Insights, alarms, SNS → Lambda → DynamoDB + S3 |
@@ -73,7 +76,7 @@ Parameter Store, Container Insights, Cluster Autoscaler, CloudShell VPC environm
 
 Single Terraform code base; the environment is selected by `environments/dev.tfvars` or `environments/demo.tfvars`
 (📝 planned). Expensive or uncertain parts are **feature flags**: `enable_jenkins`, `enable_container_insights`,
-`enable_alerting`, `enable_https`, `enable_cluster_autoscaler`, `rds_multi_az`, `network_mode`
+`enable_alerting`, `enable_https`, `enable_cluster_autoscaler`, `network_mode`
 (`private-nat` | `public-nodes` fallback), `ingress_mode` (`alb` | `nlb` fallback).
 
 The $2.50 / $5.00 figures are **spending targets, not limits**: AWS does not stop resources when a target is
@@ -118,7 +121,7 @@ flowchart TB
 |---|---|---|---|---|
 | Public A / B | 10.0.1.0/24, 10.0.2.0/24 | 251 each | `0.0.0.0/0 → IGW` | ALB (≥ 8 free IPs required per subnet), NAT Gateway (A only) |
 | Private app A / B | 10.0.11.0/24, 10.0.12.0/24 | 251 each | `0.0.0.0/0 → NAT` **only during a session**; S3 + DynamoDB prefix lists → gateway endpoints | EKS nodes, all pods (VPC CNI), EKS control-plane ENIs, Jenkins |
-| Isolated DB A / B | 10.0.21.0/24, 10.0.22.0/24 | 251 each | **local only** — no IGW, no NAT | RDS primary / Multi-AZ standby |
+| Isolated DB A / B | 10.0.21.0/24, 10.0.22.0/24 | 251 each | **local only** — no IGW, no NAT | RDS instance (Single-AZ; the subnet group spans both AZs) |
 
 **AZ choice:** `us-east-1a` + `us-east-1b` by name, but AZ *names* map to different physical zones per account.
 The EKS control plane does not support the zone ID `use1-az3`. ⚠️ Check `aws ec2 describe-availability-zones`
@@ -437,7 +440,7 @@ The gateway reads Redis on **every authenticated request** (token blacklist) and
 | | user-service | Deployment | 1 | 2 |
 | | organization, course, session, subscription, payment, notification | Deployment | 6 | 6 |
 | | mongodb-0 | StatefulSet | 1 | 1 |
-| | redis (DEV single; DEMO 1 primary + 2 replicas, each pod with a Sentinel sidecar — rev. 3) | StatefulSet | 1 | **3** |
+| | redis (single instance; password-protected in DEMO — rev. 6) | StatefulSet | 1 | 1 |
 | | rabbitmq (DEV single; DEMO 3-member quorum cluster — rev. 3, **optional**) | StatefulSet | 1 | **3** (1 if disabled) |
 | | *subtotal* | | **12** | **19** (17 without the RabbitMQ cluster) |
 | **monitoring** | Prometheus, Alertmanager, Grafana, operator, kube-state-metrics | StatefulSet / Deployment | 5 | 5 |
@@ -478,7 +481,7 @@ Helm values must set them explicitly.
 | api-gateway (384 Mi; CPU **250 m** proposed, see §11) | 384 Mi | 250 m | 768 Mi | 500 m |
 | frontend (32 Mi / 20 m) | 32 Mi | 20 m | 64 Mi | 40 m |
 | mongodb 256 Mi / 100 m | 256 Mi | 100 m | 256 Mi | 100 m |
-| redis: DEV 64 Mi / 50 m; DEMO 3 × (redis 64 Mi / 50 m + sentinel 32 Mi / 20 m) | 64 Mi | 50 m | 288 Mi | 210 m |
+| redis: 64 Mi / 50 m (DEV and DEMO) | 64 Mi | 50 m | 64 Mi | 50 m |
 | rabbitmq: 256 Mi / 100 m per member (DEMO 3 members, optional) | 256 Mi | 100 m | 768 Mi | 300 m |
 | Monitoring stack (Prometheus 512 Mi …) | ~960 Mi | ~300 m | ~1,000 Mi | ~320 m |
 | kube-system (incl. ALB controller, metrics-server, CA) | ~750 Mi | ~700 m | ~1,400 Mi | ~1,250 m |
@@ -515,7 +518,7 @@ datastore with noticeable idle CPU (Erlang schedulers, ~110 m per member) — re
 by requests, ~45 % of memory; real CPU use is far lower — see the measurements above). The tight case is a
 **node failure**: with both clusters the survivors are 93 % reserved, leaving almost no room for HPA scale-out.
 Therefore:
-1. **Redis Sentinel is ON in DEMO** — it removes the hard SPOF of the whole API (fail-closed token checks).
+1. **Redis is a single instance in DEMO too (rev. 6)** — a Redis outage rejects authenticated requests (fail-closed) until the pod restarts.
 2. **No RabbitMQ cluster**: the optional `components/rabbitmq-cluster` / `eks-demo-mq` variant was never
    deployed on AWS and has been removed from the repository. A broker outage only **delays** events — the
    outbox retains them and nothing is lost.
@@ -594,7 +597,7 @@ connections → **too tight**. Plan: `db.t4g.small` (~2 GiB, ~200 connections) a
 flowchart LR
   ALB --> FE[frontend ×2]
   ALB --> GW[api-gateway ×2]
-  GW --> R[(Redis 1+2, 3 Sentinels)]
+  GW --> R[(Redis, 1 pod, AUTH)]
   GW --> US[user-service ×2]
   US --> R
   US --> PG[(RDS)]
@@ -611,11 +614,11 @@ flowchart LR
 |---|---|---|---|---|
 | ALB | AWS-managed, 2 AZs | – | AWS | – |
 | frontend / gateway | 2 | none if one pod / node fails | Service routes to survivor; Deployment recreates | – |
-| **Redis** | DEV 1 · **DEMO 1 primary + 2 replicas + 3 Sentinels** | Blacklist checks are **fail-closed** (`aulara.auth.revocation.fail-closed=true`, kept): while no primary is reachable every authenticated request is rejected | DEMO: Sentinel promotes a replica (`down-after` 5 s), Lettuce re-resolves the primary; measured on kind §21. DEV: pod restart ~10–30 s | DEV: SPOF (accepted). DEMO: a short fail-closed window during failover; asynchronous replication can lose the last writes of the old primary (a revocation written in that window) |
+| **Redis** | 1 pod in DEV and DEMO (DEMO: AUTH) | Blacklist checks are **fail-closed** (`aulara.auth.revocation.fail-closed=true`, kept): while no primary is reachable every authenticated request is rejected | Pod restart by the StatefulSet ~10–30 s (AOF on PVC) | SPOF (accepted): fail-closed until the pod is back |
 | RabbitMQ | DEV 1 · DEMO 3 (optional) | Without the cluster: no event loss (outbox keeps rows `PENDING`), events **delayed**. With it: quorum queues keep serving with 2 of 3 members | Quorum leader election; clients reconnect through the `rabbitmq` Service | A majority (2) must survive; with the cluster disabled, unconsumed messages live on one zonal volume |
 | MongoDB | 1 | Notifications unavailable; core flows unaffected | Pod restart | zonal — still a SPOF for notifications only |
 | organization / session / subscription | 1 (replica-safe since rev. 3) | Their features unavailable for ~30–60 s (JVM start) | Deployment recreates the pod | Capacity, not correctness, limits replication |
-| RDS | Multi-AZ (DEMO) | Failover ~60–120 s; connections reset | Hikari reconnects | DEV Single-AZ: outage until reboot |
+| RDS | Single-AZ (DEV and DEMO) | Outage until AWS restarts the instance (or a snapshot restore) | Hikari reconnects | SPOF (accepted, cost) |
 | NAT Gateway | 1 | No e-mail, no image pulls, no Jenkins → GitHub; running pods keep serving | Re-create (session Terraform) | AZ-a dependency |
 | EKS control plane | AWS HA | Running pods keep serving | AWS | – |
 
@@ -706,7 +709,7 @@ The AWS Academy resources `MainMonitoringFunction`, `ModLabRole`, `RoleCreationF
 |---|---|
 | Class | `db.t4g.small` (both environments; avoids a 5–10 min class change between DEV and DEMO) ⚠️ check allowed classes; fallback `db.t3.small` |
 | Storage | 20 GB gp3, storage autoscaling **off** (cost control) |
-| Multi-AZ | DEV off. DEMO: **validated during a rehearsal session, never first tried on presentation day** — rehearsal: `multi-az on` (online, 20–40 min), `failover-test` (measured), keep the instance Multi-AZ until the defence (+$0.03/h while running, +$2.30/month storage while stopped), or revert with `multi-az off` if the budget requires. Single-AZ if the lab denies it ⚠️ |
+| Multi-AZ | Off in DEV and DEMO (rev. 6): `multi_az = false` in `terraform/database/main.tf` |
 | Backups | automated, retention **1 day** (enables point-in-time restore; free up to the database size); manual snapshot before risky changes |
 | Protection | `deletion_protection = true`, final snapshot on delete, `publicly_accessible = false` |
 | Init | one-off Kubernetes Job running `postgres-init.sql` with the master user. 🟦 The script hard-codes the `aulara_app` password (`aulara-local-app`) → must take the password from a Secret (psql variable) on RDS |
@@ -742,7 +745,6 @@ EKS it records "RDS" and, with `RDS_SNAPSHOT=1`, takes a manual snapshot.
 | `delete-with-snapshot` | Gap > 7 days: final snapshot + delete (`RDS_DELETE_CONFIRM=yes`) |
 | `restore [snapshot]` | Re-create `aulara-db` from the latest final snapshot with the **same identifier** (same hostname), then `terraform plan` in the database layer to confirm no drift |
 | `endpoint` | Reads the **actual** endpoint after a start/restore and writes `.aws-session/rds.env` (`POSTGRES_HOST`, `POSTGRES_PORT`) for the EKS overlay — never hard-coded |
-| `multi-az on\|off`, `failover-test` | Multi-AZ conversion and forced-failover timing — **in a rehearsal session**; both refuse to run when `PRESENTATION_DAY=1` |
 
 ---
 
@@ -1053,7 +1055,7 @@ single Redis and single broker (no cost or capacity change). Hourly cost is unch
 |---|---|
 | Terraform roots | `terraform/bootstrap`, `foundation`, `database`, `session` (S3 remote state, `use_lockfile = true`, AWS provider 6.72.0, Terraform ≥ 1.11) |
 | Environment files | `terraform/environments/foundation.tfvars` (domain), `dev.tfvars`, `demo.tfvars` (feature flags) |
-| EKS overlays | `deploy/k8s/overlays/eks-dev`, `eks-demo` (+ Redis Sentinel) built from `components/eks` and `components/eks-demo-ha` |
+| EKS overlays | `deploy/k8s/overlays/eks-dev`, `eks-demo` (+ `redis-auth`) built from `components/eks` and `components/eks-demo-ha` |
 | RDS init | `deploy/k8s/eks/db-init-job.yaml` (role `aulara_app` + 6 databases, idempotent, no hard-coded password) |
 | Scripts | `install-cluster-addons.sh` (ALB controller, kube-prometheus-stack, optional Cluster Autoscaler), `deploy-eks.sh`, `show-endpoint.sh` |
 | Procedure | `terraform/README.md` |

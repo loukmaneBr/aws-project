@@ -27,10 +27,10 @@ Then **End Lab**. Other commands:
 
 | Command | What it does |
 |---|---|
-| `./scripts/aws/lab.sh up dev` / `up demo` | RDS start ‖ session infrastructure (Terraform), database layer (Multi-AZ on for demo, off for dev), cluster add-ons, waits for Jenkins to deploy the 9 services, restores the latest S3 backup **once per cluster**, smoke test, prints the Namecheap CNAME to set (E.6). |
+| `./scripts/aws/lab.sh up dev` / `up demo` | RDS start ‖ session infrastructure (Terraform), database layer (RDS Single-AZ), cluster add-ons, waits for Jenkins to deploy the 9 services, restores the latest S3 backup **once per cluster**, smoke test, prints the Namecheap CNAME to set (E.6). |
 | `./scripts/aws/lab.sh down` | Freeze, drain, **verified backup to S3**, delete the ALB/volumes, destroy the session layer, stop RDS, then checks that nothing billable by the hour remains. Aborts and puts the app back if the backup cannot be verified. |
 | `./scripts/aws/lab.sh status` | What runs now: cluster, nodes, application, ALB, last Jenkins build, RDS. |
-| `./scripts/aws/lab.sh check` | Read-only health audit (nodes, pods, restarts, ERROR logs, Redis Sentinel on demo, DLQ, Prometheus targets and alerts, RDS settings, CloudWatch alarms, Jenkins, smoke test). Exit 1 on a problem. |
+| `./scripts/aws/lab.sh check` | Read-only health audit (nodes, pods, restarts, ERROR logs, Redis password on demo, DLQ, Prometheus targets and alerts, RDS settings, CloudWatch alarms, Jenkins, smoke test). Exit 1 on a problem. |
 | `./scripts/aws/lab.sh logs` | Watch the running (or last) `up`/`down`. |
 | `./scripts/aws/lab.sh jenkins [N]` | Result of every Jenkins build and the last N lines (default 60) of the latest one — no tunnel or UI needed. |
 

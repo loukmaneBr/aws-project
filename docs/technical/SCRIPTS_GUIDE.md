@@ -49,7 +49,7 @@
 | `lib.sh` | Constantes et fonctions partagées (sourcé) | presque tous | — |
 | `bootstrap-buckets.sh` | Crée les buckets S3 de state et de sauvegarde (une fois) | l'opérateur | non |
 | `ssm-secrets-from-env.sh` | `.env.prod` → SSM `/aulara/<env>/AULARA_*` | `lab.sh up` (étape 3) | non (ne remplace pas sans `OVERWRITE=1`) |
-| `rds-lifecycle.sh` | start / stop / snapshot / restore / Multi-AZ / failover | `lab.sh`, `cleanup.sh`, `backup.sh` | `delete-with-snapshot` |
+| `rds-lifecycle.sh` | start / stop / snapshot / restore | `lab.sh`, `cleanup.sh`, `backup.sh` | `delete-with-snapshot` |
 | `install-cluster-addons.sh` | SA Jenkins, ALB controller, Prometheus/Grafana, (CA) | `lab.sh up` (étape 6) | non |
 | `deploy-eks.sh` | Rend l'overlay, initialise RDS, applique, attend les rollouts | **Jenkins** (premier déploiement ou `FULL_DEPLOY`) | non |
 | `show-endpoint.sh` | Affiche le nom DNS de l'ALB et le CNAME Namecheap | `deploy-eks.sh`, `lab.sh up` | non (lecture seule) |
@@ -102,7 +102,7 @@ flowchart TB
 |---|---|---|
 | **Échouer vite et bruyamment** | `set -euo pipefail` partout ; `lab.sh` ajoute `set -E` et `trap '…' ERR`, qui affiche la ligne et la commande fautives | Un script d'infrastructure qui continue après une erreur peut détruire la mauvaise chose. |
 | **Idempotence** | « create --dry-run=client \| apply », `helm upgrade --install`, `terraform plan` → rien si à jour, annotations de namespace (`restored-from`), états RDS transitoires attendus | CloudShell tue les processus : la réponse universelle est « relancer la même commande ». |
-| **Confirmation explicite des actions destructives** | `CLEANUP_CONFIRM=yes`, `RESTORE_CONFIRM=yes`, `RDS_DELETE_CONFIRM=yes`, `FAILOVER_CONFIRM=yes`, `MIGRATION_CONFIRM=yes` ; `DRY_RUN=1` disponible | Pas de destruction par erreur de frappe. |
+| **Confirmation explicite des actions destructives** | `CLEANUP_CONFIRM=yes`, `RESTORE_CONFIRM=yes`, `RDS_DELETE_CONFIRM=yes`, `MIGRATION_CONFIRM=yes` ; `DRY_RUN=1` disponible | Pas de destruction par erreur de frappe. |
 | **Secrets jamais affichés** | `{ set +x; }`, fichiers temporaires en `umask 077` ou `chmod 600`, `--value file://…`, credentials RabbitMQ passés par l'environnement et jamais en ligne de commande, `--redact` pour gitleaks | Les logs CloudShell et Jenkins sont lisibles. |
 | **Ne jamais toucher aux ressources du lab** | Filtres `Project=aulara`, noms `aulara-*` ; aucun appel sur `MainMonitoringFunction`, `ModLabRole`… | Règle du Learner Lab. |
 | **Une sortie lisible par machine** | `lab.sh` termine par `LAB-RESULT: OK` / `FAILED` ; `backup.sh` imprime en dernière ligne le dossier de sauvegarde | Enchaînements et supervision simples. |
@@ -192,7 +192,7 @@ flowchart TB
   s2 --> s3[3 secrets SSM /aulara/env<br/>ssm-secrets-from-env.sh]
   s3 --> s4a[4a rds-lifecycle.sh start]
   s3 --> s4b[4b tf_apply session<br/>NAT · EKS · nœuds · Jenkins]
-  s4a --> s5[5 tf_apply database<br/>Multi-AZ selon env]
+  s4a --> s5[5 tf_apply database<br/>RDS Single-AZ]
   s5 --> join((attendre 4b))
   s4b --> join
   join --> s6[6 kubeconfig +<br/>install-cluster-addons.sh]
@@ -250,7 +250,7 @@ flowchart TB
 - **Branche « pas d'application »** (`up` interrompu avant le déploiement) : rien à sauvegarder. On supprime
   quand même les Ingress et les namespaces **avant** `terraform destroy`, sinon l'ALB et les volumes EBS créés
   par les controllers bloquent la destruction du VPC ou restent facturés.
-- **Mesuré** : ✅ ~20 min (arrêt de RDS Multi-AZ ≈ 8 min), 24 ressources détruites, `final_checks` vert.
+- **Mesuré** : ✅ ~20 min (arrêt de RDS compris), 24 ressources détruites, `final_checks` vert.
 
 ### 3.6 `status` et `check`
 
@@ -258,11 +258,11 @@ flowchart TB
 - `check` : audit complet en lecture seule, exit 1 au premier `FAIL`.
   - Nœuds Ready, 9/9 Deployments, tous les pods prêts, aucun pod redémarré plus de 3 fois.
   - Lignes `ERROR` dans les logs des 30 dernières minutes (avertissement).
-  - DEMO : Redis Sentinel (`num-slaves=2`, `num-other-sentinels=2`).
+  - DEMO : Redis refuse un client sans mot de passe (`NOAUTH`) et répond `PONG` avec celui du pod.
   - Aucun pod avec des agents OpenTelemetry injectés.
   - DLQ vide (avertissement sinon).
   - Prometheus : toutes les cibles `up`, aucune alerte qui se déclenche.
-  - RDS : `available`, Multi-AZ conforme à l'environnement, chiffré, non public.
+  - RDS : `available`, Single-AZ, chiffré, non public.
   - Alarmes CloudWatch.
   - Jenkins : dernier build ; un échec dû à un gel de déploiement n'est qu'un avertissement.
   - Smoke test.
@@ -364,15 +364,13 @@ directement dans SSM et retirer le fichier du dépôt.
 
 | Commande | Effet | Garde |
 |---|---|---|
-| `status` | état, classe, Multi-AZ, endpoint, date de redémarrage automatique (tag `aulara:stopped-at` + 7 jours) ; si l'instance est absente, liste les snapshots | — |
+| `status` | état, classe, endpoint, date de redémarrage automatique (tag `aulara:stopped-at` + 7 jours) ; si l'instance est absente, liste les snapshots | — |
 | `start` | démarre si `stopped`, attend `available`, écrit l'endpoint | gère les états `stopping`, `starting`, `modifying`… |
 | `stop` / `ensure-stopped` | arrête, pose le tag `aulara:stopped-at`, attend `stopped` | attend d'abord un état stable ; `absent` n'est pas une erreur |
 | `snapshot [id]` | snapshot manuel, attend `available` | — |
 | `delete-with-snapshot` | démarre si besoin, retire la protection, supprime avec snapshot final `aulara-db-final-<stamp>` | `RDS_DELETE_CONFIRM=yes` |
 | `restore [snap]` | recrée `aulara-db` **avec le même identifiant** depuis le dernier `aulara-db-final-*` | refuse si l'instance existe ; demande `RDS_SUBNET_GROUP`, `RDS_SG_ID` |
 | `endpoint` | écrit `POSTGRES_HOST/PORT` dans `.aws-session/rds.env` | — |
-| `multi-az on\|off` | conversion en ligne (20 à 40 min) | refusé si `PRESENTATION_DAY=1` |
-| `failover-test` | reboot avec failover forcé, mesure la durée et l'AZ avant/après | `FAILOVER_CONFIRM=yes`, Multi-AZ obligatoire, refusé le jour de la présentation |
 
 **Mécanismes** :
 - `wait_state` : jusqu'à 120 × 20 s ;
@@ -389,8 +387,7 @@ l'arrêt). Le tag permet à `status` de la calculer. Il a créé un diff Terrafo
 
 **Statut** :
 - ✅ `start`, `stop`, `status` (à chaque `up`/`down`) ;
-- 🟨 `restore`, `delete-with-snapshot`, `failover-test`, `multi-az` (non exécutés dans cette série ; Multi-AZ
-  a été mis en place par Terraform).
+- 🟨 `restore`, `delete-with-snapshot` (non exécutés dans cette série).
 
 ---
 
@@ -631,7 +628,6 @@ RDS, et le rôle applicatif ne verrait de toute façon pas les lignes protégée
   compteurs de rate limiting sont volontairement éphémères.
 - Expiration **absolue** (`PEXPIRETIME`), restaurée par `SET … PXAT … NX` : jamais d'écrasement, et les clés
   déjà expirées sont ignorées.
-- En mode Sentinel, les écritures vont au **primaire courant**, demandé à la sentinelle locale.
 - Le mot de passe Redis reste dans le pod (`REDISCLI_AUTH` depuis la variable d'environnement du conteneur).
   Le fichier ne contient que des identifiants (jti, userId), jamais de tokens, et il est en mode 600.
 
@@ -691,7 +687,7 @@ brut.
 | `lab.sh down` | ✅ | implicite (commande) | via `cleanup.sh` | ✅ |
 | `bootstrap-buckets.sh` | ✅ | — | `wait bucket-exists` | ✅ |
 | `ssm-secrets-from-env.sh` | ✅ (garde l'existant) | `OVERWRITE=1` pour remplacer | — | ✅ |
-| `rds-lifecycle.sh` | ✅ (états transitoires) | `RDS_DELETE_CONFIRM`, `FAILOVER_CONFIRM` | 120×20 s | ✅ start/stop, 🟨 reste |
+| `rds-lifecycle.sh` | ✅ (états transitoires) | `RDS_DELETE_CONFIRM` | 120×20 s | ✅ start/stop, 🟨 reste |
 | `install-cluster-addons.sh` | ✅ (pas d'upgrade inutile) | — | token 30×2 s ; kubelets 40×15 s ; webhook 3 succès / 30 essais ; KPS 3 tentatives | ✅ |
 | `deploy-eks.sh` | ✅ (apply, Job idempotent) | — | Job 300 s ; rollouts 600 s | ✅ (via Jenkins) |
 | `jenkins-kubeconfig.sh` | ✅ | — | 1800 s, toutes les 30 s | ✅ |

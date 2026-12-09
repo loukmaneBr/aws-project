@@ -147,9 +147,9 @@ d'en démarrer un second (garde « a dev session is running »).
 | Nœuds EKS t3.large | 2 (max 2) | 3 (max 4) | DEMO doit survivre à la perte d'un nœud (§14). |
 | Réplicas frontend / gateway / user-service | 1 | 2 (+ PDB, spreading) | Chemin critique de la requête redondé en DEMO. |
 | HPA gateway (min / max) | 1 / 5 | 2 / 5 | — |
-| Redis | 1 instance | Sentinel : 1 primaire, 2 réplicas, 3 sentinelles | Révocations JWT : fail-closed, donc Redis est critique. |
+| Redis | 1 instance | 1 instance protégée par mot de passe (component `redis-auth`) | Révocations JWT : fail-closed, donc Redis est critique. |
 | RabbitMQ | 1 broker | 1 broker | Un cluster RabbitMQ coûterait de la RAM (§10). |
-| RDS Multi-AZ | non | oui | Démonstration du failover RDS. |
+| RDS | Single-AZ | Single-AZ | Une seule instance, arrêtée entre les sessions. |
 | Container Insights (add-on CloudWatch) | non | oui (`monitorAllServices=false`) | Coût d'ingestion ; utile pour la soutenance. |
 | Alarmes CloudWatch → SNS → Lambda | non | oui | — |
 | Logs du control plane EKS | aucun | `api`, `audit` | 0,50 $/Go ingéré. |
@@ -158,8 +158,7 @@ d'en démarrer un second (garde « a dev session is running »).
 
 **Statut** :
 - ✅ DEMO : `up` depuis zéro, `check`, `up` relancé deux fois (aucun changement), `down` deux fois.
-- 🟨 DEV : jamais exécuté de bout en bout sur AWS dans cette série de tests. La conversion Multi-AZ → Single-AZ
-  de RDS (20 à 40 min) ralentirait le premier `up dev` après une session DEMO.
+- 🟨 DEV : jamais exécuté de bout en bout sur AWS dans cette série de tests.
 
 **Alternative écartée** : deux comptes ou deux workspaces Terraform. Avec un seul compte de lab et un budget
 limité, faire tourner DEV et DEMO en parallèle doublerait la facture sans bénéfice. Les workspaces
@@ -419,7 +418,7 @@ flowchart TB
   base[deploy/k8s/base<br/>namespace · datastores · backend · gateway · frontend · hpa · ConfigMaps]
   eks[component eks<br/>RDS au lieu de postgres · images ECR · Ingress ALB · gp3 · rollouts sans erreur]
   ha[component eks-demo-ha<br/>2 réplicas · PDB · spreading · tolérance 30 s]
-  rs[component redis-sentinel]
+  rs[component redis-auth<br/>Redis protégé par mot de passe]
   base --> dev[overlay eks-dev]
   eks --> dev
   base --> demo[overlay eks-demo]
@@ -458,7 +457,7 @@ l'application ; le rollback passe par le tag d'image ([JENKINS_GUIDE.md](JENKINS
 | Réseau | sous-réseaux **db**, `publicly_accessible = false`, SG `aulara-rds` | — |
 | Paramètres | `rds.force_ssl = 1` (`apply_method = "pending-reboot"`), `log_min_duration_statement = 1000` | TLS obligatoire ; requêtes lentes journalisées. |
 | Mot de passe maître | `random_password.master` (32 caractères, spéciaux autorisés par RDS) | Stocké dans le **state chiffré** ; utilisé uniquement par le Job `db-init`. |
-| Multi-AZ | `var.rds_multi_az` : DEV `false`, DEMO `true` | §14. |
+| Multi-AZ | `multi_az = false` dans les deux environnements | Une seule instance ; voir §14. |
 | Sauvegardes | rétention `var.rds_backup_retention_days` (**1 jour**), fenêtre 03:00–03:30 UTC | Minimum pour garder le PITR ; voir faiblesses. |
 | Protection | `deletion_protection`, `skip_final_snapshot = false`, `final_snapshot_identifier` | Pas de suppression accidentelle. |
 | Monitoring | Performance Insights et Enhanced Monitoring désactivés | Coût. |
@@ -473,12 +472,11 @@ redémarrage. Pour une pause de plus de 7 jours, il faut passer par `snapshot` /
 
 **Pourquoi RDS plutôt que PostgreSQL dans le cluster** : les données relationnelles sont le cœur métier.
 Elles doivent survivre à la destruction du cluster **sans** sauvegarde et restauration à chaque session.
-Arrêter RDS coûte presque rien, et RDS fournit en plus Multi-AZ, des sauvegardes automatiques et le
-chiffrement.
+Arrêter RDS coûte presque rien, et RDS fournit en plus des sauvegardes automatiques et le chiffrement.
 
 | Alternative | Pourquoi pas |
 |---|---|
-| PostgreSQL en StatefulSet + `pg_dump` à chaque session | Supporté par les scripts (mode kind/local), mais 6 dumps et restaurations à chaque session augmentent le risque et la durée. Pas de Multi-AZ réel. |
+| PostgreSQL en StatefulSet + `pg_dump` à chaque session | Supporté par les scripts (mode kind/local), mais 6 dumps et restaurations à chaque session augmentent le risque et la durée. |
 | Aurora PostgreSQL Serverless v2 | Minimum de 0,5 ACU facturé en continu ; pas de « stop » aussi simple ; plus cher pour ce volume. |
 | `manage_master_user_password` (Secrets Manager) | 0,40 $/mois et rotation automatique, mais le secret doit alors être lu par Jenkins et le Job. Le `random_password` dans un state chiffré a été jugé suffisant ici (voir faiblesses). |
 
@@ -521,12 +519,10 @@ cluster, et le broker serait facturé en continu, même hors session.
 - **Usage critique** : stocker les révocations JWT (`aulara:jwt:blacklist:<jti>`,
   `aulara:user:deactivated:<userId>`). La gateway est **fail-closed** : si Redis est injoignable, les
   requêtes authentifiées sont refusées plutôt qu'acceptées sans contrôle.
-- DEV : une instance unique. DEMO : **Sentinel** (component `redis-sentinel`), avec un primaire, deux réplicas
-  et trois sentinelles (quorum 2), un mot de passe et l'AOF sur PVC. Spring Boot passe en mode Sentinel par
-  la seule configuration (`SPRING_DATA_REDIS_SENTINEL_MASTER/NODES`). Un primaire perdu est remplacé en ~5 à
-  10 s (✅ vérifié par `lab.sh check` : `num-slaves=2`, `num-other-sentinels=2`).
-- Le Service ClusterIP `redis` est **supprimé** en mode Sentinel : un ClusterIP sur trois pods enverrait des
-  écritures à des réplicas en lecture seule.
+- DEV et DEMO : **une instance unique** (StatefulSet `redis`, AOF sur PVC). En DEMO, le component `redis-auth`
+  ajoute un mot de passe (`requirepass`, lu dans le Secret `aulara-secrets`) ; les applications le reçoivent
+  par `SPRING_DATA_REDIS_PASSWORD`. `lab.sh check` vérifie qu'un client sans mot de passe est refusé
+  (`NOAUTH`) et que le mot de passe du pod fonctionne (`PONG`).
 - **Persistance entre les sessions** : `redis-state.sh` sauvegarde les clés de révocation avec leur expiration
   **absolue** (`PEXPIRETIME`) et les restaure avec `SET … PXAT … NX`. Un token révoqué reste révoqué
   exactement le temps restant, et un `down`/`up` ne « dé-révoque » rien.
@@ -643,8 +639,8 @@ sequenceDiagram
 |---|---|---|
 | Nœuds | 3 × t3.large sur 2 AZ, `max_unavailable = 1` | 1 nœud (capacité calculée dans `docs/AWS_ARCHITECTURE.md` §8.3) |
 | Pods stateless du chemin critique | 2 réplicas (frontend, gateway, user-service), PDB, `topologySpreadConstraints` **ScheduleAnyway** (zone puis hôte), tolérance `unreachable`/`not-ready` de **30 s** au lieu de 300 s | 1 pod / 1 nœud |
-| Redis | Sentinel 3 pods, anti-affinité *preferred* | 1 pod (primaire inclus) |
-| RDS | Multi-AZ synchrone, failover automatique (~1 à 2 min) | 1 AZ pour la base |
+| Redis | 1 pod, AOF sur PVC, redémarré par le StatefulSet | aucune (requêtes authentifiées refusées pendant le redémarrage) |
+| RDS | Single-AZ ; AWS redémarre l'instance, restauration possible depuis un snapshot | aucune (base indisponible pendant l'incident) |
 | ALB | Multi-AZ par nature | 1 AZ |
 | Control plane EKS | Géré par AWS, multi-AZ | — |
 
@@ -707,7 +703,7 @@ et `SHA256SUMS`, plus un objet **`<stamp>.verified`** écrit **uniquement après
 |---|---|---|
 | Fin de session normale (`down` → `up`) | 0 (drain et sauvegarde après arrêt du trafic) | ≈ 24 min (`up` complet mesuré) |
 | Perte d'un pod ou d'un nœud (DEMO) | 0 | secondes à ~1 min |
-| Failover RDS Multi-AZ | 0 (réplication synchrone) | ~1 à 2 min (DNS) |
+| Panne de l'instance RDS (Single-AZ) | 0 (stockage EBS conservé) | quelques minutes (redémarrage) à 10–20 min (restore snapshot) |
 | Corruption logique PostgreSQL | jusqu'à la dernière sauvegarde automatique (PITR sur 1 jour) | 10 à 20 min (restore snapshot) |
 | Perte de la session sans `down` (lab expiré brutalement) | Mongo, Redis et DLQ **depuis la dernière sauvegarde** ; PostgreSQL : 0 | `up` + restauration |
 | Perte de la région us-east-1 | **Non couvert** (pas de copie inter-région) | — |
@@ -788,11 +784,9 @@ build → ECR → `kubectl` (token SSM) → EKS (images tirées d'ECR via le gat
 |---|---|---|---|
 | Un pod applicatif crashe | Le Deployment le recrée ; en DEMO, l'autre réplica (pour les 3 services doublés) sert pendant ce temps | `ServiceDown`, `lab.sh check` (restarts > 3) | Automatique |
 | Un nœud disparaît (DEMO) | Pods évincés après 30 s, replanifiés sur les 2 nœuds restants ; le node group remplace l'instance | `kubectl get nodes`, Container Insights | Automatique (quelques minutes) |
-| Perte de l'AZ a | ALB et RDS Multi-AZ basculent ; **plus de sortie Internet** (NAT) ; pods de l'AZ a replanifiés si la capacité suffit | Alarmes, ALB unhealthy targets | Partielle : pulls d'images (API ECR via le NAT) et builds Jenkins impossibles jusqu'au retour de l'AZ ; les pods dont l'image n'est pas en cache et les StatefulSets dont le volume EBS est dans l'AZ a ne redémarrent pas |
-| RDS primaire tombe (DEMO) | Failover vers le standby, ~1 à 2 min d'erreurs de connexion, les pools Hikari se reconnectent | `DbPoolSaturated`, `HighHttpErrorRate`, événement RDS | Automatique ; `rds-lifecycle.sh failover-test` mesure la durée (🟨 non exécuté dans cette série) |
-| RDS tombe (DEV, Single-AZ) | Toute l'application en erreur sur les écritures et lectures | idem | Redémarrage par AWS, ou restauration |
-| Redis primaire tombe (DEMO) | Sentinel promeut un réplica en 5 à 10 s ; pendant ce temps la gateway refuse (fail-closed) | — | Automatique |
-| Redis tombe (DEV) | **Toutes les requêtes authentifiées sont refusées** (fail-closed) jusqu'au redémarrage du pod | `ServiceDown` | StatefulSet (AOF sur PVC) |
+| Perte de l'AZ a | L'ALB bascule ; RDS est indisponible si l'instance y était ; **plus de sortie Internet** (NAT) ; pods de l'AZ a replanifiés si la capacité suffit | Alarmes, ALB unhealthy targets | Partielle : pulls d'images (API ECR via le NAT) et builds Jenkins impossibles jusqu'au retour de l'AZ ; les pods dont l'image n'est pas en cache et les StatefulSets dont le volume EBS est dans l'AZ a ne redémarrent pas |
+| RDS tombe (Single-AZ) | Toute l'application en erreur sur les écritures et lectures | idem | Redémarrage par AWS, ou restauration |
+| Redis tombe | **Toutes les requêtes authentifiées sont refusées** (fail-closed) jusqu'au redémarrage du pod | `ServiceDown` | StatefulSet (AOF sur PVC) |
 | RabbitMQ tombe | Pas de perte : les outbox s'accumulent ; les notifications sont retardées | `OutboxBacklogGrowing` | Redémarrage du pod ; relais automatique |
 | MongoDB tombe | Notifications en erreur ; le reste fonctionne | `ServiceDown` | StatefulSet |
 | Webhook de l'ALB controller cassé | Création de Services refusée (x509) → déploiement bloqué | Erreurs `kubectl apply` | Corrigé à la racine (§19) |
@@ -810,7 +804,7 @@ Prix de liste us-east-1 (`docs/AWS_ARCHITECTURE.md` §16) :
 - t3.medium : 0,0416 $/h ;
 - NAT : 0,045 $/h + 0,045 $/Go ;
 - ALB : ~0,0225 $/h + LCU ;
-- RDS db.t4g.small : 0,032 $/h (0,065 $/h en Multi-AZ) ;
+- RDS db.t4g.small : 0,032 $/h (Single-AZ) ;
 - IPv4 publique : 0,005 $/h.
 
 | Élément | DEV / 4 h | DEMO / 4 h |
@@ -888,7 +882,7 @@ explicitement exclu les changements de sécurité de cette itération) ou faute 
 | W15 | **Mot de passe maître RDS dans le state Terraform** | Quiconque lit le state lit le mot de passe | State chiffré, bucket privé | `manage_master_user_password` (Secrets Manager) |
 | W16 | Commentaires obsolètes : en-tête du `Jenkinsfile` et `jenkins/README.md` parlent de tags « git commit » | Confusion à la lecture | Le tag est désormais `src-<hash>` | Mettre à jour les commentaires |
 | W17 | Préfixe de sauvegarde non vérifié `20261204T173808Z` resté dans S3 | Aucun (jamais restauré, car sans `.verified`) | Antérieur au marqueur | Supprimer à la main |
-| W18 | DEV non testé de bout en bout sur AWS | Surprise possible (conversion Multi-AZ) | Temps de lab limité | Une répétition `up dev` / `down` |
+| W18 | DEV non testé de bout en bout sur AWS | Surprise possible | Temps de lab limité | Une répétition `up dev` / `down` |
 
 ---
 
@@ -896,9 +890,9 @@ explicitement exclu les changements de sécurité de cette itération) ou faute 
 
 | Domaine | ✅ Implémenté et testé sur AWS | 🟨 Implémenté, non testé sur AWS | 🔭 Futur |
 |---|---|---|---|
-| Infra | VPC, NAT, EKS 1.37, 3 nœuds DEMO, RDS Multi-AZ chiffré privé, ECR, S3, DynamoDB, ACM | Mode `public-nodes`, Cluster Autoscaler, DEV complet | Route 53, NAT par AZ, endpoint EKS privé |
+| Infra | VPC, NAT, EKS 1.37, 3 nœuds DEMO, RDS Single-AZ chiffré privé, ECR, S3, DynamoDB, ACM | Mode `public-nodes`, Cluster Autoscaler, DEV complet | Route 53, NAT par AZ, endpoint EKS privé |
 | Application | 9 Deployments disponibles, ALB HTTPS, smoke test (200 / 401) | — | Cluster RabbitMQ, HPA sur les services métier |
-| Données | RDS persistant entre sessions, sauvegarde vérifiée + restauration Mongo, Redis et DLQ (données retrouvées après `down`/`up`) | `rds-lifecycle.sh restore`, `delete-with-snapshot`, `failover-test` | Copie inter-région |
+| Données | RDS persistant entre sessions, sauvegarde vérifiée + restauration Mongo, Redis et DLQ (données retrouvées après `down`/`up`) | `rds-lifecycle.sh restore`, `delete-with-snapshot` | Copie inter-région |
 | CI/CD | Jenkins JCasC, build #1 SUCCESS, réutilisation des images ECR, déploiement automatique | `ROLLBACK_TAG` sur AWS | Webhooks via un relais, image Jenkins figée |
 | Observabilité | Prometheus (cibles up, aucune alerte), Grafana privé, Container Insights | Déclenchement réel de la Lambda | Alertmanager → SNS |
 | Sécurité | TLS partout aux bords, chiffrement au repos, IMDSv2, secrets SSM | — | NetworkPolicy, non-root, retrait de `.env.prod` du dépôt et de l'historique |
@@ -907,7 +901,7 @@ Résultats chiffrés mesurés :
 - `up demo` depuis zéro : **24 min** (apply session 13,5 min, démarrage RDS 6 min, add-ons 3,5 min,
   déploiement Jenkins 2 min, restauration 4 min) ;
 - relance de `up` sur un environnement actif : ~90 s, sans changement ;
-- `down` : ~20 min (24 ressources détruites ; arrêt RDS Multi-AZ ~8 min) ;
+- `down` : ~20 min (24 ressources détruites ; arrêt de RDS compris) ;
 - sauvegardes vérifiées `20261204T190211Z` (`notification_db` : 4 documents) et `20261204T194821Z` (5).
 
 ---
@@ -947,7 +941,7 @@ Résultats chiffrés mesurés :
 
 **Q5. Pourquoi RDS mais MongoDB, Redis et RabbitMQ dans le cluster ?**
 > PostgreSQL contient les données métier critiques. RDS les garde entre les sessions pour presque rien
-> (instance arrêtée) et apporte Multi-AZ et des sauvegardes. Les trois autres stores ont des données plus
+> (instance arrêtée) et apporte des sauvegardes automatiques. Les trois autres stores ont des données plus
 > petites et reconstructibles ou sauvegardables : ElastiCache, Amazon MQ ou DocumentDB seraient facturés en
 > continu, ou recréés à chaque session sans gain. Leur état est sauvegardé et restauré de façon vérifiée.
 >
@@ -977,8 +971,7 @@ Résultats chiffrés mesurés :
 
 **Q9. Que se passe-t-il si Redis tombe ?**
 > La gateway est fail-closed : les requêtes authentifiées sont refusées plutôt que de laisser passer un token
-> révoqué. En DEMO, Sentinel promeut un réplica en 5 à 10 s. En DEV, l'indisponibilité dure jusqu'au
-> redémarrage du pod. C'est un choix de sécurité plutôt que de disponibilité, assumé.
+> révoqué. L'indisponibilité dure jusqu'au redémarrage du pod par le StatefulSet (AOF sur PVC). C'est un choix de sécurité plutôt que de disponibilité, assumé.
 
 ### Niveau 3 — approfondissement
 
@@ -1014,7 +1007,7 @@ Résultats chiffrés mesurés :
 > secret de plus à lire pour Jenkins.
 
 **Q14. Que se passe-t-il si l'AZ us-east-1a disparaît en pleine démo ?**
-> L'ALB n'envoie plus vers l'AZ a ; RDS Multi-AZ bascule si le primaire y était ; les pods de l'AZ a sont
+> L'ALB n'envoie plus vers l'AZ a ; RDS (Single-AZ) est indisponible si l'instance y était ; les pods de l'AZ a sont
 > replanifiés dans l'AZ b, dans la limite de la capacité (spreading soft). Mais le NAT étant dans l'AZ a,
 > l'AZ b perd l'accès Internet. Les couches d'images passent par le gateway endpoint S3, mais l'API ECR
 > (authentification, manifests) passe par le NAT. Un pod replanifié ne démarre donc que si son image est

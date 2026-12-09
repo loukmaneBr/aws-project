@@ -207,7 +207,7 @@
 <g><rect x="873" y="933" width="22" height="18" rx="9" fill="#C925D1" stroke="#FFFFFF" stroke-width="1.5"/><text x="884" y="946" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text></g>
 <rect x="960" y="942" width="340" height="106" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2" stroke-dasharray="5 4"/>
 <text x="975" y="968" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">DB subnet group spans both AZs</text>
-<text x="975" y="988" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Multi-AZ standby possible (off in dev)</text>
+<text x="975" y="988" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Single-AZ instance (dev and demo)</text>
 <text x="975" y="1006" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Reachable only from the nodes (5432)</text>
 <rect x="400" y="1075" width="245" height="88" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
 <g transform="translate(410,1085) scale(1.0)">
