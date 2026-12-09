@@ -1,6 +1,6 @@
 # DEMO / final presentation — target <= $5 per 4-hour session (estimate ~ $3.15)
 environment               = "demo"
-node_count                = 3
+node_count                = 3    # all in workload_az (us-east-1b), the AZ of RDS
 node_max                  = 4    # Cluster Autoscaler or remediation Lambda bound
 enable_jenkins            = true # Jenkins builds, pushes and deploys in every session (the only CI/CD path)
 enable_container_insights = true

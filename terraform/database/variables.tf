@@ -13,6 +13,12 @@ variable "db_identifier" {
   default = "aulara-db"
 }
 
+variable "db_availability_zone" {
+  type        = string
+  default     = "us-east-1b" # where aulara-db already runs: a different value would replace the instance
+  description = "AZ of the Single-AZ RDS instance; the session layer's workload_az must match it."
+}
+
 variable "rds_instance_class" {
   type    = string
   default = "db.t4g.small" # ~200 connections: 9 pools x 10 + rolling surge fit (db.t4g.micro does not)

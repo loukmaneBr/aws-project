@@ -58,8 +58,8 @@
 <rect x="7" y="7" width="22" height="22" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15h22M15 15v14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <text x="408" y="193" font-size="13" font-weight="700" fill="#6A2FD8" text-anchor="start">VPC aulara · 10.0.0.0/16</text>
-<text x="664" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">Availability Zone us-east-1a</text>
-<text x="1211" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">Availability Zone us-east-1b</text>
+<text x="664" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">us-east-1b · all workloads</text>
+<text x="1211" y="193" font-size="12" font-weight="600" fill="#545B64" text-anchor="middle">us-east-1a · subnets only (AWS requirement)</text>
 <g><rect x="1459" y="163" width="22" height="18" rx="9" fill="#0E7C86" stroke="#FFFFFF" stroke-width="1.5"/><text x="1470" y="176" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text></g>
 <rect x="390" y="205" width="543" height="125" rx="4" fill="#F2F8E9" stroke="#7AA116" stroke-width="1.2"/>
 <rect x="945" y="205" width="533" height="125" rx="4" fill="#F2F8E9" stroke="#7AA116" stroke-width="1.2"/>
@@ -67,12 +67,12 @@
 <rect x="945" y="350" width="533" height="545" rx="4" fill="#E6F6F7" stroke="#00A4A6" stroke-width="1.2"/>
 <rect x="390" y="915" width="543" height="145" rx="4" fill="#FBF0FC" stroke="#C925D1" stroke-width="1.2"/>
 <rect x="945" y="915" width="533" height="145" rx="4" fill="#FBF0FC" stroke="#C925D1" stroke-width="1.2"/>
-<text x="400" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet A · 10.0.1.0/24</text>
-<text x="955" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet B · 10.0.2.0/24</text>
-<text x="927" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="end">Private app subnet A · 10.0.11.0/24</text>
-<text x="955" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="start">Private app subnet B · 10.0.12.0/24</text>
-<text x="400" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet A · 10.0.21.0/24</text>
-<text x="955" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet B · 10.0.22.0/24</text>
+<text x="400" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet B · 10.0.2.0/24</text>
+<text x="955" y="222" font-size="11.5" font-weight="700" fill="#4D6B0E" text-anchor="start">Public subnet A · 10.0.1.0/24</text>
+<text x="927" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="end">Private app subnet B · 10.0.12.0/24</text>
+<text x="955" y="369" font-size="11.5" font-weight="700" fill="#00777A" text-anchor="start">Private app subnet A · 10.0.11.0/24</text>
+<text x="400" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet B · 10.0.22.0/24</text>
+<text x="955" y="932" font-size="11.5" font-weight="700" fill="#962B9E" text-anchor="start">Private DB subnet A · 10.0.21.0/24</text>
 <g transform="translate(358,223) scale(0.9444444444444444)">
 <rect width="36" height="36" rx="6" fill="#8C4FFF"/>
 <path d="M18 6v24M10 14l8-8 8 8M10 22l8 8 8-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -84,7 +84,7 @@
 <path d="M7 13h18l-4-4M29 23H11l4 4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <text x="456" y="279" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">NAT gateway + Elastic IP</text>
-<text x="456" y="302" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Egress of nodes and Jenkins (AZ a)</text>
+<text x="456" y="302" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Egress of nodes and Jenkins (AZ b)</text>
 <g><rect x="658" y="245" width="22" height="18" rx="9" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="669" y="258" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">S</text></g>
 <rect x="700" y="228" width="480" height="94" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
 <g transform="translate(710,238) scale(1.0)">
@@ -178,36 +178,28 @@
 <text x="1209" y="691" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• Prometheus · Alertmanager</text>
 <text x="1209" y="715" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">• Grafana dashboards</text>
 <rect x="665" y="756" width="797" height="122" rx="6" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.1" stroke-dasharray="5 3"/>
-<text x="677" y="774" font-size="11.5" font-weight="700" fill="#B35400" text-anchor="start">Managed node group · 2 × t3.large On-Demand · AL2023 · gp3 · LabRole (EC2_LINUX access entry)</text>
+<text x="677" y="774" font-size="11.5" font-weight="700" fill="#B35400" text-anchor="start">Managed node group · 2 (dev) / 3 (demo) × t3.large On-Demand · all in AZ b · AL2023 · LabRole (EC2_LINUX access entry)</text>
 <rect x="700" y="786" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
 <g transform="translate(710,796) scale(1.0)">
 <rect width="36" height="36" rx="6" fill="#ED7100"/>
 <rect x="10" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v4M18 6v4M22 6v4M14 26v4M18 26v4M22 26v4M6 14h4M6 18h4M6 22h4M26 14h4M26 18h4M26 22h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="756" y="811" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Worker node</text>
-<text x="756" y="834" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AZ a · 10.0.11.0/24</text>
+<text x="756" y="811" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Worker nodes</text>
+<text x="756" y="834" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AZ b · 10.0.12.0/24</text>
 <text x="756" y="849" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">pods + kubelet TLS</text>
-<rect x="1000" y="786" width="200" height="80" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
-<g transform="translate(1010,796) scale(1.0)">
-<rect width="36" height="36" rx="6" fill="#ED7100"/>
-<rect x="10" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v4M18 6v4M22 6v4M14 26v4M18 26v4M22 26v4M6 14h4M6 18h4M6 22h4M26 14h4M26 18h4M26 22h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<text x="1056" y="811" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Worker node</text>
-<text x="1056" y="834" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">AZ b · 10.0.12.0/24</text>
-<text x="1056" y="849" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">pods + kubelet TLS</text>
 <rect x="560" y="942" width="340" height="106" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
 <g transform="translate(570,952) scale(1.0)">
 <rect width="36" height="36" rx="6" fill="#C925D1"/>
 <ellipse cx="18" cy="10" rx="10" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10v16c0 2.2 4.5 4 10 4s10-1.8 10-4V10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <text x="616" y="967" font-size="13" font-weight="700" fill="#232F3E" text-anchor="start">Amazon RDS for PostgreSQL 17</text>
-<text x="616" y="990" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">db.t4g.small · Single-AZ in dev · 20 GB gp3</text>
+<text x="616" y="990" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">db.t4g.small · Single-AZ · 20 GB gp3</text>
 <text x="616" y="1005" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Encrypted · TLS · daily backups 03:00 UTC</text>
 <text x="616" y="1020" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">One database per service, role aulara_app</text>
 <g><rect x="873" y="933" width="22" height="18" rx="9" fill="#C925D1" stroke="#FFFFFF" stroke-width="1.5"/><text x="884" y="946" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text></g>
 <rect x="960" y="942" width="340" height="106" rx="8" fill="#FFFFFF" stroke="#C925D1" stroke-width="1.2" stroke-dasharray="5 4"/>
 <text x="975" y="968" font-size="12.5" font-weight="700" fill="#232F3E" text-anchor="start">DB subnet group spans both AZs</text>
-<text x="975" y="988" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Single-AZ instance (dev and demo)</text>
+<text x="975" y="988" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Single-AZ instance in us-east-1b</text>
 <text x="975" y="1006" font-size="11" font-weight="400" fill="#545B64" text-anchor="start">Reachable only from the nodes (5432)</text>
 <rect x="400" y="1075" width="245" height="88" rx="8" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1.2"/>
 <g transform="translate(410,1085) scale(1.0)">
@@ -325,7 +317,7 @@
 <g><circle cx="1100" cy="340" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1100" y="344" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text></g>
 <polyline points="625,600 648,600" fill="none" stroke="#ED7100" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
 <g><circle cx="637" cy="582" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="637" y="586" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text></g>
-<polyline points="1525,292 1500,292 1500,826 1202,826" fill="none" stroke="#ED7100" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
+<polyline points="1525,292 1500,292 1500,826 902,826" fill="none" stroke="#ED7100" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#ah-cicd)"/>
 <g><circle cx="1350" cy="826" r="10" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.5"/><text x="1350" y="830" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text></g>
 <polyline points="800,866 800,940" fill="none" stroke="#A020B0" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-db)"/>
 <text x="808" y="909" font-size="10.5" font-weight="600" fill="#A020B0" text-anchor="start">PostgreSQL 5432 · TLS</text>

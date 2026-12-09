@@ -11,6 +11,9 @@
 > **Revision 6 removes Redis Sentinel and RDS Multi-AZ**: DEMO now runs one password-protected Redis pod
 > (component `redis-auth`) and a Single-AZ RDS instance, like DEV. The Sentinel and Multi-AZ passages kept in
 > §21 (validation history) describe the previous design.
+> **Revision 7 runs every workload in one AZ (us-east-1b, the AZ of RDS)**: EKS nodes, Jenkins and the NAT
+> Gateway (`workload_az` in `terraform/session`). The VPC keeps its subnets in two AZs only because AWS requires
+> them for the EKS control plane, the ALB and the DB subnet group; nothing of ours runs in us-east-1a.
 > Nothing has been applied: no AWS resource has been created and nothing has run on AWS.
 > Every figure marked *estimate* must be confirmed during the first lab sessions.
 

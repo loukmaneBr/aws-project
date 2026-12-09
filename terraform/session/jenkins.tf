@@ -24,7 +24,7 @@ resource "aws_instance" "jenkins" {
   count                  = var.enable_jenkins ? 1 : 0
   ami                    = data.aws_ami.al2023[0].id
   instance_type          = var.jenkins_instance_type
-  subnet_id              = local.public_nodes ? local.f.public_subnet_ids[0] : local.f.app_subnet_ids[0]
+  subnet_id              = local.public_nodes ? local.f.public_subnet_ids[local.zi] : local.f.app_subnet_ids[local.zi]
   vpc_security_group_ids = [local.f.jenkins_security_group_id]
   iam_instance_profile   = data.aws_iam_instance_profile.lab.name
 

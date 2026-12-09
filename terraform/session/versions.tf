@@ -43,7 +43,10 @@ locals {
   f            = data.terraform_remote_state.foundation.outputs
   db           = data.terraform_remote_state.database.outputs
   public_nodes = var.network_mode == "public-nodes"
-  # Nodes live in the private app subnets behind the NAT; the documented fallback puts them in the public
-  # subnets with public IPs (no NAT) when the lab refuses NAT Gateways.
-  node_subnets = local.public_nodes ? local.f.public_subnet_ids : local.f.app_subnet_ids
+  # Single-AZ workloads: nodes, Jenkins and the NAT Gateway all run in var.workload_az (index() fails the plan
+  # if it is not one of the foundation AZs).
+  zi = index(local.f.azs, var.workload_az)
+  # Nodes live in the private app subnet behind the NAT; the documented fallback puts them in the public
+  # subnet with public IPs (no NAT) when the lab refuses NAT Gateways.
+  node_subnets = [local.public_nodes ? local.f.public_subnet_ids[local.zi] : local.f.app_subnet_ids[local.zi]]
 }

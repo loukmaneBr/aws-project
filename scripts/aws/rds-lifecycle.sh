@@ -23,6 +23,7 @@
 set -euo pipefail
 
 DB_ID="${DB_ID:-aulara-db}"
+RDS_AZ="${RDS_AZ:-us-east-1b}" # the single AZ of the nodes and Jenkins (terraform/session workload_az)
 export AWS_REGION="${AWS_REGION:-us-east-1}" AWS_PAGER=""
 RDS_ENV_FILE="${RDS_ENV_FILE:-.aws-session/rds.env}"
 STOP_TAG="aulara:stopped-at"
@@ -129,7 +130,7 @@ case "$cmd" in
     log "restoring $DB_ID from $snap (10-20 min)"
     aws_ rds restore-db-instance-from-db-snapshot --db-instance-identifier "$DB_ID" --db-snapshot-identifier "$snap" \
       --db-instance-class "${RDS_CLASS:-db.t4g.small}" --db-subnet-group-name "$RDS_SUBNET_GROUP" \
-      --vpc-security-group-ids "$RDS_SG_ID" --no-publicly-accessible --no-multi-az --deletion-protection \
+      --vpc-security-group-ids "$RDS_SG_ID" --availability-zone "$RDS_AZ" --no-publicly-accessible --no-multi-az --deletion-protection \
       --copy-tags-to-snapshot --tags Key=Project,Value=aulara >/dev/null
     wait_state available
     write_endpoint

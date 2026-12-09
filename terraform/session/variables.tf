@@ -36,6 +36,12 @@ variable "network_mode" {
   }
 }
 
+variable "workload_az" {
+  type        = string
+  default     = "us-east-1b"
+  description = "The single AZ that runs the EKS nodes, Jenkins and the NAT Gateway. Keep it equal to the RDS instance's AZ (us-east-1b), so no traffic crosses AZs. The second AZ only holds the subnets AWS requires (EKS control plane, ALB, DB subnet group)."
+}
+
 # ---------------------------------------------------------------- EKS
 variable "eks_version" {
   type    = string

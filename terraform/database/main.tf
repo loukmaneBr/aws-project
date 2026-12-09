@@ -68,6 +68,8 @@ resource "aws_db_instance" "main" {
   instance_class = var.rds_instance_class
   multi_az       = false # Single-AZ in every environment
 
+  availability_zone = var.db_availability_zone # us-east-1b, where the nodes and Jenkins run too
+
   allocated_storage     = var.rds_allocated_storage
   max_allocated_storage = 0 # storage autoscaling off (cost control)
   storage_type          = "gp3"

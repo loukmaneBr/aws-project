@@ -1,7 +1,7 @@
-# Temporary outbound access for the private application subnets: ONE NAT Gateway (AZ a) + its Elastic IP +
-# a default route in each private route table. All destroyed with the session (~$0.045/h + $0.005/h).
-# Limitations (documented): single point of failure for egress, AZ-b traffic crosses AZs, AZ-a loss cuts
-# egress for both AZs. ECR layers, backups and DynamoDB use the free gateway endpoints instead.
+# Temporary outbound access for the private application subnets: ONE NAT Gateway in var.workload_az (the AZ of
+# the nodes, Jenkins and RDS) + its Elastic IP + a default route in each private route table. All destroyed with
+# the session (~$0.045/h + $0.005/h). Single point of failure for egress, like the rest of the single-AZ
+# workloads. ECR layers, backups and DynamoDB use the free gateway endpoints instead.
 
 resource "aws_eip" "nat" {
   count  = local.public_nodes ? 0 : 1
@@ -12,7 +12,7 @@ resource "aws_eip" "nat" {
 resource "aws_nat_gateway" "main" {
   count         = local.public_nodes ? 0 : 1
   allocation_id = aws_eip.nat[0].id
-  subnet_id     = local.f.public_subnet_ids[0]
+  subnet_id     = local.f.public_subnet_ids[local.zi]
   tags          = { Name = "aulara-nat" }
 }
 
